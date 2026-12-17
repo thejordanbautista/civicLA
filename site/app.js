@@ -83,7 +83,9 @@
   const mapEl = document.getElementById("map");
   if (!window.mapboxgl || !cfg.mapboxToken || cfg.mapboxToken.includes("REPLACE")) {
     mapEl.innerHTML = '<div class="map-off">The map appears once a Mapbox token is added. The list below still works.</div>';
-  } else {
+  } else if (mapboxgl.supported && !mapboxgl.supported()) {
+    mapEl.innerHTML = '<div class="map-off">This browser can\'t show the map. The list below has everything.</div>';
+  } else try {
     mapboxgl.accessToken = cfg.mapboxToken;
     map = new mapboxgl.Map({ container: "map", style: "mapbox://styles/mapbox/light-v11",
       center: cfg.center || [-118.40, 34.10], zoom: cfg.zoom || 10.2, cooperativeGestures: true });
@@ -115,6 +117,11 @@
       });
       render();
     });
+    map.on("error", e => console.warn("map:", e && e.error));
+  } catch (err) {
+    console.warn("map failed:", err);
+    map = null;
+    mapEl.innerHTML = '<div class="map-off">The map couldn\'t load. The list below has everything.</div>';
   }
 
   // ---------- wiring ----------
