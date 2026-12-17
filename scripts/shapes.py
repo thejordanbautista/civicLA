@@ -92,6 +92,90 @@ def overpass(q: str) -> dict:
     raise RuntimeError(f"Overpass failed: {last}")
 
 
+# ---------------------------------------------------------------- local OpenStreetMap extract
+# The workflow downloads a weekly Geofabrik extract, trims it to LA County roads, rail and stations
+# with osmium, and exports it as GeoJSON lines (OSM_LOCAL). Queries then run here, in seconds,
+# instead of waiting on the busy public Overpass servers. Overpass stays as the fallback.
+OSM_LOCAL = os.environ.get("OSM_LOCAL", str(ROOT / ".cache" / "osm" / "la.geojsonseq"))
+_osm = None
+def _local():
+    global _osm
+    if _osm is not None:
+        return _osm or None
+    path = Path(OSM_LOCAL)
+    if not path.exists():
+        _osm = False; return None
+    t = time.time(); els = []
+    with path.open() as fh:
+        for line in fh:
+            line = line.strip().lstrip("\x1e")
+            if not line:
+                continue
+            f = json.loads(line); pr = f.get("properties") or {}; g = f.get("geometry") or {}
+            tags = {k: str(v) for k, v in pr.items() if not k.startswith("@")}
+            gt, c = g.get("type"), g.get("coordinates")
+            if gt == "LineString":
+                parts, kind = [c], "way"
+            elif gt == "Polygon":
+                parts, kind = [c[0]], "area"
+            elif gt == "MultiPolygon":
+                parts, kind = [poly[0] for poly in c], "area"
+            elif gt == "Point":
+                parts, kind = [[c]], "node"
+            else:
+                continue
+            for coords in parts:
+                xs = [q[0] for q in coords]; ys = [q[1] for q in coords]
+                els.append({"kind": kind, "id": f"{pr.get('@type', '')}{pr.get('@id', '')}", "tags": tags, "coords": coords,
+                            "bb": (min(xs), min(ys), max(xs), max(ys))})
+    _osm = els
+    print(f"    local OSM: {len(els)} features in {time.time() - t:.1f}s", flush=True)
+    return _osm
+
+
+def _match(tags: dict, f: dict) -> bool:
+    for k in ("highway", "railway"):
+        if f.get(k) and tags.get(k) not in f[k]:
+            return False
+    if f.get("ref") and not re.search(rf"(^|;) ?{f['ref']}($|;)", tags.get("ref", "")):
+        return False
+    if f.get("name") and not re.search(f["name"], tags.get("name", ""), re.I):
+        return False
+    if f.get("usage") and tags.get("usage") not in f["usage"]:
+        return False
+    if f.get("no_service") and "service" in tags:
+        return False
+    for k, v in (f.get("eq") or {}).items():
+        if tags.get(k) != v:
+            return False
+    return True
+
+
+def _near(el, lng, lat, r_m) -> bool:
+    kx = 111_320 * math.cos(math.radians(lat)); ky = 110_540
+    x0, y0, x1, y1 = el["bb"]
+    if x1 < lng - r_m / kx or x0 > lng + r_m / kx or y1 < lat - r_m / ky or y0 > lat + r_m / ky:
+        return False
+    cs = el["coords"]
+    if el["kind"] == "area" and len(cs) > 3 and Polygon([((x - lng) * kx, (y - lat) * ky) for x, y in cs]).buffer(0).contains(Point(0, 0)):
+        return True
+    if len(cs) == 1:
+        return math.hypot((cs[0][0] - lng) * kx, (cs[0][1] - lat) * ky) <= r_m
+    line = LineString([((x - lng) * kx, (y - lat) * ky) for x, y in cs])
+    return line.distance(Point(0, 0)) <= r_m
+
+
+def _as_way(el) -> dict:
+    # Shared OSM nodes share exact coordinates, so rounded coordinates stand in for node ids.
+    return {"type": "way", "id": el["id"], "tags": el["tags"],
+            "nodes": [(round(x, 7), round(y, 7)) for x, y in el["coords"]],
+            "geometry": [{"lon": x, "lat": y} for x, y in el["coords"]]}
+
+
+def parse_eq(q: str) -> dict:
+    return dict(re.findall(r'\["([^"]+)"="([^"]+)"\]', q))
+
+
 def tagq(f: dict) -> str:
     """Spec filter -> Overpass tag filter. Keys: highway/railway (lists), ref, name (regex)."""
     parts = []
@@ -117,6 +201,10 @@ def bbox_of(points, pad_m=2500):
 
 def ways(f: dict, bbox) -> list[dict]:
     s, w, n, e = bbox
+    L = _local()
+    if L:
+        return [_as_way(el) for el in L if el["kind"] == "way" and len(el["coords"]) > 1
+                and not (el["bb"][2] < w or el["bb"][0] > e or el["bb"][3] < s or el["bb"][1] > n) and _match(el["tags"], f)]
     res = overpass(f"way{tagq(f)}({s},{w},{n},{e});out body geom;")
     return [x for x in res.get("elements", []) if x["type"] == "way" and x.get("geometry")]
 
@@ -138,8 +226,16 @@ def resolve_anchor(a: dict, target_lines_m, P: Proj, county_boundary_m=None):
     if "station" in a or "site" in a:
         name = a.get("station") or a.get("site")
         kind = '["railway"~"station|halt"]' if "station" in a else ""
-        res = overpass(f'nwr{kind}["name"~"{name}",i](around:{a.get("radius", 3000)},{hint[1]},{hint[0]});out center;')
-        els = res.get("elements", [])
+        L = _local()
+        if L:
+            rr = a.get("radius", 3000)
+            els = [{"lon": sum(c[0] for c in el["coords"]) / len(el["coords"]), "lat": sum(c[1] for c in el["coords"]) / len(el["coords"])}
+                   for el in L if re.search(name, el["tags"].get("name", ""), re.I)
+                   and ("station" not in a or re.search("station|halt", el["tags"].get("railway", "") + el["tags"].get("public_transport", "")))
+                   and _near(el, hint[0], hint[1], rr)]
+        else:
+            res = overpass(f'nwr{kind}["name"~"{name}",i](around:{a.get("radius", 3000)},{hint[1]},{hint[0]});out center;')
+            els = res.get("elements", [])
         if not els:
             raise ValueError(f"no feature named {name!r} near {hint}")
         h = Point(P.fwd(*hint))
@@ -148,8 +244,12 @@ def resolve_anchor(a: dict, target_lines_m, P: Proj, county_boundary_m=None):
     if "crosses" in a:
         c = a["crosses"]
         r = a.get("radius", 2500)
-        res = overpass(f'way{tagq(c)}(around:{r},{hint[1]},{hint[0]});out geom;')
-        lines = [LineString([P.fwd(g["lon"], g["lat"]) for g in el["geometry"]]) for el in res.get("elements", []) if len(el.get("geometry", [])) > 1]
+        L = _local()
+        if L:
+            found = [_as_way(el) for el in L if el["kind"] == "way" and len(el["coords"]) > 1 and _match(el["tags"], c) and _near(el, hint[0], hint[1], r)]
+        else:
+            found = overpass(f'way{tagq(c)}(around:{r},{hint[1]},{hint[0]});out geom;').get("elements", [])
+        lines = [LineString([P.fwd(g["lon"], g["lat"]) for g in el["geometry"]]) for el in found if len(el.get("geometry", [])) > 1]
         if not lines:
             raise ValueError(f"crossing feature {c} not found near {hint}")
         cross = unary_union(lines)
@@ -258,10 +358,17 @@ def site(spec: dict):
     if spec.get("area"):
         # Use the real mapped outline (yard, station, plant) that contains or touches the point.
         lng, lat = P.inv(pt.x, pt.y)
-        res = overpass(f'(way{spec["area"]}(around:{spec.get("radius_m", 150)},{lat},{lng});'
-                       f'relation{spec["area"]}(around:{spec.get("radius_m", 150)},{lat},{lng}););out geom;')
+        L = _local()
+        if L:
+            eq = parse_eq(spec["area"])
+            elements = [{"type": "way", "geometry": [{"lon": x, "lat": y} for x, y in el["coords"]]}
+                        for el in L if el["kind"] == "area" and all(el["tags"].get(k) == v for k, v in eq.items())
+                        and _near(el, lng, lat, spec.get("radius_m", 150))]
+        else:
+            elements = overpass(f'(way{spec["area"]}(around:{spec.get("radius_m", 150)},{lat},{lng});'
+                                f'relation{spec["area"]}(around:{spec.get("radius_m", 150)},{lat},{lng}););out geom;').get("elements", [])
         polys = []
-        for el in res.get("elements", []):
+        for el in elements:
             rings = [el.get("geometry")] if el["type"] == "way" else [m.get("geometry") for m in el.get("members", []) if m.get("role") == "outer"]
             for g in rings:
                 if g and len(g) > 3:

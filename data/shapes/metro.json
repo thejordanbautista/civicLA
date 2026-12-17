@@ -348,7 +348,8 @@
       "near": [
        -118.1427,
        34.6305
-      ]
+      ],
+      "radius": 6000
      },
      "label": "SR-14, Newhall Ave to Avenue P",
      "band_m": 110,

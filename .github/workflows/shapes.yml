@@ -26,6 +26,27 @@ jobs:
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
       - run: pip install shapely
+      - id: wk
+        run: echo "week=$(date -u +%G-%V)" >> "$GITHUB_OUTPUT"
+      - name: Reuse this week's OpenStreetMap extract
+        uses: actions/cache@v4
+        with:
+          path: .cache/osm
+          key: osm-la-${{ steps.wk.outputs.week }}
+      - name: Download and trim the OpenStreetMap extract (Geofabrik, once a week)
+        run: |
+          if [ -s .cache/osm/la.geojsonseq ]; then ls -lh .cache/osm; exit 0; fi
+          sudo apt-get update -qq && sudo apt-get install -y -qq osmium-tool
+          mkdir -p .cache/osm
+          curl -sSfL -o /tmp/socal.pbf https://download.geofabrik.de/north-america/us/california/socal-latest.osm.pbf
+          # LA County and a margin (Catalina to the Antelope Valley)
+          osmium extract -b -119.05,33.25,-117.55,34.90 /tmp/socal.pbf -o /tmp/la.pbf
+          osmium tags-filter /tmp/la.pbf \
+            w/highway=motorway,motorway_link,trunk,trunk_link,primary,primary_link,secondary,secondary_link,tertiary,tertiary_link,unclassified,residential,busway \
+            w/railway=rail,light_rail,subway,tram nwr/railway=station,halt nwr/public_transport=station wr/landuse=railway \
+            -o /tmp/la-f.pbf
+          osmium export -f geojsonseq --format-option print_record_separator=false -a type,id /tmp/la-f.pbf -o .cache/osm/la.geojsonseq
+          ls -lh /tmp/socal.pbf /tmp/la-f.pbf .cache/osm
       - name: Reuse OpenStreetMap downloads from this week
         uses: actions/cache@v4
         with:
