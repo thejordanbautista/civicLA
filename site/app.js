@@ -87,6 +87,20 @@
     </div>`;
   }
 
+  // Short version for map popups, so the map barely has to move.
+  function projectPopup(p) {
+    const next = upcoming.find(e => e.project_id === p.id);
+    const why = whyHere(p);
+    return `<div class="card-body">
+      <span class="tag">${esc(p.phase)}</span>
+      <h3>${esc(p.name)}</h3>
+      ${why ? `<p class="muted">${esc(why)}</p>` : `<p class="muted">Decision by ${esc(p.decided_by)}</p>`}
+      <p class="next">${next ? `<span class="muted">Next: ${label(next)}</span><br><b>${when(next)}</b>`
+        : `<span class="muted">No upcoming meeting found in the sources checked.</span>`}</p>
+      <a class="go" href="${esc(p.official_url)}" target="_blank" rel="noopener">Official project page →</a>
+    </div>`;
+  }
+
   // ---------- render list + status line ----------
   function render() {
     const ids = new Set(projects.filter(matches).map(p => p.id));
@@ -157,7 +171,7 @@
         paint: { "circle-radius": 8, "circle-color": "#d64545", "circle-stroke-color": "#fff", "circle-stroke-width": 2 } });
       map.on("click", "project-hit", e => {
         show(new mapboxgl.Popup({ maxWidth: "340px" }).setLngLat(e.lngLat)
-          .setHTML(projectCard(byId[e.features[0].properties.project_id])));
+          .setHTML(projectPopup(byId[e.features[0].properties.project_id])));
       });
       map.on("click", "venue-pins", e => {
         const ev = events.find(x => x.id === e.features[0].properties.event_id);
