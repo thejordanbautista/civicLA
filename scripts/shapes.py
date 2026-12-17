@@ -269,15 +269,16 @@ def resolve_anchor(a: dict, target_lines_m, P: Proj, county_boundary_m=None):
 
 
 # ---------------------------------------------------------------- network routing
-def build_graph(ws: list[dict], P: Proj, directed: bool):
-    nodes, adj = {}, {}
+def build_graph(ws: list[dict], P: Proj, directed: bool, gap_m: float = 0):
+    nodes, adj, owner, ends = {}, {}, {}, []
     def add(u, v, w, wid):
         adj.setdefault(u, []).append((v, w, wid))
     for wd in ws:
         ids, geom = wd["nodes"], wd["geometry"]
         tags = wd.get("tags", {})
         for nid, g in zip(ids, geom):
-            nodes[nid] = P.fwd(g["lon"], g["lat"])
+            nodes[nid] = P.fwd(g["lon"], g["lat"]); owner.setdefault(nid, set()).add(wd["id"])
+        ends += [ids[0], ids[-1]]
         one = tags.get("oneway", "")
         implied = tags.get("highway") in ("motorway", "motorway_link") or tags.get("junction") == "roundabout"
         fwd_only = directed and (one in ("yes", "true", "1") or (implied and one != "no"))
@@ -286,6 +287,26 @@ def build_graph(ws: list[dict], P: Proj, directed: bool):
             w = math.dist(nodes[u], nodes[v])
             if not rev_only: add(u, v, w, wd["id"])
             if not fwd_only: add(v, u, w, wd["id"])
+    if gap_m:
+        # Bridge small breaks in the mapped network (a busway interrupted at a junction, a missing link)
+        # by joining a way's loose end to the nearest node of another way within gap_m.
+        cell = {}
+        for n, (x, y) in nodes.items():
+            cell.setdefault((int(x // gap_m), int(y // gap_m)), []).append(n)
+        for e in set(ends):
+            if len(adj.get(e, [])) > 1:
+                continue
+            x, y = nodes[e]; cx, cy = int(x // gap_m), int(y // gap_m); best = None
+            for i in (-1, 0, 1):
+                for j in (-1, 0, 1):
+                    for n in cell.get((cx + i, cy + j), []):
+                        if owner[n] & owner[e]:
+                            continue
+                        d = math.dist(nodes[n], (x, y))
+                        if d <= gap_m and (best is None or d < best[0]):
+                            best = (d, n)
+            if best:
+                add(e, best[1], best[0] * 1.5, "gap"); add(best[1], e, best[0] * 1.5, "gap")
     return nodes, adj
 
 
@@ -306,7 +327,7 @@ def route(nodes, adj, A: Point, B: Point, k=10, snap_m=350):
             while path[-1] in prev:
                 p, wid = prev[path[-1]]; path.append(p); wids.append(wid)
             path.reverse()
-            return [nodes[n] for n in path], sorted(set(wids))
+            return [nodes[n] for n in path], sorted(set(wids), key=str)
         for v, w, wid in adj.get(u, []):
             nd = d + w
             if nd < dist.get(v, 1e18):
@@ -326,8 +347,18 @@ def build_line(spec: dict, county_boundary_ll):
     cb = transform(P.fwd, county_boundary_ll) if county_boundary_ll is not None else None
     A, how_a = resolve_anchor(spec["from"], target, P, cb)
     B, how_b = resolve_anchor(spec["to"], target, P, cb)
-    nodes, adj = build_graph(ws, P, directed=spec.get("directed", "highway" in spec["match"]))
-    coords, wids = route(nodes, adj, A, B)
+    directed = spec.get("directed", "highway" in spec["match"])
+    tries = [(directed, 0), (False, 0), (False, 80), (False, 250)]
+    for k, (dr, gap) in enumerate(tries):
+        try:
+            nodes, adj = build_graph(ws, P, directed=dr, gap_m=gap)
+            coords, wids = route(nodes, adj, A, B)
+            break
+        except ValueError:
+            if k == len(tries) - 1:
+                raise
+    bridged = "gap" in wids
+    wids = [w for w in wids if w != "gap"]
     line = LineString(coords)
     a_d, b_d = line.project(A), line.project(B)
     if b_d - a_d > 1:
@@ -336,6 +367,8 @@ def build_line(spec: dict, county_boundary_ll):
     straight = A.distance(B)
     info = {"from": how_a, "to": how_b, "osm_ways": wids, "length_mi": round(line.length / MILE, 2),
             "straight_mi": round(straight / MILE, 2)}
+    if bridged:
+        info["gaps_bridged_m"] = gap
     return line, P, info
 
 

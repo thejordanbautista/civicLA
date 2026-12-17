@@ -791,10 +791,9 @@
       ]
      },
      "to": {
-      "station": "Westwood",
-      "near": [
-       -118.456,
-       34.056
+      "point": [
+       -118.4565,
+       34.0567
       ]
      },
      "label": "D Line extension, Wilshire/Western to Westwood/VA Hospital",
