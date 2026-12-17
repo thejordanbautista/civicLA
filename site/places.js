@@ -64,7 +64,7 @@
     mapboxgl.accessToken = cfg.mapboxToken;
     try {
       map = new mapboxgl.Map({ container: "pmap", style: "mapbox://styles/mapbox/light-v11",
-        center: [-118.25, 34.2], zoom: 8.6, cooperativeGestures: true });
+        center: [-118.36, 34.08], zoom: 9.6, cooperativeGestures: true });
     } catch (err) {
       console.warn("map failed:", err); document.querySelector(".seg").hidden = true; show("list"); return;
     }
