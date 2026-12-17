@@ -310,6 +310,7 @@ def build_graph(ws: list[dict], P: Proj, directed: bool, gap_m: float = 0):
     return nodes, adj
 
 
+P_INV = None
 def route(nodes, adj, A: Point, B: Point, k=10, snap_m=350):
     near = lambda p: sorted(((math.dist(xy, (p.x, p.y)), n) for n, xy in nodes.items()), key=lambda t: t[0])[:k]
     starts = [(d, n) for d, n in near(A) if d <= snap_m]
@@ -332,7 +333,11 @@ def route(nodes, adj, A: Point, B: Point, k=10, snap_m=350):
             nd = d + w
             if nd < dist.get(v, 1e18):
                 dist[v] = nd; prev[v] = (u, wid); heapq.heappush(heap, (nd, v))
-    raise ValueError("no connected path between start and end along this feature")
+    # Say how far the reachable part gets, so a recipe can be fixed (gap size, wrong tags).
+    far = min(dist, key=lambda n: math.dist(nodes[n], (B.x, B.y)))
+    raise ValueError(f"no connected path between start and end along this feature; from the start it reaches "
+                     f"{len(dist)} nodes, closest {math.dist(nodes[far], (B.x, B.y)):.0f} m from the end at "
+                     f"{P_INV(nodes[far]) if P_INV else nodes[far]}")
 
 
 # ---------------------------------------------------------------- one feature
@@ -355,12 +360,15 @@ def build_line(spec: dict, county_boundary_ll):
         # some main-line track is tagged as a siding or crossover; allow it as a last resort
         loose = ways({k: v for k, v in spec["match"].items() if k != "no_service"}, bbox_of(hints, spec.get("pad_m", 3000)))
         tries += [(False, 80, loose), (False, max(250, spec.get("max_gap_m", 0)), loose)]
+    global P_INV
+    P_INV = lambda xy: tuple(round(v, 5) for v in P.inv(*xy))
     for k, (dr, gap, wset) in enumerate(tries):
         try:
             nodes, adj = build_graph(wset, P, directed=dr, gap_m=gap)
             coords, wids = route(nodes, adj, A, B)
             break
-        except ValueError:
+        except ValueError as exc:
+            print(f"      try {k} (directed={dr}, gap={gap} m): {exc}", flush=True)
             if k == len(tries) - 1:
                 raise
     bridged = "gap" in wids
