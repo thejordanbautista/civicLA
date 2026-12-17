@@ -320,3 +320,5 @@ footer { text-align: center; color: var(--muted); font-size: 13px; padding: 28px
   .step::before { left: 14px; right: auto; top: 30px; bottom: 0; width: 2px; height: auto; }
   .pj-mapwrap #map { height: 260px; }
 }
+
+.maptip[hidden] { display: none; }
