@@ -13,11 +13,11 @@ window.Civic = (function () {
     const rank = f => ({ city: 0, neighborhood: 1, unincorporated: 2 }[f.properties.kind] ?? 3);
     const sorted = [...feats].sort((a, b) => rank(a) - rank(b) || a.properties.name.localeCompare(b.properties.name));
 
-    function resolve(token, allowPrefix) {
+    function resolve(token, allowPrefix, noAlias) {
       const t = norm(token);
       if (!t) return null;
       if (byName.has(t)) return { feature: byName.get(t) };
-      if (alias.has(t)) {
+      if (!noAlias && alias.has(t)) {
         const a = alias.get(t), f = byName.get(norm(a.to));
         if (f) return { feature: f, note: a.note || "" };
       }

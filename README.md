@@ -22,6 +22,14 @@ Tapping a place opens Home filtered to it (`?place=Encino`). Every card has one 
 - Meetings + comment deadline: imported daily from Metro's official notice
 - The Santa Clarita meeting shows as a meeting location only; Santa Clarita is not listed for the project
 
+## Search
+One box understands places (88 cities, LA and Long Beach neighborhoods, unincorporated
+communities), freeways ("405", "the 405", "San Diego Freeway"), transit lines ("E Line",
+"Purple Line" → D Line, Metrolink lines), streets and intersections ("Vermont at Florence"),
+and any mix ("Encino and 405"). Projects carry `corridors` metadata (freeways, transit, streets)
+pulled from their official text by `scripts/metadata.py`, plus anything set by hand in the
+project record. Names people use live in `data/corridors.json` and `data/aliases.json`.
+
 ## How it runs
 ```
 scripts/update.py   check approved sources → parse → merge into records (keeps history)

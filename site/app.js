@@ -327,10 +327,12 @@
     const parts = whole ? [text] : text.split(/\s*(?:,|;|&|\+|\band\b|\bat\b|\bplus\b)\s*/i).map(x => x.trim()).filter(Boolean);
     const out = { places: [], on: [], unknown: [], notes: [] };
     for (const part of parts) {
-      const exact = P.resolve(part, false);
-      if (exact) { out.places.push(exact.feature); if (exact.note) out.notes.push(exact.note); continue; }
-      const c = resolveCorridor(part);
+      const exact = P.resolve(part, false, true);          // exact place name only
+      if (exact) { out.places.push(exact.feature); continue; }
+      const c = resolveCorridor(part);                     // freeway, line, street
       if (c) { if (!out.on.some(x => x.key === c.key)) out.on.push(c); continue; }
+      const al = P.resolve(part, false);                   // other names for a place (e.g. Sawtelle)
+      if (al) { out.places.push(al.feature); if (al.note) out.notes.push(al.note); continue; }
       const pre = allowPrefix && P.resolve(part, true);
       if (pre) { out.places.push(pre.feature); continue; }
       out.unknown.push(part);

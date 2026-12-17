@@ -15,11 +15,27 @@ CORR = json.loads((ROOT / "data" / "corridors.json").read_text())
 SUFFIX = {"boulevard": "Blvd", "blvd": "Blvd", "avenue": "Ave", "ave": "Ave", "av": "Ave", "street": "St", "st": "St",
           "road": "Rd", "rd": "Rd", "drive": "Dr", "dr": "Dr", "way": "Way", "highway": "Hwy", "hwy": "Hwy",
           "parkway": "Pkwy", "pkwy": "Pkwy", "place": "Pl", "lane": "Ln", "canyon road": "Canyon Rd"}
-STREET = re.compile(
-    r"\b((?:[A-Z][a-zA-Z'\.]+|[0-9]{1,3}(?:st|nd|rd|th))(?:\s+(?:[A-Z][a-zA-Z'\.]+|de|del|la|los|las))*)\s+"
-    r"(Boulevard|Blvd|Avenue|Ave|Av|Street|St|Road|Rd|Drive|Dr|Way|Highway|Hwy|Parkway|Pkwy|Place|Lane)\b\.?")
-# Words that look like a street name's start but aren't (e.g. "Metro Way" in prose).
-NOT_STREET = {"the", "this", "that", "metro", "a", "an", "our", "each", "every", "main street program"}
+SUFFIX_RE = re.compile(r"(?<=\s)(Boulevard|Blvd|Avenue|Ave|Av|Street|St|Road|Rd|Drive|Dr|Way|Highway|Hwy|Parkway|Pkwy|Place|Lane)\b\.?(?![\w-])")
+# Reading backward from "Blvd"/"Ave"/..., a street name stops at one of these words, at a
+# word ending in a period (end of a sentence or menu item), or after three words.
+STOP = {w.lower() for w in """The A An Along Of And At On In To For Via From Near With Between Line Lines Lanes Lane
+  Improvements Improvement Extension Project Projects Program Priority Bus Rail Station Stations Corridor Current
+  Active Work Notices Complete Completed Contact FAQs FAQ Documents Events Overview Update Updates Construction
+  Weekend Extended Freeway TBMs Metro Learn More Read See News Phase Study Plan Safety Closures Closure Detour
+  Northbound Southbound Eastbound Westbound Last Mile Notice Meeting Meetings Home Map""".split()}
+NAME_WORD = re.compile(r"^(?:[A-Z][a-zA-Z']+|Mc[A-Z][a-z]+|[0-9]{1,3}(?:st|nd|rd|th)|de|del|la|los|las)$")
+
+
+def _street_name(before: str) -> str:
+    words = before.split()
+    name = []
+    for w in reversed(words):
+        if w.endswith((".", ",", ":", ";", ")")) or w.lower() in STOP or not NAME_WORD.match(w) or len(name) == 3:
+            break
+        name.insert(0, w)
+    while name and name[0] in ("de", "del", "la", "los", "las"):
+        name.pop(0)
+    return " ".join(name)
 ROUTE = re.compile(r"\b(?:I|US|SR|CA|Interstate|State Route|Route|Highway)[\s\-]?(\d{1,3})\b", re.I)
 BARE = re.compile(r"\b(\d{1,3})\s+(?:Freeway|Fwy)\b", re.I)
 
@@ -48,11 +64,10 @@ def extract(text: str) -> dict:
         if any(re.search(r"(?<![a-z])" + re.escape(a) + r"(?![a-z])", low) for a in t["also"]):
             transit.add(key)
 
-    for m in STREET.finditer(text):
-        name = m.group(1).strip()
-        if name.lower() in NOT_STREET or len(name) < 3:
-            continue
-        streets.add(f"{name} {SUFFIX[m.group(2).lower().rstrip('.')]}")
+    for m in SUFFIX_RE.finditer(text):
+        name = _street_name(text[max(0, m.start() - 60):m.start()])
+        if name:
+            streets.add(f"{name} {SUFFIX[m.group(1).lower().rstrip('.')]}")
 
     return {"freeways": sorted(freeways), "transit": sorted(transit), "streets": sorted(streets)}
 
