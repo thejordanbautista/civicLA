@@ -17,7 +17,7 @@ Nothing reaches the site without step 3. Meetings and deadlines then update on t
 
 | Source | Covers | Mechanic | Status |
 |---|---|---|---|
-| **CEQAnet** (State Clearinghouse) | Environmental reviews for nearly every agency below: notices, EIRs, comment periods, lead agency, location | Search by county = Los Angeles; project pages have a CSV download | 🔎 |
+| **CEQAnet** (State Clearinghouse) | Environmental reviews for nearly every agency below: notices, EIRs, comment periods, lead agency, location | **Blocked for automated use (Dec 2026):** the site moved to ceqanet.lci.ca.gov behind a bot check. Not scraped. Next step: ask the State Clearinghouse (state.clearinghouse@lci.ca.gov) for a data feed or bulk export for a public, non-commercial directory. | ⛔ |
 | **CPUC proceedings** | Utility projects (SCE, SoCalGas) that need state approval | Docket search + CEQA documents for utility projects | ❔ |
 | **Federal notices** | Federal reviews (NEPA), Army Corps permits | Federal Register API; USACE LA District public notices | ❔ |
 | **Legistar Web API** | Meetings + agenda items for agencies that use Legistar | `webapi.legistar.com/v1/<client>/events` | ✅ code · Metro needs an access key (403) |
@@ -41,7 +41,7 @@ Nothing reaches the site without step 3. Meetings and deadlines then update on t
 | LA County Sanitation Districts | Project pages + CEQAnet | Board agendas | ❔ |
 | LA Sanitation & Environment | Project pages + CEQAnet | City Council / Board of Public Works | ❔ |
 | City of LA Bureau of Engineering | Project pages + CEQAnet | Board of Public Works | ❔ |
-| LA City Planning | Case filings + hearing calendar + EIR list + CEQAnet | Planning Commissions, City Council | ❔ |
+| LA City Planning | **EIR list: live** (`scripts/importers/lacity_eir.py`): every case on planning.lacity.gov/development-services/eir, with community plan area, address, Assessor parcel outlines, comment deadlines, scoping meetings; plan updates drawn as their Community Plan Areas. Still to add: hearing calendar, non-EIR cases | Planning Commissions, City Council | ✅ |
 | LA County Regional Planning | Hearing calendar + case lookup + CEQAnet | Regional Planning Commission | ❔ |
 | LA County Recovers (fire rebuild) | County rebuild data (permits/dashboards) | Board of Supervisors | ❔ |
 | California High-Speed Rail (SoCal sections) | Project section pages + environmental documents | Authority Board | ❔ |
