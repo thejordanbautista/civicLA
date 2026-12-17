@@ -309,6 +309,187 @@ def geo_circle(lng, lat, r_m, n=24):
     return [[lng + r_m * math.cos(2 * math.pi * i / n) / kx, lat + r_m * math.sin(2 * math.pi * i / n) / ky] for i in range(n + 1)]
 
 
+def _month(iso):
+    try:
+        return datetime.fromisoformat(iso).strftime("%b %Y")
+    except (TypeError, ValueError):
+        return None
+
+
+def _county_poly(places):
+    """Bounding test for 'is this in LA County': inside any place polygon."""
+    return lambda pt: any(geo.contains(pl["geometry"], pt, pl["properties"]["bbox"]) for pl in places)
+
+
+def add_lacounty_pw(projects, events, features, places):
+    """LA County Public Works projects in design or construction, drawn from the department's own project extents."""
+    path = DATA / "catalog" / "lacounty-pw.json"
+    if not path.exists():
+        return
+    topic = {"Transportation": "transportation", "Road": "transportation", "Water Resources": "water"}
+    for rec in json.loads(path.read_text())["projects"].values():
+        if rec.get("status_on_site") or rec.get("status") not in ("Design", "Construction", "Planning"):
+            continue
+        pid = "lacpw-" + _slug(rec["id"])
+        g = rec.get("geometry") or {}
+        feats = []
+        for ln in g.get("lines", []):
+            feats.append({"type": "Feature", "geometry": ln, "properties": {"role": "project", "quality": "mapped"}})
+        for pg in g.get("polygons", []):
+            feats.append({"type": "Feature", "geometry": pg, "properties": {"role": "site", "quality": "mapped"}})
+        for pt in g.get("points", []):
+            coords = pt["coordinates"] if pt["type"] == "MultiPoint" else [pt["coordinates"]]
+            for c in coords[:30]:
+                feats.append({"type": "Feature", "geometry": {"type": "Polygon", "coordinates": [geo_circle(c[0], c[1], 40)]},
+                              "properties": {"role": "site", "quality": "mapped", "label": "Project location"}})
+        fc = {"type": "FeatureCollection", "features": feats}
+        phase = {"Design": "Design", "Construction": "Construction", "Planning": "Planning"}[rec["status"]]
+        url = rec.get("website") or "https://pw.lacounty.gov/gis/projectsmap/"
+        steps = [{"name": "Design", "status": "current" if phase in ("Planning", "Design") else "done"},
+                 {"name": "Construction", "status": "current" if phase == "Construction" else "upcoming",
+                  "when": " – ".join(x for x in [_month(rec.get("start")), _month(rec.get("end"))] if x)},
+                 {"name": "Complete", "status": "upcoming"}]
+        desc = re.sub(r"\s+", " ", rec.get("description") or rec.get("scope") or "")
+        card = {
+            "id": pid, "name": rec["name"], "agency": "LA County Public Works", "decided_by": "LA County Board of Supervisors",
+            "topics": [topic.get(rec.get("public_type"), "transportation")], "phase": phase,
+            "mode": "Street" if rec.get("public_type") == "Road" else None,
+            "completion": _month(rec.get("end")), "lead_agencies": ["LA County Public Works"], "steps": steps,
+            "summary": clean_summary(rec["name"], desc) if desc else (rec.get("scope") or ""),
+            "summary_source": "From LA County Public Works' project record" if desc else None,
+            "official_url": url,
+            "sources": [{"label": "LA County Public Works projects map", "url": "https://pw.lacounty.gov/gis/projectsmap/",
+                         "used_for": "name, status, description, dates, project extent"}]
+                       + ([{"label": "Project page", "url": rec["website"], "used_for": "details"}] if rec.get("website") else []),
+            "timeline": [{"date": (rec.get("first_seen") or "")[:10], "change": "Added to coplanla from Public Works' projects map", "source": url}],
+            "last_checked": None, "corridors": metadata.extract(" ".join([rec["name"], rec.get("limits") or "", desc[:400]])),
+        }
+        if feats:
+            placelist, pts, line_pts = match_places(places, fc, [])
+            card.update({"mapped": True, "places": placelist, "geometry_quality": "mapped",
+                         "limits": f"Site: {rec['limits']}" if rec.get("limits") and not g.get("lines") else rec.get("limits") or None,
+                         "shape_note": "Outline: the project extent drawn by LA County Public Works.",
+                         "samples": [[round(x, 5), round(y, 5)] for x, y in (line_pts or pts)[::2][:200]]})
+            features.extend(map_features(pid, rec["name"], phase, fc))
+        else:
+            card.update({"mapped": False, "places": [], "samples": [], "scope": "Not on the map yet"})
+        projects.append(card)
+
+
+CT_PHASE = {"In Construction": "Construction", "In Design": "Design", "In Planning": "Planning", "Conceptual": "Planning"}
+
+
+def _ct_title(rec):
+    """'I-405 pavement work, Wilshire Blvd to Mulholland Dr' / 'SR-2 drainage work near Glendale'."""
+    d = rec.get("description") or ""
+    acts = [a for a in rec.get("activities") or [] if a]
+    what = (rec.get("category") or (acts[0] if acts else "highway")).split(" - ")[-1].strip()
+    what = what if what.isupper() else what.lower()
+    abbrev = lambda t: re.sub(r"\b(Boulevard|Avenue|Street|Road|Drive|Route)\b",
+                              lambda m: {"Boulevard": "Blvd", "Avenue": "Ave", "Street": "St", "Road": "Rd", "Drive": "Dr", "Route": "Route"}[m.group(1)], t)
+    ft = re.search(r"\bfrom\s+(?:(?:about|approximately)\s+[\d.]+\s+miles?\s+\w+\s+of\s+)?(.+?)\s+to\s+(?:(?:about|approximately)\s+[\d.]+\s+miles?\s+\w+\s+of\s+)?(.+?)(?:\.|;|,|$)", d)
+    if ft and len(ft.group(1)) < 40 and len(ft.group(2)) < 40:
+        return f"{rec['route_label']} {what} work, {abbrev(ft.group(1).strip())} to {abbrev(ft.group(2).strip())}"
+    for m in re.finditer(r"\b(?:in|near)\s+(?:and near\s+)?(?:the\s+)?(?:cities? of\s+)?([A-Z][A-Za-z .'-]+?)(?:,| and | from | at | on |\.)", d):
+        if "County" not in m.group(1):
+            return f"{rec['route_label']} {what} work near {m.group(1).strip()}"
+    at = re.search(r"\bat\s+(.+?)(?:\.|,|$)", d)
+    return f"{rec['route_label']} {what} work" + (f" at {abbrev(at.group(1).strip())}" if at and len(at.group(1)) < 40 else "")
+
+
+def add_caltrans(projects, events, features, places):
+    """Caltrans SHOPP projects in Los Angeles County, each on the real highway between its postmiles."""
+    path = DATA / "catalog" / "caltrans-shopp.json"
+    if not path.exists():
+        return
+    for rec in json.loads(path.read_text())["projects"].values():
+        if rec.get("county") != "LA" or rec.get("status_in_book"):
+            continue
+        pid = "caltrans-" + _slug(rec["id"])
+        phase = CT_PHASE.get(rec.get("status"), "Planning")
+        name = _ct_title(rec)
+        acts = ", ".join((rec.get("activities") or [])[:6])
+        line = rec.get("line")
+        steps = [{"name": "Planning", "status": "current" if rec.get("status") in ("In Planning", "Conceptual") else "done"},
+                 {"name": "Environmental review and design", "status": "current" if rec.get("status") == "In Design" else
+                  "done" if phase == "Construction" else "upcoming"},
+                 {"name": "Construction", "status": "current" if phase == "Construction" else "upcoming",
+                  "when": f"Advertised {rec['advertise_year']}" if rec.get("advertise_year") else ""}]
+        card = {
+            "id": pid, "name": name, "agency": "Caltrans District 7", "decided_by": "California Transportation Commission (funding)",
+            "topics": ["transportation"], "phase": phase, "mode": "Freeway" if rec["route_label"].startswith(("I-", "US-")) else "Highway",
+            "completion": None, "lead_agencies": ["Caltrans District 7"], "steps": steps,
+            "summary": clean_summary(name, rec.get("description") or "") or acts,
+            "summary_source": "From Caltrans' SHOPP Ten-Year Project Book",
+            "official_url": "https://projectbook.dot.ca.gov/",
+            "sources": [{"label": "Caltrans SHOPP Ten-Year Project Book", "url": "https://projectbook.dot.ca.gov/",
+                         "used_for": "description, postmiles, status, work types"},
+                        {"label": "Caltrans District 7 projects", "url": "https://dot.ca.gov/caltrans-near-me/district-7/district-7-projects",
+                         "used_for": "project pages and public meetings"}],
+            "timeline": [{"date": (rec.get("first_seen") or "")[:10], "change": "Added to coplanla from the SHOPP Project Book", "source": "https://projectbook.dot.ca.gov/"}],
+            "last_checked": None, "case": f"SHOPP ID {rec['id']}",
+            "corridors": metadata.merge(metadata.extract(rec.get("description") or ""), {"freeways": [rec["route_label"]]}),
+        }
+        if line and len(line) >= 2:
+            fc = {"type": "FeatureCollection", "features": [{"type": "Feature", "geometry": {"type": "LineString", "coordinates": line},
+                                                              "properties": {"role": "project", "quality": "mapped"}}]}
+            shape_note = "Line: Caltrans' own postmile points along the highway between the project's limits."
+        elif line or rec.get("point"):
+            c = (line or [rec["point"]])[0]
+            fc = {"type": "FeatureCollection", "features": [{"type": "Feature", "geometry": {"type": "Polygon", "coordinates": [geo_circle(c[0], c[1], 150)]},
+                                                              "properties": {"role": "site", "quality": "approximate"}}]}
+            shape_note = "Location: one postmile point; the exact extent isn't mapped."
+        else:
+            fc = None
+        if fc:
+            placelist, pts, line_pts = match_places(places, fc, [])
+            card.update({"mapped": True, "places": placelist, "geometry_quality": fc["features"][0]["properties"]["quality"],
+                         "limits": f"{rec['route_label']}, postmiles {rec.get('begin_pm')} to {rec.get('end_pm')} (Caltrans)",
+                         "shape_note": shape_note,
+                         "samples": [[round(x, 5), round(y, 5)] for x, y in (line_pts or pts)[::2][:200]]})
+            features.extend(map_features(pid, name, phase, fc))
+        else:
+            card.update({"mapped": False, "places": [], "samples": [], "scope": "Not on the map yet"})
+        projects.append(card)
+
+
+def add_metrolink(projects, events, features, places, shape_report, recipes):
+    """Metrolink SCORE projects in LA County. Shapes from data/shapes/metrolink.json; duplicates of Metro-led ones skipped."""
+    path = DATA / "catalog" / "metrolink-score.json"
+    if not path.exists():
+        return
+    for rec in json.loads(path.read_text())["projects"].values():
+        pid = rec["id"]
+        rc = recipes.get(pid) or {}
+        if rec.get("status") == "removed_from_site" or "Los Angeles" not in (rc.get("county") or "") or rc.get("same_as"):
+            continue
+        url = rec.get("link") or "https://metrolinktrains.com/about/agency/program-delivery-engineering/programs-projects/score/"
+        card = {
+            "id": pid, "name": rec["name"], "agency": "Metrolink", "decided_by": "Metrolink (SCRRA) Board",
+            "topics": ["transportation"], "phase": "Planning", "mode": "Rail", "completion": None,
+            "lead_agencies": ["Metrolink" if rec.get("lead") == "Metrolink" else "Member agency, with Metrolink"],
+            "steps": None, "summary": clean_summary(rec["name"], rec.get("summary") or "") if rec.get("summary") else
+            "Part of Metrolink's SCORE program of track, signal, station and crossing upgrades.",
+            "summary_source": "From Metrolink's project page" if rec.get("summary") else "From Metrolink's SCORE project list",
+            "official_url": url,
+            "sources": [{"label": "Metrolink SCORE projects", "url": "https://metrolinktrains.com/about/agency/program-delivery-engineering/programs-projects/score/",
+                         "used_for": "name, program, lead agency"}] + ([{"label": "Project page", "url": rec["link"], "used_for": "description"}] if rec.get("link") else []),
+            "timeline": [{"date": (rec.get("first_seen") or "")[:10], "change": "Added to coplanla from Metrolink's SCORE list", "source": url}],
+            "last_checked": None, "corridors": metadata.extract(rec["name"] + " " + (rec.get("summary") or "")[:400]),
+        }
+        shape_file = DATA / "geo" / f"{pid}.geojson"
+        if shape_file.exists() and (shape_report.get(pid) or {}).get("status") == "ok":
+            gfc = json.loads(shape_file.read_text())
+            placelist, pts, line_pts = match_places(places, gfc, [])
+            card.update({"mapped": True, "places": placelist, "geometry_quality": "mapped", "limits": rc.get("limits"),
+                         "samples": [[round(x, 5), round(y, 5)] for x, y in (line_pts or pts)[::2][:200]]})
+            features.extend(map_features(pid, rec["name"], "Planning", gfc))
+        else:
+            card.update({"mapped": False, "places": [], "samples": [],
+                         "scope": SCOPE_LABEL.get(rc.get("scope"), "Not on the map yet")})
+        projects.append(card)
+
+
 def main() -> None:
     OUT.mkdir(parents=True, exist_ok=True)
     places = load_places()
@@ -400,6 +581,9 @@ def main() -> None:
                 "last_checked": rec.get("modified"),
             })
     add_lacity_eirs(projects, events, features, places)
+    add_lacounty_pw(projects, events, features, places)
+    add_caltrans(projects, events, features, places)
+    add_metrolink(projects, events, features, places, shape_report, recipes)
     for pr in projects:
         pr.setdefault("mapped", True)
     projects.sort(key=lambda pr: (not pr["mapped"], pr["name"].lower()))

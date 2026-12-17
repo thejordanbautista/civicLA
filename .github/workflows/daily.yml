@@ -26,9 +26,15 @@ jobs:
       - run: pip install -r requirements.txt
       - run: python -m pytest -q
       - run: python scripts/update.py
+      - name: Reuse Caltrans postmile points (refreshed monthly)
+        uses: actions/cache@v4
+        with:
+          path: .cache/postmiles
+          key: postmiles-${{ github.run_id }}
+          restore-keys: postmiles-
       - name: Catalog every agency listing (new/changed items go to review)
         run: python -u scripts/catalog.py
-        timeout-minutes: 15
+        timeout-minutes: 20
         continue-on-error: true
       - run: python scripts/build.py
       - name: Save changed data (git history is the audit trail)

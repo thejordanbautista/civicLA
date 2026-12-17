@@ -23,7 +23,7 @@
     { key: "energy", label: "Energy" },
     { key: "data-centers", label: "Data centers" },
   ];
-  const MODES = ["Rail", "Bus", "Freeway", "Mixed-mode", "Program"];
+  const MODES = ["Rail", "Bus", "Freeway", "Highway", "Street", "Mixed-mode", "Program"];
   const PHASES = ["Planning", "Design", "Construction", "Operations"];
 
   // ---------- state + URL ----------
