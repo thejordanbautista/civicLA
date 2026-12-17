@@ -348,10 +348,16 @@ def build_line(spec: dict, county_boundary_ll):
     A, how_a = resolve_anchor(spec["from"], target, P, cb)
     B, how_b = resolve_anchor(spec["to"], target, P, cb)
     directed = spec.get("directed", "highway" in spec["match"])
-    tries = [(directed, 0), (False, 0), (False, 80), (False, 250)]
-    for k, (dr, gap) in enumerate(tries):
+    tries = [(directed, 0, ws), (False, 0, ws), (False, 80, ws), (False, 250, ws)]
+    if spec.get("max_gap_m", 0) > 250:
+        tries.append((False, spec["max_gap_m"], ws))
+    if spec["match"].get("no_service"):
+        # some main-line track is tagged as a siding or crossover; allow it as a last resort
+        loose = ways({k: v for k, v in spec["match"].items() if k != "no_service"}, bbox_of(hints, spec.get("pad_m", 3000)))
+        tries += [(False, 80, loose), (False, max(250, spec.get("max_gap_m", 0)), loose)]
+    for k, (dr, gap, wset) in enumerate(tries):
         try:
-            nodes, adj = build_graph(ws, P, directed=dr, gap_m=gap)
+            nodes, adj = build_graph(wset, P, directed=dr, gap_m=gap)
             coords, wids = route(nodes, adj, A, B)
             break
         except ValueError:
@@ -460,10 +466,10 @@ def main(only: list[str]) -> int:
                         if info["straight_mi"] > 0.3 and info["length_mi"] > info["straight_mi"] * f.get("max_detour", 1.6):
                             raise ValueError(f"path {info['length_mi']} mi is much longer than the {info['straight_mi']} mi between its ends")
                         feats.append({"type": "Feature", "geometry": rnd(transform(P.inv, line_m)),
-                                      "properties": {"role": "project", "quality": "mapped", "label": f.get("label", ""), **info}})
+                                      "properties": {"role": "project", "quality": f.get("quality", "mapped"), "label": f.get("label", ""), **info}})
                         if f.get("band_m", 0):
                             feats.append({"type": "Feature", "geometry": rnd(band(line_m, P, f["band_m"])),
-                                          "properties": {"role": "band", "quality": "mapped"}})
+                                          "properties": {"role": "band", "quality": f.get("quality", "mapped")}})
                         notes.append(info)
                     elif f["type"] == "site":
                         poly, info = site(f)

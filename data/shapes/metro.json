@@ -734,7 +734,8 @@
      "expect_mi": 76.6,
      "tolerance": 0.1,
      "pad_m": 6000,
-     "max_detour": 2.2
+     "max_detour": 2.2,
+     "max_gap_m": 600
     }
    ]
   },
@@ -768,7 +769,8 @@
      "expect_mi": 18,
      "directed": false,
      "pad_m": 4000,
-     "max_detour": 2.0
+     "max_detour": 2.0,
+     "max_gap_m": 800
     }
    ]
   },
@@ -778,14 +780,10 @@
     {
      "type": "line",
      "match": {
-      "railway": [
-       "subway",
-       "construction"
-      ]
+      "name": "^Wilshire Boulevard$"
      },
      "from": {
-      "station": "Wilshire/Western",
-      "near": [
+      "point": [
        -118.3089,
        34.0617
       ]
@@ -796,10 +794,12 @@
        34.0567
       ]
      },
-     "label": "D Line extension, Wilshire/Western to Westwood/VA Hospital",
+     "label": "D Line extension, Wilshire/Western to Westwood/VA Hospital (approximate: drawn along Wilshire Blvd; the tunnel curves south to Constellation Blvd in Century City)",
+     "quality": "approximate",
      "band_m": 60,
      "expect_mi": 9,
-     "tolerance": 0.2
+     "tolerance": 0.2,
+     "directed": false
     }
    ]
   },
