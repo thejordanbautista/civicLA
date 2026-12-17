@@ -1,7 +1,8 @@
 {
- "checked": "2026-12-17T16:07:22+00:00",
+ "checked": "2026-12-17T18:00:40+00:00",
  "sources": {
   "metro-projects": "ok, 0 new/changed",
+  "lacity-eir": "ok, 311 new/changed",
   "legistar-metro": "failed: HTTP Error 403: Forbidden"
  }
 }
