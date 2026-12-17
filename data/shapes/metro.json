@@ -733,7 +733,7 @@
      "band_m": 60,
      "expect_mi": 76.6,
      "tolerance": 0.1,
-     "pad_m": 6000,
+     "pad_m": 32000,
      "max_detour": 2.2,
      "max_gap_m": 600
     }
