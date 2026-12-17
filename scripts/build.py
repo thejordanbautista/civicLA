@@ -24,6 +24,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 import geo  # noqa: E402
+import metadata  # noqa: E402
 
 DATA, OUT = ROOT / "data", ROOT / "site" / "data"
 MAP_REASON = "The project area crosses or is inside this place's boundary (LA County boundary data)."
@@ -90,6 +91,8 @@ def main() -> None:
             "id", "name", "agency", "decided_by", "topics", "phase", "summary",
             "official_url", "geometry_quality", "last_checked")}
         card["places"] = list(listed.values())
+        card["corridors"] = metadata.merge(
+            metadata.extract(" ".join([p["name"], p.get("summary", "")])), p.get("corridors"))
         card["samples"] = [[round(x, 5), round(y, 5)] for x, y in pts[::3]] or pts
         projects.append(card)
 
@@ -130,6 +133,7 @@ def main() -> None:
                 "type": rec.get("type"), "completion": rec.get("completion"),
                 "summary": excerpt, "summary_source": f"From {agency}'s project page",
                 "official_url": rec["link"], "mapped": False, "places": [], "samples": [],
+                "corridors": metadata.extract(" ".join([rec["title"], rec.get("excerpt", ""), rec.get("text", "")])),
                 "last_checked": rec.get("modified"),
             })
     for pr in projects:
@@ -164,6 +168,7 @@ def main() -> None:
     dump("places.json", {"groups": groups})
     names_now = {pl["properties"]["name"] for pl in places}
     dump("example_places.json", [n for n in json.loads((DATA / "example_places.json").read_text()) if n in names_now])
+    dump("corridors.json", {k: v for k, v in json.loads((DATA / "corridors.json").read_text()).items() if k != "_doc"})
     dump("aliases.json", json.loads((DATA / "aliases.json").read_text())["aliases"])
     for pr in projects:
         if pr["mapped"]:

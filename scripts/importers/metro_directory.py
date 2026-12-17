@@ -64,7 +64,10 @@ def details(ids: list[int]) -> dict[int, dict]:
         chunk = ",".join(str(i) for i in ids[k:k + 20])
         items, _ = _get(f"{API}?include={chunk}&per_page=20&_fields=id,content")
         for it in items:
-            got[it["id"]] = header_fields((it.get("content") or {}).get("rendered", ""))
+            rendered = (it.get("content") or {}).get("rendered", "")
+            got[it["id"]] = {**header_fields(rendered),
+                             # Plain text, used only to tag freeways/lines/streets for search. Never shown.
+                             "text": re.sub(r"\s+", " ", _text(rendered)).strip()[:8000]}
     return got
 
 
@@ -75,7 +78,7 @@ def run(catalog_path: Path) -> list[dict]:
     listing = list_all()
     changed_ids = [it["id"] for it in listing
                    if str(it["id"]) not in cat or cat[str(it["id"])].get("modified") != it.get("modified")
-                   or "phase" not in cat[str(it["id"])]]
+                   or "phase" not in cat[str(it["id"])] or "text" not in cat[str(it["id"])]]
     info = details(changed_ids) if changed_ids else {}
 
     changes, seen = [], set()
@@ -88,7 +91,7 @@ def run(catalog_path: Path) -> list[dict]:
             "modified": it.get("modified"), "parent": it.get("parent") or None,
             "excerpt": re.sub(r"\s+", " ", _text((it.get("excerpt") or {}).get("rendered", ""))).strip()[:400],
             "first_seen": prev["first_seen"] if prev else now,
-            **({k: prev.get(k) for k in ("type", "phase", "completion", "status")} if prev else {}),
+            **({k: prev.get(k) for k in ("type", "phase", "completion", "status", "text")} if prev else {}),
         }
         rec.update(info.get(it["id"], {}))
         rec["status"] = (prev or {}).get("status", "new")   # new -> tracked | skipped (set by a person)

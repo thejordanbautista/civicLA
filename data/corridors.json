@@ -1,0 +1,310 @@
+{
+ "_doc": "Freeways and transit lines in and around LA County, with the names people use. Canonical name first; 'also' are other names and numbers people type. Used to tag projects and to read searches.",
+ "freeways": {
+  "I-5": {
+   "name": "Golden State Freeway / Santa Ana Freeway",
+   "also": [
+    "5",
+    "the 5",
+    "i5",
+    "interstate 5",
+    "golden state freeway",
+    "santa ana freeway"
+   ]
+  },
+  "I-10": {
+   "name": "Santa Monica Freeway / San Bernardino Freeway",
+   "also": [
+    "the 10",
+    "i10",
+    "interstate 10",
+    "santa monica freeway",
+    "san bernardino freeway"
+   ]
+  },
+  "I-105": {
+   "name": "Glenn Anderson Freeway (Century Freeway)",
+   "also": [
+    "105",
+    "the 105",
+    "i105",
+    "century freeway",
+    "glenn anderson freeway"
+   ]
+  },
+  "I-110": {
+   "name": "Harbor Freeway",
+   "also": [
+    "the 110",
+    "i110",
+    "harbor freeway"
+   ]
+  },
+  "SR-110": {
+   "name": "Arroyo Seco Parkway (Pasadena Freeway)",
+   "also": [
+    "arroyo seco parkway",
+    "pasadena freeway",
+    "sr110"
+   ]
+  },
+  "I-210": {
+   "name": "Foothill Freeway",
+   "also": [
+    "210",
+    "the 210",
+    "i210",
+    "foothill freeway"
+   ]
+  },
+  "I-405": {
+   "name": "San Diego Freeway",
+   "also": [
+    "405",
+    "the 405",
+    "i405",
+    "interstate 405",
+    "san diego freeway"
+   ]
+  },
+  "I-605": {
+   "name": "San Gabriel River Freeway",
+   "also": [
+    "605",
+    "the 605",
+    "i605",
+    "san gabriel river freeway"
+   ]
+  },
+  "I-710": {
+   "name": "Long Beach Freeway",
+   "also": [
+    "710",
+    "the 710",
+    "i710",
+    "long beach freeway"
+   ]
+  },
+  "US-101": {
+   "name": "Hollywood Freeway / Ventura Freeway",
+   "also": [
+    "101",
+    "the 101",
+    "us101",
+    "hollywood freeway",
+    "ventura freeway"
+   ]
+  },
+  "SR-1": {
+   "name": "Pacific Coast Highway",
+   "also": [
+    "pch",
+    "pacific coast highway",
+    "highway 1",
+    "sr1"
+   ]
+  },
+  "SR-2": {
+   "name": "Glendale Freeway",
+   "also": [
+    "glendale freeway",
+    "sr2",
+    "route 2"
+   ]
+  },
+  "SR-14": {
+   "name": "Antelope Valley Freeway",
+   "also": [
+    "the 14",
+    "sr14",
+    "antelope valley freeway"
+   ]
+  },
+  "SR-57": {
+   "name": "Orange Freeway",
+   "also": [
+    "the 57",
+    "sr57",
+    "orange freeway"
+   ]
+  },
+  "SR-60": {
+   "name": "Pomona Freeway",
+   "also": [
+    "the 60",
+    "sr60",
+    "pomona freeway"
+   ]
+  },
+  "SR-90": {
+   "name": "Marina Freeway",
+   "also": [
+    "the 90",
+    "sr90",
+    "marina freeway"
+   ]
+  },
+  "SR-91": {
+   "name": "Gardena / Artesia / Riverside Freeway",
+   "also": [
+    "91",
+    "the 91",
+    "sr91",
+    "artesia freeway",
+    "gardena freeway",
+    "riverside freeway"
+   ]
+  },
+  "SR-118": {
+   "name": "Ronald Reagan Freeway",
+   "also": [
+    "118",
+    "the 118",
+    "sr118",
+    "ronald reagan freeway",
+    "simi valley freeway"
+   ]
+  },
+  "SR-134": {
+   "name": "Ventura Freeway",
+   "also": [
+    "134",
+    "the 134",
+    "sr134"
+   ]
+  },
+  "SR-170": {
+   "name": "Hollywood Freeway (SR-170)",
+   "also": [
+    "170",
+    "the 170",
+    "sr170"
+   ]
+  },
+  "SR-138": {
+   "name": "Pearblossom Highway",
+   "also": [
+    "sr138",
+    "pearblossom highway"
+   ]
+  }
+ },
+ "transit": {
+  "A Line": {
+   "also": [
+    "a line",
+    "blue line"
+   ]
+  },
+  "B Line": {
+   "also": [
+    "b line",
+    "red line"
+   ]
+  },
+  "C Line": {
+   "also": [
+    "c line",
+    "green line"
+   ]
+  },
+  "D Line": {
+   "also": [
+    "d line",
+    "purple line",
+    "purple line extension",
+    "d line extension"
+   ]
+  },
+  "E Line": {
+   "also": [
+    "e line",
+    "expo line"
+   ]
+  },
+  "G Line": {
+   "also": [
+    "g line",
+    "orange line"
+   ]
+  },
+  "J Line": {
+   "also": [
+    "j line",
+    "silver line"
+   ]
+  },
+  "K Line": {
+   "also": [
+    "k line",
+    "crenshaw/lax line",
+    "crenshaw line"
+   ]
+  },
+  "Metrolink Antelope Valley Line": {
+   "also": [
+    "antelope valley line",
+    "avl"
+   ]
+  },
+  "Metrolink Ventura County Line": {
+   "also": [
+    "ventura county line"
+   ]
+  },
+  "Metrolink San Bernardino Line": {
+   "also": [
+    "san bernardino line"
+   ]
+  },
+  "Metrolink Riverside Line": {
+   "also": [
+    "riverside line"
+   ]
+  },
+  "Metrolink Orange County Line": {
+   "also": [
+    "orange county line"
+   ]
+  },
+  "Metrolink 91/Perris Valley Line": {
+   "also": [
+    "91/perris valley line",
+    "perris valley line"
+   ]
+  },
+  "East San Fernando Valley Light Rail": {
+   "also": [
+    "east san fernando valley",
+    "esfv",
+    "esfv light rail"
+   ]
+  },
+  "Sepulveda Transit Corridor": {
+   "also": [
+    "sepulveda transit corridor",
+    "sepulveda pass transit"
+   ]
+  },
+  "Southeast Gateway Line": {
+   "also": [
+    "southeast gateway line",
+    "west santa ana branch",
+    "wsab"
+   ]
+  },
+  "Gold Line Foothill Extension": {
+   "also": [
+    "foothill extension",
+    "gold line foothill extension"
+   ]
+  },
+  "California High-Speed Rail": {
+   "also": [
+    "high-speed rail",
+    "high speed rail",
+    "hsr"
+   ]
+  }
+ }
+}
