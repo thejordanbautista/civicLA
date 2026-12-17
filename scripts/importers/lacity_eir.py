@@ -209,6 +209,28 @@ def parcels_for(addresses: list[tuple[int, int, str]], zipcode: str | None) -> l
     return list(feats.values())
 
 
+def nearest_parcel(pt, lo: int, core: str) -> dict | None:
+    """Fallback when the situs address doesn't match: parcels on the same street within 80 m of the
+    geocoded point, the one whose house number is closest."""
+    q = urllib.parse.urlencode({"geometry": f"{pt[0]},{pt[1]}", "geometryType": "esriGeometryPoint", "inSR": 4326,
+                                "distance": 80, "units": "esriSRUnit_Meter", "spatialRel": "esriSpatialRelIntersects",
+                                "where": f"SitusStreet LIKE '{core.replace(chr(39), '')}%'",
+                                "outFields": "AIN,SitusHouseNo,SitusStreet", "returnGeometry": "true", "outSR": 4326, "f": "geojson"})
+    try:
+        feats = json.loads(get(f"{PARCELS}?{q}")).get("features") or []
+    except Exception:                       # noqa: BLE001
+        return None
+    best = None
+    for f in feats:
+        try:
+            d = abs(int(f["properties"].get("SitusHouseNo") or 0) - lo)
+        except ValueError:
+            continue
+        if d <= 40 and (best is None or d < best[0]):
+            best = (d, f)
+    return best[1] if best else None
+
+
 def geocode(addr: str) -> tuple[float, float] | None:
     q = urllib.parse.urlencode({"address": addr, "benchmark": "Public_AR_Current", "format": "json"})
     res = json.loads(get(f"{CENSUS}?{q}"))
@@ -273,7 +295,7 @@ def run(path: Path, budget_s: float = 9 * 60, workers: int = 4) -> list[dict]:
                "first_seen": prev.get("first_seen", now)}
         rec.pop("status", None)
         need = (not prev.get("fetched") or prev.get("docs") != docs or (prev.get("comment_due") or "") >= today
-                or (prev.get("location") and not prev.get("parcels_v2")))
+                or (prev.get("location") and (not prev.get("parcels_v2") or (not prev.get("parcel") and not prev.get("parcels_v3")))))
         if need and rec["stage_url"]:
             todo.append(case)
         if not prev:
@@ -293,7 +315,7 @@ def run(path: Path, budget_s: float = 9 * 60, workers: int = 4) -> list[dict]:
         d = _details(rec, rec["docs"], rec["stage_key"], need_nop=not old.get(case, {}).get("nop_meetings"))
         addr = first_address(d.get("location") or "")
         loc = {}
-        if addr and (rec.get("address") != addr or not rec.get("parcels_v2")):
+        if addr and (rec.get("address") != addr or not rec.get("parcels_v2") or (not rec.get("parcel") and not rec.get("parcels_v3"))):
             loc["address"] = addr
             zipm = re.findall(r"\b(9\d{4})\b", d.get("location") or "")
             found = parcels_for(parse_addresses(d.get("location") or ""), zipm[-1] if zipm else None)
@@ -306,10 +328,19 @@ def run(path: Path, budget_s: float = 9 * 60, workers: int = 4) -> list[dict]:
                 loc.update({"parcel": {"type": "MultiPolygon", "coordinates": polys},
                             "parcel_ains": [f["properties"].get("AIN") for f in found],
                             "point": [round(sum(xs) / len(xs), 6), round(sum(ys) / len(ys), 6)]})
+                loc["parcel_match"] = "exact"
             else:
                 pt = geocode(addr)
                 loc.update({"point": list(pt) if pt else None, "parcel": None})
+                addrs = parse_addresses(d.get("location") or "")
+                if pt and addrs:
+                    f = nearest_parcel(pt, addrs[0][0], addrs[0][2])
+                    if f:
+                        g = f["geometry"]
+                        loc.update({"parcel": g if g["type"] == "MultiPolygon" else {"type": "MultiPolygon", "coordinates": [g["coordinates"]]},
+                                    "parcel_ains": [f["properties"].get("AIN")], "parcel_match": "nearest"})
             loc["parcels_v2"] = True
+            loc["parcels_v3"] = True
         return case, d, loc
 
     done = 0

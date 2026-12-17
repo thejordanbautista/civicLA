@@ -236,6 +236,8 @@ def add_lacity_eirs(projects, events, features, places):
             card.update({"mapped": True, "places": placelist, "geometry_quality": "mapped" if rec.get("parcel") else "approximate",
                          "limits": f"Site: {rec.get('location')}" if rec.get("location") else None,
                          "shape_note": ("Outline: the LA County Assessor parcels at the addresses on the notice."
+                                        if rec.get("parcel") and rec.get("parcel_match") != "nearest" else
+                                        "Outline: the LA County Assessor parcel nearest the address on the notice."
                                         if rec.get("parcel") else "Location: the street address on the notice (exact lot not found)."),
                          "samples": [[round(x, 5), round(y, 5)] for x, y in pts[:40]]})
             for f in fc["features"]:
