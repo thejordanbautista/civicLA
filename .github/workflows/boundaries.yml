@@ -9,7 +9,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: daily-update
+  group: boundaries
   cancel-in-progress: false
 
 jobs:
