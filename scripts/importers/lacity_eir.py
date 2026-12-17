@@ -172,7 +172,8 @@ def parse_addresses(loc: str) -> list[tuple[int, int, str]]:
             hi = int(m.group(1)[: -len(m.group(2))] + m.group(2))
         if hi < lo or hi - lo > 400:
             hi = lo
-        street = re.sub(rf"\s+{SUFFIX}$", "", rest, flags=re.I).strip()
+        m2 = re.match(rf"(.+?)\s+{SUFFIX}(?=\W|$)", rest, flags=re.I)
+        street = (m2.group(1) if m2 else rest).strip()
         if not street:
             pending.append((lo, hi))
             continue
@@ -313,6 +314,13 @@ def run(path: Path, budget_s: float = 9 * 60, workers: int = 4) -> list[dict]:
     def work(case):
         rec = out[case]
         d = _details(rec, rec["docs"], rec["stage_key"], need_nop=not old.get(case, {}).get("nop_meetings"))
+        # "The Project Site is located at 10230 Foo Street…": start at the first street address
+        locs = d.get("location") or ""
+        if locs and not re.match(r"\s*\d", locs):
+            m = re.search(rf"\b\d{{2,5}}(?:\s*[-–]\s*\d+)?\s+(?:{DIRS}\s+)?[A-Z0-9][\w.']*(?:\s+[A-Z][\w.']*)*\s+{SUFFIX}", locs)
+            if m:
+                d["location"] = locs[m.start():]
+                d["location_text"] = locs
         addr = first_address(d.get("location") or "")
         loc = {}
         if addr and (rec.get("address") != addr or not rec.get("parcels_v2") or (not rec.get("parcel") and not rec.get("parcels_v3"))):

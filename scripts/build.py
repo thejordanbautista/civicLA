@@ -220,7 +220,7 @@ def add_lacity_eirs(projects, events, features, places):
             fc = {"type": "FeatureCollection", "features": [
                 {"type": "Feature", "geometry": rec["parcel"], "properties": {"role": "site", "quality": "mapped",
                  "label": "Parcels at the addresses on the notice (LA County Assessor)"}}]}
-        elif not rec.get("location") or not re.match(r"\s*\d", rec.get("location") or ""):
+        elif not rec.get("point"):
             cpas = cpa_matches(" ".join([rec["title"], rec.get("plan_areas") or "", (rec.get("location") or "")[:1500]]))
             if cpas:
                 fc = {"type": "FeatureCollection", "features": [
