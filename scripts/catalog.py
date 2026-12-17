@@ -16,7 +16,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
-from importers import legistar, metro_directory  # noqa: E402
+from importers import lacity_eir, legistar, metro_directory  # noqa: E402
 
 CAT = ROOT / "data" / "catalog"
 LEGISTAR_CLIENTS = {"metro": "LA Metro Board of Directors and committees"}
@@ -36,6 +36,14 @@ def main() -> int:
     except Exception as exc:
         traceback.print_exc()
         status["metro-projects"] = f"failed: {exc}"
+
+    try:
+        changes = lacity_eir.run(CAT / "lacity-eir.json")
+        review += [{"source": "lacity-eir", "found": now, **c} for c in changes]
+        status["lacity-eir"] = f"ok, {len(changes)} new/changed"
+    except Exception as exc:
+        traceback.print_exc()
+        status["lacity-eir"] = f"failed: {exc}"
 
     for client, label in LEGISTAR_CLIENTS.items():
         try:

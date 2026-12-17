@@ -16,6 +16,7 @@ Meeting locations never count.
 from __future__ import annotations
 
 import json
+from datetime import datetime, timezone
 import re
 import sys
 from collections import Counter
@@ -143,6 +144,11 @@ def match_places(places, geom_fc, official):
         pr = pl["properties"]
         if pr["name"] not in listed and any(geo.contains(pl["geometry"], pt, pr["bbox"]) for pt in pts):
             listed[pr["name"]] = {"place": pr["name"], "reason": MAP_REASON, "basis": "map"}
+    # A neighborhood is more useful than its whole city: drop "Los Angeles" when Exposition Park is listed.
+    parents = {pl["properties"].get("parent") for pl in places if pl["properties"]["name"] in listed}
+    for par in parents:
+        if par and par in listed and listed[par]["basis"] == "map":
+            del listed[par]
     line_pts = [pt for f in geom_fc["features"] if f["properties"].get("role", "project") in ("project", "study_corridor", "site")
                 for pt in geo.samples(f["geometry"])]
     return list(listed.values()), pts, line_pts
@@ -160,6 +166,113 @@ def map_features(pid, name, phase, geom_fc):
 
 SCOPE_LABEL = {"countywide": "Countywide", "route under study": "Route not decided yet",
                "several locations": "Several locations", "not mapped yet": "Not on the map yet"}
+
+
+EIR_STEPS = [("Notice of Preparation", "Notice of preparation and scoping"), ("Draft EIR", "Draft environmental report"),
+             ("Final EIR", "Final environmental report")]
+
+
+def _slug(x: str) -> str:
+    return re.sub(r"[^a-z0-9]+", "-", x.lower()).strip("-")
+
+
+def _title(t: str) -> str:
+    # "Boyle Heights Community Plan Update/Actualización del Plan…" → the English half
+    a, _, b = t.partition("/")
+    return a.strip() if b and re.search(r"[áéíóúñÁÉÍÓÚÑ]|\b(del|de la|Actualizaci)", b) else t.strip()
+
+
+def add_lacity_eirs(projects, events, features, places):
+    """LA City Planning EIR cases: current ones (recent case, recent dates, or an open comment period)."""
+    path = DATA / "catalog" / "lacity-eir.json"
+    if not path.exists():
+        return
+    from importers.lacity_eir import case_year          # noqa: E402
+    today = datetime.now(timezone.utc).date().isoformat()
+    for rec in json.loads(path.read_text())["projects"].values():
+        if rec.get("status") == "removed_from_site" or not rec.get("stage"):
+            continue
+        yr = case_year(rec["case"]) or 0
+        recent = yr >= 2021 or (rec.get("latest_date") or "") >= "2024-01-01" or (rec.get("comment_due") or "") >= today
+        if not recent:
+            continue
+        pid = "lacity-" + _slug(rec["case"])
+        name = _title(rec["title"])
+        url = rec.get("stage_url") or "https://planning.lacity.gov/development-services/eir"
+        stage_i = [lbl for lbl, _ in EIR_STEPS].index(rec["stage"])
+        steps = [{"name": nm, "status": "done" if i < stage_i else "current" if i == stage_i else "upcoming",
+                  **({"note": f"Comments due {datetime.fromisoformat(rec['comment_due']).strftime('%b %-d, %Y')}"}
+                     if i == stage_i and (rec.get("comment_due") or "") >= today else {})}
+                 for i, (_, nm) in enumerate(EIR_STEPS)]
+        steps.append({"name": "Decision (City Planning Commission or City Council)", "status": "upcoming"})
+        desc = rec.get("description") or ""
+        summary = clean_summary(name, desc) if desc else ""
+        fc = None
+        if rec.get("parcel"):
+            fc = {"type": "FeatureCollection", "features": [
+                {"type": "Feature", "geometry": rec["parcel"], "properties": {"role": "site", "quality": "mapped",
+                 "label": f"Parcel at {rec.get('address', 'the project address')} (LA County Assessor)"}}]}
+        elif rec.get("point"):
+            fc = {"type": "FeatureCollection", "features": [
+                {"type": "Feature", "geometry": {"type": "Point", "coordinates": rec["point"]},
+                 "properties": {"role": "site", "quality": "approximate", "label": rec.get("address", "")}}]}
+        card = {
+            "id": pid, "name": name, "agency": "LA City Planning", "decided_by": None,
+            "topics": [rec.get("topic", "development")], "phase": "Planning", "mode": None, "completion": None,
+            "lead_agencies": ["Los Angeles City Planning"], "steps": steps,
+            "summary": summary, "summary_source": "From the City Planning notice" if summary else None,
+            "official_url": url,
+            "sources": [{"label": f"City Planning: {rec['stage']}", "url": url,
+                         "used_for": "description, location, comment deadline"}],
+            "timeline": [{"date": (rec.get("first_seen") or "")[:10], "change": f"Added to coplanla ({rec['stage']} posted)", "source": url}],
+            "last_checked": rec.get("fetched"),
+            "case": ", ".join(rec.get("cases") or [rec["case"]]),
+            "plan_area": rec.get("plan_areas") or None,
+            "address": rec.get("address"),
+            "corridors": metadata.extract(" ".join([name, desc[:600]])),
+        }
+        if fc:
+            placelist, pts, line_pts = match_places(places, fc, [])
+            card.update({"mapped": True, "places": placelist, "geometry_quality": "mapped" if rec.get("parcel") else "approximate",
+                         "limits": f"Site: {rec.get('location')}" if rec.get("location") else None,
+                         "samples": [[round(x, 5), round(y, 5)] for x, y in pts[:40]]})
+            for f in fc["features"]:
+                if f["geometry"]["type"] == "Point":     # draw an unknown-shape site as a small circle
+                    lng, lat = f["geometry"]["coordinates"]
+                    f = {"type": "Feature", "properties": f["properties"],
+                         "geometry": {"type": "Polygon", "coordinates": [geo_circle(lng, lat, 60)]}}
+                features.extend(map_features(pid, name, "Planning", {"type": "FeatureCollection", "features": [f]}))
+        else:
+            card.update({"mapped": False, "places": [], "samples": [],
+                         "scope": "Citywide" if re.search(r"citywide|housing element|zoning code|general plan", name + desc[:300], re.I)
+                         else "Plan area" if rec.get("plan_areas") else "Not on the map yet"})
+        projects.append(card)
+        # Dates people can act on
+        evs = []
+        if rec.get("comment_due"):
+            t = rec.get("comment_due_time") or "16:00"
+            evs.append({"id": f"{pid}-comments-due", "kind": "comment_deadline", "title": f"Comments due: {name}",
+                        "start": f"{rec['comment_due']}T{t}:00-08:00", "end": None, "venue": "By email or mail (see the notice)",
+                        "status": "scheduled", "source_url": url, "history": []})
+        for m in (rec.get("meetings") or []) + (rec.get("nop_meetings") or []):
+            st = m.get("start") or "17:00"
+            evs.append({"id": f"{pid}-{m['kind']}-{m['date']}", "kind": "hearing" if m["kind"] == "hearing" else "public_meeting",
+                        "title": "Public hearing" if m["kind"] == "hearing" else "Scoping meeting",
+                        "start": f"{m['date']}T{st}:00-08:00", "end": f"{m['date']}T{m['end']}:00-08:00" if m.get("end") else None,
+                        "venue": "Online" if m.get("online") else "See the notice", "status": "scheduled", "source_url": url, "history": []})
+        seen = set()
+        for e in evs:
+            if e["id"] in seen:
+                continue
+            seen.add(e["id"])
+            events.append({**e, "project_id": pid, "project_name": name, "was_rescheduled": False})
+        card["events_count"] = len(seen)
+
+
+def geo_circle(lng, lat, r_m, n=24):
+    import math
+    kx = 111_320 * math.cos(math.radians(lat)); ky = 110_540
+    return [[lng + r_m * math.cos(2 * math.pi * i / n) / kx, lat + r_m * math.sin(2 * math.pi * i / n) / ky] for i in range(n + 1)]
 
 
 def main() -> None:
@@ -252,6 +365,7 @@ def main() -> None:
                 "corridors": metadata.extract(" ".join([rec["title"], rec.get("excerpt", ""), rec.get("text", "")])),
                 "last_checked": rec.get("modified"),
             })
+    add_lacity_eirs(projects, events, features, places)
     for pr in projects:
         pr.setdefault("mapped", True)
     projects.sort(key=lambda pr: (not pr["mapped"], pr["name"].lower()))

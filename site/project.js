@@ -19,7 +19,7 @@
   const meet = upcoming.find(e => e.kind !== "comment_deadline");
   const due = upcoming.find(e => e.kind === "comment_deadline");
   const first = meet || due;
-  const typeLabel = [(p.topics || [])[0] && ({ transportation: "Transportation" }[(p.topics || [])[0]] || p.topics[0]), p.mode].filter(Boolean).join(" · ");
+  const typeLabel = [(p.topics || [])[0] && ({ transportation: "Transportation", development: "Development & housing", planning: "Planning & zoning", water: "Water", energy: "Energy", "data-centers": "Data centers" }[(p.topics || [])[0]] || p.topics[0]), p.mode].filter(Boolean).join(" · ");
   const corr = [...(p.corridors?.freeways || []), ...(p.corridors?.transit || []), ...(p.corridors?.streets || [])];
 
   // ---------- 1 + 2: what it is, and the next chance to take part ----------
@@ -29,6 +29,9 @@
     ["Lead agencies", (p.lead_agencies || [p.agency]).join(", ")],
     ["Decision by", p.decided_by],
     ["Est. completion", p.completion ? `${p.completion} (per ${p.lead_agencies?.[0] || p.agency})` : ""],
+    ["Address", p.address ? p.address.replace(/, CA\s*\d*$/, "") : ""],
+    ["Community plan area", p.plan_area],
+    ["Case number", p.case],
   ].filter(([, v]) => v);
 
   const takePart = first ? `
