@@ -1,6 +1,6 @@
 // CivicLA home: one search box (places or keywords), a map, and an upcoming list.
 // No AI, no accounts. Selection lives in the URL so any view can be shared:
-//   ?place=Inglewood,Hawthorne      one or more places
+//   ?place=Name,Other%20Name        one or more places
 //   ?near=34.1612,-118.4676,3       a spot and a radius in miles
 (async function () {
   const C = window.Civic, esc = C.esc, cfg = window.CIVICLA_CONFIG || {};
@@ -9,6 +9,16 @@
     C.getJSON("data/places.geojson"), C.getJSON("data/aliases.json"),
   ]);
   const P = C.placeIndex(placesFC, aliases);
+
+  // Search tip: two places picked at random from a wide mix across the county, so no
+  // area is singled out. Names come from data/example_places.json (checked at build time).
+  C.getJSON("data/example_places.json").then(pool => {
+    const ok = pool.filter(n => P.byName(n));
+    if (ok.length < 2) return;
+    const a = ok[Math.floor(Math.random() * ok.length)];
+    let b = a; while (b === a) b = ok[Math.floor(Math.random() * ok.length)];
+    document.getElementById("hint").textContent = `You can search more than one place at once, like “${a} and ${b}”.`;
+  }).catch(() => {});
   const byId = Object.fromEntries(projects.map(p => [p.id, p]));
   const now = new Date();
   const upcoming = events.filter(e => new Date(e.end || e.start) >= now);

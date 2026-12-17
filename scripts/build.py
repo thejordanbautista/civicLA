@@ -129,6 +129,8 @@ def main() -> None:
                             "attribution": "LA County Enterprise GIS, Countywide Statistical Areas",
                             "features": places})
     dump("places.json", {"groups": groups})
+    names_now = {pl["properties"]["name"] for pl in places}
+    dump("example_places.json", [n for n in json.loads((DATA / "example_places.json").read_text()) if n in names_now])
     dump("aliases.json", json.loads((DATA / "aliases.json").read_text())["aliases"])
     for pr in projects:
         print(f"{pr['id']}: listed for {[x['place'] for x in pr['places']]}")
