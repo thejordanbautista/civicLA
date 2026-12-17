@@ -175,7 +175,9 @@ def main() -> None:
             if has_shape:
                 gfc = json.loads(shape_file.read_text())
                 placelist, pts, line_pts = match_places(places, gfc, [])
-                extra = {"mapped": True, "places": placelist, "geometry_quality": "mapped", "limits": recipe.get("limits"),
+                q = {f["properties"].get("quality", "mapped") for f in gfc["features"]}
+                extra = {"mapped": True, "places": placelist, "geometry_quality": "mapped" if q == {"mapped"} else "approximate",
+                         "limits": recipe.get("limits"),
                          "samples": [[round(x, 5), round(y, 5)] for x, y in line_pts[::2]] or line_pts}
                 features.extend(map_features(pid, rec["title"], rec["phase"], gfc))
             projects.append({
