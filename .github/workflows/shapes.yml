@@ -14,7 +14,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: daily-update
+  group: shapes
   cancel-in-progress: false
 
 jobs:
