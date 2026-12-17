@@ -1,0 +1,490 @@
+[
+ {
+  "source": "metro-projects",
+  "found": "2026-12-17T04:21:32+00:00",
+  "kind": "new",
+  "title": "I-105 ExpressLanes",
+  "link": "https://www.metro.net/projects/i105-expresslanes/",
+  "phase": "Construction"
+ },
+ {
+  "source": "metro-projects",
+  "found": "2026-12-17T04:21:32+00:00",
+  "kind": "new",
+  "title": "D Line Subway Extension",
+  "link": "https://www.metro.net/projects/westside/",
+  "phase": "Construction"
+ },
+ {
+  "source": "metro-projects",
+  "found": "2026-12-17T04:21:32+00:00",
+  "kind": "new",
+  "title": "I-5 North County Enhancements",
+  "link": "https://www.metro.net/projects/i-5-enhancements/",
+  "phase": "Construction"
+ },
+ {
+  "source": "metro-projects",
+  "found": "2026-12-17T04:21:32+00:00",
+  "kind": "new",
+  "title": "North Hollywood to Pasadena Bus Rapid Transit",
+  "link": "https://www.metro.net/projects/noho-pasadena-corridor/",
+  "phase": "Construction"
+ },
+ {
+  "source": "metro-projects",
+  "found": "2026-12-17T04:21:32+00:00",
+  "kind": "new",
+  "title": "K Line Northern Extension",
+  "link": "https://www.metro.net/projects/kline-northern-extension/",
+  "phase": "Planning"
+ },
+ {
+  "source": "metro-projects",
+  "found": "2026-12-17T04:21:32+00:00",
+  "kind": "new",
+  "title": "Los Angeles Aerial Rapid Transit (LA ART)",
+  "link": "https://www.metro.net/projects/aerial-rapid-transit/",
+  "phase": "Planning"
+ },
+ {
+  "source": "metro-projects",
+  "found": "2026-12-17T04:21:32+00:00",
+  "kind": "new",
+  "title": "Southeast Gateway Line",
+  "link": "https://www.metro.net/projects/southeastgateway/",
+  "phase": "Design"
+ },
+ {
+  "source": "metro-projects",
+  "found": "2026-12-17T04:21:32+00:00",
+  "kind": "new",
+  "title": "North San Fernando Valley Transit Corridor",
+  "link": "https://www.metro.net/projects/north-sfv-brt/",
+  "phase": "Construction"
+ },
+ {
+  "source": "metro-projects",
+  "found": "2026-12-17T04:21:32+00:00",
+  "kind": "new",
+  "title": "Vermont Transit Corridor",
+  "link": "https://www.metro.net/projects/vermont-corridor/",
+  "phase": "Design"
+ },
+ {
+  "source": "metro-projects",
+  "found": "2026-12-17T04:21:32+00:00",
+  "kind": "new",
+  "title": "Sepulveda Transit Corridor",
+  "link": "https://www.metro.net/projects/sepulvedacorridor/",
+  "phase": "Planning"
+ },
+ {
+  "source": "metro-projects",
+  "found": "2026-12-17T04:21:32+00:00",
+  "kind": "new",
+  "title": "East San Fernando Valley Light Rail",
+  "link": "https://www.metro.net/projects/east-sfv/",
+  "phase": "Construction"
+ },
+ {
+  "source": "metro-projects",
+  "found": "2026-12-17T04:21:32+00:00",
+  "kind": "new",
+  "title": "Eastside Transit Corridor Phase 2",
+  "link": "https://www.metro.net/projects/eastside_phase2/",
+  "phase": "Planning"
+ },
+ {
+  "source": "metro-projects",
+  "found": "2026-12-17T04:21:32+00:00",
+  "kind": "new",
+  "title": "K Line Extension to Torrance",
+  "link": "https://www.metro.net/projects/k-line-extension-to-torrance/",
+  "phase": "Design"
+ },
+ {
+  "source": "metro-projects",
+  "found": "2026-12-17T04:21:32+00:00",
+  "kind": "new",
+  "title": "LA River Path",
+  "link": "https://www.metro.net/projects/lariverpath/",
+  "phase": "Planning"
+ },
+ {
+  "source": "metro-projects",
+  "found": "2026-12-17T04:21:32+00:00",
+  "kind": "new",
+  "title": "Link Union Station (Link US)",
+  "link": "https://www.metro.net/projects/link-us/",
+  "phase": "Design"
+ },
+ {
+  "source": "metro-projects",
+  "found": "2026-12-17T04:21:32+00:00",
+  "kind": "new",
+  "title": "Antelope Valley Line Improvements",
+  "link": "https://www.metro.net/projects/avl/",
+  "phase": "Planning"
+ },
+ {
+  "source": "metro-projects",
+  "found": "2026-12-17T04:21:32+00:00",
+  "kind": "new",
+  "title": "G Line Improvements",
+  "link": "https://www.metro.net/projects/orangeline/",
+  "phase": "Construction"
+ },
+ {
+  "source": "metro-projects",
+  "found": "2026-12-17T04:21:32+00:00",
+  "kind": "new",
+  "title": "Long Beach-East LA Corridor Mobility Investment Plan",
+  "link": "https://www.metro.net/projects/lb-ela-corridor-plan/",
+  "phase": "Planning"
+ },
+ {
+  "source": "metro-projects",
+  "found": "2026-12-17T04:21:32+00:00",
+  "kind": "new",
+  "title": "Traffic Reduction Study",
+  "link": "https://www.metro.net/projects/trafficreduction/",
+  "phase": "Planning"
+ },
+ {
+  "source": "metro-projects",
+  "found": "2026-12-17T04:21:32+00:00",
+  "kind": "new",
+  "title": "I-605 Corridor Multimodal Improvements Project",
+  "link": "https://www.metro.net/projects/i-605-corridor-improvement-project/",
+  "phase": "Planning"
+ },
+ {
+  "source": "metro-projects",
+  "found": "2026-12-17T04:21:32+00:00",
+  "kind": "new",
+  "title": "Eastside Access Improvements",
+  "link": "https://www.metro.net/projects/eastside-access-improvements-1st-central-station/",
+  "phase": "Operations"
+ },
+ {
+  "source": "metro-projects",
+  "found": "2026-12-17T04:21:32+00:00",
+  "kind": "new",
+  "title": "Division 20 Portal Widening & Turnback Facility",
+  "link": "https://www.metro.net/projects/division-20/",
+  "phase": "Construction"
+ },
+ {
+  "source": "metro-projects",
+  "found": "2026-12-17T04:21:32+00:00",
+  "kind": "new",
+  "title": "Foothill Extension",
+  "link": "https://www.metro.net/projects/foothill-extension/",
+  "phase": null
+ },
+ {
+  "source": "metro-projects",
+  "found": "2026-12-17T04:21:32+00:00",
+  "kind": "new",
+  "title": "La Brea Av Bus Priority Lanes",
+  "link": "https://www.metro.net/projects/la-brea-av-bus-priority-lane-project/",
+  "phase": "Construction"
+ },
+ {
+  "source": "metro-projects",
+  "found": "2026-12-17T04:21:32+00:00",
+  "kind": "new",
+  "title": "Coordinated Plan Development",
+  "link": "https://www.metro.net/projects/coordinated-plan-development/",
+  "phase": "Planning"
+ },
+ {
+  "source": "metro-projects",
+  "found": "2026-12-17T04:21:32+00:00",
+  "kind": "new",
+  "title": "Brighton Av to Roxford Av Double-Track",
+  "link": "https://www.metro.net/projects/brighton-to-roxford-double-track-regional-rail/",
+  "phase": "Construction"
+ },
+ {
+  "source": "metro-projects",
+  "found": "2026-12-17T04:21:32+00:00",
+  "kind": "new",
+  "title": "Lone Hill Av to White Av Double-Track",
+  "link": "https://www.metro.net/projects/lonehill-to-white-double-track/",
+  "phase": "Design"
+ },
+ {
+  "source": "metro-projects",
+  "found": "2026-12-17T04:21:32+00:00",
+  "kind": "new",
+  "title": "Doran St Grade Separation Project",
+  "link": "https://www.metro.net/projects/doran-street-railroad-crossing/",
+  "phase": "Construction"
+ },
+ {
+  "source": "metro-projects",
+  "found": "2026-12-17T04:21:32+00:00",
+  "kind": "new",
+  "title": "91 Eastbound Safety Project",
+  "link": "https://www.metro.net/projects/91-eastbound-safety-project/",
+  "phase": "Construction"
+ },
+ {
+  "source": "metro-projects",
+  "found": "2026-12-17T04:21:32+00:00",
+  "kind": "new",
+  "title": "SR-91/Central Av to Acacia Ct Improvements",
+  "link": "https://www.metro.net/projects/sr-91-central-avenue-to-acacia-court/",
+  "phase": "Design"
+ },
+ {
+  "source": "metro-projects",
+  "found": "2026-12-17T04:21:32+00:00",
+  "kind": "new",
+  "title": "I-405 Sepulveda Pass ExpressLanes",
+  "link": "https://www.metro.net/projects/i-405-expresslanes-project/",
+  "phase": "Planning"
+ },
+ {
+  "source": "metro-projects",
+  "found": "2026-12-17T04:21:32+00:00",
+  "kind": "new",
+  "title": "I-605 Corridor “Hot Spots”",
+  "link": "https://www.metro.net/projects/i-605-hot-spots-program/",
+  "phase": "Planning"
+ },
+ {
+  "source": "metro-projects",
+  "found": "2026-12-17T04:21:32+00:00",
+  "kind": "new",
+  "title": "Active Transportation Strategic Plan",
+  "link": "https://www.metro.net/projects/active-transportation-strategic-plan-atsp/",
+  "phase": "Planning"
+ },
+ {
+  "source": "metro-projects",
+  "found": "2026-12-17T04:21:32+00:00",
+  "kind": "new",
+  "title": "Rail Network Integration Study",
+  "link": "https://www.metro.net/projects/los-angeles-county-rail-network-integration-study/",
+  "phase": "Planning"
+ },
+ {
+  "source": "metro-projects",
+  "found": "2026-12-17T04:21:32+00:00",
+  "kind": "new",
+  "title": "Florence Av Bus Priority Lanes",
+  "link": "https://www.metro.net/projects/florence-av-bus-priority-lanes-project/",
+  "phase": "Construction"
+ },
+ {
+  "source": "metro-projects",
+  "found": "2026-12-17T04:21:32+00:00",
+  "kind": "new",
+  "title": "I-10 ExpressLanes Extension",
+  "link": "https://www.metro.net/projects/i-10-extension/",
+  "phase": "Planning"
+ },
+ {
+  "source": "metro-projects",
+  "found": "2026-12-17T04:21:32+00:00",
+  "kind": "new",
+  "title": "Public Participation Plan",
+  "link": "https://www.metro.net/projects/public-participation-plan-development/",
+  "phase": "Operations"
+ },
+ {
+  "source": "metro-projects",
+  "found": "2026-12-17T04:21:32+00:00",
+  "kind": "new",
+  "title": "East San Fernando Valley Shared Right-of-Way (ROW) Study",
+  "link": "https://www.metro.net/projects/east-san-fernando-valley-light-rail-transit-project-northern-segment-study/",
+  "phase": "Planning"
+ },
+ {
+  "source": "metro-projects",
+  "found": "2026-12-17T04:21:32+00:00",
+  "kind": "new",
+  "title": "I-405: Wilmington Avenue to Main Street Improvements",
+  "link": "https://www.metro.net/projects/i-405-wilmington/",
+  "phase": "Planning"
+ },
+ {
+  "source": "metro-projects",
+  "found": "2026-12-17T04:21:32+00:00",
+  "kind": "new",
+  "title": "I-605: Valley Bl Improvements",
+  "link": "https://www.metro.net/projects/i-605-valley/",
+  "phase": "Design"
+ },
+ {
+  "source": "metro-projects",
+  "found": "2026-12-17T04:21:32+00:00",
+  "kind": "new",
+  "title": "Alameda Street Mobility",
+  "link": "https://www.metro.net/projects/alameda-street-mobility-project/",
+  "phase": "Planning"
+ },
+ {
+  "source": "metro-projects",
+  "found": "2026-12-17T04:21:32+00:00",
+  "kind": "new",
+  "title": "Soundwall Package 10",
+  "link": "https://www.metro.net/projects/soundwall-package-10-project/",
+  "phase": "Construction"
+ },
+ {
+  "source": "metro-projects",
+  "found": "2026-12-17T04:21:32+00:00",
+  "kind": "new",
+  "title": "Metro/Caltrans Project Delivery Support",
+  "link": "https://www.metro.net/projects/mcpds/",
+  "phase": "Operations"
+ },
+ {
+  "source": "metro-projects",
+  "found": "2026-12-17T04:21:32+00:00",
+  "kind": "new",
+  "title": "State Route 14 Safety and Access Study",
+  "link": "https://www.metro.net/projects/14safety/",
+  "phase": "Planning"
+ },
+ {
+  "source": "metro-projects",
+  "found": "2026-12-17T04:21:32+00:00",
+  "kind": "new",
+  "title": "Bus Lane Enforcement (BLE) Program",
+  "link": "https://www.metro.net/projects/ble-program/",
+  "phase": "Operations"
+ },
+ {
+  "source": "metro-projects",
+  "found": "2026-12-17T04:21:32+00:00",
+  "kind": "new",
+  "title": "Pico Rivera Rail Station Feasibility Study",
+  "link": "https://www.metro.net/projects/pico-rivera-rail-station-feasibility-study/",
+  "phase": "Planning"
+ },
+ {
+  "source": "metro-projects",
+  "found": "2026-12-17T04:21:32+00:00",
+  "kind": "new",
+  "title": "Reconnecting  Communities and Neighborhoods Initiative",
+  "link": "https://www.metro.net/projects/rcn/",
+  "phase": "Design"
+ },
+ {
+  "source": "metro-projects",
+  "found": "2026-12-17T04:21:32+00:00",
+  "kind": "new",
+  "title": "Chatsworth Station ADA Improvements",
+  "link": "https://www.metro.net/projects/chatsworthada/",
+  "phase": "Construction"
+ },
+ {
+  "source": "metro-projects",
+  "found": "2026-12-17T04:21:32+00:00",
+  "kind": "new",
+  "title": "LA General Medical Center (LAGMC) Metrolink Infill Station",
+  "link": "https://www.metro.net/projects/lagmcec/",
+  "phase": "Planning"
+ },
+ {
+  "source": "metro-projects",
+  "found": "2026-12-17T04:21:32+00:00",
+  "kind": "new",
+  "title": "Sunset Bl Bus Priority Lanes",
+  "link": "https://www.metro.net/projects/sunset-bl-bus-priority-lanes-project/",
+  "phase": "Planning"
+ },
+ {
+  "source": "metro-projects",
+  "found": "2026-12-17T04:21:32+00:00",
+  "kind": "new",
+  "title": "Countywide BRT Technical Study",
+  "link": "https://www.metro.net/projects/countywide-brt/",
+  "phase": "Planning"
+ },
+ {
+  "source": "metro-projects",
+  "found": "2026-12-17T04:21:32+00:00",
+  "kind": "new",
+  "title": "Ad Hoc Board Composition Committee",
+  "link": "https://www.metro.net/projects/ad-hoc/",
+  "phase": "Program"
+ },
+ {
+  "source": "metro-projects",
+  "found": "2026-12-17T04:21:32+00:00",
+  "kind": "new",
+  "title": "Broadway Bus Priority Lanes",
+  "link": "https://www.metro.net/projects/broadway-bl-bus-priority-lanes/",
+  "phase": "Planning"
+ },
+ {
+  "source": "metro-projects",
+  "found": "2026-12-17T04:21:32+00:00",
+  "kind": "new",
+  "title": "Metro Active Transport, Transit and First/Last Mile (MAT) Program",
+  "link": "https://www.metro.net/projects/mat_program/",
+  "phase": "Program"
+ },
+ {
+  "source": "metro-projects",
+  "found": "2026-12-17T04:21:32+00:00",
+  "kind": "new",
+  "title": "Open and Slow Streets Grant Program",
+  "link": "https://www.metro.net/projects/open-and-slow-streets-grant-program/",
+  "phase": "Program"
+ },
+ {
+  "source": "metro-projects",
+  "found": "2026-12-17T04:21:32+00:00",
+  "kind": "new",
+  "title": "Public Safety Advisory Committee (PSAC)",
+  "link": "https://www.metro.net/projects/public-safety-advisory-committee-psac/",
+  "phase": "Program"
+ },
+ {
+  "source": "metro-projects",
+  "found": "2026-12-17T04:21:32+00:00",
+  "kind": "new",
+  "title": "Street Safety Program",
+  "link": "https://www.metro.net/projects/street-safety-program/",
+  "phase": "Program"
+ },
+ {
+  "source": "metro-projects",
+  "found": "2026-12-17T04:21:32+00:00",
+  "kind": "new",
+  "title": "Olympic Bl Bus Priority Lanes Transit Improvements",
+  "link": "https://www.metro.net/projects/metro-net-olympicbl/",
+  "phase": "Planning"
+ },
+ {
+  "source": "metro-projects",
+  "found": "2026-12-17T04:21:32+00:00",
+  "kind": "new",
+  "title": "Business Interruption Fund (BIF)",
+  "link": "https://www.metro.net/projects/business-interruption-fund-bif/",
+  "phase": "Program"
+ },
+ {
+  "source": "metro-projects",
+  "found": "2026-12-17T04:21:32+00:00",
+  "kind": "new",
+  "title": "Adopt-A-Bike Grant Program",
+  "link": "https://www.metro.net/projects/adopt-a-bike-grant-program/",
+  "phase": "Program"
+ },
+ {
+  "source": "metro-projects",
+  "found": "2026-12-17T04:21:32+00:00",
+  "kind": "new",
+  "title": "Transit Oriented Communities Grant Writing Assistance Program",
+  "link": "https://www.metro.net/projects/transit-oriented-communities-grant-writing-assistance-program/",
+  "phase": "Program"
+ }
+]

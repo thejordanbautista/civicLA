@@ -1,0 +1,7 @@
+{
+ "checked": "2026-12-17T04:21:32+00:00",
+ "sources": {
+  "metro-projects": "ok, 61 new/changed",
+  "legistar-metro": "failed: HTTP Error 403: Forbidden"
+ }
+}
