@@ -17,7 +17,7 @@
     if (ok.length < 2) return;
     const a = ok[Math.floor(Math.random() * ok.length)];
     let b = a; while (b === a) b = ok[Math.floor(Math.random() * ok.length)];
-    document.getElementById("hint").textContent = `Search places, freeways, transit lines or streets, and combine them, like “${a} and ${b}”.`;
+    document.getElementById("hint").textContent = `Try “${a} and ${b}” — places, freeways, lines and streets all work.`;
   }).catch(() => {});
   const byId = Object.fromEntries(projects.map(p => [p.id, p]));
 
@@ -53,7 +53,7 @@
   // ---------- wording (neutral, factual) ----------
   const tz = { timeZone: "America/Los_Angeles" };
   const day = iso => new Date(iso).toLocaleDateString("en-US", { ...tz, weekday: "short", month: "short", day: "numeric" });
-  const time = iso => new Date(iso).toLocaleTimeString("en-US", { ...tz, hour: "numeric", minute: "2-digit" });
+  const time = C.fmt.time;
   const label = e => e.kind === "comment_deadline" ? "Comments due" : "Public meeting";
   const when = e => e.kind === "comment_deadline" ? day(e.start) : `${day(e.start)} · ${time(e.start)}${e.end ? "–" + time(e.end) : ""}`;
   const names = list => list.length <= 2 ? list.join(" and ") : list.slice(0, -1).join(", ") + " and " + list.at(-1);

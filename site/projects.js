@@ -159,7 +159,7 @@
         <span class="pc-top"><b>${esc(p.name)}</b><span class="muted pc-ph">${esc(p.phase || "")}</span></span>
         ${p.summary ? `<span class="pc-sum">${esc(p.summary)}</span>` : ""}
         <span class="pc-meta"><span>${esc(p.agency)}</span><span>${esc(places)}</span>${along ? `<span>${esc(along)}</span>` : ""}</span>
-        <span class="pc-next ${n ? "" : "none"}">${n ? `${C.fmt.day(n.start)} · ${C.eventLabel(n)}` : "No upcoming dates found"}</span>
+        <span class="pc-next ${n ? (n.kind === "comment_deadline" ? "open" : "") : "none"}">${n ? `${C.fmt.day(n.start)} · ${C.eventLabel(n)}` : "No upcoming dates found"}</span>
       </span></a>`;
   }
   function renderList(list) {

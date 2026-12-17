@@ -264,7 +264,7 @@ window.Civic = (function () {
 
   // ---------- project map layers: same look on every page ----------
   // Band (soft corridor) → site areas → white casing → line → highlight → wide invisible hit line → meeting pins.
-  const SEA = "#1f6f8b";
+  const SEA = "#1b6b88";
   const W = (a, b, c) => ["interpolate", ["linear"], ["zoom"], 8, a, 12, b, 16, c];
   const isLayer = k => ["==", ["get", "layer"], k];
   const DASH = ["case", ["==", ["get", "quality"], "approximate"], ["literal", [2, 1.2]], ["literal", [1, 0]]];
@@ -280,7 +280,7 @@ window.Civic = (function () {
       paint: { "line-color": "#15171a", "line-width": W(4, 6.5, 11) } });
     map.addLayer({ id: "p-hit", type: "line", source: src, filter: isLayer("project"), paint: { "line-width": 24, "line-opacity": 0 } });
     map.addLayer({ id: "venues", type: "circle", source: src, filter: isLayer("venue"),
-      paint: { "circle-radius": W(5, 7, 9), "circle-color": "#d64545", "circle-stroke-color": "#fff", "circle-stroke-width": 2 } });
+      paint: { "circle-radius": W(5, 7, 9), "circle-color": "#d13f3f", "circle-stroke-color": "#fff", "circle-stroke-width": 2 } });
   }
   const PROJECT_LAYERS = { "p-band": "band", "p-site": "site", "p-site-line": "site", "p-case": "project", "p-line": "project", "p-hit": "project", "venues": "venue" };
   // Show only these projects (null = all).
@@ -312,7 +312,9 @@ window.Civic = (function () {
   const fmt = {
     day: iso => new Date(iso).toLocaleDateString("en-US", { ...TZ, weekday: "short", month: "short", day: "numeric" }),
     long: iso => new Date(iso).toLocaleDateString("en-US", { ...TZ, weekday: "long", month: "long", day: "numeric", year: "numeric" }),
-    time: iso => new Date(iso).toLocaleTimeString("en-US", { ...TZ, hour: "numeric", minute: "2-digit" }),
+    // "10 am", "6:30 pm" — how people say it
+    time: iso => new Date(iso).toLocaleTimeString("en-US", { ...TZ, hour: "numeric", minute: "2-digit" })
+      .replace(":00", "").replace(/\s?([AP])M/, (m, a) => " " + a.toLowerCase() + "m"),
     month: iso => new Date(iso).toLocaleDateString("en-US", { ...TZ, month: "short" }),
     dom: iso => new Date(iso).toLocaleDateString("en-US", { ...TZ, day: "numeric" }),
     weekday: iso => new Date(iso).toLocaleDateString("en-US", { ...TZ, weekday: "long" }),

@@ -6,6 +6,9 @@
   <title>coplanla: see what's changing near you</title>
   <meta name="description" content="Public projects, meetings and comment periods in Los Angeles County, from official sources. No account needed.">
   <link href="https://api.mapbox.com/mapbox-gl-js/v3.8.0/mapbox-gl.css" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600..800&family=Public+Sans:ital,wght@0,400..800;1,400&display=swap" rel="stylesheet">
+  <link href="tokens.css" rel="stylesheet">
   <link href="styles.css" rel="stylesheet">
 </head>
 <body>
@@ -35,11 +38,12 @@
     <div class="mapwrap">
       <div id="map" aria-label="Map of project areas and meeting locations"></div>
       <div class="legend" aria-hidden="true">
-        <span><i class="sw line"></i>Project area</span>
+        <span><i class="sw line"></i>Project</span>
         <span><i class="sw pin"></i>Meeting location</span>
       </div>
     </div>
 
+    <div class="home-lists">
     <section class="upcoming">
       <h2>Upcoming</h2>
       <ol id="list"></ol>
@@ -53,6 +57,7 @@
       <button type="button" id="pmore" class="more" hidden></button>
       <p id="pnote" class="fine"></p>
     </section>
+    </div>
   </main>
 
   <dialog id="detail" aria-labelledby="detail-title"></dialog>

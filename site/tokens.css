@@ -1,0 +1,101 @@
+/* coplanla — generated from tokens.json */
+:root, [data-theme="light"] {
+  --paper: #faf7f0;
+  --surface: #ffffff;
+  --sunk: #f1ede3;
+  --line: #e4dfd3;
+  --ink: #16181c;
+  --muted: #5a606a;
+  --subtle: #8a8f98;
+  --poppy: #f2930a;
+  --poppy-ink: #9a5200;
+  --poppy-soft: #fdebd0;
+  --on-poppy: #16181c;
+  --sea: #1b6b88;
+  --sea-soft: #e2eff3;
+  --jacaranda: #6447c9;
+  --jacaranda-soft: #ece7fb;
+  --on-jacaranda: #ffffff;
+  --pin: #d13f3f;
+  --focus: #1b6b88;
+  --plan: #1f5f78;
+  --plan-bg: #e2eef2;
+  --design: #55409e;
+  --design-bg: #ebe6f8;
+  --build: #8a4b00;
+  --build-bg: #fbe7cc;
+  --ops: #256a40;
+  --ops-bg: #def0e4;
+  --prog: #454b53;
+  --prog-bg: #eaecef;
+  --scrim: #16181c66;
+  --map-mask: #16181c14;
+  --shadow-raise: 0 1px 2px #16181c14, 0 4px 14px #16181c0f;
+  --shadow-pop: 0 8px 30px #16181c29;
+}
+[data-theme="dark"] {
+  --paper: #121316;
+  --surface: #1b1d21;
+  --sunk: #24272c;
+  --line: #2f3238;
+  --ink: #f2efe8;
+  --muted: #a7acb4;
+  --subtle: #7d828b;
+  --poppy: #f7a531;
+  --poppy-ink: #f7b04a;
+  --poppy-soft: #3a2a12;
+  --on-poppy: #16181c;
+  --sea: #6cc0dc;
+  --sea-soft: #16323c;
+  --jacaranda: #a993f2;
+  --jacaranda-soft: #2a2444;
+  --on-jacaranda: #16181c;
+  --pin: #f07070;
+  --focus: #6cc0dc;
+  --plan: #86c6dc;
+  --plan-bg: #183039;
+  --design: #bcaaf5;
+  --design-bg: #2a2443;
+  --build: #f6b45c;
+  --build-bg: #3a2a14;
+  --ops: #86d3a2;
+  --ops-bg: #173224;
+  --prog: #c3c8cf;
+  --prog-bg: #2a2d33;
+  --scrim: #00000099;
+  --map-mask: #0000004d;
+  --shadow-raise: 0 1px 2px #00000066, 0 4px 14px #00000059;
+  --shadow-pop: 0 8px 30px #000000a6;
+}
+:root {
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 64px;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 20px;
+  --radius-pill: 999px;
+  --tap: 44px;
+  --phase-icon: 32px;
+  --content-max: 1312px;
+  --read-max: 680px;
+  --stroke-icon: 1.9;
+  --font-display: "Bricolage Grotesque", "Public Sans", system-ui, sans-serif;
+  --font-sans: "Public Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+.display { font-family: var(--font-display); font-size: 56px; line-height: 56px; font-weight: 800; letter-spacing: -1.5px; }
+.title { font-family: var(--font-display); font-size: 40px; line-height: 44px; font-weight: 750; letter-spacing: -0.8px; }
+.date-num { font-family: var(--font-display); font-size: 34px; line-height: 34px; font-weight: 800; letter-spacing: -0.5px; }
+.wordmark { font-family: var(--font-display); font-size: 24px; line-height: 24px; font-weight: 800; letter-spacing: -0.6px; }
+.heading { font-family: var(--font-sans); font-size: 24px; line-height: 30px; font-weight: 700; letter-spacing: -0.3px; }
+.subheading { font-family: var(--font-sans); font-size: 19px; line-height: 25px; font-weight: 700; letter-spacing: -0.2px; }
+.body-lg { font-family: var(--font-sans); font-size: 18px; line-height: 27px; font-weight: 400; }
+.body { font-family: var(--font-sans); font-size: 16px; line-height: 24px; font-weight: 400; }
+.ui { font-family: var(--font-sans); font-size: 15px; line-height: 20px; font-weight: 600; }
+.small { font-family: var(--font-sans); font-size: 14px; line-height: 20px; font-weight: 400; }
+.label { font-family: var(--font-sans); font-size: 12px; line-height: 16px; font-weight: 700; letter-spacing: 0.6px; }

@@ -62,9 +62,8 @@
     if (p.completion) steps[steps.length - 1].when = `Est. ${p.completion}`;
   }
   const process = steps ? `
-    <section class="pj-sec" aria-labelledby="proc">
-      <div class="sec-head"><h2 id="proc">Where it is in the process</h2>
-        <span class="muted small">${p.steps ? `Steps and dates from ${esc(p.lead_agencies?.[0] || p.agency)}'s documents` : `Based on the phase ${esc(p.agency)} lists`}</span></div>
+    <div aria-labelledby="proc">
+      <h2 id="proc">How it gets decided</h2>
       <ol class="steps">${steps.map(s => `
         <li class="step ${s.status}">
           <span class="dot" aria-hidden="true">${s.status === "done" ? "✓" : s.status === "current" ? "●" : ""}</span>
@@ -72,8 +71,9 @@
           ${s.when ? `<span class="muted small">${esc(s.when)}</span>` : ""}
           ${s.note ? `<span class="step-note">${esc(s.note)}</span>` : ""}
         </li>`).join("")}</ol>
-    </section>` : `
-    <section class="pj-sec"><h2>Where it is in the process</h2><p class="muted">${esc(p.agency)} lists this as an ongoing ${esc((p.phase || "program").toLowerCase())}, without set steps.</p></section>`;
+      <p class="muted small">${p.steps ? `Steps from ${esc(p.lead_agencies?.[0] || p.agency)}'s documents.` : `Based on the phase ${esc(p.agency)} lists.`}</p>
+    </div>` : `
+    <div><h2>How it gets decided</h2><p class="muted">${esc(p.agency)} lists this as an ongoing ${esc((p.phase || "program").toLowerCase())}, without set steps.</p></div>`;
 
   // ---------- 5: dates, what changed, sources ----------
   const changes = [
@@ -99,56 +99,60 @@
 
   // ---------- page ----------
   const shownPlaces = p.places.slice(0, 6);
+  const placeRow = x => `<li><a href="./?place=${encodeURIComponent(x.place)}">${esc(x.place)}</a><span>${x.basis === "official" ? "Named by the agency" : "Inside the project area"}</span></li>`;
   root.innerHTML = `
     <nav class="crumbs" aria-label="Breadcrumb"><a href="projects.html">Projects</a> › <a href="projects.html?type=${esc((p.topics || [])[0] || "")}">${esc(typeLabel.split(" · ")[0] || "All")}</a> › <span>${esc(p.name)}</span></nav>
     <section class="pj-hero">
       <div class="pj-what">
         <div class="phase-row">${C.phaseIcon(p.phase, 34)}<span><b>${esc(p.phase || "Phase not listed")}</b> · ${esc(status)}</span></div>
         <h1>${esc(p.name)}</h1>
-        ${p.summary ? `<p class="lede">${esc(p.summary)}</p>` : ""}
-        ${p.summary_source ? `<p class="muted small">${esc(p.summary_source)}</p>` : ""}
+        ${p.summary ? `<p class="lede">${esc(p.summary)}${p.summary_source ? ` <span class="muted small">${esc(p.summary_source)}</span>` : ""}</p>` : ""}
         <dl class="facts">${facts.map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl>
       </div>
       ${takePart}
     </section>
 
-    <section class="pj-sec" aria-labelledby="where">
-      <h2 id="where">Where</h2>
+    <section class="pj-sec" aria-label="Where">
       <div class="where-grid">
         <div class="pj-mapwrap"><div id="map" aria-label="Map of the project area and meeting locations"></div>
           ${p.mapped && p.limits ? `<p class="limits"><b>Limits:</b> ${esc(p.limits)}${p.geometry_quality === "mapped" ? `<br><span class="muted">Shape follows the actual ${/rail|track|subway|line|busway/i.test(p.limits) ? "tracks" : "road"} from OpenStreetMap between those limits.</span>` : ""}</p>` : ""}
-          ${p.mapped ? `<div class="legend" aria-hidden="true"><span><i class="sw ${p.geometry_quality === "approximate" ? "dash" : "line"}"></i>Project${p.geometry_quality === "approximate" ? " (approximate)" : ""}</span><span><i class="sw band"></i>Corridor</span><span><i class="sw pin"></i>Meeting location</span></div>` : ""}
+          ${p.mapped ? `<div class="legend" aria-hidden="true"><span><i class="sw ${p.geometry_quality === "approximate" ? "dash" : "line"}"></i>Project${p.geometry_quality === "approximate" ? " (approximate)" : ""}</span><span><i class="sw band"></i>Corridor</span><span><i class="sw pin"></i>Meeting</span></div>` : ""}
         </div>
         <div class="where-side">
-          ${p.mapped ? `<h3>Listed for ${p.places.length} place${p.places.length === 1 ? "" : "s"}</h3>
-            <p class="muted small">Each place says why it's listed. A meeting location alone never counts.</p>
-            <ul class="why-list" id="whylist">${shownPlaces.map(x => `<li><a href="./?place=${encodeURIComponent(x.place)}">${esc(x.place)}</a><span>${x.basis === "official" ? "Named in an official document" : "Project area crosses its boundary"}</span></li>`).join("")}</ul>
+          ${p.mapped ? `<p class="where-note"><b>Listed for ${p.places.length} place${p.places.length === 1 ? "" : "s"}</b></p>
+            <ul class="why-list" id="whylist">${shownPlaces.map(placeRow).join("")}</ul>
             ${p.places.length > shownPlaces.length ? `<button type="button" class="linkish" id="allplaces">Show all ${p.places.length}</button>` : ""}`
-            : `<h3>${esc(p.scope || "Not on the map yet")}</h3><p class="muted small">${{
-                "Countywide": "This is a countywide plan or study, so it isn't drawn on the map or listed for a single place.",
-                "Route not decided yet": `${esc(p.agency)} is still studying where this would go. A line will appear once a route is chosen.`,
-                "Several locations": `${esc(p.agency)} hasn't listed exact locations, so it isn't drawn yet.`,
-              }[p.scope] || "This project doesn't have a mapped area yet, so it isn't listed for any place."} It still shows up when you search by name, freeway, line or street.</p>`}
-          ${corr.length ? `<h3 class="along-h">Along</h3><div class="along">${corr.map(c => `<a href="projects.html?on=${encodeURIComponent(c)}">${esc(c)}</a>`).join("")}</div>` : ""}
+            : `<p class="where-note"><b>${esc(p.scope || "Not on the map yet")}</b></p><p class="muted small">${{
+                "Countywide": "A countywide plan or study, so it isn't drawn on the map or listed for one place.",
+                "Route not decided yet": `${esc(p.agency)} is still studying where this would go. A line appears once a route is chosen.`,
+                "Several locations": `${esc(p.agency)} hasn't listed exact locations yet.`,
+              }[p.scope] || "No mapped area yet, so it isn't listed for a place."} Search still finds it by name, freeway, line or street.</p>`}
+          ${corr.length ? `<div class="along-row"><span>Along</span>${corr.map(c => `<a class="along-a" href="projects.html?on=${encodeURIComponent(c)}">${esc(c)}</a>`).join("")}</div>` : ""}
         </div>
       </div>
     </section>
 
-    ${process}
-
-    <section class="pj-sec three" id="dates">
-      <div class="panel"><h2>All dates</h2>
+    <section class="pj-sec pj-two" id="dates">
+      ${process}
+      <div>
+        <h2>All dates</h2>
         ${evs.length ? `<ul class="dates">${evs.map(dateRow).join("")}</ul>${upcoming.length ? `<button type="button" class="linkish" id="ics">Add upcoming dates to my calendar (.ics)</button>` : ""}`
           : `<p class="muted">No meetings or comment periods found in the sources checked.</p>`}
       </div>
-      <div class="panel"><h2>What's changed</h2><p class="muted small">Every change recorded here, with its source.</p>
-        <ul class="changes">${changes.map(c => `<li><span class="muted small">${esc(new Date(c.date + "T12:00:00").toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" }))}</span><br>${esc(c.text)}${c.src ? ` <a href="${esc(c.src)}" target="_blank" rel="noopener">source</a>` : ""}</li>`).join("") || `<li class="muted">Nothing recorded yet.</li>`}</ul>
-      </div>
-      <div class="panel"><h2>Sources</h2>
-        <ul class="sources">${(p.sources || []).map(s => `<li><a href="${esc(s.url)}" target="_blank" rel="noopener"><b>${esc(s.label)} ↗</b></a><br><span class="muted small">Used for: ${esc(s.used_for || "")}</span></li>`).join("")}</ul>
-        <p class="muted small">Last checked ${p.last_checked ? esc(F.day(p.last_checked)) : "recently"}. See something wrong? <a href="https://github.com/thejordanbautista/civicLA/issues/new?title=${encodeURIComponent("Correction: " + p.name)}">Report a correction</a></p>
-      </div>
     </section>
+
+    <details class="more-info pj-sec">
+      <summary>Sources and history</summary>
+      <div class="cols">
+        <div><b>Sources</b>
+          <ul class="sources">${(p.sources || []).map(s => `<li><a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.label)} ↗</a><br><span class="muted small">Used for ${esc(s.used_for || "")}</span></li>`).join("")}</ul>
+          <p class="muted small">Last checked ${p.last_checked ? esc(F.day(p.last_checked)) : "recently"}. See something wrong? <a href="https://github.com/thejordanbautista/civicLA/issues/new?title=${encodeURIComponent("Correction: " + p.name)}">Report a correction</a></p>
+        </div>
+        <div><b>What's changed</b>
+          <ul class="changes">${changes.map(c => `<li><span class="muted small">${esc(new Date(c.date + "T12:00:00").toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" }))}</span><br>${esc(c.text)}${c.src ? ` <a href="${esc(c.src)}" target="_blank" rel="noopener">source</a>` : ""}</li>`).join("") || `<li class="muted">Nothing recorded yet.</li>`}</ul>
+        </div>
+      </div>
+    </details>
 
     ${related.length ? `<section class="pj-sec"><h2>Related projects</h2><div class="related">${related.map(r => `
       <a class="rcard" href="project.html?id=${encodeURIComponent(r.o.id)}">${C.phaseIcon(r.o.phase, 38)}<span><b>${esc(r.o.name)}</b><br><span class="muted small">${esc(r.why)} · ${esc(r.o.phase || "")}</span></span></a>`).join("")}</div></section>` : ""}
@@ -156,7 +160,7 @@
 
   const ap = document.getElementById("allplaces");
   if (ap) ap.onclick = () => {
-    document.getElementById("whylist").innerHTML = p.places.map(x => `<li><a href="./?place=${encodeURIComponent(x.place)}">${esc(x.place)}</a><span>${x.basis === "official" ? "Named in an official document" : "Project area crosses its boundary"}</span></li>`).join("");
+    document.getElementById("whylist").innerHTML = p.places.map(placeRow).join("");
     ap.remove();
   };
 
