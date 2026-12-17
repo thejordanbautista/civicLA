@@ -1,5 +1,5 @@
 {
- "built": "2026-12-17T11:28:27+00:00",
+ "built": "2026-12-17T11:32:37+00:00",
  "projects": {
   "metro-i405-sepulveda-expresslanes": {
    "status": "ok",
@@ -1996,7 +1996,7 @@
    "status": "check",
    "features": [
     {
-     "error": "no connected path between start and end along this feature",
+     "error": "no connected path between start and end along this feature; from the start it reaches 1109 nodes, closest 42114 m from the end at (-118.23534, 34.43712)",
      "feature": "Antelope Valley Line, Lancaster to Union Station"
     }
    ]
@@ -2005,7 +2005,7 @@
    "status": "check",
    "features": [
     {
-     "error": "no connected path between start and end along this feature",
+     "error": "no connected path between start and end along this feature; from the start it reaches 141 nodes, closest 17569 m from the end at (-118.43009, 34.17942)",
      "feature": "G Line busway, North Hollywood to Chatsworth"
     }
    ]
