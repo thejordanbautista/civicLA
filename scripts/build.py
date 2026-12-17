@@ -62,34 +62,69 @@ def load_places() -> list[dict]:
     return out
 
 
+ROLE_TO_LAYER = {"project": "project", "study_corridor": "project", "band": "band", "site": "site"}
+
+
+def shape_info():
+    """Shapes built by scripts/shapes.py: report (which passed checks) and recipes (limits, scope)."""
+    rep = DATA / "shapes" / "report.json"
+    report = json.loads(rep.read_text())["projects"] if rep.exists() else {}
+    recipes = {}
+    for f in sorted((DATA / "shapes").glob("*.json")):
+        if f.name != "report.json":
+            recipes.update(json.loads(f.read_text()).get("projects", {}))
+    return report, recipes
+
+
+def match_places(places, geom_fc, official):
+    """Official places first; then any place the project's line, band or site crosses or sits in."""
+    pts = [pt for f in geom_fc["features"] for pt in geo.samples(f["geometry"])]
+    listed = {a["place"]: {"place": a["place"], "reason": a["reason"], "basis": "official"} for a in official or []}
+    for pl in places:
+        pr = pl["properties"]
+        if pr["name"] not in listed and any(geo.contains(pl["geometry"], pt, pr["bbox"]) for pt in pts):
+            listed[pr["name"]] = {"place": pr["name"], "reason": MAP_REASON, "basis": "map"}
+    line_pts = [pt for f in geom_fc["features"] if f["properties"].get("role", "project") in ("project", "study_corridor", "site")
+                for pt in geo.samples(f["geometry"])]
+    return list(listed.values()), pts, line_pts
+
+
+def map_features(pid, name, phase, geom_fc):
+    out = []
+    for f in geom_fc["features"]:
+        role = f["properties"].get("role", "project")
+        out.append({"type": "Feature", "geometry": f["geometry"],
+                    "properties": {"layer": ROLE_TO_LAYER.get(role, "project"), "project_id": pid, "name": name, "phase": phase,
+                                   "quality": f["properties"].get("quality", "approximate"), "label": f["properties"].get("label", "")}})
+    return out
+
+
+SCOPE_LABEL = {"countywide": "Countywide", "route under study": "Route not decided yet",
+               "several locations": "Several locations", "not mapped yet": "Not on the map yet"}
+
+
 def main() -> None:
     OUT.mkdir(parents=True, exist_ok=True)
     places = load_places()
     names = {pl["properties"]["name"] for pl in places}
     projects, events, features = [], [], []
+    shape_report, recipes = shape_info()
 
     for path in sorted((DATA / "projects").glob("*.json")):
         p = json.loads(path.read_text())
         geom_fc = json.loads((ROOT / p["geometry_ref"]).read_text())
-        pts = [pt for f in geom_fc["features"] for pt in geo.samples(f["geometry"])]
-
-        # Places: official first, then map-based.
-        listed = {}
-        for a in p.get("affected_places") or []:
-            listed[a["place"]] = {"place": a["place"], "reason": a["reason"], "basis": "official"}
-        for pl in places:
-            pr = pl["properties"]
-            if pr["name"] in listed:
-                continue
-            if any(geo.contains(pl["geometry"], pt, pr["bbox"]) for pt in pts):
-                listed[pr["name"]] = {"place": pr["name"], "reason": MAP_REASON, "basis": "map"}
+        placelist, pts, line_pts = match_places(places, geom_fc, p.get("affected_places"))
+        listed = {x["place"]: x for x in placelist}
+        quals = {f["properties"].get("quality", "approximate") for f in geom_fc["features"]}
         unknown = [n for n in listed if places and n not in names]
         if unknown:
             print(f"[warn] {p['id']}: places not in boundary file: {unknown}")
 
         card = {k: p.get(k) for k in (
             "id", "name", "agency", "decided_by", "topics", "phase", "summary", "mode", "completion",
-            "lead_agencies", "steps", "official_url", "geometry_quality", "last_checked")}
+            "lead_agencies", "steps", "official_url", "last_checked")}
+        card["geometry_quality"] = "mapped" if quals == {"mapped"} else "approximate"
+        card["limits"] = geom_fc.get("limits") or (recipes.get(p["id"]) or {}).get("limits")
         card["sources"] = [{"label": x["label"], "url": x["url"], "used_for": x.get("role", "")} for x in p.get("sources", [])]
         # Public history only: internal pipeline notes (new/changed/missing, review flags) stay in the repo.
         # Meeting changes are shown from each event's own history instead.
@@ -99,7 +134,7 @@ def main() -> None:
         card["places"] = list(listed.values())
         card["corridors"] = metadata.merge(
             metadata.extract(" ".join([p["name"], p.get("summary", "")])), p.get("corridors"))
-        card["samples"] = [[round(x, 5), round(y, 5)] for x, y in pts[::3]] or pts
+        card["samples"] = [[round(x, 5), round(y, 5)] for x, y in line_pts[::2]] or line_pts
         projects.append(card)
 
         for e in p.get("events", []):
@@ -113,9 +148,7 @@ def main() -> None:
                     "properties": {"layer": "venue", "project_id": p["id"], "event_id": e["id"],
                                    "title": e["title"], "start": e["start"], "venue": e.get("venue", "")},
                     "geometry": {"type": "Point", "coordinates": e["venue_coords"]}})
-        for f in geom_fc["features"]:
-            f["properties"] = {**f["properties"], "layer": "project", "name": p["name"], "phase": p["phase"]}
-            features.append(f)
+        features.extend(map_features(p["id"], p["name"], p["phase"], geom_fc))
 
     # Catalog projects not yet given a record: listed (real title, phase, link, agency text),
     # but with no map shape or places until someone adds them.
@@ -133,8 +166,20 @@ def main() -> None:
             excerpt = rec.get("excerpt") or ""
             if excerpt.lower().startswith(rec["title"].lower()):
                 excerpt = excerpt[len(rec["title"]):].strip(" :-")
+            pid = f"metro-{rec['slug']}"
+            shape_file = DATA / "geo" / f"{pid}.geojson"
+            has_shape = shape_file.exists() and (shape_report.get(pid) or {}).get("status") == "ok"
+            recipe = recipes.get(pid) or {}
+            extra = {"mapped": False, "places": [], "samples": [],
+                     "scope": SCOPE_LABEL.get(recipe.get("scope"), "Not on the map yet")}
+            if has_shape:
+                gfc = json.loads(shape_file.read_text())
+                placelist, pts, line_pts = match_places(places, gfc, [])
+                extra = {"mapped": True, "places": placelist, "geometry_quality": "mapped", "limits": recipe.get("limits"),
+                         "samples": [[round(x, 5), round(y, 5)] for x, y in line_pts[::2]] or line_pts}
+                features.extend(map_features(pid, rec["title"], rec["phase"], gfc))
             projects.append({
-                "id": f"metro-{rec['slug']}", "name": rec["title"], "agency": agency,
+                "id": pid, "name": rec["title"], "agency": agency,
                 "decided_by": None, "topics": ["transportation"], "phase": rec["phase"],
                 "mode": {"Mixed-Mode": "Mixed-mode"}.get(rec.get("type"), rec.get("type")), "completion": rec.get("completion"),
                 "lead_agencies": [agency],
@@ -144,7 +189,7 @@ def main() -> None:
                     {"date": (rec.get("first_seen") or "")[:10], "change": "Added to coplanla from Metro's project list", "source": rec["link"]},
                 ] if t["date"]],
                 "summary": excerpt, "summary_source": f"From {agency}'s project page",
-                "official_url": rec["link"], "mapped": False, "places": [], "samples": [],
+                "official_url": rec["link"], **extra,
                 "corridors": metadata.extract(" ".join([rec["title"], rec.get("excerpt", ""), rec.get("text", "")])),
                 "last_checked": rec.get("modified"),
             })

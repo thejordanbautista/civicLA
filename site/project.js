@@ -116,14 +116,19 @@
       <h2 id="where">Where</h2>
       <div class="where-grid">
         <div class="pj-mapwrap"><div id="map" aria-label="Map of the project area and meeting locations"></div>
-          ${p.mapped ? `<div class="legend" aria-hidden="true"><span><i class="sw ${p.geometry_quality === "approximate" ? "dash" : "line"}"></i>Project area${p.geometry_quality === "approximate" ? " (approximate)" : ""}</span><span><i class="sw pin"></i>Meeting location</span></div>` : ""}
+          ${p.mapped && p.limits ? `<p class="limits"><b>Limits:</b> ${esc(p.limits)}${p.geometry_quality === "mapped" ? `<br><span class="muted">Shape follows the actual ${/rail|track|subway|line|busway/i.test(p.limits) ? "tracks" : "road"} from OpenStreetMap between those limits.</span>` : ""}</p>` : ""}
+          ${p.mapped ? `<div class="legend" aria-hidden="true"><span><i class="sw ${p.geometry_quality === "approximate" ? "dash" : "line"}"></i>Project${p.geometry_quality === "approximate" ? " (approximate)" : ""}</span><span><i class="sw band"></i>Corridor</span><span><i class="sw pin"></i>Meeting location</span></div>` : ""}
         </div>
         <div class="where-side">
           ${p.mapped ? `<h3>Listed for ${p.places.length} place${p.places.length === 1 ? "" : "s"}</h3>
             <p class="muted small">Each place says why it's listed. A meeting location alone never counts.</p>
             <ul class="why-list" id="whylist">${shownPlaces.map(x => `<li><a href="./?place=${encodeURIComponent(x.place)}">${esc(x.place)}</a><span>${x.basis === "official" ? "Named in an official document" : "Project area crosses its boundary"}</span></li>`).join("")}</ul>
             ${p.places.length > shownPlaces.length ? `<button type="button" class="linkish" id="allplaces">Show all ${p.places.length}</button>` : ""}`
-            : `<h3>Not on the map yet</h3><p class="muted small">This project doesn't have a mapped area yet, so it isn't listed for any place. It still shows up when you search by name, freeway, line or street.</p>`}
+            : `<h3>${esc(p.scope || "Not on the map yet")}</h3><p class="muted small">${{
+                "Countywide": "This is a countywide plan or study, so it isn't drawn on the map or listed for a single place.",
+                "Route not decided yet": `${esc(p.agency)} is still studying where this would go. A line will appear once a route is chosen.`,
+                "Several locations": `${esc(p.agency)} hasn't listed exact locations, so it isn't drawn yet.`,
+              }[p.scope] || "This project doesn't have a mapped area yet, so it isn't listed for any place."} It still shows up when you search by name, freeway, line or street.</p>`}
           ${corr.length ? `<h3 class="along-h">Along</h3><div class="along">${corr.map(c => `<a href="projects.html?on=${encodeURIComponent(c)}">${esc(c)}</a>`).join("")}</div>` : ""}
         </div>
       </div>
@@ -180,19 +185,15 @@
     map.addControl(new mapboxgl.NavigationControl({ showCompass: false }), "top-right");
     map.on("load", () => {
       map.addSource("p", { type: "geojson", data: C.fc(feats) });
-      map.addLayer({ id: "pl", type: "line", source: "p", filter: ["==", ["get", "layer"], "project"], layout: { "line-cap": "round" },
-        paint: { "line-color": "#1f6f8b", "line-width": 6,
-          "line-dasharray": ["case", ["==", ["get", "quality"], "approximate"], ["literal", [2, 1]], ["literal", [1, 0]]] } });
-      map.addLayer({ id: "vp", type: "circle", source: "p", filter: ["==", ["get", "layer"], "venue"],
-        paint: { "circle-radius": 8, "circle-color": "#d64545", "circle-stroke-color": "#fff", "circle-stroke-width": 2 } });
+      C.projectLayers(map, "p");
       const tip = C.hoverTip(map.getContainer());
-      map.on("mousemove", "vp", e => {
+      map.on("mousemove", "venues", e => {
         const ev = evs.find(x => x.id === e.features[0].properties.event_id);
         map.getCanvas().style.cursor = "default";
         tip.show(`<b>${esc(ev.title)}</b><span>${F.day(ev.start)} · ${esc(ev.venue || "")}</span>`, e.point);
       });
-      map.on("mouseleave", "vp", () => tip.hide());
-      C.frame(map, feats.filter(f => f.properties.layer === "project"), { maxZoom: 13 });
+      map.on("mouseleave", "venues", () => tip.hide());
+      C.frame(map, feats.filter(f => ["project", "site", "band"].includes(f.properties.layer)), { maxZoom: 15 });
     });
   } catch (err) { console.warn("map failed:", err); mapEl.innerHTML = `<div class="map-off">The map couldn't load.</div>`; }
 })();

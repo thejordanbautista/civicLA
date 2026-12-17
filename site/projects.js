@@ -152,7 +152,7 @@
   function card(p) {
     const n = nextFor(p.id);
     const along = [...(p.corridors?.freeways || []), ...(p.corridors?.transit || []), ...(p.corridors?.streets || [])].slice(0, 3).join(" · ");
-    const places = p.mapped ? (p.places.length > 2 ? `${p.places.slice(0, 2).map(x => x.place).join(", ")} +${p.places.length - 2}` : p.places.map(x => x.place).join(", ")) : "Not on the map yet";
+    const places = p.mapped ? (p.places.length > 2 ? `${p.places.slice(0, 2).map(x => x.place).join(", ")} +${p.places.length - 2}` : p.places.map(x => x.place).join(", ")) : (p.scope || "Not on the map yet");
     return `<a class="pcard" href="project.html?id=${encodeURIComponent(p.id)}" data-id="${esc(p.id)}">
       ${C.phaseIcon(p.phase, 44)}
       <span class="pc-body">
@@ -188,23 +188,18 @@
       map.addSource("civic", { type: "geojson", data: geo });
       map.addLayer({ id: "mask", type: "fill", source: "mask", paint: { "fill-color": "#1b1d21", "fill-opacity": 0.1 } });
       map.addLayer({ id: "sel-line", type: "line", source: "sel", paint: { "line-color": "#111", "line-width": 1.5 } });
-      map.addLayer({ id: "pl", type: "line", source: "civic", filter: ["==", ["get", "layer"], "project"], layout: { "line-cap": "round" },
-        paint: { "line-color": "#1f6f8b", "line-width": 5, "line-opacity": 0.9,
-          "line-dasharray": ["case", ["==", ["get", "quality"], "approximate"], ["literal", [2, 1]], ["literal", [1, 0]]] } });
-      map.addLayer({ id: "pl-hl", type: "line", source: "civic", filter: ["==", ["get", "project_id"], ""], layout: { "line-cap": "round" },
-        paint: { "line-color": "#15171a", "line-width": 9 } });
-      map.addLayer({ id: "pl-hit", type: "line", source: "civic", filter: ["==", ["get", "layer"], "project"], paint: { "line-width": 24, "line-opacity": 0 } });
-      map.addLayer({ id: "vp", type: "circle", source: "civic", filter: ["==", ["get", "layer"], "venue"],
-        paint: { "circle-radius": 7, "circle-color": "#d64545", "circle-stroke-color": "#fff", "circle-stroke-width": 2 } });
+      C.projectLayers(map, "civic");
       const tip = C.hoverTip(map.getContainer());
-      map.on("mousemove", "pl-hit", e => {
+      C.CLICKABLE.forEach(l => map.on("mousemove", l, e => {
         map.getCanvas().style.cursor = "pointer";
         const p = projects.find(x => x.id === e.features[0].properties.project_id);
         tip.show(`<b>${esc(p.name)}</b><span>Click to open</span>`, e.point);
         highlight(p.id);
+      }));
+      C.CLICKABLE.forEach(l => {
+        map.on("mouseleave", l, () => { map.getCanvas().style.cursor = ""; tip.hide(); highlight(null); });
+        map.on("click", l, e => { location.href = "project.html?id=" + encodeURIComponent(e.features[0].properties.project_id); });
       });
-      map.on("mouseleave", "pl-hit", () => { map.getCanvas().style.cursor = ""; tip.hide(); highlight(null); });
-      map.on("click", "pl-hit", e => { location.href = "project.html?id=" + encodeURIComponent(e.features[0].properties.project_id); });
       ready = true; drawMap(results(), true);
     });
   } catch (err) { console.warn("map failed:", err); map = null; }
@@ -212,21 +207,18 @@
 
   function highlight(id) {
     if (!ready) return;
-    map.setFilter("pl-hl", ["all", ["==", ["get", "layer"], "project"], ["==", ["get", "project_id"], id || ""]]);
+    C.highlightProject(map, id);
     document.querySelectorAll(".pcard").forEach(c => c.classList.toggle("hl", c.dataset.id === id));
   }
   function drawMap(list, frameIt) {
     if (!ready) return;
     const ids = list.map(p => p.id);
-    const f = ["in", ["get", "project_id"], ["literal", ids]];
-    map.setFilter("pl", ["all", ["==", ["get", "layer"], "project"], f]);
-    map.setFilter("pl-hit", ["all", ["==", ["get", "layer"], "project"], f]);
-    map.setFilter("vp", ["all", ["==", ["get", "layer"], "venue"], f]);
+    C.showProjects(map, ids);
     const shapes = C.tidy(st.sel.places);
     map.getSource("sel").setData(C.fc(shapes));
     map.getSource("mask").setData(C.fc(shapes.length ? [C.mask(shapes)] : []));
     if (!frameIt) return;
-    const feats = shapes.length ? shapes : geo.features.filter(g => g.properties.layer === "project" && ids.includes(g.properties.project_id));
+    const feats = shapes.length ? shapes : geo.features.filter(g => ["project", "site"].includes(g.properties.layer) && ids.includes(g.properties.project_id));
     if (feats.length) C.frame(map, feats, { maxZoom: 13 });
   }
 

@@ -262,6 +262,51 @@ window.Civic = (function () {
     return { resolveCorridor, classify, suggestions, matches, attach };
   }
 
+  // ---------- project map layers: same look on every page ----------
+  // Band (soft corridor) → site areas → white casing → line → highlight → wide invisible hit line → meeting pins.
+  const SEA = "#1f6f8b";
+  const W = (a, b, c) => ["interpolate", ["linear"], ["zoom"], 8, a, 12, b, 16, c];
+  const isLayer = k => ["==", ["get", "layer"], k];
+  const DASH = ["case", ["==", ["get", "quality"], "approximate"], ["literal", [2, 1.2]], ["literal", [1, 0]]];
+  function projectLayers(map, src) {
+    map.addLayer({ id: "p-band", type: "fill", source: src, filter: isLayer("band"), paint: { "fill-color": SEA, "fill-opacity": W(0.10, 0.12, 0.10) } });
+    map.addLayer({ id: "p-site", type: "fill", source: src, filter: isLayer("site"), paint: { "fill-color": SEA, "fill-opacity": 0.18 } });
+    map.addLayer({ id: "p-site-line", type: "line", source: src, filter: isLayer("site"), paint: { "line-color": SEA, "line-width": 2 } });
+    map.addLayer({ id: "p-case", type: "line", source: src, filter: isLayer("project"), layout: { "line-cap": "round", "line-join": "round" },
+      paint: { "line-color": "#ffffff", "line-width": W(4.5, 7.5, 13), "line-opacity": 0.95 } });
+    map.addLayer({ id: "p-line", type: "line", source: src, filter: isLayer("project"), layout: { "line-cap": "round", "line-join": "round" },
+      paint: { "line-color": SEA, "line-width": W(2.5, 4.5, 8), "line-dasharray": DASH } });
+    map.addLayer({ id: "p-hl", type: "line", source: src, filter: ["==", ["get", "project_id"], "__none__"], layout: { "line-cap": "round", "line-join": "round" },
+      paint: { "line-color": "#15171a", "line-width": W(4, 6.5, 11) } });
+    map.addLayer({ id: "p-hit", type: "line", source: src, filter: isLayer("project"), paint: { "line-width": 24, "line-opacity": 0 } });
+    map.addLayer({ id: "venues", type: "circle", source: src, filter: isLayer("venue"),
+      paint: { "circle-radius": W(5, 7, 9), "circle-color": "#d64545", "circle-stroke-color": "#fff", "circle-stroke-width": 2 } });
+  }
+  const PROJECT_LAYERS = { "p-band": "band", "p-site": "site", "p-site-line": "site", "p-case": "project", "p-line": "project", "p-hit": "project", "venues": "venue" };
+  // Show only these projects (null = all).
+  function showProjects(map, ids) {
+    for (const [lid, kind] of Object.entries(PROJECT_LAYERS)) {
+      if (!map.getLayer(lid)) continue;
+      map.setFilter(lid, ids ? ["all", isLayer(kind), ["in", ["get", "project_id"], ["literal", ids]]] : isLayer(kind));
+    }
+  }
+  // Keep everything visible but fade what's outside the current results.
+  function fadeOthers(map, ids) {
+    const on = ids ? ["in", ["get", "project_id"], ["literal", ids]] : true;
+    const o = (hi, lo) => ids ? ["case", on, hi, lo] : hi;
+    if (!map.getLayer("p-line")) return;
+    map.setPaintProperty("p-line", "line-opacity", o(1, 0.3));
+    map.setPaintProperty("p-case", "line-opacity", o(0.95, 0.3));
+    map.setPaintProperty("p-band", "fill-opacity", o(0.11, 0.03));
+    map.setPaintProperty("p-site", "fill-opacity", o(0.18, 0.05));
+    map.setPaintProperty("venues", "circle-opacity", o(1, 0.3));
+    map.setPaintProperty("venues", "circle-stroke-opacity", o(1, 0.3));
+  }
+  function highlightProject(map, id) {
+    if (map.getLayer("p-hl")) map.setFilter("p-hl", ["all", isLayer("project"), ["==", ["get", "project_id"], id || "__none__"]]);
+  }
+  const CLICKABLE = ["p-hit", "p-site"];
+
   // ---------- dates ----------
   const TZ = { timeZone: "America/Los_Angeles" };
   const fmt = {
@@ -276,5 +321,5 @@ window.Civic = (function () {
   const inDays = iso => { const n = Math.ceil((new Date(iso) - new Date()) / 864e5); return n <= 0 ? "Today" : n === 1 ? "Tomorrow" : `In ${n} days`; };
   const listNames = list => list.length <= 2 ? list.join(" and ") : list.slice(0, -1).join(", ") + " and " + list.at(-1);
 
-  return { makeSearch, fmt, eventLabel, inDays, listNames, KIND, esc, norm, getJSON, placeIndex, phaseIcon, PHASES, hoverTip, reduceMotion, miles, circle, mask, bounds, tidy, fc, mapReady, keepPopupInView, frame };
+  return { projectLayers, showProjects, fadeOthers, highlightProject, CLICKABLE, makeSearch, fmt, eventLabel, inDays, listNames, KIND, esc, norm, getJSON, placeIndex, phaseIcon, PHASES, hoverTip, reduceMotion, miles, circle, mask, bounds, tidy, fc, mapReady, keepPopupInView, frame };
 })();

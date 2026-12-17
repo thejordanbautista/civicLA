@@ -88,7 +88,7 @@
         ${p.type ? `<dt>Type</dt><dd>${esc(p.type)}</dd>` : ""}
         ${p.completion ? `<dt>Est. completion</dt><dd>${esc(p.completion)}</dd>` : ""}
         ${corridorText(p) ? `<dt>Along</dt><dd>${esc(corridorText(p))}</dd>` : ""}
-        <dt>Listed for</dt><dd>${p.mapped ? esc(p.places.map(x => x.place).join(", ")) : `<span class="muted">Not on the map yet</span>`}</dd>
+        <dt>Listed for</dt><dd>${p.mapped ? esc(p.places.map(x => x.place).join(", ")) : `<span class="muted">${esc(p.scope || "Not on the map yet")}</span>`}</dd>
       </dl>
       <p class="next">${next ? `<span class="muted">Next: ${label(next)}</span><br><b>${when(next)}</b>${next.venue ? "<br>" + esc(next.venue) : ""}`
         : `<span class="muted">No upcoming meeting found in the sources checked.</span>`}</p>
@@ -124,7 +124,7 @@
     document.getElementById("pcount").textContent = `· ${list.length}`;
     document.getElementById("plist").innerHTML = shown.map(p => `
       <li><a href="project.html?id=${encodeURIComponent(p.id)}">
-        <span><b>${esc(p.name)}</b><span class="sr"> · ${esc(p.phase || "")}</span><br><span class="muted">${esc(p.agency)}${p.mapped ? "" : " · Not on the map yet"}</span></span>
+        <span><b>${esc(p.name)}</b><span class="sr"> · ${esc(p.phase || "")}</span><br><span class="muted">${esc(p.agency)}${p.mapped ? "" : " · " + esc(p.scope || "Not on the map yet")}</span></span>
         ${C.phaseIcon(p.phase, 34)}
       </a></li>`).join("") || `<li class="empty">No projects match.</li>`;
     const more = document.getElementById("pmore");
@@ -211,10 +211,7 @@
     map.getSource("sel").setData(C.fc(shapes));
     map.getSource("mask").setData(C.fc(shapes.length ? [C.mask(shapes)] : []));
     const active = shapes.length || state.text || state.on.length;
-    map.setPaintProperty("project-line", "line-opacity",
-      active ? ["case", ["in", ["get", "project_id"], ["literal", [...ids]]], 0.95, 0.3] : 0.9);
-    map.setPaintProperty("venue-pins", "circle-opacity",
-      active ? ["case", ["in", ["get", "project_id"], ["literal", [...ids]]], 1, 0.3] : 1);
+    C.fadeOthers(map, active ? [...ids] : null);
     if (shapes.length && !(openPopup && openPopup.isOpen())) C.frame(map, shapes);
     else if (!shapes.length && state.on.length && !(openPopup && openPopup.isOpen())) {
       const feats = geo.features.filter(f => f.properties.layer === "project" && ids.has(f.properties.project_id));
@@ -237,20 +234,12 @@
       map.addSource("civic", { type: "geojson", data: geo });
       map.addLayer({ id: "mask", type: "fill", source: "mask", paint: { "fill-color": "#1b1d21", "fill-opacity": 0.1 } });
       map.addLayer({ id: "sel-line", type: "line", source: "sel", paint: { "line-color": "#111111", "line-width": 1.5 } });
-      map.addLayer({ id: "project-line", type: "line", source: "civic", filter: ["==", ["get", "layer"], "project"],
-        layout: { "line-cap": "round" },
-        paint: { "line-color": "#1f6f8b", "line-width": ["interpolate", ["linear"], ["zoom"], 9, 4, 14, 10],
-          "line-dasharray": ["case", ["==", ["get", "quality"], "approximate"], ["literal", [2, 1]], ["literal", [1, 0]]] } });
-      // Wide invisible line on top so the thin project line is easy to tap.
-      map.addLayer({ id: "project-hit", type: "line", source: "civic", filter: ["==", ["get", "layer"], "project"],
-        paint: { "line-color": "#000", "line-width": 24, "line-opacity": 0 } });
-      map.addLayer({ id: "venue-pins", type: "circle", source: "civic", filter: ["==", ["get", "layer"], "venue"],
-        paint: { "circle-radius": 8, "circle-color": "#d64545", "circle-stroke-color": "#fff", "circle-stroke-width": 2 } });
-      map.on("click", "project-hit", e => {
+      C.projectLayers(map, "civic");
+      C.CLICKABLE.forEach(l => map.on("click", l, e => {
         show(new mapboxgl.Popup({ maxWidth: "340px" }).setLngLat(e.lngLat)
           .setHTML(projectPopup(byId[e.features[0].properties.project_id])));
-      });
-      map.on("click", "venue-pins", e => {
+      }));
+      map.on("click", "venues", e => {
         const ev = events.find(x => x.id === e.features[0].properties.event_id);
         show(new mapboxgl.Popup({ maxWidth: "300px" }).setLngLat(e.features[0].geometry.coordinates).setHTML(
           `<div class="card-body"><span class="tag">Meeting location</span><h3>${esc(ev.title)}</h3>
@@ -264,11 +253,11 @@
         C.keepPopupInView(map, openPopup);
       }
       const tip = C.hoverTip(map.getContainer());
-      ["project-hit", "venue-pins"].forEach(l => {
+      [...C.CLICKABLE, "venues"].forEach(l => {
         map.on("mousemove", l, e => {
           map.getCanvas().style.cursor = "pointer";
           const f = e.features[0].properties;
-          const html = l === "venue-pins" ? `<b>${esc(f.title)}</b><span>Meeting location · click for details</span>`
+          const html = l === "venues" ? `<b>${esc(f.title)}</b><span>Meeting location · click for details</span>`
             : `<b>${esc(byId[f.project_id].name)}</b><span>Click for details</span>`;
           tip.show(html, e.point);
         });
