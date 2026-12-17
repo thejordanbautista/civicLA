@@ -296,7 +296,7 @@ def run(path: Path, budget_s: float = 9 * 60, workers: int = 4) -> list[dict]:
                "first_seen": prev.get("first_seen", now)}
         rec.pop("status", None)
         need = (not prev.get("fetched") or prev.get("docs") != docs or (prev.get("comment_due") or "") >= today
-                or (prev.get("location") and (not prev.get("parcels_v2") or (not prev.get("parcel") and not prev.get("parcels_v3")))))
+                or (prev.get("location") and (not prev.get("parcels_v2") or (not prev.get("parcel") and not prev.get("parcels_v4")))))
         if need and rec["stage_url"]:
             todo.append(case)
         if not prev:
@@ -323,7 +323,7 @@ def run(path: Path, budget_s: float = 9 * 60, workers: int = 4) -> list[dict]:
                 d["location_text"] = locs
         addr = first_address(d.get("location") or "")
         loc = {}
-        if addr and (rec.get("address") != addr or not rec.get("parcels_v2") or (not rec.get("parcel") and not rec.get("parcels_v3"))):
+        if addr and (rec.get("address") != addr or not rec.get("parcels_v2") or (not rec.get("parcel") and not rec.get("parcels_v4"))):
             loc["address"] = addr
             zipm = re.findall(r"\b(9\d{4})\b", d.get("location") or "")
             found = parcels_for(parse_addresses(d.get("location") or ""), zipm[-1] if zipm else None)
@@ -348,7 +348,7 @@ def run(path: Path, budget_s: float = 9 * 60, workers: int = 4) -> list[dict]:
                         loc.update({"parcel": g if g["type"] == "MultiPolygon" else {"type": "MultiPolygon", "coordinates": [g["coordinates"]]},
                                     "parcel_ains": [f["properties"].get("AIN")], "parcel_match": "nearest"})
             loc["parcels_v2"] = True
-            loc["parcels_v3"] = True
+            loc["parcels_v4"] = True
         return case, d, loc
 
     done = 0
