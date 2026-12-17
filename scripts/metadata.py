@@ -69,6 +69,9 @@ def extract(text: str) -> dict:
         if name:
             streets.add(f"{name} {SUFFIX[m.group(1).lower().rstrip('.')]}")
 
+    # "East 5th St" and "5th St" are the same street here: keep the plain name
+    dirs = re.compile(r"^(?:North|South|East|West|N|S|E|W)\.? ", re.I)
+    streets = {dirs.sub("", x) for x in streets}
     return {"freeways": sorted(freeways), "transit": sorted(transit), "streets": sorted(streets)}
 
 

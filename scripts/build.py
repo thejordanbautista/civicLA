@@ -214,7 +214,7 @@ def add_lacity_eirs(projects, events, features, places):
                  for i, (_, nm) in enumerate(EIR_STEPS)]
         steps.append({"name": "Decision (City Planning Commission or City Council)", "status": "upcoming"})
         desc = rec.get("description") or ""
-        summary = clean_summary(name, desc) if desc else ""
+        summary = clean_summary(name, re.sub(r"\s*\((?:the )?(?:Project|Proposed Project)\)", "", desc)) if desc else ""
         fc = None
         if rec.get("parcel"):
             fc = {"type": "FeatureCollection", "features": [
