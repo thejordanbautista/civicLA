@@ -1,5 +1,5 @@
 {
- "built": "2026-12-17T09:17:13+00:00",
+ "built": "2026-12-17T09:53:49+00:00",
  "projects": {
   "metro-i405-sepulveda-expresslanes": {
    "status": "ok",
@@ -394,7 +394,7 @@
    "status": "check",
    "features": [
     {
-     "error": "Overpass failed: Expecting value: line 1 column 1 (char 0)",
+     "error": "crossing feature {'name': 'Avenue P$'} not found near [-118.1427, 34.6305]",
      "feature": "SR-14, Newhall Ave to Avenue P"
     }
    ]
@@ -484,7 +484,7 @@
    "status": "check",
    "features": [
     {
-     "error": "Overpass failed: Expecting value: line 1 column 1 (char 0)",
+     "error": "Overpass failed: The read operation timed out",
      "feature": "Antelope Valley Line, Lancaster to Union Station"
     }
    ]
