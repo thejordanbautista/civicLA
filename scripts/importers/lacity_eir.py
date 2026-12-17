@@ -142,13 +142,71 @@ def first_address(loc: str) -> str | None:
     '3822 South Figueroa Street, Los Angeles, CA 90037'."""
     if not loc:
         return None
-    m = re.match(r"\s*(\d+)(?:\s*(?:-|–|and|&)\s*\d+)*\s*½?\s+([^,;]+?)(?:[,;]|\s+and\s|$)", loc)
+    m = re.match(r"\s*(\d+)(?:\s*(?:-|–|and|&|,)\s*(?:and\s+)?\d+)*\s*½?\s+([^,;]+?)(?:[,;]|\s+and\s|$)", loc)
     if not m:
         return None
     street = m.group(2).strip()
     z = re.findall(r"\b(9\d{4})\b", loc)
     city = "Los Angeles"
     return f"{m.group(1)} {street}, {city}, CA {z[-1] if z else ''}".strip()
+
+
+SUFFIX = r"(?:Street|St|Avenue|Ave|Av|Boulevard|Blvd|Bl|Drive|Dr|Road|Rd|Place|Pl|Way|Lane|Ln|Court|Ct|Terrace|Ter|Parkway|Pkwy|Circle|Cir|Highway|Hwy|Trail)\.?"
+DIRS = r"(?:North|South|East|West|N|S|E|W)\.?"
+
+
+def parse_addresses(loc: str) -> list[tuple[int, int, str]]:
+    """'3822-3828 South Figueroa Street, 3801-3833 ½ South Flower Drive, and 468-470 West 39th Street' →
+    [(3822, 3828, 'FIGUEROA'), (3801, 3833, 'FLOWER'), (468, 470, '39TH')]. Bare numbers before a street
+    ('17502 and 17508 West Revello Drive') take that street."""
+    loc = re.split(r",\s*(?:Los Angeles|California|CA)\b", loc or "", maxsplit=1)[0]
+    parts = re.split(r",|;|\band\b|&", loc)
+    out, pending = [], []
+    for part in parts:
+        part = part.strip().replace("½", "").replace("–", "-")
+        m = re.match(rf"^(\d+)(?:\s*-\s*(\d+))?\s*(?:{DIRS}\s+)?(.*)$", part)
+        if not m:
+            continue
+        lo, hi, rest = int(m.group(1)), int(m.group(2) or m.group(1)), m.group(3).strip()
+        if hi < lo and len(m.group(2) or "") < len(m.group(1)):        # '3822-28' style
+            hi = int(m.group(1)[: -len(m.group(2))] + m.group(2))
+        if hi < lo or hi - lo > 400:
+            hi = lo
+        street = re.sub(rf"\s+{SUFFIX}$", "", rest, flags=re.I).strip()
+        if not street:
+            pending.append((lo, hi))
+            continue
+        core = re.sub(r"[^A-Za-z0-9 ]", "", street).upper().strip()
+        for a, b in pending + [(lo, hi)]:
+            out.append((a, b, core))
+        pending = []
+    return out[:8]
+
+
+def parcels_for(addresses: list[tuple[int, int, str]], zipcode: str | None) -> list[dict]:
+    """Assessor parcels whose situs address falls in the stated ranges (City of LA only)."""
+    feats = {}
+    for lo, hi, core in addresses:
+        lo_s, hi_s = str(lo), str(hi)
+        where = (f"SitusStreet LIKE '{core.replace(chr(39), '')}%' AND SitusCity LIKE 'LOS ANGELES%' "
+                 f"AND SitusHouseNo >= '{lo_s}' AND SitusHouseNo <= '{hi_s}'")
+        if zipcode:
+            where += f" AND SitusZIP LIKE '{zipcode}%'"
+        q = urllib.parse.urlencode({"where": where, "outFields": "AIN,SitusHouseNo,SitusStreet",
+                                    "returnGeometry": "true", "outSR": 4326, "f": "geojson"})
+        try:
+            res = json.loads(get(f"{PARCELS}?{q}"))
+        except Exception:                   # noqa: BLE001
+            continue
+        for f in res.get("features") or []:
+            pr = f.get("properties") or {}
+            try:
+                n = int(pr.get("SitusHouseNo") or -1)
+            except ValueError:
+                continue
+            if lo <= n <= hi and f.get("geometry"):
+                feats[pr.get("AIN")] = f
+    return list(feats.values())
 
 
 def geocode(addr: str) -> tuple[float, float] | None:
@@ -214,7 +272,8 @@ def run(path: Path, budget_s: float = 9 * 60, workers: int = 4) -> list[dict]:
                "stage": stage, "stage_url": docs.get(stage_key) if stage_key else None, "stage_key": stage_key,
                "first_seen": prev.get("first_seen", now)}
         rec.pop("status", None)
-        need = (not prev.get("fetched") or prev.get("docs") != docs or (prev.get("comment_due") or "") >= today)
+        need = (not prev.get("fetched") or prev.get("docs") != docs or (prev.get("comment_due") or "") >= today
+                or (prev.get("location") and not prev.get("parcels_v2")))
         if need and rec["stage_url"]:
             todo.append(case)
         if not prev:
@@ -234,13 +293,23 @@ def run(path: Path, budget_s: float = 9 * 60, workers: int = 4) -> list[dict]:
         d = _details(rec, rec["docs"], rec["stage_key"], need_nop=not old.get(case, {}).get("nop_meetings"))
         addr = first_address(d.get("location") or "")
         loc = {}
-        if addr and (rec.get("address") != addr or "point" not in rec):
+        if addr and (rec.get("address") != addr or not rec.get("parcels_v2")):
             loc["address"] = addr
-            pt = geocode(addr)
-            if pt:
-                pc = parcel(*pt)
-                loc.update({"point": list(pt), "parcel": pc.get("geometry") if pc else None,
-                            "parcel_ain": (pc or {}).get("properties", {}).get("AIN")})
+            zipm = re.findall(r"\b(9\d{4})\b", d.get("location") or "")
+            found = parcels_for(parse_addresses(d.get("location") or ""), zipm[-1] if zipm else None)
+            if found:
+                polys = []
+                for f in found:
+                    g = f["geometry"]
+                    polys += [g["coordinates"]] if g["type"] == "Polygon" else g["coordinates"]
+                xs = [c[0] for poly in polys for c in poly[0]]; ys = [c[1] for poly in polys for c in poly[0]]
+                loc.update({"parcel": {"type": "MultiPolygon", "coordinates": polys},
+                            "parcel_ains": [f["properties"].get("AIN") for f in found],
+                            "point": [round(sum(xs) / len(xs), 6), round(sum(ys) / len(ys), 6)]})
+            else:
+                pt = geocode(addr)
+                loc.update({"point": list(pt) if pt else None, "parcel": None})
+            loc["parcels_v2"] = True
         return case, d, loc
 
     done = 0
