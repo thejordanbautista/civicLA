@@ -1,5 +1,5 @@
 {
- "built": "2026-12-17T08:45:23+00:00",
+ "built": "2026-12-17T09:12:26+00:00",
  "projects": {
   "metro-i405-sepulveda-expresslanes": {
    "status": "check",
@@ -185,7 +185,7 @@
    "status": "check",
    "features": [
     {
-     "error": "Overpass failed: Expecting value: line 1 column 1 (char 0)",
+     "error": "Overpass failed: HTTP 502: b'# 502 Gateway Timeout\\n\\nThis Overpass API server is currently at capacity. All query workers are busy\\nand the request queue is full.\\n\\n## What to do\\n\\nRetry your request using exponential backoff: wait a short interval, then retry.\\nIf the request fails again, double the wait time and retry again.\\n\\n## F'",
      "feature": "G Line busway, North Hollywood to Chatsworth"
     }
    ]
@@ -227,11 +227,11 @@
    ]
   },
   "metro-division-20": {
-   "status": "check",
+   "status": "ok",
    "features": [
     {
-     "error": "no feature named 'Division 20' near [-118.23, 34.0455]",
-     "feature": "Division 20 rail yard"
+     "at": "given point; outline from OpenStreetMap",
+     "area_m2": 53272
     }
    ]
   },
