@@ -323,7 +323,7 @@ window.Civic = (function () {
     weekday: iso => new Date(iso).toLocaleDateString("en-US", { ...TZ, weekday: "long" }),
   };
   const eventLabel = e => e.kind === "comment_deadline" ? "Comments due" : e.kind === "hearing" ? "Public hearing" : "Public meeting";
-  const inDays = iso => { const n = Math.ceil((new Date(iso) - new Date()) / 864e5); return n <= 0 ? "Today" : n === 1 ? "Tomorrow" : `In ${n} days`; };
+  const inDays = iso => CivicCalendar.inDays(iso);
   const listNames = list => list.length <= 2 ? list.join(" and ") : list.slice(0, -1).join(", ") + " and " + list.at(-1);
 
   return { projectLayers, showProjects, fadeOthers, highlightProject, CLICKABLE, makeSearch, fmt, eventLabel, inDays, listNames, KIND, esc, norm, getJSON, placeIndex, phaseIcon, PHASES, hoverTip, reduceMotion, miles, circle, mask, bounds, tidy, fc, mapReady, keepPopupInView, frame };

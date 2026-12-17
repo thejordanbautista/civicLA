@@ -23,8 +23,7 @@
 
   const S = C.makeSearch(projects, P, corridorDefs);
   const resolveCorridor = S.resolveCorridor, classify = S.classify;
-  const now = new Date();
-  const upcoming = events.filter(e => new Date(e.end || e.start) >= now);
+  let upcoming = CivicCalendar.upcoming(events);
 
   // ---------- state ----------
   const state = { places: [], near: null, notes: [], unknown: [], text: "", on: [] };
@@ -146,14 +145,12 @@
     for (const e of items) if (picked.length < 3 && !picked.includes(e)) picked.push(e);
     const el = document.getElementById("next");
     el.hidden = !picked.length;
-    const daysTo = iso => Math.ceil((new Date(iso) - now) / 864e5);
-    const inDays = n => n <= 0 ? "Today" : n === 1 ? "Tomorrow" : `In ${n} days`;
     el.innerHTML = `<h2 class="sr">Next dates</h2>` + picked.map(e => {
       const d = new Date(e.start);
       return `<a class="next-card" href="project.html?id=${encodeURIComponent(e.project_id)}">
         <span class="nd"><span class="nd-m">${d.toLocaleDateString("en-US", { ...tz, month: "short" })}</span><span class="nd-d">${d.toLocaleDateString("en-US", { ...tz, day: "numeric" })}</span></span>
         <span class="nc">
-          <span class="nc-when">${inDays(daysTo(e.start))} · ${d.toLocaleDateString("en-US", { ...tz, weekday: "long" })}</span>
+          <span class="nc-when">${C.inDays(e.start)} · ${d.toLocaleDateString("en-US", { ...tz, weekday: "long" })}</span>
           <b>${label(e)}</b>
           <span class="nc-proj">${esc(e.project_name)}</span>
         </span></a>`;
@@ -168,8 +165,13 @@
       streetsAll = false;
       ids = new Set(projects.filter(matches).map(p => p.id));
     }
+    upcoming = CivicCalendar.upcoming(events);
     const items = upcoming.filter(e => ids.has(e.project_id));
     renderNext(items);
+    const calendar = document.getElementById("calendar-download");
+    calendar.hidden = !items.length;
+    calendar.textContent = items.length === 1 ? "Save this date to calendar" : `Save ${items.length} dates to calendar`;
+    calendar.onclick = () => CivicCalendar.download(items, "coplanla-upcoming", C.eventLabel);
     document.getElementById("list").innerHTML = items.map(e => `
       <li><a href="project.html?id=${encodeURIComponent(e.project_id)}">
         <b class="d">${day(e.start)}</b>
@@ -295,6 +297,7 @@
     e.preventDefault();
     dlg.innerHTML = `<button class="close" aria-label="Close" onclick="this.closest('dialog').close()">×</button>`
       + projectCard(byId[a.dataset.project], "detail-title");
+    dlg.setAttribute("aria-labelledby", "detail-title");
     dlg.showModal();
   });
   dlg.addEventListener("click", e => { if (e.target === dlg) dlg.close(); });

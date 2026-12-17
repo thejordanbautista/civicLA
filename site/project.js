@@ -15,7 +15,7 @@
   document.title = `${p.name} · coplanla`;
   const now = new Date();
   const evs = events.filter(e => e.project_id === p.id).sort((a, b) => a.start.localeCompare(b.start));
-  const upcoming = evs.filter(e => new Date(e.end || e.start) >= now);
+  const upcoming = CivicCalendar.upcoming(evs, now);
   const meet = upcoming.find(e => e.kind !== "comment_deadline");
   const due = upcoming.find(e => e.kind === "comment_deadline");
   const first = meet || due;
@@ -170,17 +170,7 @@
 
   // Calendar file for upcoming dates (no account, nothing stored)
   const ics = document.getElementById("ics");
-  if (ics) ics.onclick = () => {
-    const stamp = d => new Date(d).toISOString().replace(/[-:]/g, "").replace(/\.\d{3}/, "");
-    const lines = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//coplanla//EN"];
-    upcoming.forEach(e => lines.push("BEGIN:VEVENT", `UID:${e.id}@coplanla`, `DTSTAMP:${stamp(new Date())}`, `DTSTART:${stamp(e.start)}`,
-      `DTEND:${stamp(e.end || new Date(Date.parse(e.start) + 36e5))}`, `SUMMARY:${C.eventLabel(e)}: ${p.name}`,
-      `LOCATION:${[e.venue, e.address].filter(Boolean).join(", ").replace(/,/g, "\\,")}`, `URL:${e.source_url}`, "END:VEVENT"));
-    lines.push("END:VCALENDAR");
-    const a = document.createElement("a");
-    a.href = URL.createObjectURL(new Blob([lines.join("\r\n")], { type: "text/calendar" }));
-    a.download = `${p.id}.ics`; a.click(); URL.revokeObjectURL(a.href);
-  };
+  if (ics) ics.onclick = () => CivicCalendar.download(upcoming, p.id, C.eventLabel);
 
   // ---------- map ----------
   const mapEl = document.getElementById("map");

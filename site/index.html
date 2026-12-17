@@ -47,6 +47,7 @@
     <section class="upcoming">
       <h2>Upcoming</h2>
       <ol id="list"></ol>
+      <button class="linkish" id="calendar-download" type="button" hidden></button>
       <p class="fine">Checked daily against official agency pages. Every item links to its source.</p>
     </section>
 
@@ -60,7 +61,7 @@
     </div>
   </main>
 
-  <dialog id="detail" aria-labelledby="detail-title"></dialog>
+  <dialog id="detail" aria-label="Project details"></dialog>
 
   <footer>
     Open source · <a href="https://github.com/thejordanbautista/civicLA">Code and data</a> ·
@@ -69,6 +70,7 @@
 
   <script src="https://api.mapbox.com/mapbox-gl-js/v3.8.0/mapbox-gl.js"></script>
   <script src="config.js"></script>
+  <script src="calendar.js"></script>
   <script src="common.js"></script>
   <script src="app.js"></script>
 </body>
