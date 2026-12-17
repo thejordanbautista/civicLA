@@ -649,12 +649,13 @@
      },
      "from": {
       "crosses": {
-       "name": "Hollywood Way$"
+       "name": "^(North )?Hollywood Way$"
       },
       "near": [
-       -118.35,
-       34.1965
-      ]
+       -118.3575,
+       34.2045
+      ],
+      "radius": 700
      },
      "to": {
       "crosses": {
@@ -666,7 +667,8 @@
       ]
      },
      "label": "Antelope Valley Line track, Hollywood Way to Roxford St",
-     "band_m": 40
+     "band_m": 40,
+     "max_detour": 1.35
     }
    ]
   },
