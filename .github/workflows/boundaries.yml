@@ -1,0 +1,30 @@
+name: Refresh place boundaries
+
+on:
+  schedule:
+    - cron: "43 12 1 * *"   # monthly; the county updates boundaries a few times a year
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+concurrency:
+  group: daily-update
+  cancel-in-progress: false
+
+jobs:
+  boundaries:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install shapely
+      - run: python scripts/fetch_boundaries.py
+      - name: Save if changed
+        run: |
+          git config user.name "civicla-bot"
+          git config user.email "civicla-bot@users.noreply.github.com"
+          git add data/geo/places.geojson
+          git diff --cached --quiet || git commit -m "data: refresh place boundaries $(date -u +%F)"
+          git pull --rebase && git push
