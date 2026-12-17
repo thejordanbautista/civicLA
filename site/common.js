@@ -269,6 +269,8 @@ window.Civic = (function () {
   const isLayer = k => ["==", ["get", "layer"], k];
   const DASH = ["case", ["==", ["get", "quality"], "approximate"], ["literal", [2, 1.2]], ["literal", [1, 0]]];
   function projectLayers(map, src) {
+    map.addLayer({ id: "p-area", type: "fill", source: src, filter: isLayer("area"), paint: { "fill-color": SEA, "fill-opacity": 0.07 } });
+    map.addLayer({ id: "p-area-line", type: "line", source: src, filter: isLayer("area"), paint: { "line-color": SEA, "line-width": 1.5, "line-dasharray": [3, 2] } });
     map.addLayer({ id: "p-band", type: "fill", source: src, filter: isLayer("band"), paint: { "fill-color": SEA, "fill-opacity": W(0.10, 0.12, 0.10) } });
     map.addLayer({ id: "p-site", type: "fill", source: src, filter: isLayer("site"), paint: { "fill-color": SEA, "fill-opacity": 0.18 } });
     map.addLayer({ id: "p-site-line", type: "line", source: src, filter: isLayer("site"), paint: { "line-color": SEA, "line-width": 2 } });
@@ -282,7 +284,7 @@ window.Civic = (function () {
     map.addLayer({ id: "venues", type: "circle", source: src, filter: isLayer("venue"),
       paint: { "circle-radius": W(5, 7, 9), "circle-color": "#d13f3f", "circle-stroke-color": "#fff", "circle-stroke-width": 2 } });
   }
-  const PROJECT_LAYERS = { "p-band": "band", "p-site": "site", "p-site-line": "site", "p-case": "project", "p-line": "project", "p-hit": "project", "venues": "venue" };
+  const PROJECT_LAYERS = { "p-area": "area", "p-area-line": "area", "p-band": "band", "p-site": "site", "p-site-line": "site", "p-case": "project", "p-line": "project", "p-hit": "project", "venues": "venue" };
   // Show only these projects (null = all).
   function showProjects(map, ids) {
     for (const [lid, kind] of Object.entries(PROJECT_LAYERS)) {
@@ -299,6 +301,7 @@ window.Civic = (function () {
     map.setPaintProperty("p-case", "line-opacity", o(0.95, 0.3));
     map.setPaintProperty("p-band", "fill-opacity", o(0.11, 0.03));
     map.setPaintProperty("p-site", "fill-opacity", o(0.18, 0.05));
+    map.setPaintProperty("p-area", "fill-opacity", o(0.07, 0.02));
     map.setPaintProperty("venues", "circle-opacity", o(1, 0.3));
     map.setPaintProperty("venues", "circle-stroke-opacity", o(1, 0.3));
   }

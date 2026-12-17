@@ -218,7 +218,7 @@
     map.getSource("sel").setData(C.fc(shapes));
     map.getSource("mask").setData(C.fc(shapes.length ? [C.mask(shapes)] : []));
     if (!frameIt) return;
-    const feats = shapes.length ? shapes : geo.features.filter(g => ["project", "site"].includes(g.properties.layer) && ids.includes(g.properties.project_id));
+    const feats = shapes.length ? shapes : geo.features.filter(g => ["project", "site", "area"].includes(g.properties.layer) && ids.includes(g.properties.project_id));
     if (feats.length) C.frame(map, feats, { maxZoom: 13 });
   }
 

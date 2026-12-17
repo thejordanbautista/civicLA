@@ -127,7 +127,32 @@ def main() -> int:
     for f in features:
         kinds[f["properties"]["kind"]] += 1
     print(f"wrote {len(features)} places {dict(kinds)} -> {OUT} ({OUT.stat().st_size // 1024} KB)")
+    write_cpas()
     return 0
+
+
+CPA_URL = "https://services5.arcgis.com/7nsPwEMP38bSkCjy/ArcGIS/rest/services/CPA/FeatureServer/0/query"
+CPA_OUT = ROOT / "data" / "geo" / "la-cpa.geojson"
+
+
+def write_cpas() -> None:
+    """City of LA Community Plan Areas (LA City Planning), for plan updates that cover a whole area."""
+    try:
+        feats = fetch(CPA_URL)
+    except Exception as exc:                 # noqa: BLE001
+        print(f"community plan areas: failed ({exc}); keeping the old file")
+        return
+    out = []
+    for f in feats:
+        name = field(f.get("properties") or {}, "NAME_ALF", "NAME")
+        if not name or not f.get("geometry"):
+            continue
+        geom = shape(f["geometry"]).buffer(0).simplify(TOLERANCE / 2, preserve_topology=True)
+        out.append({"type": "Feature", "properties": {"name": name}, "geometry": rnd(geom)})
+    CPA_OUT.write_text(json.dumps({"type": "FeatureCollection", "source": CPA_URL,
+                                   "attribution": "Los Angeles City Planning, Community Plan Areas",
+                                   "features": out}, separators=(",", ":"), ensure_ascii=False))
+    print(f"wrote {len(out)} community plan areas -> {CPA_OUT}")
 
 
 if __name__ == "__main__":

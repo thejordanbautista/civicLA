@@ -201,7 +201,7 @@
         tip.show(`<b>${esc(ev.title)}</b><span>${F.day(ev.start)} · ${esc(ev.venue || "")}</span>`, e.point);
       });
       map.on("mouseleave", "venues", () => tip.hide());
-      C.frame(map, feats.filter(f => ["project", "site", "band"].includes(f.properties.layer)), { maxZoom: 15 });
+      C.frame(map, feats.filter(f => ["project", "site", "band", "area"].includes(f.properties.layer)), { maxZoom: 15 });
     });
   } catch (err) { console.warn("map failed:", err); mapEl.innerHTML = `<div class="map-off">The map couldn't load.</div>`; }
 })();

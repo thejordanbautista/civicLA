@@ -122,7 +122,7 @@ def clean_summary(title: str, text: str, page: str = "") -> str:
     return out
 
 
-ROLE_TO_LAYER = {"project": "project", "study_corridor": "project", "band": "band", "site": "site"}
+ROLE_TO_LAYER = {"project": "project", "study_corridor": "project", "band": "band", "site": "site", "area": "area"}
 
 
 def shape_info():
@@ -144,6 +144,14 @@ def match_places(places, geom_fc, official):
         pr = pl["properties"]
         if pr["name"] not in listed and any(geo.contains(pl["geometry"], pt, pr["bbox"]) for pt in pts):
             listed[pr["name"]] = {"place": pr["name"], "reason": MAP_REASON, "basis": "map"}
+    for f in geom_fc["features"]:
+        if f["geometry"]["type"] in ("Polygon", "MultiPolygon") and f["properties"].get("role") == "area":
+            fb = geo.bbox(f["geometry"])
+            for pl in places:
+                pr = pl["properties"]; b = pr["bbox"]
+                c = [(b[0] + b[2]) / 2, (b[1] + b[3]) / 2]
+                if pr["name"] not in listed and geo.contains(f["geometry"], c, fb) and geo.contains(pl["geometry"], c, b):
+                    listed[pr["name"]] = {"place": pr["name"], "reason": MAP_REASON, "basis": "map"}
     # A neighborhood is more useful than its whole city: drop "Los Angeles" when Exposition Park is listed.
     parents = {pl["properties"].get("parent") for pl in places if pl["properties"]["name"] in listed}
     for par in parents:
@@ -212,7 +220,14 @@ def add_lacity_eirs(projects, events, features, places):
             fc = {"type": "FeatureCollection", "features": [
                 {"type": "Feature", "geometry": rec["parcel"], "properties": {"role": "site", "quality": "mapped",
                  "label": "Parcels at the addresses on the notice (LA County Assessor)"}}]}
-        elif rec.get("point"):
+        elif not rec.get("location") or not re.match(r"\s*\d", rec.get("location") or ""):
+            cpas = cpa_matches(" ".join([rec["title"], rec.get("plan_areas") or "", (rec.get("location") or "")[:1500]]))
+            if cpas:
+                fc = {"type": "FeatureCollection", "features": [
+                    {"type": "Feature", "geometry": c["geometry"],
+                     "properties": {"role": "area", "quality": "mapped", "label": f"{c['properties']['name']} Community Plan Area"}}
+                    for c in cpas]}
+        if fc is None and rec.get("point"):
             fc = {"type": "FeatureCollection", "features": [
                 {"type": "Feature", "geometry": {"type": "Point", "coordinates": rec["point"]},
                  "properties": {"role": "site", "quality": "approximate", "label": rec.get("address", "")}}]}
@@ -233,9 +248,13 @@ def add_lacity_eirs(projects, events, features, places):
         }
         if fc:
             placelist, pts, line_pts = match_places(places, fc, [])
-            card.update({"mapped": True, "places": placelist, "geometry_quality": "mapped" if rec.get("parcel") else "approximate",
-                         "limits": f"Site: {rec.get('location')}" if rec.get("location") else None,
-                         "shape_note": ("Outline: the LA County Assessor parcels at the addresses on the notice."
+            is_area = fc["features"][0]["properties"]["role"] == "area"
+            card.update({"mapped": True, "places": placelist,
+                         "geometry_quality": "mapped" if (rec.get("parcel") or is_area) else "approximate",
+                         "limits": ("Area: " + ", ".join(f["properties"]["label"] for f in fc["features"])) if is_area
+                                   else f"Site: {rec.get('location')}" if rec.get("location") else None,
+                         "shape_note": "Outline: City Planning's Community Plan Area boundaries." if is_area else
+                                       ("Outline: the LA County Assessor parcels at the addresses on the notice."
                                         if rec.get("parcel") and rec.get("parcel_match") != "nearest" else
                                         "Outline: the LA County Assessor parcel nearest the address on the notice."
                                         if rec.get("parcel") else "Location: the street address on the notice (exact lot not found)."),
@@ -271,6 +290,17 @@ def add_lacity_eirs(projects, events, features, places):
             seen.add(e["id"])
             events.append({**e, "project_id": pid, "project_name": name, "was_rescheduled": False})
         card["events_count"] = len(seen)
+
+
+_CPAS = None
+def cpa_matches(text: str) -> list[dict]:
+    global _CPAS
+    if _CPAS is None:
+        p = DATA / "geo" / "la-cpa.geojson"
+        _CPAS = json.loads(p.read_text())["features"] if p.exists() else []
+    norm = lambda t: " " + re.sub(r"[^a-z0-9]+", " ", t.lower()).strip() + " "
+    t = norm(text)
+    return [c for c in _CPAS if norm(c["properties"]["name"]) in t]
 
 
 def geo_circle(lng, lat, r_m, n=24):
