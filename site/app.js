@@ -150,9 +150,12 @@
         layout: { "line-cap": "round" },
         paint: { "line-color": "#1f6f8b", "line-width": ["interpolate", ["linear"], ["zoom"], 9, 4, 14, 10],
           "line-dasharray": ["case", ["==", ["get", "quality"], "approximate"], ["literal", [2, 1]], ["literal", [1, 0]]] } });
+      // Wide invisible line on top so the thin project line is easy to tap.
+      map.addLayer({ id: "project-hit", type: "line", source: "civic", filter: ["==", ["get", "layer"], "project"],
+        paint: { "line-color": "#000", "line-width": 24, "line-opacity": 0 } });
       map.addLayer({ id: "venue-pins", type: "circle", source: "civic", filter: ["==", ["get", "layer"], "venue"],
         paint: { "circle-radius": 8, "circle-color": "#d64545", "circle-stroke-color": "#fff", "circle-stroke-width": 2 } });
-      map.on("click", "project-line", e => {
+      map.on("click", "project-hit", e => {
         show(new mapboxgl.Popup({ maxWidth: "340px" }).setLngLat(e.lngLat)
           .setHTML(projectCard(byId[e.features[0].properties.project_id])));
       });
@@ -169,7 +172,7 @@
         openPopup = popup.addTo(map);
         C.keepPopupInView(map, openPopup);
       }
-      ["project-line", "venue-pins"].forEach(l => {
+      ["project-hit", "venue-pins"].forEach(l => {
         map.on("mouseenter", l, () => map.getCanvas().style.cursor = "pointer");
         map.on("mouseleave", l, () => map.getCanvas().style.cursor = "");
       });
