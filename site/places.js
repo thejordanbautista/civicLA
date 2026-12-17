@@ -3,22 +3,62 @@
   const C = window.Civic, esc = C.esc, cfg = window.CIVICLA_CONFIG || {};
   const [data, placesFC] = await Promise.all([C.getJSON("data/places.json"), C.getJSON("data/places.geojson")]);
 
-  // ---------- list view ----------
+  // ---------- list view: categories first, then big place buttons with outlines ----------
+  const shapeOf = new Map(placesFC.features.map(f => [f.properties.name, f.geometry]));
+  const groupOf = new Map(data.groups.flatMap(g => g.places.map(p => [p.name, g])));
+
+  // Small SVG outline of one or more shapes, scaled to fit (with a latitude correction).
+  function outline(geoms, size = 64, stroke = 1.4, fill = "#eef0ee") {
+    const rings = geoms.flatMap(g => g.type === "Polygon" ? [g.coordinates[0]] : g.type === "MultiPolygon" ? g.coordinates.map(p => p[0]) : []);
+    if (!rings.length) return "";
+    let [x0, y0, x1, y1] = [180, 90, -180, -90];
+    rings.forEach(r => r.forEach(([x, y]) => { x0 = Math.min(x0, x); y0 = Math.min(y0, y); x1 = Math.max(x1, x); y1 = Math.max(y1, y); }));
+    const k = Math.cos(((y0 + y1) / 2) * Math.PI / 180);
+    const w = (x1 - x0) * k || 1e-6, h = (y1 - y0) || 1e-6, pad = 3;
+    const s = (size - pad * 2) / Math.max(w, h);
+    const ox = pad + ((size - pad * 2) - w * s) / 2, oy = pad + ((size - pad * 2) - h * s) / 2;
+    const d = rings.map(r => {
+      const step = Math.max(1, Math.floor(r.length / 90));
+      const pts = r.filter((_, i) => i % step === 0);
+      return "M" + pts.map(([x, y]) => `${(ox + (x - x0) * k * s).toFixed(1)},${(oy + (y1 - y) * s).toFixed(1)}`).join("L") + "Z";
+    }).join("");
+    return `<svg class="shape" viewBox="0 0 ${size} ${size}" width="${size}" height="${size}" aria-hidden="true">
+      <path d="${d}" fill="${fill}" stroke="#15171a" stroke-width="${stroke}" stroke-linejoin="round" fill-rule="evenodd"/></svg>`;
+  }
+
   const root = document.getElementById("groups");
-  root.innerHTML = data.groups.map(g => `
-    <section class="group">
-      <h2>${esc(g.title)} <span>· ${g.places.length}</span></h2>
-      ${g.places.length ? `<div class="grid">${g.places.map(p => `
-        <a class="place" data-name="${esc(C.norm(p.name))}" href="./?place=${encodeURIComponent(p.name)}">
-          ${esc(p.name)}${p.projects ? `<small>${p.projects} project${p.projects > 1 ? "s" : ""}</small>` : ""}
-        </a>`).join("")}</div>` : `<p class="fine">Added as projects list them.</p>`}
-    </section>`).join("");
   const pf = document.getElementById("pf");
-  pf.addEventListener("input", () => {
-    const q = C.norm(pf.value);
-    document.querySelectorAll(".place").forEach(a => { a.hidden = q && !a.dataset.name.includes(q); });
-    document.querySelectorAll(".group").forEach(g => { g.hidden = q && !g.querySelector(".place:not([hidden])"); });
-  });
+  const placeButton = (p, showGroup) => `
+    <a class="place" href="./?place=${encodeURIComponent(p.name)}">
+      ${outline([shapeOf.get(p.name)].filter(Boolean), 56, 1.3)}
+      <span class="pl-text"><span class="pl-name">${esc(p.name)}</span>
+        ${showGroup ? `<small class="muted">${esc(groupOf.get(p.name).title)}</small>` : ""}
+        ${p.projects ? `<small class="count">${p.projects} project${p.projects > 1 ? "s" : ""}</small>` : ""}</span>
+    </a>`;
+
+  function renderList() {
+    const q = C.norm(pf.value || "");
+    const gid = location.hash.slice(1);
+    const g = data.groups.find(x => x.id === gid);
+    if (q) {
+      const hits = data.groups.flatMap(x => x.places).filter(p => C.norm(p.name).includes(q));
+      root.innerHTML = `<p class="crumb">${hits.length} place${hits.length === 1 ? "" : "s"} match “${esc(pf.value)}”</p>
+        <div class="grid">${hits.map(p => placeButton(p, true)).join("")}</div>`;
+    } else if (g) {
+      root.innerHTML = `<p class="crumb"><a href="#">← All categories</a></p>
+        <h2 class="group-title">${esc(g.title)} <span>· ${g.places.length}</span></h2>
+        <div class="grid">${g.places.map(p => placeButton(p, false)).join("")}</div>`;
+    } else {
+      root.innerHTML = `<div class="cats">${data.groups.map(x => `
+        <a class="cat" href="#${x.id}">
+          ${outline(x.places.map(p => shapeOf.get(p.name)).filter(Boolean), 132, 0.6, "#f4f2ed")}
+          <span class="cat-text"><b>${esc(x.title)}</b><span class="muted">${esc(x.blurb)}</span><span class="count">${x.places.length} places</span></span>
+        </a>`).join("")}</div>`;
+    }
+  }
+  pf.addEventListener("input", renderList);
+  window.addEventListener("hashchange", () => { pf.value = ""; renderList(); window.scrollTo(0, 0); });
+  renderList();
 
   // ---------- map view ----------
   const vList = document.getElementById("v-list"), vMap = document.getElementById("v-map");
@@ -37,7 +77,7 @@
     pf.hidden = isMap;
     if (isMap && !map) initMap();
     if (isMap && map) map.resize();
-    history.replaceState(null, "", isMap ? "?view=map" : location.pathname);
+    history.replaceState(null, "", isMap ? "?view=map" : location.pathname + location.hash);
   }
   vList.addEventListener("click", () => show("list"));
   vMap.addEventListener("click", () => show("map"));

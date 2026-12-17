@@ -110,14 +110,19 @@ def main() -> None:
 
     # All places page
     counts = Counter(x["place"] for pr in projects for x in pr["places"])
-    def group(title, pred):
+    def group(gid, title, blurb, pred):
         items = sorted((pl["properties"] for pl in places if pred(pl["properties"])), key=lambda q: q["name"].lower())
-        return {"title": title, "places": [{"name": q["name"], "projects": counts.get(q["name"], 0)} for q in items]}
+        return {"id": gid, "title": title, "blurb": blurb,
+                "places": [{"name": q["name"], "projects": counts.get(q["name"], 0)} for q in items]}
     groups = [
-        group("Cities in Los Angeles County", lambda q: q["kind"] == "city"),
-        group("Neighborhoods in the City of Los Angeles", lambda q: q["kind"] == "neighborhood" and q["parent"] == "Los Angeles"),
-        group("Neighborhoods in Long Beach", lambda q: q["kind"] == "neighborhood" and q["parent"] == "Long Beach"),
-        group("Unincorporated communities", lambda q: q["kind"] == "unincorporated"),
+        group("cities", "Cities", "Every incorporated city in Los Angeles County",
+              lambda q: q["kind"] == "city"),
+        group("los-angeles", "Los Angeles neighborhoods", "Neighborhoods inside the City of Los Angeles",
+              lambda q: q["kind"] == "neighborhood" and q["parent"] == "Los Angeles"),
+        group("long-beach", "Long Beach neighborhoods", "Neighborhoods inside the City of Long Beach",
+              lambda q: q["kind"] == "neighborhood" and q["parent"] == "Long Beach"),
+        group("unincorporated", "Unincorporated communities", "Areas governed directly by LA County",
+              lambda q: q["kind"] == "unincorporated"),
     ]
 
     events.sort(key=lambda e: e["start"])
