@@ -1,5 +1,5 @@
 {
- "built": "2026-12-17T17:15:05+00:00",
+ "built": "2026-12-17T23:28:22+00:00",
  "projects": {
   "metro-i405-sepulveda-expresslanes": {
    "status": "ok",
@@ -2606,6 +2606,99 @@
   "metro-alameda-street-mobility-project": {
    "status": "no shape",
    "scope": "not mapped yet"
+  },
+  "metrolink-chatsworth-station-pedestrian-underpass": {
+   "status": "ok",
+   "features": [
+    {
+     "at": "station Chatsworth",
+     "radius_m": 160
+    }
+   ]
+  },
+  "metrolink-el-monte-siding-and-station-improvements": {
+   "status": "ok",
+   "features": [
+    {
+     "from": "station El Monte",
+     "to": "crosses Peck Road$",
+     "osm_ways": [
+      "way44555600",
+      "way44555605",
+      "way645336455",
+      "way645336463"
+     ],
+     "length_mi": 0.43,
+     "straight_mi": 0.68
+    }
+   ]
+  },
+  "metrolink-el-monte-station-area-grade-crossing-safety-improvements": {
+   "status": "ok",
+   "features": [
+    {
+     "at": "station El Monte",
+     "radius_m": 500
+    }
+   ]
+  },
+  "metrolink-lancaster-terminal-improvements": {
+   "status": "ok",
+   "features": [
+    {
+     "at": "station Lancaster",
+     "radius_m": 350
+    }
+   ]
+  },
+  "metrolink-signal-respacing-burbank-l-a": {
+   "status": "ok",
+   "features": [
+    {
+     "from": "station Downtown Burbank",
+     "to": "station Union Station",
+     "osm_ways": [
+      "way180408607",
+      "way180408616",
+      "way180408642",
+      "way180416980",
+      "way180416987",
+      "way180416990",
+      "way180416993",
+      "way180416999",
+      "way310638963",
+      "way310638972",
+      "way310638984",
+      "way310638988",
+      "way31986304",
+      "way31986305",
+      "way325825325",
+      "way325825326",
+      "way325825328",
+      "way46811733",
+      "way46811734",
+      "way643031819",
+      "way643031820",
+      "way643543822",
+      "way643543825",
+      "way643543849",
+      "way643543885",
+      "way643543886",
+      "way643543898",
+      "way827115799",
+      "way827115800",
+      "way827115801",
+      "way827115802",
+      "way827115807",
+      "way827115808",
+      "way86454196",
+      "way86454205",
+      "way887350650"
+     ],
+     "length_mi": 10.48,
+     "straight_mi": 9.5
+    }
+   ]
   }
  }
 }
