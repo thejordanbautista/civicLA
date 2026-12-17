@@ -26,6 +26,8 @@ jobs:
       - run: pip install -r requirements.txt
       - run: python -m pytest -q
       - run: python scripts/update.py
+      - name: Catalog every agency listing (new/changed items go to review)
+        run: python scripts/catalog.py
       - run: python scripts/build.py
       - name: Save changed data (git history is the audit trail)
         run: |

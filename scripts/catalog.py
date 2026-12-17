@@ -1,0 +1,58 @@
+"""Daily catalog run: find everything each agency lists, so nothing is missed.
+
+The catalog (data/catalog/) is the full inventory of what agencies publish. The site only
+shows projects that also have a reviewed record in data/projects/. Every new or changed
+catalog item goes to data/catalog/review.json for a person (or a build agent) to look at.
+
+Each source is independent: one failing never stops the others.
+"""
+from __future__ import annotations
+
+import json
+import sys
+import traceback
+from datetime import datetime, timezone
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "scripts"))
+from importers import legistar, metro_directory  # noqa: E402
+
+CAT = ROOT / "data" / "catalog"
+LEGISTAR_CLIENTS = {"metro": "LA Metro Board of Directors and committees"}
+
+
+def main() -> int:
+    CAT.mkdir(parents=True, exist_ok=True)
+    now = datetime.now(timezone.utc).isoformat(timespec="seconds")
+    review_path = CAT / "review.json"
+    review = json.loads(review_path.read_text()) if review_path.exists() else []
+    status = {}
+
+    try:
+        changes = metro_directory.run(CAT / "metro.json")
+        review += [{"source": "metro-projects", "found": now, **c} for c in changes]
+        status["metro-projects"] = f"ok, {len(changes)} new/changed"
+    except Exception as exc:
+        traceback.print_exc()
+        status["metro-projects"] = f"failed: {exc}"
+
+    for client, label in LEGISTAR_CLIENTS.items():
+        try:
+            events = legistar.upcoming(client)
+            (CAT / f"legistar-{client}.json").write_text(json.dumps(
+                {"label": label, "checked": now, "events": events}, indent=1, ensure_ascii=False) + "\n")
+            status[f"legistar-{client}"] = f"ok, {len(events)} upcoming"
+        except Exception as exc:
+            traceback.print_exc()
+            status[f"legistar-{client}"] = f"failed: {exc}"
+
+    review_path.write_text(json.dumps(review[-2000:], indent=1, ensure_ascii=False) + "\n")
+    (CAT / "status.json").write_text(json.dumps({"checked": now, "sources": status}, indent=1) + "\n")
+    for k, v in status.items():
+        print(f"{k}: {v}")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
