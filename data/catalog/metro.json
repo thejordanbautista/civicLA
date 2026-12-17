@@ -1,6 +1,6 @@
 {
  "source": "https://www.metro.net/wp-json/wp/v2/projects",
- "checked": "2026-12-17T04:21:32+00:00",
+ "checked": "2026-12-17T04:24:15+00:00",
  "count": 61,
  "projects": {
   "9655": {
@@ -26,6 +26,7 @@
    "first_seen": "2026-12-17T04:21:32+00:00",
    "type": "Mixed-Mode",
    "phase": "Planning",
+   "completion": null,
    "status": "new"
   },
   "120030": {
@@ -155,6 +156,7 @@
    "first_seen": "2026-12-17T04:21:32+00:00",
    "type": "Mixed-Mode",
    "phase": "Planning",
+   "completion": null,
    "status": "new"
   },
   "112290": {
@@ -232,6 +234,7 @@
    "first_seen": "2026-12-17T04:21:32+00:00",
    "type": "Mixed-Mode",
    "phase": "Planning",
+   "completion": null,
    "status": "new"
   },
   "3621": {
@@ -281,6 +284,9 @@
    "modified": "2025-12-03T17:11:49",
    "parent": null,
    "first_seen": "2026-12-17T04:21:32+00:00",
+   "type": null,
+   "phase": null,
+   "completion": null,
    "status": "new"
   },
   "3402": {
@@ -332,6 +338,7 @@
    "first_seen": "2026-12-17T04:21:32+00:00",
    "type": "Mixed-Mode",
    "phase": "Planning",
+   "completion": null,
    "status": "new"
   },
   "70044": {
@@ -344,6 +351,7 @@
    "first_seen": "2026-12-17T04:21:32+00:00",
    "type": "Mixed-Mode",
    "phase": "Planning",
+   "completion": null,
    "status": "new"
   },
   "1095": {
@@ -382,6 +390,7 @@
    "first_seen": "2026-12-17T04:21:32+00:00",
    "type": "Program",
    "phase": "Planning",
+   "completion": null,
    "status": "new"
   },
   "70046": {
@@ -394,6 +403,7 @@
    "first_seen": "2026-12-17T04:21:32+00:00",
    "type": "Mixed-Mode",
    "phase": "Design",
+   "completion": null,
    "status": "new"
   },
   "3328": {
@@ -471,6 +481,7 @@
    "first_seen": "2026-12-17T04:21:32+00:00",
    "type": "Rail",
    "phase": "Design",
+   "completion": null,
    "status": "new"
   },
   "9482": {
@@ -483,6 +494,7 @@
    "first_seen": "2026-12-17T04:21:32+00:00",
    "type": "Mixed-Mode",
    "phase": "Design",
+   "completion": null,
    "status": "new"
   },
   "3406": {
@@ -495,6 +507,7 @@
    "first_seen": "2026-12-17T04:21:32+00:00",
    "type": "Rail",
    "phase": "Planning",
+   "completion": null,
    "status": "new"
   },
   "3319": {
@@ -533,6 +546,7 @@
    "first_seen": "2026-12-17T04:21:32+00:00",
    "type": "Program",
    "phase": "Operations",
+   "completion": null,
    "status": "new"
   },
   "1388": {
@@ -636,6 +650,7 @@
    "first_seen": "2026-12-17T04:21:32+00:00",
    "type": "Mixed-Mode",
    "phase": "Planning",
+   "completion": null,
    "status": "new"
   },
   "97347": {
@@ -661,6 +676,7 @@
    "first_seen": "2026-12-17T04:21:32+00:00",
    "type": "Rail",
    "phase": "Planning",
+   "completion": null,
    "status": "new"
   },
   "80068": {
@@ -699,6 +715,7 @@
    "first_seen": "2026-12-17T04:21:32+00:00",
    "type": "Mixed-Mode",
    "phase": "Design",
+   "completion": null,
    "status": "new"
   },
   "94737": {
@@ -711,6 +728,7 @@
    "first_seen": "2026-12-17T04:21:32+00:00",
    "type": "Program",
    "phase": "Planning",
+   "completion": null,
    "status": "new"
   },
   "133470": {
@@ -762,6 +780,7 @@
    "first_seen": "2026-12-17T04:21:32+00:00",
    "type": "Program",
    "phase": "Program",
+   "completion": null,
    "status": "new"
   },
   "3323": {
