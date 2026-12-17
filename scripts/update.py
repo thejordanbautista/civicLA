@@ -22,7 +22,7 @@ from importers import metro_notice  # noqa: E402
 from merge import merge_events  # noqa: E402
 
 IMPORTERS = {"metro_notice": metro_notice.parse}
-UA = "CivicLA-bot/0.1 (+https://github.com/thejordanbautista/civicLA; open-source civic calendar)"
+UA = "coplanla-bot/0.1 (+https://github.com/thejordanbautista/civicLA; open-source civic calendar)"
 
 
 def fetch(url: str, fixture_dir: Path | None, source_id: str) -> str:

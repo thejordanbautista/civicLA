@@ -1,4 +1,4 @@
-# Sources: how CivicLA finds every project
+# Sources: how coplanla finds every project
 
 Status key: ✅ working in the daily job · 🔎 confirmed it exists, importer not built · ❔ to check
 

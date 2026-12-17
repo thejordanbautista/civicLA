@@ -12,7 +12,7 @@ import urllib.parse
 import urllib.request
 from datetime import datetime, timedelta, timezone
 
-UA = "CivicLA-bot/0.1 (+https://github.com/thejordanbautista/civicLA)"
+UA = "coplanla-bot/0.1 (+https://github.com/thejordanbautista/civicLA)"
 
 
 def upcoming(client: str, days: int = 90) -> list[dict]:

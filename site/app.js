@@ -1,4 +1,4 @@
-// CivicLA home: one search box (places or keywords), a map, and an upcoming list.
+// coplanla home: one search box (places or keywords), a map, and an upcoming list.
 // No AI, no accounts. Selection lives in the URL so any view can be shared:
 //   ?place=Name,Other%20Name        one or more places
 //   ?near=34.1612,-118.4676,3       a spot and a radius in miles
@@ -55,6 +55,7 @@
   // ---------- which projects match ----------
   const selNames = () => new Set(state.places.map(f => f.properties.name));
   function matches(p) {
+    if ((state.places.length || state.near) && !p.mapped) return false;
     if (state.places.length && !p.places.some(x => selNames().has(x.place))) return false;
     if (state.near && !p.samples.some(pt => C.miles(state.near.center, pt) <= state.near.mi)) return false;
     if (state.text) {
@@ -76,10 +77,14 @@
       <span class="tag">${esc(p.phase)}</span>
       <h3${headingId ? ` id="${headingId}"` : ""}>${esc(p.name)}</h3>
       <p>${esc(p.summary)}</p>
+      ${p.summary_source ? `<p class="muted small">${esc(p.summary_source)}</p>` : ""}
       ${why ? `<p class="muted">${esc(why)}</p>` : ""}
       <dl>
-        <dt>Decision by</dt><dd>${esc(p.decided_by)}</dd>
-        <dt>Listed for</dt><dd>${esc(p.places.map(x => x.place).join(", "))}</dd>
+        <dt>Agency</dt><dd>${esc(p.agency)}</dd>
+        ${p.decided_by ? `<dt>Decision by</dt><dd>${esc(p.decided_by)}</dd>` : ""}
+        ${p.type ? `<dt>Type</dt><dd>${esc(p.type)}</dd>` : ""}
+        ${p.completion ? `<dt>Est. completion</dt><dd>${esc(p.completion)}</dd>` : ""}
+        <dt>Listed for</dt><dd>${p.mapped ? esc(p.places.map(x => x.place).join(", ")) : `<span class="muted">Not on the map yet</span>`}</dd>
       </dl>
       <p class="next">${next ? `<span class="muted">Next: ${label(next)}</span><br><b>${when(next)}</b>${next.venue ? "<br>" + esc(next.venue) : ""}`
         : `<span class="muted">No upcoming meeting found in the sources checked.</span>`}</p>
@@ -101,6 +106,26 @@
     </div>`;
   }
 
+  // ---------- projects list ----------
+  let showAll = false;
+  function renderProjects(ids) {
+    const list = projects.filter(p => ids.has(p.id));
+    const shown = showAll ? list : list.slice(0, 12);
+    document.getElementById("pcount").textContent = `· ${list.length}`;
+    document.getElementById("plist").innerHTML = shown.map(p => `
+      <li><a href="#" data-project="${esc(p.id)}">
+        <span><b>${esc(p.name)}</b><br><span class="muted">${esc(p.agency)}${p.mapped ? "" : " · Not on the map yet"}</span></span>
+        <span class="tag">${esc(p.phase || "")}</span>
+      </a></li>`).join("") || `<li class="empty">No projects match.</li>`;
+    const more = document.getElementById("pmore");
+    more.hidden = list.length <= 12;
+    more.textContent = showAll ? "Show fewer" : `Show all ${list.length}`;
+    const unmapped = projects.filter(p => !p.mapped).length;
+    document.getElementById("pnote").textContent = (state.places.length || state.near) && unmapped
+      ? `${unmapped} more projects don't have a map area yet, so they can't be matched to a place. They appear when you search by name.` : "";
+  }
+  document.getElementById("pmore").addEventListener("click", () => { showAll = !showAll; render(); });
+
   // ---------- render list + status line ----------
   function render() {
     const ids = new Set(projects.filter(matches).map(p => p.id));
@@ -114,6 +139,7 @@
       </a></li>`).join("")
       || `<li class="empty">No upcoming meeting found in the sources checked${state.places.length || state.near ? " for this area" : ""}.</li>`;
 
+    renderProjects(ids);
     const s = document.getElementById("showing");
     const parts = [];
     if (state.places.length) parts.push(`Showing <b>${esc(names(state.places.map(f => f.properties.name)))}</b>`);

@@ -108,6 +108,34 @@ def main() -> None:
             f["properties"] = {**f["properties"], "layer": "project", "name": p["name"], "phase": p["phase"]}
             features.append(f)
 
+    # Catalog projects not yet given a record: listed (real title, phase, link, agency text),
+    # but with no map shape or places until someone adds them.
+    tracked_links = {pr["official_url"].rstrip("/") for pr in projects if pr.get("official_url")}
+    LIST_PHASES = {"Planning", "Design", "Construction"}
+    for cat_file, agency in (("metro.json", "LA Metro"),):
+        path = DATA / "catalog" / cat_file
+        if not path.exists():
+            continue
+        for rec in json.loads(path.read_text())["projects"].values():
+            if rec.get("status") in ("skipped", "removed_from_site") or rec.get("phase") not in LIST_PHASES:
+                continue
+            if rec["link"].rstrip("/") in tracked_links or re.search(r"\bcommittee\b", rec["title"], re.I):
+                continue
+            excerpt = rec.get("excerpt") or ""
+            if excerpt.lower().startswith(rec["title"].lower()):
+                excerpt = excerpt[len(rec["title"]):].strip(" :-")
+            projects.append({
+                "id": f"metro-{rec['slug']}", "name": rec["title"], "agency": agency,
+                "decided_by": None, "topics": ["transportation"], "phase": rec["phase"],
+                "type": rec.get("type"), "completion": rec.get("completion"),
+                "summary": excerpt, "summary_source": f"From {agency}'s project page",
+                "official_url": rec["link"], "mapped": False, "places": [], "samples": [],
+                "last_checked": rec.get("modified"),
+            })
+    for pr in projects:
+        pr.setdefault("mapped", True)
+    projects.sort(key=lambda pr: (not pr["mapped"], pr["name"].lower()))
+
     # All places page
     counts = Counter(x["place"] for pr in projects for x in pr["places"])
     def group(gid, title, blurb, pred):
@@ -138,7 +166,9 @@ def main() -> None:
     dump("example_places.json", [n for n in json.loads((DATA / "example_places.json").read_text()) if n in names_now])
     dump("aliases.json", json.loads((DATA / "aliases.json").read_text())["aliases"])
     for pr in projects:
-        print(f"{pr['id']}: listed for {[x['place'] for x in pr['places']]}")
+        if pr["mapped"]:
+            print(f"{pr['id']}: listed for {[x['place'] for x in pr['places']]}")
+    print(f"{sum(1 for pr in projects if not pr['mapped'])} projects listed without a map shape yet")
     print(f"built {len(projects)} projects, {len(events)} events, {len(places)} places")
 
 

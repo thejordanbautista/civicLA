@@ -1,4 +1,4 @@
-# CivicLA
+# coplanla
 
 A free, open-source public directory of public projects in Los Angeles County: what's planned,
 which places it's listed for and why, and the next public meeting or comment deadline.

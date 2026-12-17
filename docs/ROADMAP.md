@@ -1,4 +1,4 @@
-# Roadmap (summary; full timeline lives in the CivicLA project timeline sheet)
+# Roadmap (summary; full timeline lives in the coplanla project timeline sheet)
 
 | Phase | Dates | Goal |
 |---|---|---|

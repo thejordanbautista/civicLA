@@ -3,14 +3,14 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>CivicLA: see what's changing near you</title>
+  <title>coplanla: see what's changing near you</title>
   <meta name="description" content="Public projects, meetings and comment periods in Los Angeles County, from official sources. No account needed.">
   <link href="https://api.mapbox.com/mapbox-gl-js/v3.8.0/mapbox-gl.css" rel="stylesheet">
   <link href="styles.css" rel="stylesheet">
 </head>
 <body>
   <header class="top">
-    <a class="logo" href="./">Civic<span>LA</span></a>
+    <a class="logo" href="./">coplan<span>la</span></a>
     <a class="toplink" href="places.html">All places</a>
   </header>
 
@@ -40,6 +40,13 @@
       <h2>Upcoming</h2>
       <ol id="list"></ol>
       <p class="fine">Checked daily against official agency pages. Every item links to its source.</p>
+    </section>
+
+    <section class="projects">
+      <h2>Projects <span id="pcount" class="muted"></span></h2>
+      <ul id="plist"></ul>
+      <button type="button" id="pmore" class="more" hidden></button>
+      <p id="pnote" class="fine"></p>
     </section>
   </main>
 

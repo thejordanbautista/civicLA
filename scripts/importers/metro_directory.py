@@ -19,7 +19,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 API = "https://www.metro.net/wp-json/wp/v2/projects"
-UA = "CivicLA-bot/0.1 (+https://github.com/thejordanbautista/civicLA; open-source civic directory)"
+UA = "coplanla-bot/0.1 (+https://github.com/thejordanbautista/civicLA; open-source civic directory)"
 FIELDS = "id,slug,link,title,modified,parent,project_type,project_type_new,excerpt"
 
 

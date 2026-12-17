@@ -29,7 +29,7 @@ SOURCES = [
     "https://dpw.gis.lacounty.gov/dpw/rest/services/GIS_Web_Services/MapServer/4/query",
     "https://services.arcgis.com/RmCCgQtiZLDCtblq/ArcGIS/rest/services/Location_Service_Info/FeatureServer/4/query",
 ]
-UA = "CivicLA-bot/0.1 (+https://github.com/thejordanbautista/civicLA)"
+UA = "coplanla-bot/0.1 (+https://github.com/thejordanbautista/civicLA)"
 TOLERANCE = 0.0002   # degrees, about 20 m: plenty for outlines at city scale
 PRECISION = 5        # decimal places, about 1 m
 
