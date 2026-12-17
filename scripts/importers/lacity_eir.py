@@ -179,14 +179,28 @@ def topic_of(title: str, desc: str) -> str:
     return "development"
 
 
-def run(path: Path, max_fetch: int = 400, budget_s: float = 8 * 60) -> list[dict]:
+def _details(rec: dict, docs: dict, stage_key: str, need_nop: bool) -> dict:
+    d = parse(page_text(get(rec["stage_url"])), rec["title"])
+    if stage_key != "noticeOfPreparation" and docs.get("noticeOfPreparation") and need_nop:
+        nop = parse(page_text(get(docs["noticeOfPreparation"])), rec["title"])
+        d["nop_meetings"] = nop["meetings"]
+        d["nop_comment_due"] = nop["comment_due"]
+        for k in ("description", "location", "plan_areas"):
+            d[k] = d.get(k) or nop[k]
+    return d
+
+
+def run(path: Path, budget_s: float = 9 * 60, workers: int = 4) -> list[dict]:
+    """The site answers slowly (8-10 s a page), so pages are read a few at a time, newest cases first,
+    within a time budget; each run continues where the last stopped."""
+    from concurrent.futures import ThreadPoolExecutor, as_completed
     t0 = time.time()
     now = datetime.now(timezone.utc).isoformat(timespec="seconds")
     today = date.today().isoformat()
     cat = json.loads(path.read_text()) if path.exists() else {"projects": {}}
     old = cat.get("projects", {})
-    rows = json.loads(get(LIST_URL)).get("data", [])
-    out, changes, fetched = {}, [], 0
+    rows = json.loads(get(LIST_URL, timeout=40)).get("data", [])
+    out, changes, todo = {}, [], []
     for r in rows:
         case = (r.get("eirNumber") or "").split(";")[0].strip()
         if not case:
@@ -197,56 +211,69 @@ def run(path: Path, max_fetch: int = 400, budget_s: float = 8 * 60) -> list[dict
         prev = old.get(case, {})
         rec = {**prev, "case": case, "cases": [c.strip() for c in (r.get("eirNumber") or "").split(";") if c.strip()],
                "title": html.unescape(r.get("projectTitle") or case).strip(), "docs": docs,
-               "stage": stage, "stage_url": docs.get(stage_key) if stage_key else None,
+               "stage": stage, "stage_url": docs.get(stage_key) if stage_key else None, "stage_key": stage_key,
                "first_seen": prev.get("first_seen", now)}
-        need = (not prev or prev.get("docs") != docs or not prev.get("fetched")
-                or (prev.get("comment_due") or "") >= today)
-        busy = time.time() - t0 > budget_s       # out of time: the next run picks up where this one stopped
-        if need and rec["stage_url"] and fetched < max_fetch and not busy:
-            try:
-                rec.update(parse(page_text(get(rec["stage_url"])), rec["title"]))
-                if stage_key != "noticeOfPreparation" and docs["noticeOfPreparation"] and not prev.get("nop_meetings"):
-                    nop = parse(page_text(get(docs["noticeOfPreparation"])), rec["title"])
-                    rec["nop_meetings"] = nop["meetings"]
-                    rec["nop_comment_due"] = nop["comment_due"]
-                    rec["description"] = rec.get("description") or nop["description"]
-                    rec["location"] = rec.get("location") or nop["location"]
-                    rec["plan_areas"] = rec.get("plan_areas") or nop["plan_areas"]
-                rec["fetched"] = now
-                fetched += 1
-                time.sleep(0.6)
-            except Exception as exc:        # noqa: BLE001
-                rec["error"] = str(exc)[:200]
-        rec["topic"] = topic_of(rec["title"], rec.get("description") or "")
-        # Locate once per address.
-        addr = first_address(rec.get("location") or "")
-        if addr and (prev.get("address") != addr or "point" not in prev) and not busy:
-            rec["address"] = addr
-            try:
-                pt = geocode(addr)
-                time.sleep(0.4)
-            except Exception:               # noqa: BLE001
-                pt = None
-            if pt:
-                rec["point"] = list(pt)
-                pc = parcel(*pt)
-                rec["parcel"] = pc.get("geometry") if pc else None
-                rec["parcel_ain"] = (pc or {}).get("properties", {}).get("AIN")
-            else:
-                rec.pop("point", None); rec.pop("parcel", None)
+        rec.pop("status", None)
+        need = (not prev.get("fetched") or prev.get("docs") != docs or (prev.get("comment_due") or "") >= today)
+        if need and rec["stage_url"]:
+            todo.append(case)
         if not prev:
             changes.append({"change": "new", "id": case, "title": rec["title"], "link": rec.get("stage_url")})
         elif prev.get("stage") != stage:
             changes.append({"change": f"stage {prev.get('stage')} → {stage}", "id": case, "title": rec["title"], "link": rec.get("stage_url")})
         out[case] = rec
-        if len(out) % 25 == 0:                   # save progress as it goes
-            path.write_text(json.dumps({"source": BASE + "/development-services/eir", "checked": now,
-                                        "projects": {**old, **out}}, indent=1, ensure_ascii=False) + "\n")
-            print(f"  lacity-eir: {len(out)}/{len(rows)} cases, {fetched} pages read, {time.time() - t0:.0f}s", flush=True)
+    # newest cases first; cases older than 2015 only once everything else is done
+    todo.sort(key=lambda c: -(case_year(c) or 1990))
+
+    def save():
+        path.write_text(json.dumps({"source": BASE + "/development-services/eir", "checked": now,
+                                    "projects": {**old, **out}}, indent=1, ensure_ascii=False) + "\n")
+
+    def work(case):
+        rec = out[case]
+        d = _details(rec, rec["docs"], rec["stage_key"], need_nop=not old.get(case, {}).get("nop_meetings"))
+        addr = first_address(d.get("location") or "")
+        loc = {}
+        if addr and (rec.get("address") != addr or "point" not in rec):
+            loc["address"] = addr
+            pt = geocode(addr)
+            if pt:
+                pc = parcel(*pt)
+                loc.update({"point": list(pt), "parcel": pc.get("geometry") if pc else None,
+                            "parcel_ain": (pc or {}).get("properties", {}).get("AIN")})
+        return case, d, loc
+
+    done = 0
+    with ThreadPoolExecutor(max_workers=workers) as pool:
+        pending = iter(todo)
+        futs = {}
+        for _ in range(workers):
+            c = next(pending, None)
+            if c:
+                futs[pool.submit(work, c)] = c
+        while futs:
+            for f in as_completed(list(futs)):
+                case = futs.pop(f)
+                try:
+                    _, d, loc = f.result()
+                    out[case].update(d); out[case].update(loc)
+                    out[case]["fetched"] = now
+                    out[case].pop("error", None)
+                except Exception as exc:     # noqa: BLE001
+                    out[case]["error"] = str(exc)[:200]
+                out[case]["topic"] = topic_of(out[case]["title"], out[case].get("description") or "")
+                done += 1
+                if done % 20 == 0:
+                    save()
+                    print(f"  lacity-eir: {done}/{len(todo)} read, {time.time() - t0:.0f}s", flush=True)
+                if time.time() - t0 < budget_s:
+                    c = next(pending, None)
+                    if c:
+                        futs[pool.submit(work, c)] = c
+                break
     for case, prev in old.items():
         if case not in out:
             out[case] = {**prev, "status": "removed_from_site"}
-    path.write_text(json.dumps({"source": BASE + "/development-services/eir", "checked": now, "projects": out},
-                               indent=1, ensure_ascii=False) + "\n")
-    print(f"lacity-eir: {len(rows)} listed, {fetched} pages read, {len(changes)} new/changed")
+    save()
+    print(f"lacity-eir: {len(rows)} listed, {done} of {len(todo)} to read done, {len(changes)} new/changed, {time.time() - t0:.0f}s")
     return changes

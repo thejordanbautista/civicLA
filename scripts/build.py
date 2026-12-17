@@ -190,7 +190,7 @@ def add_lacity_eirs(projects, events, features, places):
     from importers.lacity_eir import case_year          # noqa: E402
     today = datetime.now(timezone.utc).date().isoformat()
     for rec in json.loads(path.read_text())["projects"].values():
-        if rec.get("status") == "removed_from_site" or not rec.get("stage"):
+        if rec.get("status") == "removed_from_site" or not rec.get("stage") or not rec.get("fetched"):
             continue
         yr = case_year(rec["case"]) or 0
         recent = yr >= 2021 or (rec.get("latest_date") or "") >= "2024-01-01" or (rec.get("comment_due") or "") >= today
