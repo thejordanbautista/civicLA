@@ -95,7 +95,10 @@ def parse(html: str, source_url: str, project_id: str) -> dict:
         h1, m1 = _time(dm["t1"])
         h2, m2 = _time(dm["t2"])
         venue_line = lines[i + 1] if i + 1 < len(lines) else ""
-        venue, _, address = venue_line.partition(",")
+        if re.match(r"(web link|zoom|online|virtual)", venue_line, re.I) or "virtual" in title.lower():
+            venue, address = "Online", ""  # join link is on the official notice
+        else:
+            venue, _, address = venue_line.partition(",")
         events.append({
             "id": f"{project_id}-{_slug(title)}",
             "kind": "hearing" if "hearing" in title.lower() else "listening_session",

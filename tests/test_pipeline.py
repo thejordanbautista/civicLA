@@ -19,6 +19,8 @@ def run(data: Path, fixture: Path) -> None:
 def setup(tmp_path: Path) -> tuple[Path, Path]:
     data = tmp_path / "data"
     shutil.copytree(ROOT / "data", data)
+    # Use a frozen copy of the project, not the live data the daily job keeps changing.
+    shutil.copy(FIX / "seed_project.json", data / "projects" / f"{PID}.json")
     fx = tmp_path / "fx"
     fx.mkdir()
     shutil.copy(FIX / "metro-i405-deir-notice.html", fx)
