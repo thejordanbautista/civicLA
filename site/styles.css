@@ -166,7 +166,7 @@ footer { text-align: center; color: var(--muted); font-size: 13px; padding: 28px
 .nc-when { font-size: 13px; color: var(--muted); }
 .nc b { font-size: 17px; }
 .nc-proj { font-size: 14px; color: var(--ink); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-@media (max-width: 760px) { .next { grid-template-columns: 1fr; gap: 10px; } .next-card { min-height: 88px; padding: 14px; } .nd { width: 60px; height: 64px; } .nd-d { font-size: 26px; } }
+@media (max-width: 1000px) { .next { grid-template-columns: 1fr; gap: 10px; } .next-card { min-height: 88px; padding: 14px; } .nd { width: 60px; height: 64px; } .nd-d { font-size: 26px; } }
 @media (prefers-reduced-motion: reduce) { .next-card { transition: none; } .next-card:hover { transform: none; } }
 
 /* map hover label */
