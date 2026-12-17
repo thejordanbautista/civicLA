@@ -120,7 +120,7 @@
     },
     {
       "date": "2026-12-16",
-      "change": "Record created in CivicLA; Draft EIR/EIS comment period open",
+      "change": "Added to coplanla. Draft environmental report comment period open.",
       "source": "manual"
     },
     {
@@ -143,5 +143,47 @@
     "streets": [
       "Sepulveda Blvd"
     ]
-  }
+  },
+  "mode": "Freeway",
+  "completion": "2035",
+  "lead_agencies": [
+    "LA Metro",
+    "Caltrans District 7"
+  ],
+  "steps": [
+    {
+      "name": "Scoping",
+      "when": "Aug 3 – Sep 1, 2021",
+      "status": "done",
+      "source": "https://www.metro.net/?p=27987"
+    },
+    {
+      "name": "Environmental studies",
+      "when": "",
+      "status": "done"
+    },
+    {
+      "name": "Draft environmental report",
+      "when": "Fall 2026",
+      "status": "current",
+      "note": "Comments open until Jan 19, 2027",
+      "source": "https://www.metro.net/about/metro-caltrans-release-draft-environmental-impact-report-environmental-impact-statement-for-i-405-sepulveda-pass-expresslanes-project-begins-public-comment-period/"
+    },
+    {
+      "name": "Final environmental report",
+      "when": "",
+      "status": "next"
+    },
+    {
+      "name": "Decision",
+      "when": "Metro Board",
+      "status": "next"
+    },
+    {
+      "name": "Design and construction",
+      "when": "Est. completion 2035",
+      "status": "next",
+      "source": "https://www.metro.net/projects/i-405-expresslanes-project/"
+    }
+  ]
 }

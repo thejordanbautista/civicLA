@@ -21,23 +21,8 @@
   }).catch(() => {});
   const byId = Object.fromEntries(projects.map(p => [p.id, p]));
 
-  // ---------- corridors: freeways, transit lines, streets (from each project's metadata) ----------
-  const corr = new Map();   // normalized name -> { kind, key, label }
-  const addC = (name, v) => { const k = C.norm(name); if (k && !corr.has(k)) corr.set(k, v); };
-  Object.entries(corridorDefs.freeways).forEach(([key, f]) => {
-    const v = { kind: "freeways", key, label: `${key} (${f.name})` };
-    [key, key.replace("-", ""), ...f.also].forEach(a => addC(a, v));
-  });
-  Object.entries(corridorDefs.transit).forEach(([key, t]) => {
-    const v = { kind: "transit", key, label: key };
-    [key, ...t.also].forEach(a => addC(a, v));
-  });
-  const SUF = /\s+(blvd|ave|st|rd|dr|way|hwy|pkwy|pl|ln)$/;
-  [...new Set(projects.flatMap(p => (p.corridors || {}).streets || []))].forEach(st => {
-    const v = { kind: "streets", key: st, label: st };
-    addC(st, v); addC(C.norm(st).replace(SUF, ""), v);
-  });
-  const resolveCorridor = t => corr.get(C.norm(t).replace(/^the /, "the ")) || corr.get(C.norm(t)) || null;
+  const S = C.makeSearch(projects, P, corridorDefs);
+  const resolveCorridor = S.resolveCorridor, classify = S.classify;
   const now = new Date();
   const upcoming = events.filter(e => new Date(e.end || e.start) >= now);
 
@@ -75,26 +60,7 @@
 
   // ---------- which projects match ----------
   const selNames = () => new Set(state.places.map(f => f.properties.name));
-  function matches(p) {
-    if ((state.places.length || state.near) && !p.mapped) return false;
-    if (state.places.length && !p.places.some(x => selNames().has(x.place))) return false;
-    if (state.near && !p.samples.some(pt => C.miles(state.near.center, pt) <= state.near.mi)) return false;
-    if (state.on.length) {
-      const pc = p.corridors || {};
-      const lines = state.on.filter(c => c.kind !== "streets");
-      const streets = state.on.filter(c => c.kind === "streets");
-      if (lines.length && !lines.some(c => (pc[c.kind] || []).includes(c.key))) return false;
-      if (streets.length) {
-        const has = c => (pc.streets || []).includes(c.key);
-        if (!(streetsAll ? streets.every(has) : streets.some(has))) return false;
-      }
-    }
-    if (state.text) {
-      const hay = [p.name, p.agency, p.summary, ...p.places.map(x => x.place)].join(" ").toLowerCase();
-      if (!state.text.toLowerCase().split(/\s+/).every(t => hay.includes(t))) return false;
-    }
-    return true;
-  }
+  const matches = p => S.matches(p, state, streetsAll);
   let streetsAll = true;   // an intersection ("A and B") means both streets; fall back to either
   function whyHere(p) {
     if (state.on.length) {
@@ -146,7 +112,7 @@
       ${why ? `<p class="muted">${esc(why)}</p>` : `<p class="muted">Decision by ${esc(p.decided_by)}</p>`}
       <p class="next">${next ? `<span class="muted">Next: ${label(next)}</span><br><b>${when(next)}</b>`
         : `<span class="muted">No upcoming meeting found in the sources checked.</span>`}</p>
-      <a class="go" href="${esc(p.official_url)}" target="_blank" rel="noopener">Official project page →</a>
+      <a class="go" href="project.html?id=${encodeURIComponent(p.id)}">Project details →</a>
     </div>`;
   }
 
@@ -157,7 +123,7 @@
     const shown = showAll ? list : list.slice(0, 12);
     document.getElementById("pcount").textContent = `· ${list.length}`;
     document.getElementById("plist").innerHTML = shown.map(p => `
-      <li><a href="#" data-project="${esc(p.id)}">
+      <li><a href="project.html?id=${encodeURIComponent(p.id)}">
         <span><b>${esc(p.name)}</b><span class="sr"> · ${esc(p.phase || "")}</span><br><span class="muted">${esc(p.agency)}${p.mapped ? "" : " · Not on the map yet"}</span></span>
         ${C.phaseIcon(p.phase, 34)}
       </a></li>`).join("") || `<li class="empty">No projects match.</li>`;
@@ -184,7 +150,7 @@
     const inDays = n => n <= 0 ? "Today" : n === 1 ? "Tomorrow" : `In ${n} days`;
     el.innerHTML = `<h2 class="sr">Next dates</h2>` + picked.map(e => {
       const d = new Date(e.start);
-      return `<a class="next-card" href="#" data-project="${esc(e.project_id)}">
+      return `<a class="next-card" href="project.html?id=${encodeURIComponent(e.project_id)}">
         <span class="nd"><span class="nd-m">${d.toLocaleDateString("en-US", { ...tz, month: "short" })}</span><span class="nd-d">${d.toLocaleDateString("en-US", { ...tz, day: "numeric" })}</span></span>
         <span class="nc">
           <span class="nc-when">${inDays(daysTo(e.start))} · ${d.toLocaleDateString("en-US", { ...tz, weekday: "long" })}</span>
@@ -205,7 +171,7 @@
     const items = upcoming.filter(e => ids.has(e.project_id));
     renderNext(items);
     document.getElementById("list").innerHTML = items.map(e => `
-      <li><a href="#" data-project="${esc(e.project_id)}">
+      <li><a href="project.html?id=${encodeURIComponent(e.project_id)}">
         <b class="d">${day(e.start)}</b>
         <span><b>${label(e)}</b> · ${esc(e.project_name)}<br>
           <span class="muted">${e.kind === "comment_deadline" ? "Comment period closes" : esc(when(e).split(" · ")[1] || "") + (e.venue ? " · " + esc(e.venue) : "")}</span></span>
@@ -320,25 +286,6 @@
 
   // ---------- search box: places (one or many) or keywords ----------
   const q = document.getElementById("q"), sug = document.getElementById("suggest");
-  // Each part of the query is a place, a corridor (freeway, line, street), or neither.
-  // Order: exact place → exact corridor → (on Enter) place by first letters.
-  function classify(text, allowPrefix) {
-    const whole = P.resolve(text, false) ? null : resolveCorridor(text);
-    const parts = whole ? [text] : text.split(/\s*(?:,|;|&|\+|\band\b|\bat\b|\bplus\b)\s*/i).map(x => x.trim()).filter(Boolean);
-    const out = { places: [], on: [], unknown: [], notes: [] };
-    for (const part of parts) {
-      const exact = P.resolve(part, false, true);          // exact place name only
-      if (exact) { out.places.push(exact.feature); continue; }
-      const c = resolveCorridor(part);                     // freeway, line, street
-      if (c) { if (!out.on.some(x => x.key === c.key)) out.on.push(c); continue; }
-      const al = P.resolve(part, false);                   // other names for a place (e.g. Sawtelle)
-      if (al) { out.places.push(al.feature); if (al.note) out.notes.push(al.note); continue; }
-      const pre = allowPrefix && P.resolve(part, true);
-      if (pre) { out.places.push(pre.feature); continue; }
-      out.unknown.push(part);
-    }
-    return out;
-  }
   function apply(text, allowPrefix) {
     const t = text.trim();
     state.near = null;
@@ -350,48 +297,7 @@
     }
     writeURL(); render();
   }
-  const KIND = { freeways: "Freeway", transit: "Transit line", streets: "Street" };
-  function corridorSuggest(text) {
-    const last = C.norm(text.split(/\s*(?:,|;|&|\+|\band\b|\bat\b|\bplus\b)\s*/i).pop() || "");
-    if (last.length < 2) return [];
-    const seen = new Set(), out = [];
-    for (const [k, v] of corr) if (k.startsWith(last) && !seen.has(v.key)) { seen.add(v.key); out.push(v); }
-    return out.slice(0, 4);
-  }
-  function showSuggestions() {
-    const places = P.suggest(q.value, 5).map(f => ({ name: f.properties.name,
-      kind: f.properties.kind === "city" ? "City" : f.properties.kind === "neighborhood" ? "Neighborhood · " + f.properties.parent : "Unincorporated" }));
-    const cs = corridorSuggest(q.value).map(c => ({ name: c.key, kind: KIND[c.kind] + (c.kind === "freeways" ? " · " + corridorDefs.freeways[c.key].name : "") }));
-    const list = [...places, ...cs].slice(0, 8);
-    sug.hidden = !list.length;
-    sug.innerHTML = list.map((x, i) => `<li role="option" id="sg${i}"><button type="button" data-name="${esc(x.name)}">
-      ${esc(x.name)}<small>${esc(x.kind)}</small></button></li>`).join("");
-  }
-  let timer;
-  q.addEventListener("input", () => {
-    showSuggestions();
-    clearTimeout(timer);
-    // Apply on its own only when every part is an exact place name; otherwise wait for Enter.
-    timer = setTimeout(() => {
-      const r = classify(q.value.trim(), false);
-      if (!q.value.trim() || ((r.places.length || r.on.length) && !r.unknown.length)) apply(q.value, false);
-    }, 450);
-  });
-  sug.addEventListener("click", e => {
-    const b = e.target.closest("button[data-name]");
-    if (!b) return;
-    const parts = q.value.split(/(\s*(?:,|;|&|\+|\band\b|\bat\b|\bor\b|\bplus\b)\s*)/i);
-    parts[parts.length - 1] = b.dataset.name;
-    q.value = parts.join("");
-    sug.hidden = true;
-    apply(q.value, true);
-    q.focus();
-  });
-  document.getElementById("search").addEventListener("submit", e => {
-    e.preventDefault(); sug.hidden = true; apply(q.value, true);
-  });
-  q.addEventListener("keydown", e => { if (e.key === "Escape") sug.hidden = true; });
-  document.addEventListener("click", e => { if (!e.target.closest("#search")) sug.hidden = true; });
+  S.attach(q, sug, apply);
 
   const dlg = document.getElementById("detail");
   document.body.addEventListener("click", e => {

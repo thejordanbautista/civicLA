@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Projects · coplanla</title>
+  <meta name="description" content="Public projects in Los Angeles County, filterable by community, type and phase. From official sources.">
+  <link href="https://api.mapbox.com/mapbox-gl-js/v3.8.0/mapbox-gl.css" rel="stylesheet">
+  <link href="styles.css" rel="stylesheet">
+</head>
+<body class="pp">
+  <header class="top bar">
+    <a class="logo" href="./">coplan<span>la</span></a>
+    <nav class="mainnav" aria-label="Main">
+      <a href="projects.html" aria-current="page">Projects</a>
+      <a href="places.html">All places</a>
+    </nav>
+  </header>
+
+  <section class="pp-head">
+    <div class="pp-title">
+      <div>
+        <h1>Projects</h1>
+        <p class="muted">Every public project tracked here in Los Angeles County, from official sources.</p>
+      </div>
+      <form id="search" role="search" class="pp-search">
+        <label for="q" class="sr">Search projects by place, freeway, transit line, street, or name</label>
+        <input id="q" type="search" placeholder="Search a place, freeway, line, or street" autocomplete="off"
+               role="combobox" aria-autocomplete="list" aria-controls="suggest" aria-expanded="false">
+        <ul id="suggest" class="suggest" role="listbox" hidden></ul>
+      </form>
+    </div>
+
+    <div class="filters" id="filters">
+      <details class="dd" id="dd-community">
+        <summary>Community</summary>
+        <div class="dd-panel">
+          <label for="cq" class="sr">Find a community</label>
+          <input id="cq" type="search" placeholder="Find a community" autocomplete="off">
+          <div id="c-list" class="dd-list"></div>
+        </div>
+      </details>
+      <details class="dd" id="dd-type">
+        <summary>Type</summary>
+        <div class="dd-panel" id="t-list"></div>
+      </details>
+      <details class="dd" id="dd-phase">
+        <summary>Phase</summary>
+        <div class="dd-panel" id="ph-list"></div>
+      </details>
+      <label class="toggle-f"><input type="checkbox" id="open"> Open for comment</label>
+      <span class="grow"></span>
+      <label for="sort" class="muted small-l">Sort</label>
+      <select id="sort">
+        <option value="next">Next date</option>
+        <option value="updated">Recently updated</option>
+        <option value="az">A–Z</option>
+      </select>
+    </div>
+    <div id="chips" class="chips-row"></div>
+  </section>
+
+  <main class="pp-main">
+    <section class="pp-list" aria-live="polite">
+      <p id="summary" class="pp-summary"></p>
+      <div id="cards"></div>
+      <button type="button" id="more" class="more" hidden>Show more</button>
+    </section>
+    <aside class="pp-map">
+      <div id="map" aria-label="Map of the projects in this list"></div>
+      <div id="mapnote" class="mapnote"></div>
+    </aside>
+  </main>
+  <button type="button" id="maptoggle" class="maptoggle" aria-pressed="false">Map</button>
+
+  <footer>
+    Open source · <a href="https://github.com/thejordanbautista/civicLA">Code and data</a> ·
+    <a href="https://github.com/thejordanbautista/civicLA/issues/new">Report a correction</a>
+  </footer>
+
+  <script src="https://api.mapbox.com/mapbox-gl-js/v3.8.0/mapbox-gl.js"></script>
+  <script src="config.js"></script>
+  <script src="common.js"></script>
+  <script src="projects.js"></script>
+</body>
+</html>

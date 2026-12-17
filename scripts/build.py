@@ -88,8 +88,14 @@ def main() -> None:
             print(f"[warn] {p['id']}: places not in boundary file: {unknown}")
 
         card = {k: p.get(k) for k in (
-            "id", "name", "agency", "decided_by", "topics", "phase", "summary",
-            "official_url", "geometry_quality", "last_checked")}
+            "id", "name", "agency", "decided_by", "topics", "phase", "summary", "mode", "completion",
+            "lead_agencies", "steps", "official_url", "geometry_quality", "last_checked")}
+        card["sources"] = [{"label": x["label"], "url": x["url"], "used_for": x.get("role", "")} for x in p.get("sources", [])]
+        # Public history only: internal pipeline notes (new/changed/missing, review flags) stay in the repo.
+        # Meeting changes are shown from each event's own history instead.
+        card["timeline"] = sorted([t for t in p.get("timeline", [])
+                                   if not re.match(r"(NEW|CHANGED|MISSING)\b", t["change"]) and "needs review" not in t["change"]],
+                                  key=lambda t: t["date"], reverse=True)
         card["places"] = list(listed.values())
         card["corridors"] = metadata.merge(
             metadata.extract(" ".join([p["name"], p.get("summary", "")])), p.get("corridors"))
@@ -99,7 +105,7 @@ def main() -> None:
         for e in p.get("events", []):
             if e.get("needs_review"):
                 continue
-            events.append({**{k: v for k, v in e.items() if k != "history"},
+            events.append({**e,
                            "project_id": p["id"], "project_name": p["name"],
                            "was_rescheduled": bool(e.get("history"))})
             if e.get("venue_coords"):
@@ -130,7 +136,13 @@ def main() -> None:
             projects.append({
                 "id": f"metro-{rec['slug']}", "name": rec["title"], "agency": agency,
                 "decided_by": None, "topics": ["transportation"], "phase": rec["phase"],
-                "type": rec.get("type"), "completion": rec.get("completion"),
+                "mode": {"Mixed-Mode": "Mixed-mode"}.get(rec.get("type"), rec.get("type")), "completion": rec.get("completion"),
+                "lead_agencies": [agency],
+                "sources": [{"label": f"{agency} project page", "url": rec["link"], "used_for": "name, phase, type, description"}],
+                "timeline": [t for t in [
+                    {"date": (rec.get("modified") or "")[:10], "change": f"{agency} last updated its project page", "source": rec["link"]},
+                    {"date": (rec.get("first_seen") or "")[:10], "change": "Added to coplanla from Metro's project list", "source": rec["link"]},
+                ] if t["date"]],
                 "summary": excerpt, "summary_source": f"From {agency}'s project page",
                 "official_url": rec["link"], "mapped": False, "places": [], "samples": [],
                 "corridors": metadata.extract(" ".join([rec["title"], rec.get("excerpt", ""), rec.get("text", "")])),

@@ -159,5 +159,122 @@ window.Civic = (function () {
   }
   const reduceMotion = () => window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  return { esc, norm, getJSON, placeIndex, phaseIcon, PHASES, hoverTip, reduceMotion, miles, circle, mask, bounds, tidy, fc, mapReady, keepPopupInView, frame };
+  // ---------- one search, shared by Home and Projects ----------
+  // Understands places, freeways, transit lines, streets/intersections, and plain keywords.
+  const SPLIT = /\s*(?:,|;|&|\+|\band\b|\bat\b|\bplus\b)\s*/i;
+  const KIND = { freeways: "Freeway", transit: "Transit line", streets: "Street" };
+  function makeSearch(projects, P, corridorDefs) {
+    const corr = new Map();
+    const addC = (name, v) => { const k = norm(name); if (k && !corr.has(k)) corr.set(k, v); };
+    Object.entries(corridorDefs.freeways).forEach(([key, f]) => {
+      const v = { kind: "freeways", key, label: `${key} (${f.name})` };
+      [key, key.replace("-", ""), ...f.also].forEach(a => addC(a, v));
+    });
+    Object.entries(corridorDefs.transit).forEach(([key, t]) => {
+      const v = { kind: "transit", key, label: key };
+      [key, ...t.also].forEach(a => addC(a, v));
+    });
+    const SUF = /\s+(blvd|ave|st|rd|dr|way|hwy|pkwy|pl|ln)$/;
+    [...new Set(projects.flatMap(p => (p.corridors || {}).streets || []))].forEach(st => {
+      const v = { kind: "streets", key: st, label: st };
+      addC(st, v); addC(norm(st).replace(SUF, ""), v);
+    });
+    const resolveCorridor = t => corr.get(norm(t)) || null;
+
+    // Order: exact place → freeway/line/street → other place names → (on Enter) first letters of a place.
+    function classify(text, allowPrefix) {
+      const whole = P.resolve(text, false) ? null : resolveCorridor(text);
+      const parts = whole ? [text] : text.split(SPLIT).map(x => x.trim()).filter(Boolean);
+      const out = { places: [], on: [], unknown: [], notes: [] };
+      for (const part of parts) {
+        const exact = P.resolve(part, false, true);
+        if (exact) { out.places.push(exact.feature); continue; }
+        const c = resolveCorridor(part);
+        if (c) { if (!out.on.some(x => x.key === c.key)) out.on.push(c); continue; }
+        const al = P.resolve(part, false);
+        if (al) { out.places.push(al.feature); if (al.note) out.notes.push(al.note); continue; }
+        const pre = allowPrefix && P.resolve(part, true);
+        if (pre) { out.places.push(pre.feature); continue; }
+        out.unknown.push(part);
+      }
+      return out;
+    }
+    function suggestions(text) {
+      const places = P.suggest(text, 5).map(f => ({ name: f.properties.name,
+        kind: f.properties.kind === "city" ? "City" : f.properties.kind === "neighborhood" ? "Neighborhood · " + f.properties.parent : "Unincorporated" }));
+      const last = norm(text.split(SPLIT).pop() || "");
+      const seen = new Set(), cs = [];
+      if (last.length >= 2) for (const [k, v] of corr) if (k.startsWith(last) && !seen.has(v.key) && cs.length < 4) {
+        seen.add(v.key); cs.push({ name: v.key, kind: KIND[v.kind] + (v.kind === "freeways" ? " · " + corridorDefs.freeways[v.key].name : "") });
+      }
+      return [...places, ...cs].slice(0, 8);
+    }
+    // sel: { places:[features], on:[corridors], near, text }; streetsAll: intersection vs either
+    function matches(p, sel, streetsAll = true) {
+      if ((sel.places.length || sel.near) && !p.mapped) return false;
+      if (sel.places.length) {
+        const names = new Set(sel.places.map(f => f.properties.name));
+        if (!p.places.some(x => names.has(x.place))) return false;
+      }
+      if (sel.near && !p.samples.some(pt => miles(sel.near.center, pt) <= sel.near.mi)) return false;
+      if (sel.on.length) {
+        const pc = p.corridors || {};
+        const lines = sel.on.filter(c => c.kind !== "streets"), streets = sel.on.filter(c => c.kind === "streets");
+        if (lines.length && !lines.some(c => (pc[c.kind] || []).includes(c.key))) return false;
+        if (streets.length) {
+          const has = c => (pc.streets || []).includes(c.key);
+          if (!(streetsAll ? streets.every(has) : streets.some(has))) return false;
+        }
+      }
+      if (sel.text) {
+        const hay = [p.name, p.agency, p.summary, ...p.places.map(x => x.place)].join(" ").toLowerCase();
+        if (!sel.text.toLowerCase().split(/\s+/).every(t => hay.includes(t))) return false;
+      }
+      return true;
+    }
+    // Wire an <input> + suggestion <ul> to call onApply(text, allowPrefix).
+    function attach(input, sug, onApply) {
+      const show = () => {
+        const list = suggestions(input.value);
+        sug.hidden = !list.length; input.setAttribute("aria-expanded", String(!!list.length));
+        sug.innerHTML = list.map((x, i) => `<li role="option" id="sg${i}"><button type="button" data-name="${esc(x.name)}">
+          ${esc(x.name)}<small>${esc(x.kind)}</small></button></li>`).join("");
+      };
+      let timer;
+      input.addEventListener("input", () => {
+        show(); clearTimeout(timer);
+        timer = setTimeout(() => {
+          const r = classify(input.value.trim(), false);
+          if (!input.value.trim() || ((r.places.length || r.on.length) && !r.unknown.length)) onApply(input.value, false);
+        }, 450);
+      });
+      sug.addEventListener("click", e => {
+        const b = e.target.closest("button[data-name]");
+        if (!b) return;
+        const parts = input.value.split(/(\s*(?:,|;|&|\+|\band\b|\bat\b|\bor\b|\bplus\b)\s*)/i);
+        parts[parts.length - 1] = b.dataset.name;
+        input.value = parts.join(""); sug.hidden = true; onApply(input.value, true); input.focus();
+      });
+      input.form && input.form.addEventListener("submit", e => { e.preventDefault(); sug.hidden = true; onApply(input.value, true); });
+      input.addEventListener("keydown", e => { if (e.key === "Escape") sug.hidden = true; });
+      document.addEventListener("click", e => { if (!e.target.closest("form")) sug.hidden = true; });
+    }
+    return { resolveCorridor, classify, suggestions, matches, attach };
+  }
+
+  // ---------- dates ----------
+  const TZ = { timeZone: "America/Los_Angeles" };
+  const fmt = {
+    day: iso => new Date(iso).toLocaleDateString("en-US", { ...TZ, weekday: "short", month: "short", day: "numeric" }),
+    long: iso => new Date(iso).toLocaleDateString("en-US", { ...TZ, weekday: "long", month: "long", day: "numeric", year: "numeric" }),
+    time: iso => new Date(iso).toLocaleTimeString("en-US", { ...TZ, hour: "numeric", minute: "2-digit" }),
+    month: iso => new Date(iso).toLocaleDateString("en-US", { ...TZ, month: "short" }),
+    dom: iso => new Date(iso).toLocaleDateString("en-US", { ...TZ, day: "numeric" }),
+    weekday: iso => new Date(iso).toLocaleDateString("en-US", { ...TZ, weekday: "long" }),
+  };
+  const eventLabel = e => e.kind === "comment_deadline" ? "Comments due" : e.kind === "hearing" ? "Public hearing" : "Public meeting";
+  const inDays = iso => { const n = Math.ceil((new Date(iso) - new Date()) / 864e5); return n <= 0 ? "Today" : n === 1 ? "Tomorrow" : `In ${n} days`; };
+  const listNames = list => list.length <= 2 ? list.join(" and ") : list.slice(0, -1).join(", ") + " and " + list.at(-1);
+
+  return { makeSearch, fmt, eventLabel, inDays, listNames, KIND, esc, norm, getJSON, placeIndex, phaseIcon, PHASES, hoverTip, reduceMotion, miles, circle, mask, bounds, tidy, fc, mapReady, keepPopupInView, frame };
 })();

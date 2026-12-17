@@ -1,0 +1,198 @@
+// One project, top to bottom: what it is → next chance to take part → where → where it is in
+// the process → all dates, what changed, sources → also listed for these places.
+(async function () {
+  const C = window.Civic, esc = C.esc, cfg = window.CIVICLA_CONFIG || {}, F = C.fmt;
+  const [projects, events, geo] = await Promise.all([
+    C.getJSON("data/projects.json"), C.getJSON("data/events.json"), C.getJSON("data/map.geojson"),
+  ]);
+  const id = new URLSearchParams(location.search).get("id");
+  const p = projects.find(x => x.id === id);
+  const root = document.getElementById("page");
+  if (!p) {
+    root.innerHTML = `<h1>Project not found</h1><p>It may have been renamed or removed. <a href="projects.html">See all projects</a>.</p>`;
+    return;
+  }
+  document.title = `${p.name} · coplanla`;
+  const now = new Date();
+  const evs = events.filter(e => e.project_id === p.id).sort((a, b) => a.start.localeCompare(b.start));
+  const upcoming = evs.filter(e => new Date(e.end || e.start) >= now);
+  const meet = upcoming.find(e => e.kind !== "comment_deadline");
+  const due = upcoming.find(e => e.kind === "comment_deadline");
+  const first = meet || due;
+  const typeLabel = [(p.topics || [])[0] && ({ transportation: "Transportation" }[(p.topics || [])[0]] || p.topics[0]), p.mode].filter(Boolean).join(" · ");
+  const corr = [...(p.corridors?.freeways || []), ...(p.corridors?.transit || []), ...(p.corridors?.streets || [])];
+
+  // ---------- 1 + 2: what it is, and the next chance to take part ----------
+  const status = first ? (due ? "Comments open" : "Upcoming public meeting") : "No upcoming dates found";
+  const facts = [
+    ["Type", typeLabel],
+    ["Lead agencies", (p.lead_agencies || [p.agency]).join(", ")],
+    ["Decision by", p.decided_by],
+    ["Est. completion", p.completion ? `${p.completion} (per ${p.lead_agencies?.[0] || p.agency})` : ""],
+  ].filter(([, v]) => v);
+
+  const takePart = first ? `
+    <aside class="takepart" aria-labelledby="tp">
+      <h2 id="tp" class="eyebrow">Next chance to take part</h2>
+      <div class="tp-date">
+        <span class="nd"><span class="nd-m">${F.month(first.start)}</span><span class="nd-d">${F.dom(first.start)}</span></span>
+        <span><span class="muted small">${F.weekday(first.start)} · ${C.inDays(first.start).toLowerCase()}</span><br>
+          <b class="tp-what">${C.eventLabel(first)}</b><br>
+          ${first.kind !== "comment_deadline" ? `${F.time(first.start)}${first.end ? "–" + F.time(first.end) : ""}` : "Comment period closes"}</span>
+      </div>
+      ${first.venue ? `<p class="tp-where">${esc(first.venue)}${first.address ? `<br><span class="muted">${esc(first.address)}</span>` : ""}</p>` : ""}
+      <a class="btn" href="${esc(first.source_url)}" target="_blank" rel="noopener">Official ${first.kind === "comment_deadline" ? "notice" : "meeting notice"} ↗</a>
+      ${due && due !== first ? `<div class="tp-due"><span><b>Comments due ${F.day(due.start)}</b><br><span class="muted small">${C.inDays(due.start)}</span></span>
+        <a href="${esc(due.source_url)}" target="_blank" rel="noopener">How to comment ↗</a></div>` : ""}
+      ${upcoming.length > 2 || (upcoming.length === 2 && !(due && due !== first)) ? `<a class="small-link" href="#dates">${upcoming.length - (due && due !== first ? 2 : 1)} more upcoming date${upcoming.length > 3 ? "s" : ""}</a>` : ""}
+    </aside>` : `
+    <aside class="takepart quiet" aria-labelledby="tp">
+      <h2 id="tp" class="eyebrow">Next chance to take part</h2>
+      <p>No upcoming meeting or comment period found in the sources checked.</p>
+      <a class="btn ghost" href="${esc(p.official_url)}" target="_blank" rel="noopener">Official project page ↗</a>
+      <p class="muted small">Sources are checked daily. New dates appear here as soon as they're posted.</p>
+    </aside>`;
+
+  // ---------- 4: where it is in the process ----------
+  const GENERIC = ["Planning", "Design", "Construction", "Operations"];
+  let steps = p.steps;
+  if (!steps && GENERIC.includes(p.phase)) {
+    const i = GENERIC.indexOf(p.phase);
+    steps = GENERIC.map((name, k) => ({ name, when: k === i ? "Current phase" : "", status: k < i ? "done" : k === i ? "current" : "next" }));
+    if (p.completion) steps[steps.length - 1].when = `Est. ${p.completion}`;
+  }
+  const process = steps ? `
+    <section class="pj-sec" aria-labelledby="proc">
+      <div class="sec-head"><h2 id="proc">Where it is in the process</h2>
+        <span class="muted small">${p.steps ? `Steps and dates from ${esc(p.lead_agencies?.[0] || p.agency)}'s documents` : `Based on the phase ${esc(p.agency)} lists`}</span></div>
+      <ol class="steps">${steps.map(s => `
+        <li class="step ${s.status}">
+          <span class="dot" aria-hidden="true">${s.status === "done" ? "✓" : s.status === "current" ? "●" : ""}</span>
+          <b>${esc(s.name)}</b><span class="sr"> (${s.status === "done" ? "done" : s.status === "current" ? "current step" : "later"})</span>
+          ${s.when ? `<span class="muted small">${esc(s.when)}</span>` : ""}
+          ${s.note ? `<span class="step-note">${esc(s.note)}</span>` : ""}
+        </li>`).join("")}</ol>
+    </section>` : `
+    <section class="pj-sec"><h2>Where it is in the process</h2><p class="muted">${esc(p.agency)} lists this as an ongoing ${esc((p.phase || "program").toLowerCase())}, without set steps.</p></section>`;
+
+  // ---------- 5: dates, what changed, sources ----------
+  const changes = [
+    ...(p.timeline || []).map(t => ({ date: t.date, text: t.change, src: t.source && t.source !== "manual" ? t.source : "" })),
+    ...evs.flatMap(e => (e.history || []).map(h => ({ date: (h.changed_at || "").slice(0, 10),
+      text: `${e.title}: ${Object.entries(h.previous).map(([k, v]) => `${k === "start" ? "time" : k} changed (was ${k === "start" || k === "end" ? F.day(v) + " " + F.time(v) : v})`).join(", ")}`, src: h.source }))),
+  ].filter(c => c.date).sort((a, b) => b.date.localeCompare(a.date));
+  const dateRow = e => {
+    const past = new Date(e.end || e.start) < now;
+    return `<li class="${past ? "past" : ""}"><b>${F.day(e.start)}</b><span><b>${C.eventLabel(e)}</b>${e.status === "rescheduled" ? ` <span class="flag">Rescheduled</span>` : ""}<br>
+      <span class="muted">${e.kind === "comment_deadline" ? "Comment period closes" : esc([e.venue, e.kind !== "comment_deadline" ? F.time(e.start) : ""].filter(Boolean).join(" · "))}</span>
+      ${past ? `<span class="muted small"> · past</span>` : ""}</span></li>`;
+  };
+
+  // ---------- nearby: shares a place or a corridor ----------
+  const mine = new Set(p.places.map(x => x.place));
+  const myCorr = new Set(corr);
+  const related = projects.filter(o => o.id !== p.id).map(o => {
+    const sharedPlaces = o.places.filter(x => mine.has(x.place)).map(x => x.place);
+    const oc = [...(o.corridors?.freeways || []), ...(o.corridors?.transit || []), ...(o.corridors?.streets || [])].filter(c => myCorr.has(c));
+    return { o, why: sharedPlaces.length ? `Also listed for ${sharedPlaces.slice(0, 2).join(", ")}` : oc.length ? `Also along ${oc.slice(0, 2).join(", ")}` : "", score: sharedPlaces.length * 2 + oc.length };
+  }).filter(x => x.score).sort((a, b) => b.score - a.score).slice(0, 3);
+
+  // ---------- page ----------
+  const shownPlaces = p.places.slice(0, 6);
+  root.innerHTML = `
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="projects.html">Projects</a> › <a href="projects.html?type=${esc((p.topics || [])[0] || "")}">${esc(typeLabel.split(" · ")[0] || "All")}</a> › <span>${esc(p.name)}</span></nav>
+    <section class="pj-hero">
+      <div class="pj-what">
+        <div class="phase-row">${C.phaseIcon(p.phase, 34)}<span><b>${esc(p.phase || "Phase not listed")}</b> · ${esc(status)}</span></div>
+        <h1>${esc(p.name)}</h1>
+        ${p.summary ? `<p class="lede">${esc(p.summary)}</p>` : ""}
+        ${p.summary_source ? `<p class="muted small">${esc(p.summary_source)}</p>` : ""}
+        <dl class="facts">${facts.map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl>
+      </div>
+      ${takePart}
+    </section>
+
+    <section class="pj-sec" aria-labelledby="where">
+      <h2 id="where">Where</h2>
+      <div class="where-grid">
+        <div class="pj-mapwrap"><div id="map" aria-label="Map of the project area and meeting locations"></div>
+          ${p.mapped ? `<div class="legend" aria-hidden="true"><span><i class="sw ${p.geometry_quality === "approximate" ? "dash" : "line"}"></i>Project area${p.geometry_quality === "approximate" ? " (approximate)" : ""}</span><span><i class="sw pin"></i>Meeting location</span></div>` : ""}
+        </div>
+        <div class="where-side">
+          ${p.mapped ? `<h3>Listed for ${p.places.length} place${p.places.length === 1 ? "" : "s"}</h3>
+            <p class="muted small">Each place says why it's listed. A meeting location alone never counts.</p>
+            <ul class="why-list" id="whylist">${shownPlaces.map(x => `<li><a href="./?place=${encodeURIComponent(x.place)}">${esc(x.place)}</a><span>${x.basis === "official" ? "Named in an official document" : "Project area crosses its boundary"}</span></li>`).join("")}</ul>
+            ${p.places.length > shownPlaces.length ? `<button type="button" class="linkish" id="allplaces">Show all ${p.places.length}</button>` : ""}`
+            : `<h3>Not on the map yet</h3><p class="muted small">This project doesn't have a mapped area yet, so it isn't listed for any place. It still shows up when you search by name, freeway, line or street.</p>`}
+          ${corr.length ? `<h3 class="along-h">Along</h3><div class="along">${corr.map(c => `<a href="projects.html?on=${encodeURIComponent(c)}">${esc(c)}</a>`).join("")}</div>` : ""}
+        </div>
+      </div>
+    </section>
+
+    ${process}
+
+    <section class="pj-sec three" id="dates">
+      <div class="panel"><h2>All dates</h2>
+        ${evs.length ? `<ul class="dates">${evs.map(dateRow).join("")}</ul>${upcoming.length ? `<button type="button" class="linkish" id="ics">Add upcoming dates to my calendar (.ics)</button>` : ""}`
+          : `<p class="muted">No meetings or comment periods found in the sources checked.</p>`}
+      </div>
+      <div class="panel"><h2>What's changed</h2><p class="muted small">Every change recorded here, with its source.</p>
+        <ul class="changes">${changes.map(c => `<li><span class="muted small">${esc(new Date(c.date + "T12:00:00").toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" }))}</span><br>${esc(c.text)}${c.src ? ` <a href="${esc(c.src)}" target="_blank" rel="noopener">source</a>` : ""}</li>`).join("") || `<li class="muted">Nothing recorded yet.</li>`}</ul>
+      </div>
+      <div class="panel"><h2>Sources</h2>
+        <ul class="sources">${(p.sources || []).map(s => `<li><a href="${esc(s.url)}" target="_blank" rel="noopener"><b>${esc(s.label)} ↗</b></a><br><span class="muted small">Used for: ${esc(s.used_for || "")}</span></li>`).join("")}</ul>
+        <p class="muted small">Last checked ${p.last_checked ? esc(F.day(p.last_checked)) : "recently"}. See something wrong? <a href="https://github.com/thejordanbautista/civicLA/issues/new?title=${encodeURIComponent("Correction: " + p.name)}">Report a correction</a></p>
+      </div>
+    </section>
+
+    ${related.length ? `<section class="pj-sec"><h2>Related projects</h2><div class="related">${related.map(r => `
+      <a class="rcard" href="project.html?id=${encodeURIComponent(r.o.id)}">${C.phaseIcon(r.o.phase, 38)}<span><b>${esc(r.o.name)}</b><br><span class="muted small">${esc(r.why)} · ${esc(r.o.phase || "")}</span></span></a>`).join("")}</div></section>` : ""}
+  `;
+
+  const ap = document.getElementById("allplaces");
+  if (ap) ap.onclick = () => {
+    document.getElementById("whylist").innerHTML = p.places.map(x => `<li><a href="./?place=${encodeURIComponent(x.place)}">${esc(x.place)}</a><span>${x.basis === "official" ? "Named in an official document" : "Project area crosses its boundary"}</span></li>`).join("");
+    ap.remove();
+  };
+
+  // Calendar file for upcoming dates (no account, nothing stored)
+  const ics = document.getElementById("ics");
+  if (ics) ics.onclick = () => {
+    const stamp = d => new Date(d).toISOString().replace(/[-:]/g, "").replace(/\.\d{3}/, "");
+    const lines = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//coplanla//EN"];
+    upcoming.forEach(e => lines.push("BEGIN:VEVENT", `UID:${e.id}@coplanla`, `DTSTAMP:${stamp(new Date())}`, `DTSTART:${stamp(e.start)}`,
+      `DTEND:${stamp(e.end || new Date(Date.parse(e.start) + 36e5))}`, `SUMMARY:${C.eventLabel(e)}: ${p.name}`,
+      `LOCATION:${[e.venue, e.address].filter(Boolean).join(", ").replace(/,/g, "\\,")}`, `URL:${e.source_url}`, "END:VEVENT"));
+    lines.push("END:VCALENDAR");
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob([lines.join("\r\n")], { type: "text/calendar" }));
+    a.download = `${p.id}.ics`; a.click(); URL.revokeObjectURL(a.href);
+  };
+
+  // ---------- map ----------
+  const mapEl = document.getElementById("map");
+  const feats = geo.features.filter(f => f.properties.project_id === p.id);
+  if (!feats.length) { mapEl.innerHTML = `<div class="map-off">No map area yet for this project.</div>`; return; }
+  if (!C.mapReady(cfg)) { mapEl.innerHTML = `<div class="map-off">The map isn't available here.</div>`; return; }
+  try {
+    mapboxgl.accessToken = cfg.mapboxToken;
+    const map = new mapboxgl.Map({ container: "map", style: "mapbox://styles/mapbox/light-v11", center: [-118.3, 34.05], zoom: 9, cooperativeGestures: true });
+    map.addControl(new mapboxgl.NavigationControl({ showCompass: false }), "top-right");
+    map.on("load", () => {
+      map.addSource("p", { type: "geojson", data: C.fc(feats) });
+      map.addLayer({ id: "pl", type: "line", source: "p", filter: ["==", ["get", "layer"], "project"], layout: { "line-cap": "round" },
+        paint: { "line-color": "#1f6f8b", "line-width": 6,
+          "line-dasharray": ["case", ["==", ["get", "quality"], "approximate"], ["literal", [2, 1]], ["literal", [1, 0]]] } });
+      map.addLayer({ id: "vp", type: "circle", source: "p", filter: ["==", ["get", "layer"], "venue"],
+        paint: { "circle-radius": 8, "circle-color": "#d64545", "circle-stroke-color": "#fff", "circle-stroke-width": 2 } });
+      const tip = C.hoverTip(map.getContainer());
+      map.on("mousemove", "vp", e => {
+        const ev = evs.find(x => x.id === e.features[0].properties.event_id);
+        map.getCanvas().style.cursor = "default";
+        tip.show(`<b>${esc(ev.title)}</b><span>${F.day(ev.start)} · ${esc(ev.venue || "")}</span>`, e.point);
+      });
+      map.on("mouseleave", "vp", () => tip.hide());
+      C.frame(map, feats.filter(f => f.properties.layer === "project"), { maxZoom: 13 });
+    });
+  } catch (err) { console.warn("map failed:", err); mapEl.innerHTML = `<div class="map-off">The map couldn't load.</div>`; }
+})();
