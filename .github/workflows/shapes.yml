@@ -34,17 +34,24 @@ jobs:
           path: .cache/osm
           key: osm-la-${{ steps.wk.outputs.week }}
       - name: Download and trim the OpenStreetMap extract (Geofabrik, once a week)
+        timeout-minutes: 25
+        continue-on-error: true
         run: |
+          set -x
           if [ -s .cache/osm/la.geojsonseq ]; then ls -lh .cache/osm; exit 0; fi
           sudo apt-get update -qq && sudo apt-get install -y -qq osmium-tool
           mkdir -p .cache/osm
-          curl -sSfL -o /tmp/socal.pbf https://download.geofabrik.de/north-america/us/california/socal-latest.osm.pbf
+          date -u
+          curl -fL --retry 3 --connect-timeout 30 --max-time 1200 -o /tmp/socal.pbf -w "%{size_download} bytes at %{speed_download} B/s\n" \
+            https://download.geofabrik.de/north-america/us/california/socal-latest.osm.pbf 2>&1 | tr '\r' '\n' | awk 'NR % 40 == 0'
+          date -u
           # LA County and a margin (Catalina to the Antelope Valley)
           osmium extract -b -119.05,33.25,-117.55,34.90 /tmp/socal.pbf -o /tmp/la.pbf
           osmium tags-filter /tmp/la.pbf \
             w/highway=motorway,motorway_link,trunk,trunk_link,primary,primary_link,secondary,secondary_link,tertiary,tertiary_link,unclassified,residential,busway \
             w/railway=rail,light_rail,subway,tram nwr/railway=station,halt nwr/public_transport=station wr/landuse=railway \
             -o /tmp/la-f.pbf
+          date -u
           osmium export -f geojsonseq --format-option print_record_separator=false -a type,id /tmp/la-f.pbf -o .cache/osm/la.geojsonseq
           ls -lh /tmp/socal.pbf /tmp/la-f.pbf .cache/osm
       - name: Reuse OpenStreetMap downloads from this week
