@@ -1,5 +1,5 @@
 {
- "built": "2026-12-17T11:38:26+00:00",
+ "built": "2026-12-17T11:42:07+00:00",
  "projects": {
   "metro-i405-sepulveda-expresslanes": {
    "status": "ok",
@@ -1937,39 +1937,11 @@
    ]
   },
   "metro-brighton-to-roxford-double-track-regional-rail": {
-   "status": "ok",
+   "status": "check",
    "features": [
     {
-     "from": "crosses Hollywood Way$",
-     "to": "crosses Roxford Street$",
-     "osm_ways": [
-      "way172066727",
-      "way172066728",
-      "way172068609",
-      "way172069185",
-      "way172073377",
-      "way172073383",
-      "way180408653",
-      "way31647807",
-      "way31767522",
-      "way31871055",
-      "way31871056",
-      "way497892199",
-      "way497892213",
-      "way5202806",
-      "way532434763",
-      "way532434764",
-      "way643031822",
-      "way643031823",
-      "way643031875",
-      "way643031877",
-      "way643031880",
-      "way643031884",
-      "way643031885",
-      "way643031888"
-     ],
-     "length_mi": 13.73,
-     "straight_mi": 10.78
+     "error": "crossing feature {'name': '^(North )?Hollywood Way$'} not found near [-118.3575, 34.2045]",
+     "feature": "Antelope Valley Line track, Hollywood Way to Roxford St"
     }
    ]
   },
