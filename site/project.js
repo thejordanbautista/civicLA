@@ -115,9 +115,10 @@
     <section class="pj-sec" aria-label="Where">
       <div class="where-grid">
         <div class="pj-mapwrap"><div id="map" aria-label="Map of the project area and meeting locations"></div>
-          ${p.mapped && p.limits ? `<p class="limits"><b>Limits:</b> ${esc(p.limits)}${p.geometry_quality === "mapped" ? `<br><span class="muted">Shape follows the actual ${/rail|track|subway|line|busway/i.test(p.limits) ? "tracks" : "road"} from OpenStreetMap between those limits.</span>` : ""}</p>` : ""}
           ${p.mapped ? `<div class="legend" aria-hidden="true"><span><i class="sw ${p.geometry_quality === "approximate" ? "dash" : "line"}"></i>Project${p.geometry_quality === "approximate" ? " (approximate)" : ""}</span><span><i class="sw band"></i>Corridor</span><span><i class="sw pin"></i>Meeting</span></div>` : ""}
         </div>
+          ${p.mapped && p.limits ? `<p class="limits"><b>Limits:</b> ${esc(p.limits)}${p.geometry_quality === "mapped" ? `<br><span class="muted">Shape follows the actual ${/rail|track|subway|line|busway/i.test(p.limits) ? "tracks" : "road"} from OpenStreetMap between those limits.</span>` : ""}</p>` : ""}
+
         <div class="where-side">
           ${p.mapped ? `<p class="where-note"><b>Listed for ${p.places.length} place${p.places.length === 1 ? "" : "s"}</b></p>
             <ul class="why-list" id="whylist">${shownPlaces.map(placeRow).join("")}</ul>

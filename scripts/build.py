@@ -62,6 +62,65 @@ def load_places() -> list[dict]:
     return out
 
 
+HEADER_BLOCK = re.compile(r"\bProject Type\b.*?(?=(?:\b(?:View Map )?Expand Map\b|\bContact\b)(?!.*\b(?:Expand Map|Contact)\b))(?:(?:View Map )?Expand Map|Contact)\s*", re.S)
+NAV_WORDS = re.compile(r"^(?:(?:News|Events|Documents|FAQs|Contact|View Map|Expand Map|Resources|Updates)\s+)+")
+
+
+# Stock lines Metro repeats across pages; they say nothing about the project itself.
+BOILER = re.compile(r"^(Metro has a plan to make it easier to get around|Bus service is the backbone|About the |"
+                    r"Gridlock steals valuable time|Yet efforts to ease traffic)", re.I)
+
+
+def _sentences(t: str) -> list[str]:
+    return [x for x in re.split(r"(?<=[.!?])\s+(?=[A-Z0-9“\"(])", t) if x and not BOILER.match(x)]
+
+
+def clean_summary(title: str, text: str, page: str = "") -> str:
+    """Metro's excerpts start with the page header (tagline, Project Type, Current Phase, tab names).
+    Prefer the first factual sentences of the body (completed from the page text when the excerpt is cut off);
+    fall back to the tagline. Never end mid-word."""
+    t = re.sub(r"\s+", " ", text).strip()
+    if t.lower().startswith(title.lower()):
+        t = t[len(title):].strip(" :-–")
+    tagline, body = t, ""
+    if "Project Type" in t:
+        tagline, rest = t.split("Project Type", 1)
+        m = re.search(r"(?:Expand Map|Contact)\s+(.*)$", rest)
+        body = NAV_WORDS.sub("", m.group(1)) if m else ""
+    else:
+        tagline, body = "", t
+    tagline = tagline.strip()
+    cut = body.endswith(("[…]", "[...]", "…"))
+    body = re.sub(r"\s*\[(?:…|\.\.\.)\]$|…$", "", body).strip()
+    if cut and page:
+        flat = re.sub(r"\s+", " ", page)
+        i = flat.find(body[:60])
+        if i >= 0:
+            body = flat[i:i + 1200]
+            cut = False
+    first = (_sentences(body) or [""])[0]
+    if not first or (tagline and re.search(r"\bthis plan\b", first, re.I)):
+        body = ""
+    pick = body if len(body) >= 40 and not cut else (tagline or body)
+    out = ""
+    for snt in _sentences(pick):
+        if out and len(out) + len(snt) > 280:
+            break
+        out += (" " if out else "") + snt
+        if len(out) > 140:
+            break
+    if not out.endswith((".", "!", "?")):
+        out = out[:240].rsplit(" ", 1)[0].rstrip(",;:") + "…"
+    out = out.strip()
+    if out in ("", "…") and tagline:
+        return clean_summary(title, tagline)
+    if out in ("", "…") and page and page[:200] != text[:200]:
+        return clean_summary(title, page[:2000], "")
+    if out and out[0].islower():
+        out = title.strip() + " " + out
+    return out
+
+
 ROLE_TO_LAYER = {"project": "project", "study_corridor": "project", "band": "band", "site": "site"}
 
 
@@ -163,9 +222,7 @@ def main() -> None:
                 continue
             if rec["link"].rstrip("/") in tracked_links or re.search(r"\bcommittee\b", rec["title"], re.I):
                 continue
-            excerpt = rec.get("excerpt") or ""
-            if excerpt.lower().startswith(rec["title"].lower()):
-                excerpt = excerpt[len(rec["title"]):].strip(" :-")
+            excerpt = clean_summary(rec["title"], rec.get("excerpt") or "", rec.get("text") or "")
             pid = f"metro-{rec['slug']}"
             shape_file = DATA / "geo" / f"{pid}.geojson"
             has_shape = shape_file.exists() and (shape_report.get(pid) or {}).get("status") == "ok"
