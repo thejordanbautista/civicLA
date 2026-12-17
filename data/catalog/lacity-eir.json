@@ -1,6 +1,6 @@
 {
  "source": "https://planning.lacity.gov/development-services/eir",
- "checked": "2026-12-17T19:02:39+00:00",
+ "checked": "2026-12-17T23:29:02+00:00",
  "projects": {
   "ENV-2024-6372-EIR": {
    "case": "ENV-2024-6372-EIR",
@@ -376,7 +376,7 @@
    "latest_date": null,
    "nop_meetings": [],
    "nop_comment_due": null,
-   "fetched": "2026-12-17T19:02:39+00:00",
+   "fetched": "2026-12-17T23:29:02+00:00",
    "topic": "development",
    "stage_key": "finalEIR"
   },
@@ -100555,10 +100555,14 @@
    "comment_due_time": null,
    "meetings": [],
    "latest_date": null,
-   "fetched": "2026-12-17T18:00:42+00:00",
+   "fetched": "2026-12-17T23:29:02+00:00",
    "topic": "development",
    "address": "23450 Calabasas Road, Los Angeles, CA",
-   "stage_key": "finalEIR"
+   "stage_key": "finalEIR",
+   "point": null,
+   "parcel": null,
+   "parcels_v2": true,
+   "parcels_v5": true
   },
   "CPC-2019-1741-CPU": {
    "case": "CPC-2019-1741-CPU",
@@ -100588,7 +100592,7 @@
    "latest_date": "2026-11-22",
    "nop_meetings": [],
    "nop_comment_due": null,
-   "fetched": "2026-12-17T19:02:39+00:00",
+   "fetched": "2026-12-17T23:29:02+00:00",
    "topic": "planning",
    "stage_key": "draftEIR"
   },
@@ -100849,7 +100853,7 @@
     }
    ],
    "nop_comment_due": null,
-   "fetched": "2026-12-17T19:02:39+00:00",
+   "fetched": "2026-12-17T23:29:02+00:00",
    "topic": "planning",
    "stage_key": "finalEIR"
   },
@@ -103279,7 +103283,7 @@
    "latest_date": null,
    "nop_meetings": [],
    "nop_comment_due": null,
-   "fetched": "2026-12-17T19:02:39+00:00",
+   "fetched": "2026-12-17T23:29:02+00:00",
    "topic": "planning",
    "stage_key": "finalEIR"
   },
@@ -103873,7 +103877,7 @@
     ]
    },
    "parcel_ain": null,
-   "fetched": "2026-12-17T19:02:39+00:00",
+   "fetched": "2026-12-17T23:29:02+00:00",
    "parcel_ains": [
     "5072018007",
     "5072018008",
@@ -104413,7 +104417,7 @@
    "latest_date": null,
    "nop_meetings": [],
    "nop_comment_due": null,
-   "fetched": "2026-12-17T19:02:39+00:00",
+   "fetched": "2026-12-17T23:29:02+00:00",
    "topic": "development",
    "stage_key": "finalEIR"
   },
@@ -106730,10 +106734,14 @@
    "comment_due_time": null,
    "meetings": [],
    "latest_date": null,
-   "fetched": "2026-12-17T18:00:42+00:00",
+   "fetched": "2026-12-17T23:29:02+00:00",
    "topic": "development",
    "address": "8000 La Tuna Canyon Road, Los Angeles, CA",
-   "stage_key": "finalEIR"
+   "stage_key": "finalEIR",
+   "point": null,
+   "parcel": null,
+   "parcels_v2": true,
+   "parcels_v5": true
   },
   "ENV-2019-3379-EIR": {
    "case": "ENV-2019-3379-EIR",
@@ -106760,7 +106768,7 @@
    "latest_date": null,
    "nop_meetings": [],
    "nop_comment_due": null,
-   "fetched": "2026-12-17T19:02:39+00:00",
+   "fetched": "2026-12-17T23:29:02+00:00",
    "topic": "planning",
    "stage_key": "finalEIR"
   },
@@ -107084,7 +107092,7 @@
     ]
    },
    "parcel_ain": null,
-   "fetched": "2026-12-17T19:02:39+00:00",
+   "fetched": "2026-12-17T23:29:02+00:00",
    "parcel_ains": [
     "5414016002"
    ],
@@ -109425,7 +109433,7 @@
    "latest_date": null,
    "nop_meetings": [],
    "nop_comment_due": null,
-   "fetched": "2026-12-17T19:02:39+00:00"
+   "fetched": "2026-12-17T23:29:02+00:00"
   },
   "ENV-2023-1348-EIR": {
    "case": "ENV-2023-1348-EIR",
@@ -112837,7 +112845,7 @@
    "latest_date": null,
    "nop_meetings": [],
    "nop_comment_due": null,
-   "fetched": "2026-12-17T19:02:39+00:00"
+   "fetched": "2026-12-17T23:29:02+00:00"
   },
   "ENV-2017-506-EIR": {
    "case": "ENV-2017-506-EIR",
@@ -112911,7 +112919,7 @@
     ]
    },
    "parcel_ain": null,
-   "fetched": "2026-12-17T19:02:39+00:00",
+   "fetched": "2026-12-17T23:29:02+00:00",
    "parcels_v2": true,
    "parcel_ains": [
     "5144011010"
@@ -113070,7 +113078,7 @@
    "latest_date": null,
    "nop_meetings": [],
    "nop_comment_due": null,
-   "fetched": "2026-12-17T19:02:39+00:00"
+   "fetched": "2026-12-17T23:29:02+00:00"
   },
   "ENV-2023-1819-EIR": {
    "case": "ENV-2023-1819-EIR",
@@ -113676,7 +113684,7 @@
    "latest_date": null,
    "nop_meetings": [],
    "nop_comment_due": null,
-   "fetched": "2026-12-17T19:02:39+00:00"
+   "fetched": "2026-12-17T23:29:02+00:00"
   },
   "ENV-2007-0254-EIR": {
    "case": "ENV-2007-0254-EIR",
@@ -118562,7 +118570,7 @@
     }
    ],
    "nop_comment_due": null,
-   "fetched": "2026-12-17T19:02:39+00:00"
+   "fetched": "2026-12-17T23:29:02+00:00"
   },
   "ENV-2016-1892-EIR": {
    "case": "ENV-2016-1892-EIR",
@@ -121363,7 +121371,7 @@
     }
    ],
    "latest_date": "2022-06-01",
-   "fetched": "2026-12-17T19:02:39+00:00"
+   "fetched": "2026-12-17T23:29:02+00:00"
   },
   "ENV-2018-2771-EIR": {
    "case": "ENV-2018-2771-EIR",
@@ -123802,7 +123810,8 @@
    "stage_url": "https://planning.lacity.gov/development-services/eir/la-sports-and-entertainment-center",
    "first_seen": "2026-12-17T18:00:42+00:00",
    "topic": "development",
-   "stage_key": "finalEIR"
+   "stage_key": "finalEIR",
+   "error": "https://geocoding.geo.census.gov/geocoder/locations/onelineaddress?address=6+city+blocks-Pico+on+the+south-Olympic+on+the+north-Flower+on+the+east-Cherry+on+the+west%2C+Los+Angeles%2C+CA&benchmark=Pub"
   },
   "ENV-2018-177-EIR": {
    "case": "ENV-2018-177-EIR",
@@ -125066,7 +125075,7 @@
    "comment_due_time": null,
    "meetings": [],
    "latest_date": null,
-   "fetched": "2026-12-17T19:02:39+00:00"
+   "fetched": "2026-12-17T23:29:02+00:00"
   },
   "ENV-2018-7182-EIR": {
    "case": "ENV-2018-7182-EIR",
@@ -130553,7 +130562,7 @@
     ]
    },
    "parcel_ain": null,
-   "fetched": "2026-12-17T19:02:39+00:00",
+   "fetched": "2026-12-17T23:29:02+00:00",
    "parcel_ains": [
     "2076023019"
    ],
@@ -134423,7 +134432,7 @@
    "comment_due_time": null,
    "meetings": [],
    "latest_date": null,
-   "fetched": "2026-12-17T19:02:39+00:00",
+   "fetched": "2026-12-17T23:29:02+00:00",
    "address": "2300 South Flower Street, Los Angeles, CA",
    "point": [
     -118.272963,
@@ -135431,7 +135440,16 @@
    "stage_url": "https://planning.lacity.gov/development-services/eir/los-angeles-citywide-general-plan-framework",
    "first_seen": "2026-12-17T18:00:42+00:00",
    "topic": "planning",
-   "stage_key": "finalEIR"
+   "stage_key": "finalEIR",
+   "plan_areas": "",
+   "council_district": "Citywide",
+   "location": "",
+   "description": "The Draft Environmental Impact Report (DEIR) examines, analyzes, and presents the potential environmental impacts of the proposed adoption of the General Plan Framework, Transportation Improvement and Mitigation Program (TIMP), and related Planning and Zoning Code Amendments by the City of Los Angeles, California. The proposed General Plan Framework, TIMP, and implementation programs represent and are referred to as the \"project\" as defined in the California Environmental Quality Act (CEQA) of 1970. Growth tables in the Plan (Table 2-2) are rounded to the nearest thousand. However, the EIR uses non-rounded numbers due to computer modeling. For purposes of \"Policy\", the rounded numbers will be utilized.",
+   "comment_due": null,
+   "comment_due_time": null,
+   "meetings": [],
+   "latest_date": null,
+   "fetched": "2026-12-17T23:29:02+00:00"
   },
   "ENV-2011-3299-EiR": {
    "case": "ENV-2011-3299-EiR",
@@ -135922,7 +135940,24 @@
    "stage_url": "https://planning.lacity.gov/development-services/eir/brentwood-project-park",
    "first_seen": "2026-12-17T18:00:42+00:00",
    "topic": "development",
-   "stage_key": "finalEIR"
+   "stage_key": "finalEIR",
+   "plan_areas": "Brentwood-Pacific Palisades",
+   "council_district": "11",
+   "location": "11711 San Vincente Blvd",
+   "description": "The proposed project includes the demolition of all existing structures within the project site and vacation of the segment of Gorham Avenue, which transects the site. The project site shall be developed with 54,700 square feet of commercial (retail, restaurant, and office) uses, along with public plazas and an underground parking structure to contain 275 parking spaces. The structure will contain approximately 10,000 sf of restaurant, 2,000 sf of office and 42,700 sf of retail uses, and approximately 4,800 sf of public plaza space. Alternately, depending on market conditions, office uses could occupy as much as 13,300 sf of the project, with a corresponding reduction in retail.",
+   "comment_due": null,
+   "comment_due_time": null,
+   "meetings": [],
+   "latest_date": null,
+   "address": "11711 San Vincente Blvd, Los Angeles, CA",
+   "point": [
+    -118.466874,
+    34.053527
+   ],
+   "parcel": null,
+   "parcels_v2": true,
+   "parcels_v5": true,
+   "fetched": "2026-12-17T23:29:02+00:00"
   },
   "ENV-2007-4288-EIR": {
    "case": "ENV-2007-4288-EIR",
@@ -136483,7 +136518,7 @@
    "meetings": [],
    "latest_date": "2009-08-19",
    "address": "6433 La Tuna Canyon Road, Los Angeles, CA",
-   "fetched": "2026-12-17T19:02:39+00:00",
+   "fetched": "2026-12-17T23:29:02+00:00",
    "parcel": {
     "type": "MultiPolygon",
     "coordinates": [
@@ -140135,7 +140170,7 @@
    "comment_due_time": null,
    "meetings": [],
    "latest_date": "2016-02-09",
-   "fetched": "2026-12-17T19:02:39+00:00"
+   "fetched": "2026-12-17T23:29:02+00:00"
   },
   "ENV-2018-3732-EIR": {
    "case": "ENV-2018-3732-EIR",
@@ -140191,7 +140226,7 @@
    "latest_date": null,
    "nop_meetings": [],
    "nop_comment_due": null,
-   "fetched": "2026-12-17T19:02:39+00:00"
+   "fetched": "2026-12-17T23:29:02+00:00"
   },
   "ENV-2015-2026-EIR": {
    "case": "ENV-2015-2026-EIR",
@@ -142918,7 +142953,7 @@
    "comment_due_time": null,
    "meetings": [],
    "latest_date": "2015-10-01",
-   "fetched": "2026-12-17T19:02:39+00:00"
+   "fetched": "2026-12-17T23:29:02+00:00"
   },
   "ENV-2015-4612-EIR": {
    "case": "ENV-2015-4612-EIR",
@@ -143349,7 +143384,7 @@
    "comment_due_time": null,
    "meetings": [],
    "latest_date": null,
-   "fetched": "2026-12-17T19:02:39+00:00"
+   "fetched": "2026-12-17T23:29:02+00:00"
   },
   "ENV-2015-1193-EIR": {
    "case": "ENV-2015-1193-EIR",
@@ -143897,7 +143932,7 @@
    "comment_due_time": null,
    "meetings": [],
    "latest_date": "2013-04-12",
-   "fetched": "2026-12-17T19:02:39+00:00"
+   "fetched": "2026-12-17T23:29:02+00:00"
   },
   "ENV-2012-1962-EIR": {
    "case": "ENV-2012-1962-EIR",
@@ -143924,7 +143959,7 @@
    "comment_due_time": null,
    "meetings": [],
    "latest_date": null,
-   "fetched": "2026-12-17T19:02:39+00:00"
+   "fetched": "2026-12-17T23:29:02+00:00"
   },
   "ENV-2014-1458-EIR": {
    "case": "ENV-2014-1458-EIR",
@@ -143953,7 +143988,7 @@
    "latest_date": null,
    "nop_meetings": [],
    "nop_comment_due": null,
-   "fetched": "2026-12-17T19:02:39+00:00"
+   "fetched": "2026-12-17T23:29:02+00:00"
   },
   "ENV-2014-572-EIR": {
    "case": "ENV-2014-572-EIR",
@@ -145841,7 +145876,7 @@
    "comment_due_time": null,
    "meetings": [],
    "latest_date": "2015-03-12",
-   "fetched": "2026-12-17T19:02:39+00:00"
+   "fetched": "2026-12-17T23:29:02+00:00"
   },
   "ENV-2014-751-EIR": {
    "case": "ENV-2014-751-EIR",
@@ -146703,7 +146738,16 @@
    "stage_url": "https://planning.lacity.gov/development-services/eir/valleyheart-senior-living-center",
    "first_seen": "2026-12-17T18:00:42+00:00",
    "topic": "development",
-   "stage_key": "noticeOfPreparation"
+   "stage_key": "noticeOfPreparation",
+   "plan_areas": "",
+   "council_district": "",
+   "location": "",
+   "description": "",
+   "comment_due": null,
+   "comment_due_time": null,
+   "meetings": [],
+   "latest_date": "2008-05-19",
+   "fetched": "2026-12-17T23:29:02+00:00"
   },
   "ENV-2013-0911-EIR": {
    "case": "ENV-2013-0911-EIR",
@@ -146730,7 +146774,7 @@
    "comment_due_time": null,
    "meetings": [],
    "latest_date": null,
-   "fetched": "2026-12-17T19:02:39+00:00"
+   "fetched": "2026-12-17T23:29:02+00:00"
   },
   "ENV-2006-9653-EIR": {
    "case": "ENV-2006-9653-EIR",
@@ -147069,7 +147113,7 @@
    "comment_due_time": null,
    "meetings": [],
    "latest_date": null,
-   "fetched": "2026-12-17T19:02:39+00:00"
+   "fetched": "2026-12-17T23:29:02+00:00"
   },
   "ENV-2008-478-EIR": {
    "case": "ENV-2008-478-EIR",
@@ -147096,7 +147140,7 @@
    "comment_due_time": null,
    "meetings": [],
    "latest_date": null,
-   "fetched": "2026-12-17T19:02:39+00:00"
+   "fetched": "2026-12-17T23:29:02+00:00"
   },
   "ENV-2009-2519-EIR": {
    "case": "ENV-2009-2519-EIR",
@@ -147749,7 +147793,21 @@
    "stage_url": "https://planning.lacity.gov/development-services/eir/andora-avenue-ttm-project",
    "first_seen": "2026-12-17T18:00:42+00:00",
    "topic": "development",
-   "stage_key": "draftEIR"
+   "stage_key": "draftEIR",
+   "plan_areas": "Chatsworth, Porter Ranch",
+   "council_district": "12",
+   "location": "9503 Andora Avenue, Los Angeles, 91311",
+   "description": "The project is a request to change the zone on the property from A1-1 and A2-1 to RE40-1-H-K and to subdivide the property under Tentative Tract Map No. 53426 into 48 lots for 45 single-family and three open space lots. No change is proposed to the General Plan land use designation, which is currently Minimum residential density, corresponding to the OS, A1, A2, and RE40 zones, and Very Low residential density, corresponding to the RE20 and RA zones. The average residential size lot would be 45,428 sf, which exceeds the 40,000-sf minimum lot size of the RE40 zone. Minimum net lot size will be 32,000 sf. Additional actions required by the City may also include Grading permit; Building permits; Permit for removal/relocation of Santa Susana tarweed; and Permit for NPDES storm water discharge, etc. Of the approximately 91 acres on the site, approximately 38 acres would be preserved as permanent, common open space. The remainder of the property would be developed into an equestrian-oriented gated community along four private streets. The community’s main access road would be Rogers Way, approximately 50 feet in width and originating at the current terminus of Andora Avenue. The existing terminus of Andora Avenue would be completed as a 60-foot-wide public right-of-way and standard cul-de-sac. Beyond the public cul-de-sac, the roadway would become private Rogers Way and traverse the site, westerly, curve northerly, and terminate at the property line between the subject property and",
+   "comment_due": "2010-04-05",
+   "comment_due_time": null,
+   "meetings": [],
+   "latest_date": "2010-04-05",
+   "address": "9503 Andora Avenue, Los Angeles, CA 91311",
+   "point": null,
+   "parcel": null,
+   "parcels_v2": true,
+   "parcels_v5": true,
+   "fetched": "2026-12-17T23:29:02+00:00"
   },
   "ENV-2007-3810-EIR": {
    "case": "ENV-2007-3810-EIR",
@@ -148951,7 +149009,24 @@
    "stage_url": "https://planning.lacity.gov/development-services/eir/new-paradise-church-god-and-christ",
    "first_seen": "2026-12-17T18:00:42+00:00",
    "topic": "development",
-   "stage_key": "draftEIR"
+   "stage_key": "draftEIR",
+   "plan_areas": "Sylmar",
+   "council_district": "7",
+   "location": "13187 North Fellows Avenue, Sylmar, CA 91342",
+   "description": "Conditional Use Permit (CUP) to permit the construction of a 44’ high, 11,000 square-foot (sq. ft.) church, with 425 congregants and 85 on-site parking spaces with a circular driveway in the front. Then project site is a 54,506 sq. ft. parcel in the RA-1 zone. Review Locations and Comment Due Date : The environmental impact report is available for review at the Department of City Planning, 200 North Spring Street, Room 750, Los Angeles, CA 90012 and other locations. 1. Central Library - 630 W. 5th Street, Los Angeles, CA 90071 2. Sylmar Branch Library - 14561 Polk Street, Sylmar, CA 91342 The Draft EIR may be purchased on CD-ROM for $7.50 per copy. To purchase a copy, contact David Somers at (213) 978-1355. Circulation Period : October 18, 2007 to December 03, 2007.",
+   "comment_due": null,
+   "comment_due_time": null,
+   "meetings": [],
+   "latest_date": "2007-12-03",
+   "address": "13187 North Fellows Avenue, Los Angeles, CA 91342",
+   "point": [
+    -118.449429,
+    34.309796
+   ],
+   "parcel": null,
+   "parcels_v2": true,
+   "parcels_v5": true,
+   "fetched": "2026-12-17T23:29:02+00:00"
   },
   "ENV-2004-7360-EIR": {
    "case": "ENV-2004-7360-EIR",
@@ -150046,13 +150121,318 @@
    "stage_key": "draftEIR",
    "plan_areas": "Northeast Los Angeles",
    "council_district": "14",
-   "location": "USC Health Sciences Campus 1510-1520 San Pablo Street",
+   "location": "1510-1520 San Pablo Street",
    "description": "The Project is proposed to occur on seven development sites within the USC Health Sciences Campus (HSC). The seven development sites are identified as Development Sites A through G. The Project consists of the development of between 585,000 and 765,000 square feet of academic and medical research facilities as well as medical clinic facilities. The development sites currently contain surface parking lots and/or are underdeveloped. Parking accommodations to support the proposed academic and medical-related uses are also included as part of the Project. The seven development sites comprise approximately 22 acres within the existing HSC. Actions requested by the applicant include: a General Plan Amendment from Public Facilities to General Commercial for Development Site C; a Zone Change from PF to C2 for Development Site C; a Zone Change for the Development Sites to establish [Q] conditions; a Height District Change from 2 to 3 for Development Site B; a Height District Change from 1VL to 2 for Development Site D; a Height District Change from 1 to 2 for Development Site F; a Development Agreement; a Variance from the distance requirement for parking to be provided within 750 feet of the proposed use; and possible subdivision actions. REVIEW LOCATIONS AND COMMENT DUE DATE: The Draft EIR is available for review at the locations listed below. Written comments pertaining to the Draft EIR are welcome and should be submitted by July 11, 2005 and addressed to: Jimmy Liao, City Planner/",
    "comment_due": "2005-07-11",
    "comment_due_time": null,
    "meetings": [],
    "latest_date": "2005-07-11",
-   "fetched": "2026-12-17T18:21:11+00:00"
+   "fetched": "2026-12-17T23:29:02+00:00",
+   "location_text": "USC Health Sciences Campus 1510-1520 San Pablo Street",
+   "address": "1510 San Pablo Street, Los Angeles, CA",
+   "point": [
+    -118.203006,
+    34.062482
+   ],
+   "parcel": {
+    "type": "MultiPolygon",
+    "coordinates": [
+     [
+      [
+       [
+        -118.20087009074896,
+        34.062589284843106
+       ],
+       [
+        -118.20096254568728,
+        34.06259231513577
+       ],
+       [
+        -118.20116614468967,
+        34.062598986696166
+       ],
+       [
+        -118.2011662725945,
+        34.06259725532649
+       ],
+       [
+        -118.20117086232246,
+        34.062597405684315
+       ],
+       [
+        -118.20154315869434,
+        34.062609617552134
+       ],
+       [
+        -118.20159357968379,
+        34.0626112714308
+       ],
+       [
+        -118.20159348460606,
+        34.06261292031015
+       ],
+       [
+        -118.20163518839219,
+        34.062614279585986
+       ],
+       [
+        -118.20166894062284,
+        34.06261537218563
+       ],
+       [
+        -118.20175141754989,
+        34.062618097377644
+       ],
+       [
+        -118.20175267467458,
+        34.06259174322638
+       ],
+       [
+        -118.2017337196741,
+        34.06253563595071
+       ],
+       [
+        -118.2017473207759,
+        34.06224733443389
+       ],
+       [
+        -118.20174854239397,
+        34.06224217091088
+       ],
+       [
+        -118.2017506229932,
+        34.06223728978115
+       ],
+       [
+        -118.20175350215354,
+        34.06223283279153
+       ],
+       [
+        -118.20175709626481,
+        34.06222892937191
+       ],
+       [
+        -118.20176130095496,
+        34.06222569287666
+       ],
+       [
+        -118.20176599412075,
+        34.0622232172928
+       ],
+       [
+        -118.20177103947381,
+        34.06222157451069
+       ],
+       [
+        -118.20177629049833,
+        34.062220812236326
+       ],
+       [
+        -118.2017815947058,
+        34.06222095260597
+       ],
+       [
+        -118.20187454452949,
+        34.0622239848078
+       ],
+       [
+        -118.2018966210796,
+        34.062223038508385
+       ],
+       [
+        -118.20191821919126,
+        34.06221837041237
+       ],
+       [
+        -118.20193871602005,
+        34.06221011513786
+       ],
+       [
+        -118.20195752048026,
+        34.06219851074974
+       ],
+       [
+        -118.20206337390785,
+        34.06211705177685
+       ],
+       [
+        -118.20207282667259,
+        34.062110976388844
+       ],
+       [
+        -118.20208304366729,
+        34.06210629898357
+       ],
+       [
+        -118.20209381949192,
+        34.06210311359445
+       ],
+       [
+        -118.20210493751195,
+        34.06210148425977
+       ],
+       [
+        -118.20211493927076,
+        34.06210136963002
+       ],
+       [
+        -118.20216011518367,
+        34.06210419474039
+       ],
+       [
+        -118.20221306873982,
+        34.062111689844
+       ],
+       [
+        -118.20226531744778,
+        34.062123105981804
+       ],
+       [
+        -118.2022866956292,
+        34.06212898839824
+       ],
+       [
+        -118.20238944967906,
+        34.062152228963534
+       ],
+       [
+        -118.20249330539725,
+        34.062169906871645
+       ],
+       [
+        -118.20259796187243,
+        34.06218197090264
+       ],
+       [
+        -118.20270311587308,
+        34.062188386102235
+       ],
+       [
+        -118.202815698951,
+        34.06219607224505
+       ],
+       [
+        -118.2029275695014,
+        34.062210871102536
+       ],
+       [
+        -118.2030382786162,
+        34.06223272329064
+       ],
+       [
+        -118.2030560122863,
+        34.06217979702383
+       ],
+       [
+        -118.2030613224446,
+        34.06216390542065
+       ],
+       [
+        -118.20307427039927,
+        34.06212530358811
+       ],
+       [
+        -118.20307905608556,
+        34.06211097915062
+       ],
+       [
+        -118.20308890217522,
+        34.062081591323725
+       ],
+       [
+        -118.20310478786745,
+        34.06203418793659
+       ],
+       [
+        -118.20313382952897,
+        34.06194719656136
+       ],
+       [
+        -118.20269615815832,
+        34.06194675029419
+       ],
+       [
+        -118.20211162787226,
+        34.06194616358424
+       ],
+       [
+        -118.20211187798704,
+        34.06135270619792
+       ],
+       [
+        -118.20130941059531,
+        34.06135248011738
+       ],
+       [
+        -118.20117298539505,
+        34.06124227063596
+       ],
+       [
+        -118.20117272080168,
+        34.061242078725925
+       ],
+       [
+        -118.20111949390181,
+        34.06119908080927
+       ],
+       [
+        -118.20090752436049,
+        34.06137623139241
+       ],
+       [
+        -118.2008919583618,
+        34.06139115579531
+       ],
+       [
+        -118.20087916958927,
+        34.06140851913068
+       ],
+       [
+        -118.20086953373738,
+        34.0614278113176
+       ],
+       [
+        -118.20086333387754,
+        34.06144846561148
+       ],
+       [
+        -118.20086150999761,
+        34.06146319549718
+       ],
+       [
+        -118.20084207602783,
+        34.06181234438655
+       ],
+       [
+        -118.20066634285838,
+        34.06180475010609
+       ],
+       [
+        -118.20058289990226,
+        34.06186954603691
+       ],
+       [
+        -118.20078366757215,
+        34.06203166637488
+       ],
+       [
+        -118.20091063215746,
+        34.06213414305244
+       ],
+       [
+        -118.20087009074896,
+        34.062589284843106
+       ]
+      ]
+     ]
+    ]
+   },
+   "parcel_ains": [
+    "5202004037"
+   ],
+   "parcel_match": "nearest",
+   "parcels_v2": true,
+   "parcels_v5": true
   },
   "ENV-2003-1922-EIR": {
    "case": "ENV-2003-1922-EIR",
@@ -150070,7 +150450,16 @@
    "stage_url": "https://planning.lacity.gov/development-services/eir/westchester-community-plan-update",
    "first_seen": "2026-12-17T18:00:42+00:00",
    "topic": "planning",
-   "stage_key": "draftEIR"
+   "stage_key": "draftEIR",
+   "plan_areas": "Westchester - Playa Del Rey",
+   "council_district": "8, 11",
+   "location": "",
+   "description": "The project is the proposed update of the existing 1974 Westchester-Playa del Rey Community Plan and the refinement of the existing 1996 General Plan Framework Element to guide development through 2025. The Westchester Playa del Rey CPA comprises an area of approximately 15,225 acres, located about 6 miles west of downtown of Los Angeles. The CPA is generally bounded by Ballona Creek and the unincorporated Marina del Rey area to the northwest, Jefferson Boulevard and the Palms-Mar Vista Community Plan Area to the north, the City of Inglewood to the east and Los Angeles world Airport (LAWA) to the south and the Pacific Ocean to the west. The Lead Agency has identified the following areas where the Project may have an impact on the environment: Earth, Air Quality, Noise, Land Use, Population, Employment and Housing, Transportation/Circulation, Public Services, Utilities, Recreation. Alternatives to the project consist of the \"Existing 2000 conditions (No Project)\" alternative, the \"Proposed Community Plan Update (Project)\" alternative, the \"existing Plan Capacity (No Growth)\" alternative and Southern California Association of Governments 2025 Market Forecast. The General Plan Framework Element projects the following population, housing and employment levels for the Westchester Playa del Rey CPA for the year 2025: Existing (2000) CPU projections to 2025 Market Forecast Population (persons): 51,255 93,841 103,520 Housing (units): 22,502 46,950 45,502 Jobs: 62,628 72,551 72,551 Th",
+   "comment_due": null,
+   "comment_due_time": null,
+   "meetings": [],
+   "latest_date": null,
+   "fetched": "2026-12-17T23:29:02+00:00"
   },
   "ENV-2014-2735-EIR": {
    "case": "ENV-2014-2735-EIR",
@@ -150327,7 +150716,7 @@
    "comment_due_time": null,
    "meetings": [],
    "latest_date": null,
-   "fetched": "2026-12-17T19:02:39+00:00"
+   "fetched": "2026-12-17T23:29:02+00:00"
   },
   "ENV-2009-339-EIR": {
    "case": "ENV-2009-339-EIR",
@@ -150797,7 +151186,9 @@
    ],
    "parcel": null,
    "parcel_ain": null,
-   "fetched": "2026-12-17T18:21:11+00:00"
+   "fetched": "2026-12-17T23:29:02+00:00",
+   "parcels_v2": true,
+   "parcels_v5": true
   },
   "ENV-2012-110-EIR": {
    "case": "ENV-2012-110-EIR",
@@ -150947,7 +151338,7 @@
    "comment_due_time": null,
    "meetings": [],
    "latest_date": "2012-06-28",
-   "fetched": "2026-12-17T19:02:39+00:00"
+   "fetched": "2026-12-17T23:29:02+00:00"
   },
   "ENV-2011-675-EIR": {
    "case": "ENV-2011-675-EIR",
@@ -151192,7 +151583,9 @@
    ],
    "parcel": null,
    "parcel_ain": null,
-   "fetched": "2026-12-17T18:21:11+00:00"
+   "fetched": "2026-12-17T23:29:02+00:00",
+   "parcels_v2": true,
+   "parcels_v5": true
   },
   "ENV-2008-3989-EIR": {
    "case": "ENV-2008-3989-EIR",
@@ -151447,7 +151840,7 @@
    "comment_due_time": null,
    "meetings": [],
    "latest_date": "2011-11-21",
-   "fetched": "2026-12-17T19:02:39+00:00"
+   "fetched": "2026-12-17T23:29:02+00:00"
   },
   "ENV-2008-3471-EIR": {
    "case": "ENV-2008-3471-EIR",
@@ -151476,7 +151869,7 @@
    "latest_date": null,
    "nop_meetings": [],
    "nop_comment_due": null,
-   "fetched": "2026-12-17T19:02:39+00:00"
+   "fetched": "2026-12-17T23:29:02+00:00"
   },
   "ENV-2008-1421-EIR": {
    "case": "ENV-2008-1421-EIR",
@@ -164303,7 +164696,7 @@
    "comment_due_time": null,
    "meetings": [],
    "latest_date": "2009-06-16",
-   "fetched": "2026-12-17T19:02:39+00:00"
+   "fetched": "2026-12-17T23:29:02+00:00"
   },
   "ENV-2011-0540-EIR": {
    "case": "ENV-2011-0540-EIR",
@@ -164668,7 +165061,7 @@
    "latest_date": null,
    "nop_meetings": [],
    "nop_comment_due": null,
-   "fetched": "2026-12-17T19:02:39+00:00"
+   "fetched": "2026-12-17T23:29:02+00:00"
   },
   "ENV-2008-1799-EIR": {
    "case": "ENV-2008-1799-EIR",
@@ -166290,7 +166683,7 @@
    "comment_due_time": null,
    "meetings": [],
    "latest_date": "2008-12-01",
-   "fetched": "2026-12-17T19:02:39+00:00"
+   "fetched": "2026-12-17T23:29:02+00:00"
   },
   "ENV-2009-1577-EIR-GB": {
    "case": "ENV-2009-1577-EIR-GB",
@@ -166664,7 +167057,7 @@
    "comment_due_time": null,
    "meetings": [],
    "latest_date": null,
-   "fetched": "2026-12-17T19:02:39+00:00"
+   "fetched": "2026-12-17T23:29:02+00:00"
   },
   "ENV-2008-0729-EIR": {
    "case": "ENV-2008-0729-EIR",
@@ -167325,7 +167718,16 @@
    "stage_url": "https://planning.lacity.gov/development-services/eir/village-playa-vista",
    "first_seen": "2026-12-17T18:00:42+00:00",
    "topic": "development",
-   "stage_key": "finalEIR"
+   "stage_key": "finalEIR",
+   "plan_areas": "Westchester - Playa Del Rey",
+   "council_district": "11",
+   "location": "",
+   "description": "In 2004, the City initially approved the Village at Playa Vista project and certified a Final Environmental Impact Report, which included the Original Draft EIR prepared for the Proposed Project in 2003. This Recirculated Sections of Draft EIR (RS-DEIR) replaces certain sections of the Original Draft EIR in response to the California Court of Appeal’s ruling in the consolidated cases of City of Santa Monica v. City of Los Angeles and Ballona Ecosystem Education Project v. City of Los Angeles that the Original Final EIR contained legal deficiencies with respect to the analysis of land use impacts, archaeological resources and wastewater impacts. The City is recirculating this RS-DEIR pursuant to California Environmental Quality Act Guidelines section 15088.5, subdivision (c), which requires the modified sections of an EIR to be recirculated. As CEQA Guidelines section 15088.5, subdivision (f)(2) permits, the City requests that reviewers limit the scope of their comments to that material which is within the text of the sections in the RS-DEIR and the appendices included in the RS-DEIR. The Village at Playa Vista consists of the following two components: (1) the Urban Development Component and (2) a Habitat Creation/Restoration Component. The Urban Development Component would enable the development of a master planned community composed of 2,600 dwelling units, 175,000 square feet (sq.ft.) of office space, 150,000 sq.ft. of retail space, and 40,000 sq.ft. of community-serving us",
+   "comment_due": null,
+   "comment_due_time": null,
+   "meetings": [],
+   "latest_date": null,
+   "fetched": "2026-12-17T23:29:02+00:00"
   },
   "ENV-2006-3025-EIR": {
    "case": "ENV-2006-3025-EIR",
@@ -171772,7 +172174,21 @@
    "stage_url": "https://planning.lacity.gov/development-services/eir/bradley-landfill-recycling-center",
    "first_seen": "2026-12-17T18:00:42+00:00",
    "topic": "development",
-   "stage_key": "finalEIR"
+   "stage_key": "finalEIR",
+   "plan_areas": "Sun Valley",
+   "council_district": "6",
+   "location": "9227 Tujunga Avenue",
+   "description": "This EIR evaluates the applicant’s proposed transitional activities associated with the change from on-site landfilling to use of the site as a Transfer Station and Materials Recycling Facility (TS/MRF). The plan consists of two phases, which include proposed activities on both Bradley West/West Extension and Bradley East. Phase I of the Proposed Project would include the following components: transitional 43 foot vertical expansion of the existing landfill; construction of the new TS/MRF; expansion of existing green and wood waste processing operation and transitional expansion of existing MRF operation. Phase II of the Proposed Project would involve conversion of the existing landfill operation to the proposed TS/MRF operation; closure of the existing landfill, including installation of final cover; and continued operation of the expanded green and wood waste processing facility that began in Phase I.",
+   "comment_due": null,
+   "comment_due_time": null,
+   "meetings": [],
+   "latest_date": null,
+   "address": "9227 Tujunga Avenue, Los Angeles, CA",
+   "point": null,
+   "parcel": null,
+   "parcels_v2": true,
+   "parcels_v5": true,
+   "fetched": "2026-12-17T23:29:02+00:00"
   },
   "ENV-2006-1914-EIR": {
    "case": "ENV-2006-1914-EIR",
@@ -171994,7 +172410,21 @@
    "stage_url": "https://planning.lacity.gov/development-services/eir/buckley-school-campus-enhancement-plan",
    "first_seen": "2026-12-17T18:00:42+00:00",
    "topic": "planning",
-   "stage_key": "finalEIR"
+   "stage_key": "finalEIR",
+   "plan_areas": "Sherman Oaks-Studio City-Toluca Lake-Cahuenga Pass",
+   "council_district": "5",
+   "location": "3900 Stansbury Avenue",
+   "description": "The Buckley School proposes to enhance its existing campus facilities to address the needs of existing and future school programs, including the provision of adequate teaching space for all educational levels, specialty teaching spaces, and multipurpose spaces for educational gatherings that cannot occur in a standard classroom. The project also provides for the modernization of existing facilities, improved disabled access, and energy efficiency upgrades. Included within the Campus Enhancement Plan are vehicular circulation and queuing improvements, increased parking within a new enclosed parking facility, the demolition of six buildings, construction of five new/replacement buildings, a central plant, and addition to and/or renovation of several existing buildings. Upon completion, a net addition of approximately 69,500 square feet of building area would be provided, resulting in a total of 168,650 square feet of educational facilities within the project site. Project implementation would require various approvals, including but not limited to, Specific Plan Exceptions and Environmental Findings pursuant to the Mulholland Scenic Parkway Specific Plan, a new Conditional Use Permit that among other things would allow an increase in enrollment of up to 80 students for a maximum enrollment of 830 students, Modification of the height regulations, Site Plan Review findings, a Parcel Map to create two legal lots, and Design Review pursuant to the Mulholland Scenic Parkway Specific",
+   "comment_due": null,
+   "comment_due_time": null,
+   "meetings": [],
+   "latest_date": null,
+   "address": "3900 Stansbury Avenue, Los Angeles, CA",
+   "point": null,
+   "parcel": null,
+   "parcels_v2": true,
+   "parcels_v5": true,
+   "fetched": "2026-12-17T23:29:02+00:00"
   },
   "ENV-2006-6941-EIR": {
    "case": "ENV-2006-6941-EIR",
@@ -172835,7 +173265,24 @@
    "stage_url": "https://planning.lacity.gov/development-services/eir/hollywoodgarfield-mixed-use-development",
    "first_seen": "2026-12-17T18:00:42+00:00",
    "topic": "development",
-   "stage_key": "finalEIR"
+   "stage_key": "finalEIR",
+   "plan_areas": "Hollywood",
+   "council_district": "4",
+   "location": "5555 Hollywood Blvd, 1711, 1717, 1723-1723 ¾ North Garfield Place",
+   "description": "The proposed project consists of the new construction of a mixed-use development containing 90 multi-family residential units and 6,000 square feet of commercial/retail space. Parking for the proposed project would be contained in two parking levels (one ground level and one subterranean). Required approvals include: tentative tract map; specific plan exceptions; zoning administrator's adjustment; project permit compliance; site plan review. The project site is approximately 1.1 acres and is zoned [Q]R5-2 and R3-1. The project site is located within the boundaries of the Vermont/Western Transit Oriented District Specific Plan.",
+   "comment_due": null,
+   "comment_due_time": null,
+   "meetings": [],
+   "latest_date": null,
+   "address": "5555 Hollywood Blvd, Los Angeles, CA",
+   "point": [
+    -118.31085,
+    34.10178
+   ],
+   "parcel": null,
+   "parcels_v2": true,
+   "parcels_v5": true,
+   "fetched": "2026-12-17T23:29:02+00:00"
   },
   "ENV-2005-8703-EIR": {
    "case": "ENV-2005-8703-EIR",
@@ -173073,7 +173520,24 @@
    "stage_url": "https://planning.lacity.gov/development-services/eir/10131-constellation-blvd",
    "first_seen": "2026-12-17T18:00:42+00:00",
    "topic": "development",
-   "stage_key": "finalEIR"
+   "stage_key": "finalEIR",
+   "plan_areas": "West Los Angeles / Century City North Specific Plan",
+   "council_district": "5",
+   "location": "10131 Constellation Boulevard",
+   "description": "The Project proposes to develop a total of 483 condominium units in three separate buildings. Two 47-story towers would each contain 194 units and would reach a height of approximately 570 feet above grade. The third building, a 12-story loft building would contain 95 units and would reach a height of approximately 135 feet above grade. A one-story recreational facility centered around a swimming pool would serve to connect the two towers. The Project would include at least 1.7 acres of open space, including a landscaped plaza at the northeast corner of Avenue of the Stars and Constellation Boulevard. The total proposed floor area is approximately 1,292,358 square feet and a total of 1,208 parking spaces would be provided. The Project is located on a 5.5-acre site in the C2-2-O zone. Approximately 35,000 square feet of existing structures and associated parking would be demolished to allow for the proposed new construction. Project implementation would require various approvals, including but not limited to, a Project Permit (pursuant to Century City North Specific Plan), a Vesting Tentative Tract Map and Site Plan Review findings, revision of an existing access covenant and agreement with the City, and Haul Route approval. Volume I - Final EIR Please Select... Choose Technical Appendices A - J - Table of Contents Choose FEIR Section/Topic ---------------------------------- ___View Table of Contents ---------------------------------- I. SUMMARY II. MITIGATION MONITORING AND R",
+   "comment_due": null,
+   "comment_due_time": null,
+   "meetings": [],
+   "latest_date": null,
+   "address": "10131 Constellation Boulevard, Los Angeles, CA",
+   "point": [
+    -118.415098,
+    34.059306
+   ],
+   "parcel": null,
+   "parcels_v2": true,
+   "parcels_v5": true,
+   "fetched": "2026-12-17T23:29:02+00:00"
   },
   "ENV-2005-4496-EIR": {
    "case": "ENV-2005-4496-EIR",
@@ -173939,7 +174403,24 @@
    "stage_url": "https://planning.lacity.gov/development-services/eir/steven-swise-middle-school",
    "first_seen": "2026-12-17T18:00:42+00:00",
    "topic": "development",
-   "stage_key": "finalEIR"
+   "stage_key": "finalEIR",
+   "plan_areas": "Brentwood-Pacific Palisades",
+   "council_district": "5, 11",
+   "location": "15900 and 16100 Mulholland Drive",
+   "description": "Conditional Use Permit and Director’s Determination for Design Review Board recommendations and Plan Exception from the Mulholland Scenic Parkway Specific Plan, and other applicable discretionary and administrative permits to authorize the relocation of the existing Stephen S. Wise Middle School from its current temporary location on property owned by the Bel Air Presbyterian Church on Mulholland Drive to a permanent location on the Milken Community High School Site, located at 15900 Mulholland Drive between Sepulveda Boulevard and the San Diego Freeway (State Route 405). The two schools would occupy and share a Consolidated Middle School/High School site. Upon completion of the project, the Stephen S. Wise Middle School would continue to provide a co-educational, day school facility that serves grades seven and eight. The project would provide permanent and upgraded facilities to accommodate the educational needs of up to 240 middle school students on an underutilized portion of the existing High School site. The new Middle School would be up to 18.5 feet in height and would include approximately 30,000 square feet of floor area. Additionally, minor improvements would be made on the High School site, including the enclosure of three existing balconies and the addition of a canopy over existing walkways. The proposed project would also include the conversion of an existing nursery/pre-school site at 16100 Mulholland Drive to athletic fields to serve both the Middle School and",
+   "comment_due": null,
+   "comment_due_time": null,
+   "meetings": [],
+   "latest_date": null,
+   "address": "15900 Mulholland Drive, Los Angeles, CA",
+   "point": [
+    -118.480607,
+    34.129814
+   ],
+   "parcel": null,
+   "parcels_v2": true,
+   "parcels_v5": true,
+   "fetched": "2026-12-17T23:29:02+00:00"
   },
   "ENV-2004-0164-EIR": {
    "case": "ENV-2004-0164-EIR",
@@ -173957,7 +174438,24 @@
    "stage_url": "https://planning.lacity.gov/development-services/eir/sierra-canyon-secondary-school",
    "first_seen": "2026-12-17T18:00:42+00:00",
    "topic": "development",
-   "stage_key": "finalEIR"
+   "stage_key": "finalEIR",
+   "plan_areas": "Chatsworth-Porter Ranch",
+   "council_district": "12",
+   "location": "11023 Lurline Avenue, Chatsworth 91311",
+   "description": "Vesting Conditional Use Permit to allow development of a 550-student secondary school on a 4.89 (net) acre site in the (T)RE11-1 and A2-1 zones and, pursuant to Los Angeles Municipal Code Section 12.24.F, to provide relief from various height and setback requirements. The project would include a classroom building, athletics center (500 person occupancy), performing arts center (600 seats), administration building and aquatics center (80 person occupancy) totaling 120,542 feet of floor area. Parking would be provided in an at-grade parking level for 236 vehicles with access provided from the extension of Rinaldi Street. The design will use simple building masses to complement site topography with an emphasis on natural materials, colors and textures and an efficient footprint that utilizes the site's sloping character. The project will be built in up to three phases with initial occupancy by modular classrooms on the upper part of the site and temporary parking on the lower part of the site. The development of the Project is expected to be completed by the year 2010. Demolition of an existing single-family residence will be required and approximately 19,800 cubic yards of material would be excavated from the site .",
+   "comment_due": null,
+   "comment_due_time": null,
+   "meetings": [],
+   "latest_date": null,
+   "address": "11023 Lurline Avenue, Los Angeles, CA 91311",
+   "point": [
+    -118.584274,
+    34.270363
+   ],
+   "parcel": null,
+   "parcels_v2": true,
+   "parcels_v5": true,
+   "fetched": "2026-12-17T23:29:02+00:00"
   },
   "ENV-2002-1228-EIR": {
    "case": "ENV-2002-1228-EIR",
@@ -173975,7 +174473,24 @@
    "stage_url": "https://planning.lacity.gov/development-services/eir/chase-knolls",
    "first_seen": "2026-12-17T18:00:42+00:00",
    "topic": "development",
-   "stage_key": "finalEIR"
+   "stage_key": "finalEIR",
+   "plan_areas": "Van Nuys - North Sherman Oaks",
+   "council_district": "2",
+   "location": "13401 Riverside Drive, Sherman Oaks, CA 91423",
+   "description": "Site Plan Review, Parcel Map and Cultural Heritage Commission Review (including historic preservation contract review) to permit the construction of 141 new dwelling units in five, three-story buildings (117,264 square feet), and to construct common area amenities (including a pool, clubhouse room, and gym). Demolition of certain carport structures and laundry facilities will be required for the construction of the new dwelling unit structures; parking provided by proposed demolished carports will be replaced with surface area parking lots. The complex's open garden courtyards will be preserved.",
+   "comment_due": null,
+   "comment_due_time": null,
+   "meetings": [],
+   "latest_date": null,
+   "address": "13401 Riverside Drive, Los Angeles, CA 91423",
+   "point": [
+    -118.425131,
+    34.157669
+   ],
+   "parcel": null,
+   "parcels_v2": true,
+   "parcels_v5": true,
+   "fetched": "2026-12-17T23:29:02+00:00"
   },
   "ENV-2003-5313-EIR": {
    "case": "ENV-2003-5313-EIR",
@@ -173993,7 +174508,24 @@
    "stage_url": "https://planning.lacity.gov/development-services/eir/wilshire-comstock-project",
    "first_seen": "2026-12-17T18:00:42+00:00",
    "topic": "development",
-   "stage_key": "finalEIR"
+   "stage_key": "finalEIR",
+   "plan_areas": "Westwood",
+   "council_district": "5",
+   "location": "10250 Wilshire Boulevard",
+   "description": "On June 29, 1977, the City of Los Angeles, Department of City Planning, issued a Conditional Negative Declaration (CND) for a Tentative Tract Map involving the subdivision of a 35-unit condominium project at 10250 Wilshire Boulevard (CND-213-77-SUB). The Tentative Tract Map (TTM) was recorded on October 31, 1979 as Tract No. 27025. Conditions of Approval for the development limited the project to 35 units with a minimum of 103 parking spaces. The project applicant proposes to develop the vacant project site with 35 condominium units (and 8 accessory maids rooms) pursuant to the previous TTM approval. The approximate 202,000 square foot high-rise residential building would be 21 stories or approximately 281 feet in height. 52.8 percent or 13,203 square feet of the existing vacant lot would be developed with the proposed high-rise building. The remaining 47.2 percent or 11,814 square feet of the project site would consist of open space. Parking would be provided on-site for approximately 111 vehicles in a three level subterranean parking structure. Total grading would consist of approximately 38,600 cubic yards of soil. Pursuant to Section 16.50 of the Los Angeles Municipal Code, the project is subject to Design Review Board oversight to ensure that specific design criteria of the Westwood Community Plan is implemented into the design elements of the proposed project (the project is exempt from the Wilshire-Westwood Scenic Corridor Specific Plan as the TTM was approved between",
+   "comment_due": null,
+   "comment_due_time": null,
+   "meetings": [],
+   "latest_date": "1980-06-05",
+   "address": "10250 Wilshire Boulevard, Los Angeles, CA",
+   "point": [
+    -118.423881,
+    34.06794
+   ],
+   "parcel": null,
+   "parcels_v2": true,
+   "parcels_v5": true,
+   "fetched": "2026-12-17T23:29:02+00:00"
   },
   "ENV-2004-3812-EIR": {
    "case": "ENV-2004-3812-EIR",
@@ -174011,7 +174543,21 @@
    "stage_url": "https://planning.lacity.gov/development-services/eir/villa-marina-mixed-use-project",
    "first_seen": "2026-12-17T18:00:42+00:00",
    "topic": "development",
-   "stage_key": "finalEIR"
+   "stage_key": "finalEIR",
+   "plan_areas": "Palms - Mar Vista - Del Rey",
+   "council_district": "11",
+   "location": "13480, 13490 Maxella Avenue; 4350, 4356, 4358 Lincoln Blvd",
+   "description": "General Plan Amendment (from Limited Commercial to General Commercial for the Mixed Use Project site and Add Areas), Zone Change (Mixed Use Project area from M1 to RAS4 and Add Areas from M1 to C4), Tentative Tract Map, Conditional Use Permit, Coastal Development Permit, Site Plan Review and Lot Line Adjustment to allow a mixed-use development consisting of 310 residential condominium units and 9,000 square feet of retail uses. The project involves the demolition of five commercial and restaurant buildings totaling approximately 30,000 square feet. Parking accommodations include a one-level subterranean, second-level podium, and surface level parking totaling 691 spaces. The mixed use project site area is 4.04 acres. Add Areas comprise approximately 5.28 acres and involve a Community Plan Amendment and Zone Change; no physical development is proposed to occur within the Add Areas.",
+   "comment_due": null,
+   "comment_due_time": null,
+   "meetings": [],
+   "latest_date": null,
+   "address": "13480 Maxella Avenue, Los Angeles, CA",
+   "point": null,
+   "parcel": null,
+   "parcels_v2": true,
+   "parcels_v5": true,
+   "fetched": "2026-12-17T23:29:02+00:00"
   },
   "ENV-2004-1407-EIR": {
    "case": "ENV-2004-1407-EIR",
@@ -174029,7 +174575,24 @@
    "stage_url": "https://planning.lacity.gov/development-services/eir/metropolitan-transportation-authority-west-los-angeles-transportation",
    "first_seen": "2026-12-17T18:00:42+00:00",
    "topic": "development",
-   "stage_key": "finalEIR"
+   "stage_key": "finalEIR",
+   "plan_areas": "Venice, West Adams-Baldwin Hills-Leimert",
+   "council_district": "10, 11",
+   "location": "3475 South La Cienega Blvd and 100 East Sunset Avenue",
+   "description": "A Draft EIR has been prepared to address the environmental impacts of both the West Los Angeles Transportation Facility and the Sunset Avenue Projects. This decision between Metro and the City of Los Angeles has been made since proposed development of each site is related to the other site. Specifically, while approval decisions regarding the two projects are not necessarily tied together, both projects are related to a relocation of the existing Division 6 transportation facility currently located at the Sunset Avenue site. Upon completion of the West Los Angeles Transportation Facility, a new, larger, state-of-the-art facility for Compressed Natural Gas (CNG) buses proposed along Jefferson Boulevard, Metro has committed to relocate all service lines, employees, and administrative functions performed out of the antiquated Division 6 property in Venice. Completion of the West Los Angles Transportation Facility and removal of the existing Division 6 facilities would then result in the reasonably foreseeable development of the Sunset Avenue property. West Los Angeles Transportation Facility - The proposed project consists of a state-of-the-art transportation facility from which to operate a fleet of up to 175 CNG powered buses and to provide improved public transit service in the central and western areas of Los Angeles County. Relocation of existing operations at Division 6 in Venice to this location would allow Metro to expand service from a more centralized location in respo",
+   "comment_due": null,
+   "comment_due_time": null,
+   "meetings": [],
+   "latest_date": null,
+   "address": "3475 South La Cienega Blvd, Los Angeles, CA",
+   "point": [
+    -118.37224,
+    34.024857
+   ],
+   "parcel": null,
+   "parcels_v2": true,
+   "parcels_v5": true,
+   "fetched": "2026-12-17T23:29:02+00:00"
   },
   "99-3251-SUB/ZC/GPA": {
    "case": "99-3251-SUB/ZC/GPA",
@@ -174047,7 +174610,24 @@
    "stage_url": "https://planning.lacity.gov/development-services/eir/mountain-gate",
    "first_seen": "2026-12-17T18:00:42+00:00",
    "topic": "development",
-   "stage_key": "finalEIR"
+   "stage_key": "finalEIR",
+   "plan_areas": "Brentwood- Pacific Palisades",
+   "council_district": "11",
+   "location": "2050 Stoney Hill Road",
+   "description": "Zone Change, General Plan Amendment and Subdivision application for Vesting Tentative Tract to subdivide 449.5 acres into 32 lots, with 29 single-family home subdivision. Three lots for open space development.",
+   "comment_due": null,
+   "comment_due_time": null,
+   "meetings": [],
+   "latest_date": null,
+   "address": "2050 Stoney Hill Road, Los Angeles, CA",
+   "point": [
+    -118.490011,
+    34.104101
+   ],
+   "parcel": null,
+   "parcels_v2": true,
+   "parcels_v5": true,
+   "fetched": "2026-12-17T23:29:02+00:00"
   },
   "ENV-2003-0742-EIR": {
    "case": "ENV-2003-0742-EIR",
@@ -174065,7 +174645,21 @@
    "stage_url": "https://planning.lacity.gov/development-services/eir/tower-wooden-pallets-apartments",
    "first_seen": "2026-12-17T18:00:42+00:00",
    "topic": "development",
-   "stage_key": "finalEIR"
+   "stage_key": "finalEIR",
+   "plan_areas": "Van Nuys-North Sherman Oaks",
+   "council_district": "2",
+   "location": "15357 W.Magnolia Blvd, Sherman Oaks",
+   "description": "Site Plan Review for a new 98-unit (original 78 units + 25% density bonus with five units designated as \"affordable disabled\"), three-story apartment building with 185 subterranean parking stalls in the R3-1 Zone, on a 62,477 sq.ft.lot. The site contains Los Angeles Historic-Cultural Monument No.184, \"Tower of Wooden Palletts\", a single-family structure, and sheds, all proposed to be demolished (but the monument will not be desclassified). Proposed floor area: 90,825 sq.ft.",
+   "comment_due": null,
+   "comment_due_time": null,
+   "meetings": [],
+   "latest_date": null,
+   "address": "15357 W.Magnolia Blvd, Los Angeles, CA",
+   "point": null,
+   "parcel": null,
+   "parcels_v2": true,
+   "parcels_v5": true,
+   "fetched": "2026-12-17T23:29:02+00:00"
   },
   "ENV-2001-3473-EIR": {
    "case": "ENV-2001-3473-EIR",
@@ -174083,7 +174677,24 @@
    "stage_url": "https://planning.lacity.gov/development-services/eir/harvard-westlake-school-middle-school-campus-modernization-project",
    "first_seen": "2026-12-17T18:00:42+00:00",
    "topic": "development",
-   "stage_key": "finalEIR"
+   "stage_key": "finalEIR",
+   "plan_areas": "Bel Air-Beverly Crest",
+   "council_district": "5",
+   "location": "700, 638 and 474 North Faring Road",
+   "description": "Conditional Use to permit the utilization of approximately 4 acres directly adjoining the existing site in addition to the existing approximately 11 acre campus site, construction of two new classroom buildings, expansion of two existing buildings, and the demolition of six buildings for a net floor area increase of approximately 85,000 square feet with a total project area of 235,000 square feet. The new and expanded facilities would include a library, classrooms, performing and fine arts facilities, athletic facilities, administrative offices, and a new auditorium that would seat 950, a 250-seat net increase above existing campus facilities. The project will not increase student enrollment above 750 students, staffing needs could result in an increase of up to 12 additional staff members over time. The athletic field would be reconfigured and increased by approximately 1.33 acres to provide for additional practice and game areas with no permanent field-seating or field night-lighting proposed. Class hours would continue to be from 8:00 a.m. to 3:15 p.m. Monday through Friday, and campus hours would continue to be from approximately 6:30 a.m. to 8:00 p.m. to accommodate faculty preparation time, extracurricular activities, and maintenance. The school would also continue to schedule other school-related events throughout the school week and occasionally on the weekend. On-site vehicle circulation will be improved to minimize vehicle queuing on city streets with the addition o",
+   "comment_due": null,
+   "comment_due_time": null,
+   "meetings": [],
+   "latest_date": null,
+   "address": "700 North Faring Road, Los Angeles, CA",
+   "point": [
+    -118.43476,
+    34.08826
+   ],
+   "parcel": null,
+   "parcels_v2": true,
+   "parcels_v5": true,
+   "fetched": "2026-12-17T23:29:02+00:00"
   },
   "ENV-2003-3648-EIR": {
    "case": "ENV-2003-3648-EIR",
@@ -174101,7 +174712,24 @@
    "stage_url": "https://planning.lacity.gov/development-services/eir/oxford-avenue-apartment-project",
    "first_seen": "2026-12-17T18:00:42+00:00",
    "topic": "development",
-   "stage_key": "finalEIR"
+   "stage_key": "finalEIR",
+   "plan_areas": "Wilshire",
+   "council_district": "10",
+   "location": "906-938 Oxford Ave, 3421 and 3423 W. San Marino St, 3420 and 3422 James Wood Blvd",
+   "description": "Demolition of 80-units contained in 8 structures for the development of a 6-story (grade level parking + five levels residential), 94-foot high, 225-unit apartment building with 392 parking spaces on a 1.53 acre lot in the R4-1 and R4-2 zones. The project includes a 35% by-right density bonus due to being located within 1,500 feet of a transit priority arterial and for providing 8 affordable housing units for the disabled (5% of the allowable density). The project includes the following discretionary actions: Site Plan Review Findings and Zone Variance to exceed floor area ratio permitted in the R4-1 zone. Other City actions include: Permit for Excavation and Grading of approximately 30,000 cubic yards of dirt, Haul Route Permit for Exporting excess of 1,000 cubic yards of dirt, and all other Grading, Building, and Construction related permits granted under the authority of the Department of Building and Safety.",
+   "comment_due": null,
+   "comment_due_time": null,
+   "meetings": [],
+   "latest_date": null,
+   "address": "906 Oxford Ave, Los Angeles, CA",
+   "point": [
+    -118.307355,
+    34.054321
+   ],
+   "parcel": null,
+   "parcels_v2": true,
+   "parcels_v5": true,
+   "fetched": "2026-12-17T23:29:02+00:00"
   },
   "ENV-2002-1230-EIR": {
    "case": "ENV-2002-1230-EIR",
@@ -174119,7 +174747,21 @@
    "stage_url": "https://planning.lacity.gov/development-services/eir/corbin-and-nordhoff-redevelopment-project-0",
    "first_seen": "2026-12-17T18:00:42+00:00",
    "topic": "development",
-   "stage_key": "finalEIR"
+   "stage_key": "finalEIR",
+   "plan_areas": "Chatsworth - Porter Ranch",
+   "council_district": "12",
+   "location": "19601 Nordhoff Street, Los Angeles",
+   "description": "This Master Environmental Impact Report (MEIR) is intended to assess the probable impacts of the redevelopment of an area undergoing a General Plan Amendment and Zone Change. The General Plan Amendment and Zone Change request was initiated by the owners of the property located at 19601 Nordhoff Street, Los Angeles, California. A subsequent area with similar zoning and General Plan designation was requested to be reviewed by the City of Los Angeles Department of City Planning. These areas are referred to as the Project Site and Add Area, respectively. The Project Site includes approximately 35.5 acres located at the northeast corner of Nordhoff Street and Corbin Avenue. The Add Area includes of approximately fifteen parcels, totaling approximately fifteen acres, located to the north of the Project Site across Prairie Street, between Corbin Avenue and Shirley Avenue. The Project at the Project Site consists of a Zone Change from MR2-1, [T][Q]M1-1, and P-1 to C2-1 and a General Plan Amendment from Light Manufacturing to Community Commercial to facilitate the redevelopment of an antiquated industrial building at the Project Site (CPC 2002-7295-PPR-BL).",
+   "comment_due": null,
+   "comment_due_time": null,
+   "meetings": [],
+   "latest_date": null,
+   "address": "19601 Nordhoff Street, Los Angeles, CA",
+   "point": null,
+   "parcel": null,
+   "parcels_v2": true,
+   "parcels_v5": true,
+   "fetched": "2026-12-17T23:29:02+00:00"
   },
   "ENV-2000-2696-EIR": {
    "case": "ENV-2000-2696-EIR",
@@ -174137,7 +174779,21 @@
    "stage_url": "https://planning.lacity.gov/development-services/eir/palisades-landmark-condominium-project",
    "first_seen": "2026-12-17T18:00:42+00:00",
    "topic": "development",
-   "stage_key": "finalEIR"
+   "stage_key": "finalEIR",
+   "plan_areas": "Brentwood-Pacific Palisades",
+   "council_district": "11",
+   "location": "17331-17333 Tramonto Drive",
+   "description": "Vesting Tentative Tract Map Number 52928, Coastal Development Permit, and Site Plan Review to permit the demolition of 20 apartment units in two buildings, and the construction of 25 three level townhouses (3,000 square feet each), and 57 four level, three-bedroom condominiums (2,400 square feet each) with 205 parking spaces. The project site is approximately 3.98 acres of hillside terrain in the RD2-1 zone. The project will require approximately 100,000 cubic yards of soil export and the import of 75,000 cubic yards of soil for the repair of the Revello Landslide. Twenty-nine non-native trees are proposed to be removed. This project will be subject to the Mello Act Interim Ordinance, pursuant to the Mello Act, Government Code (65590 and 65590.1).",
+   "comment_due": null,
+   "comment_due_time": null,
+   "meetings": [],
+   "latest_date": null,
+   "address": "17331 Tramonto Drive, Los Angeles, CA",
+   "point": null,
+   "parcel": null,
+   "parcels_v2": true,
+   "parcels_v5": true,
+   "fetched": "2026-12-17T23:29:02+00:00"
   },
   "ENV-2000-3212-EIR": {
    "case": "ENV-2000-3212-EIR",
@@ -174155,7 +174811,24 @@
    "stage_url": "https://planning.lacity.gov/development-services/eir/palazzo-westwood",
    "first_seen": "2026-12-17T18:00:42+00:00",
    "topic": "development",
-   "stage_key": "finalEIR"
+   "stage_key": "finalEIR",
+   "plan_areas": "Westwood",
+   "council_district": "5",
+   "location": "1001-1029 Tiverton Avenue, 1020-1070 Glendon Avenue, 1015-1065 Glendon Avenue",
+   "description": "Palazzo Westwood is a proposed 528,490 square-foot mixed-use project in Westwood Village which features 350 residential units and 115,000 square feet of ground floor retail. The residential portion is 413,490 square feet. The project is comprised of three parcels: Parcels A (2.724 acres )and C (0.292 acres) on the east side of Glendon and Parcel B (1.234 acres) on the west side of Glendon. The project has an overall FAR of 2.85. The development will be 65 feet in height, as measured from the highest point of the roof structure or parapet wall to the elevation of the ground surface which is vertically below that point of measurement; the buildings will not exceed 55 feet as measured to the top of the habitable space. The retail/commercial component will consist of a variety of neighborhood-serving shops and services, including uses such as drug stores, markets, clothing stores, home furnishing stores, repair shops and other similar types of retail establishments. One or more restaurants with outdoor dining may also be featured. There will be 1,452 parking spaces provided within three subterranean levels. Glendon Avenue will be narrowed to 36 feet in order to accommodate 17-foot sidewalks. The project site is approximately 4.25 acres in the C4-2D-O zone.",
+   "comment_due": null,
+   "comment_due_time": null,
+   "meetings": [],
+   "latest_date": null,
+   "address": "1001 Tiverton Avenue, Los Angeles, CA",
+   "point": [
+    -118.442909,
+    34.06205
+   ],
+   "parcel": null,
+   "parcels_v2": true,
+   "parcels_v5": true,
+   "fetched": "2026-12-17T23:29:02+00:00"
   },
   "98-0168-PA-ZC-GPA-SUB": {
    "case": "98-0168-PA-ZC-GPA-SUB",
@@ -174173,7 +174846,21 @@
    "stage_url": "https://planning.lacity.gov/development-services/eir/holy-cross-subdivision-tentative-tract-52539",
    "first_seen": "2026-12-17T18:00:42+00:00",
    "topic": "development",
-   "stage_key": "finalEIR"
+   "stage_key": "finalEIR",
+   "plan_areas": "Mission Hills, Panorama City, Sepulveda",
+   "council_district": "7",
+   "location": "15065 Mission Hills Road",
+   "description": "Tentative Tract No. 52539 consists of a 116-lot single-family residential subdivision on a 28.76-acre site at 15065 Mission Hills Road in the Mission Hills community of the City of Los Angeles. The proposed project includes the construction of 113 new single-family units. Two existing single-family units and the YMCA childcare facility would remain on the site on proposed Lot Nos. 93, 115, and 116, respectively. Two existing single-family homes and one small shed would be demolished in order to construct the proposed project. The proposed project will also require the reconfiguration of an existing hospital staff parking lot and the rear northerly retaining wall of the YMCA facility to accommodate the project’s primary and secondary (emergency) access. In addition to approval of TT No. 52539, the applicant is also requesting a General Plan Amendment for the project site from a “Residential- Very Low” to a “Residential-Low” land use designation, as well as a zone change from A2-1 to R1-1. The project site is located near the northern of portion of the San Fernando Valley, within the Mission Hills Community of the City of Los Angeles. The project site is situated adjacent to the Golden Interstate (I-5) Freeway and approximately one-quarter mile from the San Diego Freeway (SR-405), and just south of the juncture of these two freeways.",
+   "comment_due": null,
+   "comment_due_time": null,
+   "meetings": [],
+   "latest_date": null,
+   "address": "15065 Mission Hills Road, Los Angeles, CA",
+   "point": null,
+   "parcel": null,
+   "parcels_v2": true,
+   "parcels_v5": true,
+   "fetched": "2026-12-17T23:29:02+00:00"
   },
   "ENV-2001-4027-EIR": {
    "case": "ENV-2001-4027-EIR",
@@ -174191,7 +174878,24 @@
    "stage_url": "https://planning.lacity.gov/development-services/eir/2000-avenue-stars-project",
    "first_seen": "2026-12-17T18:00:42+00:00",
    "topic": "development",
-   "stage_key": "finalEIR"
+   "stage_key": "finalEIR",
+   "plan_areas": "West Los Angeles",
+   "council_district": "5",
+   "location": "2000 Avenue of the Stars",
+   "description": "Major Project Conditional Use Permit and Project Permit Compliance Review to permit the demolition of 678,822 square feet of commercial space (including the Shubert Theatre) located within two, eight-story buildings, to be replaced with the construction of a 15 story building with 719,924 square-feet of office, 30,527 square-feet of restaurant, 18,318 square-feet of retail, and 10,178 square feet of cultural space for a total of 778,947 net square-feet of development. The Century Plaza Towers, located on the east side of the block at 2029 and 2049 Century Park East, would not be changed as a result of the project. The proposal is to redevelop 9.2 acres of the 14.02 acre site located within the C2-2-O zone. The proposed 15-story structure would have an approximate height of 215 feet above grade at the plaza level on the east side of the building, and 201 feet above grade on Avenue of the Stars. Two of the 15 floors would be located below grade on Avenue of the Stars and above grade from the plaza level. Upon completion, the Project would provide 6,065 code-required parking spaces for all uses on the site including the existing Century Plaza Towers. The existing paved central plaza would be converted to a three-acre landscaped plaza, consisting of a central lawn surrounded by the office towers, restaurants, and retail uses. The following approvals may also be required for the proposed project: Building Permits and Code modifications, Haul Route, Street Improvement Permits, Park",
+   "comment_due": null,
+   "comment_due_time": null,
+   "meetings": [],
+   "latest_date": null,
+   "address": "2000 Avenue of the Stars, Los Angeles, CA",
+   "point": [
+    -118.415748,
+    34.058695
+   ],
+   "parcel": null,
+   "parcels_v2": true,
+   "parcels_v5": true,
+   "fetched": "2026-12-17T23:29:02+00:00"
   },
   "ENV-2017-2513-EIR": {
    "case": "ENV-2017-2513-EIR",
