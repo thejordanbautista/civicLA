@@ -39,8 +39,8 @@ from shapely.ops import nearest_points, substring, transform, unary_union
 ROOT = Path(__file__).resolve().parents[1]
 SPECS = ROOT / "data" / "shapes"
 GEO = ROOT / "data" / "geo"
-ENDPOINTS = ["https://overpass-api.de/api/interpreter", "https://overpass.private.coffee/api/interpreter",
-             "https://overpass.kumi.systems/api/interpreter"]
+# Mirrors returned HTML error pages from GitHub's runners; the main server asks for exponential backoff when busy.
+ENDPOINTS = ["https://overpass-api.de/api/interpreter", "https://maps.mail.ru/osm/tools/overpass/api/interpreter"]
 CACHE = Path(os.environ.get("OVERPASS_CACHE", ROOT / ".cache" / "overpass"))
 BUDGET_S = float(os.environ.get("SHAPES_BUDGET_S", 30 * 60))   # stop starting new projects after this
 T0 = time.time()
@@ -66,8 +66,8 @@ def overpass(q: str) -> dict:
         _cache[q] = json.loads(key.read_text()); return _cache[q]
     body = urllib.parse.urlencode({"data": f"[out:json][timeout:120];{q}"}).encode()
     last = None
-    for attempt in range(4):
-        url = ENDPOINTS[attempt % len(ENDPOINTS)]
+    for attempt in range(7):
+        url = ENDPOINTS[0] if attempt % 3 != 2 else ENDPOINTS[1]
         try:
             req = urllib.request.Request(url, data=body, headers={
                 "User-Agent": UA, "Accept": "application/json", "Content-Type": "application/x-www-form-urlencoded"})
@@ -85,10 +85,10 @@ def overpass(q: str) -> dict:
             return out
         except urllib.error.HTTPError as exc:
             last = f"HTTP {exc.code}: {exc.read()[:300]!r}"; print(f"    overpass {url.split('/')[2]} failed: {last}", flush=True)
-            time.sleep(10 * (attempt + 1))
+            time.sleep(min(15 * 2 ** attempt, 240))
         except Exception as exc:                 # noqa: BLE001
             last = exc; print(f"    overpass {url.split('/')[2]} failed: {exc}", flush=True)
-            time.sleep(10 * (attempt + 1))
+            time.sleep(min(15 * 2 ** attempt, 240))
     raise RuntimeError(f"Overpass failed: {last}")
 
 
