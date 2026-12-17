@@ -1,0 +1,1002 @@
+{
+ "_doc": "Recipes for project shapes. Each line follows a real OpenStreetMap feature between two points named in the agency's own description. 'near' is only a hint to pick the right crossing; the geometry always comes from OpenStreetMap. Run scripts/shapes.py (GitHub Action 'Build project shapes').",
+ "projects": {
+  "metro-i405-sepulveda-expresslanes": {
+   "limits": "I-405 between the I-10 and the US-101 (Metro)",
+   "features": [
+    {
+     "type": "line",
+     "match": {
+      "highway": [
+       "motorway"
+      ],
+      "ref": "I 405"
+     },
+     "from": {
+      "crosses": {
+       "ref": "I 10",
+       "highway": [
+        "motorway"
+       ]
+      },
+      "near": [
+       -118.4337,
+       34.0263
+      ]
+     },
+     "to": {
+      "crosses": {
+       "ref": "US 101",
+       "highway": [
+        "motorway"
+       ]
+      },
+      "near": [
+       -118.4688,
+       34.1556
+      ]
+     },
+     "label": "I-405, I-10 to US-101",
+     "band_m": 110
+    }
+   ]
+  },
+  "metro-91-eastbound-safety-project": {
+   "limits": "SR-91 between Atlantic Ave and Cherry Ave, eastbound (Metro)",
+   "features": [
+    {
+     "type": "line",
+     "match": {
+      "highway": [
+       "motorway"
+      ],
+      "ref": "CA 91"
+     },
+     "from": {
+      "crosses": {
+       "name": "Atlantic Avenue$"
+      },
+      "near": [
+       -118.1855,
+       33.8735
+      ]
+     },
+     "to": {
+      "crosses": {
+       "name": "Cherry Avenue$"
+      },
+      "near": [
+       -118.1675,
+       33.8738
+      ]
+     },
+     "label": "SR-91 eastbound, Atlantic Ave to Cherry Ave",
+     "band_m": 90
+    }
+   ]
+  },
+  "metro-sr-91-central-avenue-to-acacia-court": {
+   "limits": "SR-91 between Central Ave and Acacia Ct (Metro)",
+   "features": [
+    {
+     "type": "line",
+     "match": {
+      "highway": [
+       "motorway"
+      ],
+      "ref": "CA 91"
+     },
+     "from": {
+      "crosses": {
+       "name": "Central Avenue$"
+      },
+      "near": [
+       -118.253,
+       33.872
+      ]
+     },
+     "to": {
+      "crosses": {
+       "name": "Acacia Court$"
+      },
+      "near": [
+       -118.235,
+       33.874
+      ]
+     },
+     "label": "SR-91, Central Ave to Acacia Ct",
+     "band_m": 90
+    }
+   ]
+  },
+  "metro-i105-expresslanes": {
+   "limits": "I-105 between I-405 and I-605 (Metro)",
+   "features": [
+    {
+     "type": "line",
+     "match": {
+      "highway": [
+       "motorway"
+      ],
+      "ref": "I 105"
+     },
+     "from": {
+      "crosses": {
+       "ref": "I 405",
+       "highway": [
+        "motorway"
+       ]
+      },
+      "near": [
+       -118.37,
+       33.929
+      ]
+     },
+     "to": {
+      "crosses": {
+       "ref": "I 605",
+       "highway": [
+        "motorway"
+       ]
+      },
+      "near": [
+       -118.1035,
+       33.9125
+      ]
+     },
+     "label": "I-105, I-405 to I-605",
+     "band_m": 110
+    }
+   ]
+  },
+  "metro-i-405-wilmington": {
+   "limits": "I-405 between Wilmington Ave and Main St (Metro)",
+   "features": [
+    {
+     "type": "line",
+     "match": {
+      "highway": [
+       "motorway"
+      ],
+      "ref": "I 405"
+     },
+     "from": {
+      "crosses": {
+       "name": "Wilmington Avenue$"
+      },
+      "near": [
+       -118.239,
+       33.83
+      ]
+     },
+     "to": {
+      "crosses": {
+       "name": "Main Street$"
+      },
+      "near": [
+       -118.274,
+       33.8285
+      ]
+     },
+     "label": "I-405, Wilmington Ave to Main St",
+     "band_m": 90
+    }
+   ]
+  },
+  "metro-i-605-corridor-improvement-project": {
+   "limits": "I-605 between the I-105 and I-10 freeways (Metro)",
+   "features": [
+    {
+     "type": "line",
+     "match": {
+      "highway": [
+       "motorway"
+      ],
+      "ref": "I 605"
+     },
+     "from": {
+      "crosses": {
+       "ref": "I 105",
+       "highway": [
+        "motorway"
+       ]
+      },
+      "near": [
+       -118.1035,
+       33.9125
+      ]
+     },
+     "to": {
+      "crosses": {
+       "ref": "I 10",
+       "highway": [
+        "motorway"
+       ]
+      },
+      "near": [
+       -118.008,
+       34.07
+      ]
+     },
+     "label": "I-605, I-105 to I-10",
+     "band_m": 110
+    }
+   ]
+  },
+  "metro-i-605-valley": {
+   "limits": "I-605 at Valley Blvd (Metro)",
+   "features": [
+    {
+     "type": "site",
+     "match": {
+      "highway": [
+       "motorway"
+      ],
+      "ref": "I 605"
+     },
+     "at": {
+      "crosses": {
+       "name": "Valley Boulevard$"
+      },
+      "near": [
+       -118.014,
+       34.0617
+      ]
+     },
+     "radius_m": 450,
+     "label": "I-605 / Valley Blvd interchange"
+    }
+   ]
+  },
+  "metro-i-5-enhancements": {
+   "limits": "I-5 from the SR-14 interchange to just south of Parker Rd in Castaic (Metro)",
+   "features": [
+    {
+     "type": "line",
+     "match": {
+      "highway": [
+       "motorway"
+      ],
+      "ref": "I 5"
+     },
+     "from": {
+      "crosses": {
+       "ref": "CA 14",
+       "highway": [
+        "motorway"
+       ]
+      },
+      "near": [
+       -118.5065,
+       34.3416
+      ]
+     },
+     "to": {
+      "crosses": {
+       "name": "Parker Road$"
+      },
+      "near": [
+       -118.6235,
+       34.4885
+      ]
+     },
+     "label": "I-5, SR-14 to Parker Rd",
+     "band_m": 110
+    }
+   ]
+  },
+  "metro-i-10-extension": {
+   "limits": "I-10 between I-605 and the Los Angeles/San Bernardino County line (Metro)",
+   "features": [
+    {
+     "type": "line",
+     "match": {
+      "highway": [
+       "motorway"
+      ],
+      "ref": "I 10"
+     },
+     "from": {
+      "crosses": {
+       "ref": "I 605",
+       "highway": [
+        "motorway"
+       ]
+      },
+      "near": [
+       -118.008,
+       34.07
+      ]
+     },
+     "to": {
+      "county_line": true,
+      "near": [
+       -117.73,
+       34.08
+      ]
+     },
+     "label": "I-10, I-605 to county line",
+     "band_m": 110,
+     "pad_m": 4000
+    }
+   ]
+  },
+  "metro-14safety": {
+   "limits": "36 miles of SR-14 between Newhall Ave in Santa Clarita and Avenue P in Palmdale (Metro)",
+   "features": [
+    {
+     "type": "line",
+     "match": {
+      "highway": [
+       "motorway"
+      ],
+      "ref": "CA 14"
+     },
+     "from": {
+      "crosses": {
+       "name": "Newhall Avenue$"
+      },
+      "near": [
+       -118.517,
+       34.382
+      ]
+     },
+     "to": {
+      "crosses": {
+       "name": "Avenue P$"
+      },
+      "near": [
+       -118.1427,
+       34.6305
+      ]
+     },
+     "label": "SR-14, Newhall Ave to Avenue P",
+     "band_m": 110,
+     "expect_mi": 36,
+     "pad_m": 5000
+    }
+   ]
+  },
+  "metro-florence-av-bus-priority-lanes-project": {
+   "limits": "5.4 miles of Florence Av between West Bl and the Florence A Line Station (Metro)",
+   "features": [
+    {
+     "type": "line",
+     "match": {
+      "highway": [
+       "trunk",
+       "primary",
+       "secondary",
+       "tertiary",
+       "unclassified",
+       "residential"
+      ],
+      "name": "Florence Avenue$"
+     },
+     "from": {
+      "crosses": {
+       "name": "West Boulevard$"
+      },
+      "near": [
+       -118.3345,
+       33.9745
+      ]
+     },
+     "to": {
+      "crosses": {
+       "name": "Graham Avenue$"
+      },
+      "near": [
+       -118.243,
+       33.9745
+      ]
+     },
+     "label": "Florence Ave, West Blvd to Florence A Line Station",
+     "band_m": 45,
+     "expect_mi": 5.4
+    }
+   ]
+  },
+  "metro-la-brea-av-bus-priority-lane-project": {
+   "limits": "5.9 miles of La Brea Av between Sunset Bl and Coliseum St (Metro)",
+   "features": [
+    {
+     "type": "line",
+     "match": {
+      "highway": [
+       "trunk",
+       "primary",
+       "secondary",
+       "tertiary",
+       "unclassified",
+       "residential"
+      ],
+      "name": "La Brea Avenue$"
+     },
+     "from": {
+      "crosses": {
+       "name": "Sunset Boulevard$"
+      },
+      "near": [
+       -118.3445,
+       34.098
+      ]
+     },
+     "to": {
+      "crosses": {
+       "name": "Coliseum Street$"
+      },
+      "near": [
+       -118.3505,
+       34.0185
+      ]
+     },
+     "label": "La Brea Ave, Sunset Blvd to Coliseum St",
+     "band_m": 45,
+     "expect_mi": 5.9
+    }
+   ]
+  },
+  "metro-vermont-corridor": {
+   "limits": "12.4 miles of Vermont Ave from Sunset Blvd to 120th St (Metro)",
+   "features": [
+    {
+     "type": "line",
+     "match": {
+      "highway": [
+       "trunk",
+       "primary",
+       "secondary",
+       "tertiary",
+       "unclassified",
+       "residential"
+      ],
+      "name": "Vermont Avenue$"
+     },
+     "from": {
+      "crosses": {
+       "name": "Sunset Boulevard$"
+      },
+      "near": [
+       -118.2915,
+       34.098
+      ]
+     },
+     "to": {
+      "crosses": {
+       "name": "120th Street$"
+      },
+      "near": [
+       -118.2915,
+       33.924
+      ]
+     },
+     "label": "Vermont Ave, Sunset Blvd to 120th St",
+     "band_m": 45,
+     "expect_mi": 12.4
+    }
+   ]
+  },
+  "metro-sunset-bl-bus-priority-lanes-project": {
+   "limits": "4.3 miles of Sunset Bl from Vermont Av to Havenhurst Dr (Metro)",
+   "features": [
+    {
+     "type": "line",
+     "match": {
+      "highway": [
+       "trunk",
+       "primary",
+       "secondary",
+       "tertiary",
+       "unclassified",
+       "residential"
+      ],
+      "name": "Sunset Boulevard$"
+     },
+     "from": {
+      "crosses": {
+       "name": "Vermont Avenue$"
+      },
+      "near": [
+       -118.2915,
+       34.098
+      ]
+     },
+     "to": {
+      "crosses": {
+       "name": "Havenhurst Drive$"
+      },
+      "near": [
+       -118.3725,
+       34.0975
+      ]
+     },
+     "label": "Sunset Blvd, Vermont Ave to Havenhurst Dr",
+     "band_m": 45,
+     "expect_mi": 4.3
+    }
+   ]
+  },
+  "metro-broadway-bl-bus-priority-lanes": {
+   "limits": "Broadway from 11th St to Martin Luther King Jr Bl (Metro)",
+   "features": [
+    {
+     "type": "line",
+     "match": {
+      "highway": [
+       "trunk",
+       "primary",
+       "secondary",
+       "tertiary",
+       "unclassified",
+       "residential"
+      ],
+      "name": "Broadway$"
+     },
+     "from": {
+      "crosses": {
+       "name": "11th Street$"
+      },
+      "near": [
+       -118.258,
+       34.0405
+      ]
+     },
+     "to": {
+      "crosses": {
+       "name": "Martin Luther King"
+      },
+      "near": [
+       -118.278,
+       34.0115
+      ]
+     },
+     "label": "Broadway, 11th St to MLK Jr Blvd",
+     "band_m": 45
+    }
+   ]
+  },
+  "metro-metro-net-olympicbl": {
+   "limits": "Olympic Bl from Robertson Bl to Figueroa St (Metro)",
+   "features": [
+    {
+     "type": "line",
+     "match": {
+      "highway": [
+       "trunk",
+       "primary",
+       "secondary",
+       "tertiary",
+       "unclassified",
+       "residential"
+      ],
+      "name": "Olympic Boulevard$"
+     },
+     "from": {
+      "crosses": {
+       "name": "Robertson Boulevard$"
+      },
+      "near": [
+       -118.384,
+       34.056
+      ]
+     },
+     "to": {
+      "crosses": {
+       "name": "Figueroa Street$"
+      },
+      "near": [
+       -118.265,
+       34.045
+      ]
+     },
+     "label": "Olympic Blvd, Robertson Blvd to Figueroa St",
+     "band_m": 45
+    }
+   ]
+  },
+  "metro-east-sfv": {
+   "limits": "6.7 miles along Van Nuys Blvd from the G Line to San Fernando Rd (Metro)",
+   "features": [
+    {
+     "type": "line",
+     "match": {
+      "highway": [
+       "trunk",
+       "primary",
+       "secondary",
+       "tertiary",
+       "unclassified",
+       "residential"
+      ],
+      "name": "Van Nuys Boulevard$"
+     },
+     "from": {
+      "crosses": {
+       "name": "Oxnard Street$"
+      },
+      "near": [
+       -118.449,
+       34.18
+      ]
+     },
+     "to": {
+      "crosses": {
+       "name": "San Fernando Road$"
+      },
+      "near": [
+       -118.428,
+       34.261
+      ]
+     },
+     "label": "Van Nuys Blvd, G Line (Oxnard St) to San Fernando Rd",
+     "band_m": 50,
+     "expect_mi": 6.7
+    }
+   ]
+  },
+  "metro-brighton-to-roxford-double-track-regional-rail": {
+   "limits": "Second mainline track between Hollywood Way in Burbank and Roxford St in Sylmar (Metro)",
+   "features": [
+    {
+     "type": "line",
+     "match": {
+      "railway": [
+       "rail"
+      ],
+      "no_service": true
+     },
+     "from": {
+      "crosses": {
+       "name": "Hollywood Way$"
+      },
+      "near": [
+       -118.35,
+       34.1965
+      ]
+     },
+     "to": {
+      "crosses": {
+       "name": "Roxford Street$"
+      },
+      "near": [
+       -118.4675,
+       34.3065
+      ]
+     },
+     "label": "Antelope Valley Line track, Hollywood Way to Roxford St",
+     "band_m": 40
+    }
+   ]
+  },
+  "metro-lonehill-to-white-double-track": {
+   "limits": "Second mainline track between Lone Hill Ave and White Ave in San Dimas and La Verne (Metro)",
+   "features": [
+    {
+     "type": "line",
+     "match": {
+      "railway": [
+       "rail"
+      ],
+      "no_service": true
+     },
+     "from": {
+      "crosses": {
+       "name": "Lone Hill Avenue$"
+      },
+      "near": [
+       -117.824,
+       34.1037
+      ]
+     },
+     "to": {
+      "crosses": {
+       "name": "White Avenue$"
+      },
+      "near": [
+       -117.772,
+       34.1025
+      ]
+     },
+     "label": "San Bernardino Line track, Lone Hill Ave to White Ave",
+     "band_m": 40
+    }
+   ]
+  },
+  "metro-avl": {
+   "limits": "The 76.6-mile Antelope Valley Line between Lancaster and downtown Los Angeles (Metro)",
+   "features": [
+    {
+     "type": "line",
+     "match": {
+      "railway": [
+       "rail"
+      ],
+      "no_service": true
+     },
+     "from": {
+      "station": "^Lancaster",
+      "near": [
+       -118.136,
+       34.696
+      ]
+     },
+     "to": {
+      "station": "Union Station",
+      "near": [
+       -118.2365,
+       34.056
+      ]
+     },
+     "label": "Antelope Valley Line, Lancaster to Union Station",
+     "band_m": 60,
+     "expect_mi": 76.6,
+     "tolerance": 0.1,
+     "pad_m": 6000,
+     "max_detour": 2.2
+    }
+   ]
+  },
+  "metro-orangeline": {
+   "limits": "The Metro G Line busway, North Hollywood to Chatsworth",
+   "features": [
+    {
+     "type": "line",
+     "match": {
+      "highway": [
+       "busway",
+       "bus_guideway"
+      ]
+     },
+     "from": {
+      "station": "North Hollywood",
+      "near": [
+       -118.3765,
+       34.1686
+      ]
+     },
+     "to": {
+      "station": "Chatsworth",
+      "near": [
+       -118.5995,
+       34.253
+      ]
+     },
+     "label": "G Line busway, North Hollywood to Chatsworth",
+     "band_m": 50,
+     "expect_mi": 18,
+     "directed": false,
+     "pad_m": 4000,
+     "max_detour": 2.0
+    }
+   ]
+  },
+  "metro-westside": {
+   "limits": "Subway extension from Koreatown (Wilshire/Western) to Westwood (Metro)",
+   "features": [
+    {
+     "type": "line",
+     "match": {
+      "railway": [
+       "subway",
+       "construction"
+      ]
+     },
+     "from": {
+      "station": "Wilshire/Western",
+      "near": [
+       -118.3089,
+       34.0617
+      ]
+     },
+     "to": {
+      "station": "Westwood",
+      "near": [
+       -118.456,
+       34.056
+      ]
+     },
+     "label": "D Line extension, Wilshire/Western to Westwood/VA Hospital",
+     "band_m": 60,
+     "expect_mi": 9,
+     "tolerance": 0.2
+    }
+   ]
+  },
+  "metro-k-line-extension-to-torrance": {
+   "limits": "About 4.5 miles from Redondo Beach (Marine) Station to the Torrance Transit Center (Metro)",
+   "features": [
+    {
+     "type": "line",
+     "match": {
+      "railway": [
+       "rail",
+       "light_rail",
+       "construction",
+       "disused"
+      ]
+     },
+     "from": {
+      "station": "Redondo Beach",
+      "near": [
+       -118.3696,
+       33.8946
+      ]
+     },
+     "to": {
+      "site": "Torrance Transit|Giordano",
+      "near": [
+       -118.333,
+       33.846
+      ]
+     },
+     "label": "K Line extension, Redondo Beach to Torrance Transit Center",
+     "band_m": 50,
+     "expect_mi": 4.5,
+     "tolerance": 0.25
+    }
+   ]
+  },
+  "metro-doran-street-railroad-crossing": {
+   "limits": "Doran St rail crossing, Glendale / Los Angeles (Metro)",
+   "features": [
+    {
+     "type": "site",
+     "match": {
+      "railway": [
+       "rail"
+      ],
+      "no_service": true
+     },
+     "at": {
+      "crosses": {
+       "name": "Doran Street$"
+      },
+      "near": [
+       -118.275,
+       34.146
+      ]
+     },
+     "radius_m": 180,
+     "label": "Doran St rail crossing"
+    }
+   ]
+  },
+  "metro-chatsworthada": {
+   "limits": "Chatsworth Station (Metro)",
+   "features": [
+    {
+     "type": "site",
+     "at": {
+      "station": "Chatsworth",
+      "near": [
+       -118.5995,
+       34.253
+      ]
+     },
+     "radius_m": 160,
+     "label": "Chatsworth Station"
+    }
+   ]
+  },
+  "metro-division-20": {
+   "limits": "Division 20 rail yard, Arts District (Metro)",
+   "features": [
+    {
+     "type": "site",
+     "at": {
+      "site": "Division 20",
+      "near": [
+       -118.23,
+       34.0455
+      ],
+      "radius": 2000
+     },
+     "radius_m": 300,
+     "label": "Division 20 rail yard"
+    }
+   ]
+  },
+  "metro-link-us": {
+   "limits": "Los Angeles Union Station (Metro)",
+   "features": [
+    {
+     "type": "site",
+     "at": {
+      "station": "Union Station",
+      "near": [
+       -118.2365,
+       34.056
+      ]
+     },
+     "radius_m": 320,
+     "label": "Los Angeles Union Station"
+    }
+   ]
+  },
+  "metro-active-transportation-strategic-plan-atsp": {
+   "scope": "countywide",
+   "features": []
+  },
+  "metro-coordinated-plan-development": {
+   "scope": "countywide",
+   "features": []
+  },
+  "metro-countywide-brt": {
+   "scope": "countywide",
+   "features": []
+  },
+  "metro-los-angeles-county-rail-network-integration-study": {
+   "scope": "countywide",
+   "features": []
+  },
+  "metro-trafficreduction": {
+   "scope": "countywide",
+   "features": []
+  },
+  "metro-rcn": {
+   "scope": "countywide",
+   "features": []
+  },
+  "metro-sepulvedacorridor": {
+   "scope": "route under study",
+   "features": []
+  },
+  "metro-eastside_phase2": {
+   "scope": "route under study",
+   "features": []
+  },
+  "metro-kline-northern-extension": {
+   "scope": "route under study",
+   "features": []
+  },
+  "metro-southeastgateway": {
+   "scope": "route under study",
+   "features": []
+  },
+  "metro-pico-rivera-rail-station-feasibility-study": {
+   "scope": "route under study",
+   "features": []
+  },
+  "metro-lagmcec": {
+   "scope": "route under study",
+   "features": []
+  },
+  "metro-east-san-fernando-valley-light-rail-transit-project-northern-segment-study": {
+   "scope": "route under study",
+   "features": []
+  },
+  "metro-aerial-rapid-transit": {
+   "scope": "route under study",
+   "features": []
+  },
+  "metro-soundwall-package-10-project": {
+   "scope": "several locations",
+   "features": []
+  },
+  "metro-i-605-hot-spots-program": {
+   "scope": "several locations",
+   "features": []
+  },
+  "metro-lb-ela-corridor-plan": {
+   "scope": "several locations",
+   "features": []
+  },
+  "metro-noho-pasadena-corridor": {
+   "scope": "not mapped yet",
+   "features": []
+  },
+  "metro-north-sfv-brt": {
+   "scope": "not mapped yet",
+   "features": []
+  },
+  "metro-lariverpath": {
+   "scope": "not mapped yet",
+   "features": []
+  },
+  "metro-alameda-street-mobility-project": {
+   "scope": "not mapped yet",
+   "features": []
+  }
+ }
+}
