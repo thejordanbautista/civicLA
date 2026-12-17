@@ -294,7 +294,7 @@ def build_graph(ws: list[dict], P: Proj, directed: bool, gap_m: float = 0):
         for n, (x, y) in nodes.items():
             cell.setdefault((int(x // gap_m), int(y // gap_m)), []).append(n)
         for e in set(ends):
-            if len(adj.get(e, [])) > 1:
+            if len(owner[e]) > 1:             # already joined to another way here
                 continue
             x, y = nodes[e]; cx, cy = int(x // gap_m), int(y // gap_m); best = None
             for i in (-1, 0, 1):
