@@ -106,7 +106,7 @@
   }
 
   // ---------- map ----------
-  let map = null;
+  let map = null, openPopup = null;
   const mapEl = document.getElementById("map");
   function drawSelection(ids) {
     if (!map || !map.getSource("sel")) return;
@@ -118,7 +118,7 @@
       active ? ["case", ["in", ["get", "project_id"], ["literal", [...ids]]], 0.95, 0.3] : 0.9);
     map.setPaintProperty("venue-pins", "circle-opacity",
       active ? ["case", ["in", ["get", "project_id"], ["literal", [...ids]]], 1, 0.3] : 1);
-    if (shapes.length) map.fitBounds(C.bounds(shapes), { padding: 48, maxZoom: 14, duration: 700 });
+    if (shapes.length && !(openPopup && openPopup.isOpen())) C.frame(map, shapes);
   }
 
   if (!C.mapReady(cfg)) {
@@ -143,17 +143,22 @@
       map.addLayer({ id: "venue-pins", type: "circle", source: "civic", filter: ["==", ["get", "layer"], "venue"],
         paint: { "circle-radius": 8, "circle-color": "#d64545", "circle-stroke-color": "#fff", "circle-stroke-width": 2 } });
       map.on("click", "project-line", e => {
-        new mapboxgl.Popup({ maxWidth: "340px" }).setLngLat(e.lngLat)
-          .setHTML(projectCard(byId[e.features[0].properties.project_id])).addTo(map);
+        show(new mapboxgl.Popup({ maxWidth: "340px" }).setLngLat(e.lngLat)
+          .setHTML(projectCard(byId[e.features[0].properties.project_id])));
       });
       map.on("click", "venue-pins", e => {
         const ev = events.find(x => x.id === e.features[0].properties.event_id);
-        new mapboxgl.Popup({ maxWidth: "300px" }).setLngLat(e.features[0].geometry.coordinates).setHTML(
+        show(new mapboxgl.Popup({ maxWidth: "300px" }).setLngLat(e.features[0].geometry.coordinates).setHTML(
           `<div class="card-body"><span class="tag">Meeting location</span><h3>${esc(ev.title)}</h3>
            <p><b>${when(ev)}</b><br>${esc(ev.venue)}<br>${esc(ev.address || "")}</p>
            <p class="muted">For: ${esc(ev.project_name)}. A meeting location doesn't mean the project is here.</p>
-           <a class="go" href="${esc(ev.source_url)}" target="_blank" rel="noopener">Official notice →</a></div>`).addTo(map);
+           <a class="go" href="${esc(ev.source_url)}" target="_blank" rel="noopener">Official notice →</a></div>`));
       });
+      function show(popup) {
+        if (openPopup) openPopup.remove();
+        openPopup = popup.addTo(map);
+        C.keepPopupInView(map, openPopup);
+      }
       ["project-line", "venue-pins"].forEach(l => {
         map.on("mouseenter", l, () => map.getCanvas().style.cursor = "pointer");
         map.on("mouseleave", l, () => map.getCanvas().style.cursor = "");

@@ -98,6 +98,11 @@
         const i = picked.indexOf(f);
         if (i >= 0) picked.splice(i, 1); else picked.push(f);
         updatePanel();
+        // Keep every picked place in view (clear of the panel), without zooming in on its own.
+        const panel = document.getElementById("pick").getBoundingClientRect();
+        const wide = map.getContainer().clientWidth > 700;
+        C.frame(map, picked, { maxZoom: map.getZoom(),
+          padding: wide ? { top: 48, bottom: 48, right: 48, left: panel.width + 48 } : { top: 32, right: 24, left: 24, bottom: panel.height + 32 } });
       });
       updatePanel();
     });

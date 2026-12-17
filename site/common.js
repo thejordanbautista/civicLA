@@ -97,5 +97,35 @@ window.Civic = (function () {
       && !(mapboxgl.supported && !mapboxgl.supported()));
   }
 
-  return { esc, norm, getJSON, placeIndex, miles, circle, mask, bounds, tidy, fc, mapReady };
+  // After a popup opens, move the map just enough that the whole popup is visible.
+  // The popup wins over any selection framing: it's what the person just asked for.
+  function keepPopupInView(map, popup, pad = 16) {
+    requestAnimationFrame(() => {
+      const el = popup.getElement && popup.getElement();
+      if (!el) return;
+      const box = map.getContainer().getBoundingClientRect();
+      const content = el.querySelector(".mapboxgl-popup-content");
+      if (content) { content.style.maxHeight = Math.max(160, box.height - pad * 2 - 24) + "px"; content.style.overflowY = "auto"; }
+      requestAnimationFrame(() => {
+        const r = el.getBoundingClientRect();
+        let dx = 0, dy = 0;
+        if (r.width > box.width - pad * 2) dx = r.left - (box.left + pad);
+        else if (r.left < box.left + pad) dx = r.left - (box.left + pad);
+        else if (r.right > box.right - pad) dx = r.right - (box.right - pad);
+        if (r.top < box.top + pad || r.height > box.height - pad * 2) dy = r.top - (box.top + pad);
+        else if (r.bottom > box.bottom - pad) dy = r.bottom - (box.bottom - pad);
+        if (dx || dy) map.panBy([dx, dy], { duration: 450 });
+      });
+    });
+  }
+  // Frame several shapes, leaving room for anything floating over the map (e.g. a side panel).
+  function frame(map, features, opts = {}) {
+    if (!features.length) return;
+    const w = map.getContainer().clientWidth;
+    const pad = opts.padding || { top: 48, bottom: 56, left: 48, right: 48 };
+    map.fitBounds(bounds(features), { padding: pad, maxZoom: opts.maxZoom ?? 14, duration: 650,
+      ...(w < 420 ? { padding: 24 } : {}) });
+  }
+
+  return { esc, norm, getJSON, placeIndex, miles, circle, mask, bounds, tidy, fc, mapReady, keepPopupInView, frame };
 })();
