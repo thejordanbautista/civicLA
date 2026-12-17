@@ -299,7 +299,8 @@ def main(only: list[str]) -> int:
         if spec_file.name == "report.json":
             continue
         specs = json.loads(spec_file.read_text())["projects"]
-        for pid, spec in specs.items():
+        # Projects without a good shape go first, so a busy-server run still makes progress.
+        for pid, spec in sorted(specs.items(), key=lambda kv: (old.get(kv[0], {}).get("status") == "ok", kv[0])):
             if only and pid not in only:
                 continue
             if time.time() - T0 > BUDGET_S:

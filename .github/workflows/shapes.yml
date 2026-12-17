@@ -8,7 +8,7 @@ on:
         required: false
         default: ""
   schedule:
-    - cron: "23 11 * * 1"   # weekly: picks up OpenStreetMap corrections
+    - cron: "23 11 * * *"   # daily: finishes any shapes a busy server held up; downloads are cached for a week
 
 permissions:
   contents: write
