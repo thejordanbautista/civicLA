@@ -27,7 +27,9 @@ jobs:
       - run: python -m pytest -q
       - run: python scripts/update.py
       - name: Catalog every agency listing (new/changed items go to review)
-        run: python scripts/catalog.py
+        run: python -u scripts/catalog.py
+        timeout-minutes: 15
+        continue-on-error: true
       - run: python scripts/build.py
       - name: Save changed data (git history is the audit trail)
         run: |

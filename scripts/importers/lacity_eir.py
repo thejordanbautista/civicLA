@@ -33,13 +33,17 @@ TIME = r"(\d{1,2}(?::\d{2})?\s*[AaPp]\.?\s*[Mm]\.?)"
 STAGES = [("finalEIR", "Final EIR"), ("draftEIR", "Draft EIR"), ("noticeOfPreparation", "Notice of Preparation")]
 
 
-def get(url: str, timeout: int = 40, tries: int = 3) -> bytes:
+def get(url: str, timeout: int = 20, tries: int = 2) -> bytes:
     last = None
     for i in range(tries):
         try:
             req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept": "*/*"})
+            t = time.time()
             with urllib.request.urlopen(req, timeout=timeout) as r:
-                return r.read()
+                body = r.read()
+            if time.time() - t > 8:
+                print(f"    slow: {time.time() - t:.0f}s {url[:90]}", flush=True)
+            return body
         except Exception as exc:          # noqa: BLE001
             last = exc
             time.sleep(3 * (i + 1))
@@ -175,7 +179,8 @@ def topic_of(title: str, desc: str) -> str:
     return "development"
 
 
-def run(path: Path, max_fetch: int = 400) -> list[dict]:
+def run(path: Path, max_fetch: int = 400, budget_s: float = 8 * 60) -> list[dict]:
+    t0 = time.time()
     now = datetime.now(timezone.utc).isoformat(timespec="seconds")
     today = date.today().isoformat()
     cat = json.loads(path.read_text()) if path.exists() else {"projects": {}}
@@ -196,7 +201,8 @@ def run(path: Path, max_fetch: int = 400) -> list[dict]:
                "first_seen": prev.get("first_seen", now)}
         need = (not prev or prev.get("docs") != docs or not prev.get("fetched")
                 or (prev.get("comment_due") or "") >= today)
-        if need and rec["stage_url"] and fetched < max_fetch:
+        busy = time.time() - t0 > budget_s       # out of time: the next run picks up where this one stopped
+        if need and rec["stage_url"] and fetched < max_fetch and not busy:
             try:
                 rec.update(parse(page_text(get(rec["stage_url"])), rec["title"]))
                 if stage_key != "noticeOfPreparation" and docs["noticeOfPreparation"] and not prev.get("nop_meetings"):
@@ -214,7 +220,7 @@ def run(path: Path, max_fetch: int = 400) -> list[dict]:
         rec["topic"] = topic_of(rec["title"], rec.get("description") or "")
         # Locate once per address.
         addr = first_address(rec.get("location") or "")
-        if addr and (prev.get("address") != addr or "point" not in prev):
+        if addr and (prev.get("address") != addr or "point" not in prev) and not busy:
             rec["address"] = addr
             try:
                 pt = geocode(addr)
@@ -233,6 +239,10 @@ def run(path: Path, max_fetch: int = 400) -> list[dict]:
         elif prev.get("stage") != stage:
             changes.append({"change": f"stage {prev.get('stage')} → {stage}", "id": case, "title": rec["title"], "link": rec.get("stage_url")})
         out[case] = rec
+        if len(out) % 25 == 0:                   # save progress as it goes
+            path.write_text(json.dumps({"source": BASE + "/development-services/eir", "checked": now,
+                                        "projects": {**old, **out}}, indent=1, ensure_ascii=False) + "\n")
+            print(f"  lacity-eir: {len(out)}/{len(rows)} cases, {fetched} pages read, {time.time() - t0:.0f}s", flush=True)
     for case, prev in old.items():
         if case not in out:
             out[case] = {**prev, "status": "removed_from_site"}
