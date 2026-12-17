@@ -649,13 +649,13 @@
      },
      "from": {
       "crosses": {
-       "name": "^(North )?Hollywood Way$"
+       "name": "Hollywood Way$"
       },
       "near": [
-       -118.3575,
-       34.2045
+       -118.355,
+       34.203
       ],
-      "radius": 700
+      "radius": 1800
      },
      "to": {
       "crosses": {

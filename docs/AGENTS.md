@@ -6,7 +6,7 @@ updates are handled by the daily scripts, not agents.
 | Agent | Owns | Output | Done when |
 |---|---|---|---|
 | Research | phase, summary, who decides, events, deadlines | `data/projects/<id>.json` | every fact has a `source_url`; deadline checked against the official notice |
-| Mapping | route / area geometry | `data/geo/<id>.geojson` | official GIS used if it exists; else traced, endpoints + key crossings checked, `quality: approximate` |
+| Mapping | route / area geometry | a recipe in `data/shapes/<agency>.json` (see docs/SHAPES.md); the builder writes `data/geo/<id>.geojson` | shape passes the length check in `data/shapes/report.json`; official GIS used instead where it exists |
 | Places | `affected_places` with a reason each | same project JSON | each place has a reason ("route crosses", "agency lists as served"); venue-only places excluded |
 | Imagery | one reusable image | `site/img/<id>.webp` + credit + alt text | license allows reuse, or the card stays text-only |
 | Front end | popup copy | renders from the record | popup says what's proposed, why it's here, what you can do next |
