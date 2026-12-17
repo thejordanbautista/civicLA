@@ -74,7 +74,7 @@
     const next = upcoming.find(e => e.project_id === p.id);
     const why = whyHere(p);
     return `<div class="card-body">
-      <span class="tag">${esc(p.phase)}</span>
+      <div class="phase-row">${C.phaseIcon(p.phase, 30)}<span>${esc(p.phase || "Phase not listed")}</span></div>
       <h3${headingId ? ` id="${headingId}"` : ""}>${esc(p.name)}</h3>
       <p>${esc(p.summary)}</p>
       ${p.summary_source ? `<p class="muted small">${esc(p.summary_source)}</p>` : ""}
@@ -97,7 +97,7 @@
     const next = upcoming.find(e => e.project_id === p.id);
     const why = whyHere(p);
     return `<div class="card-body">
-      <span class="tag">${esc(p.phase)}</span>
+      <div class="phase-row">${C.phaseIcon(p.phase, 28)}<span>${esc(p.phase || "Phase not listed")}</span></div>
       <h3>${esc(p.name)}</h3>
       ${why ? `<p class="muted">${esc(why)}</p>` : `<p class="muted">Decision by ${esc(p.decided_by)}</p>`}
       <p class="next">${next ? `<span class="muted">Next: ${label(next)}</span><br><b>${when(next)}</b>`
@@ -114,22 +114,47 @@
     document.getElementById("pcount").textContent = `· ${list.length}`;
     document.getElementById("plist").innerHTML = shown.map(p => `
       <li><a href="#" data-project="${esc(p.id)}">
-        <span><b>${esc(p.name)}</b><br><span class="muted">${esc(p.agency)}${p.mapped ? "" : " · Not on the map yet"}</span></span>
-        <span class="tag">${esc(p.phase || "")}</span>
+        <span><b>${esc(p.name)}</b><span class="sr"> · ${esc(p.phase || "")}</span><br><span class="muted">${esc(p.agency)}${p.mapped ? "" : " · Not on the map yet"}</span></span>
+        ${C.phaseIcon(p.phase, 34)}
       </a></li>`).join("") || `<li class="empty">No projects match.</li>`;
     const more = document.getElementById("pmore");
     more.hidden = list.length <= 12;
     more.textContent = showAll ? "Show fewer" : `Show all ${list.length}`;
+    const present = Object.keys(C.PHASES).filter(ph => list.some(p => p.phase === ph));
+    document.getElementById("pkey").innerHTML = present.map(ph => `<span>${C.phaseIcon(ph, 22)}${ph}</span>`).join("");
     const unmapped = projects.filter(p => !p.mapped).length;
     document.getElementById("pnote").textContent = (state.places.length || state.near) && unmapped
       ? `${unmapped} more projects don't have a map area yet, so they can't be matched to a place. They appear when you search by name.` : "";
   }
   document.getElementById("pmore").addEventListener("click", () => { showAll = !showAll; render(); });
 
+  // ---------- next dates: three large cards ----------
+  // The three soonest dates, one per project where possible (no ranking of which matters more).
+  function renderNext(items) {
+    const picked = [], used = new Set();
+    for (const e of items) if (picked.length < 3 && !used.has(e.project_id)) { picked.push(e); used.add(e.project_id); }
+    for (const e of items) if (picked.length < 3 && !picked.includes(e)) picked.push(e);
+    const el = document.getElementById("next");
+    el.hidden = !picked.length;
+    const daysTo = iso => Math.ceil((new Date(iso) - now) / 864e5);
+    const inDays = n => n <= 0 ? "Today" : n === 1 ? "Tomorrow" : `In ${n} days`;
+    el.innerHTML = `<h2 class="sr">Next dates</h2>` + picked.map(e => {
+      const d = new Date(e.start);
+      return `<a class="next-card" href="#" data-project="${esc(e.project_id)}">
+        <span class="nd"><span class="nd-m">${d.toLocaleDateString("en-US", { ...tz, month: "short" })}</span><span class="nd-d">${d.toLocaleDateString("en-US", { ...tz, day: "numeric" })}</span></span>
+        <span class="nc">
+          <span class="nc-when">${inDays(daysTo(e.start))} · ${d.toLocaleDateString("en-US", { ...tz, weekday: "long" })}</span>
+          <b>${label(e)}</b>
+          <span class="nc-proj">${esc(e.project_name)}</span>
+        </span></a>`;
+    }).join("");
+  }
+
   // ---------- render list + status line ----------
   function render() {
     const ids = new Set(projects.filter(matches).map(p => p.id));
     const items = upcoming.filter(e => ids.has(e.project_id));
+    renderNext(items);
     document.getElementById("list").innerHTML = items.map(e => `
       <li><a href="#" data-project="${esc(e.project_id)}">
         <b class="d">${day(e.start)}</b>
@@ -212,9 +237,17 @@
         openPopup = popup.addTo(map);
         C.keepPopupInView(map, openPopup);
       }
+      const tip = C.hoverTip(map.getContainer());
       ["project-hit", "venue-pins"].forEach(l => {
-        map.on("mouseenter", l, () => map.getCanvas().style.cursor = "pointer");
-        map.on("mouseleave", l, () => map.getCanvas().style.cursor = "");
+        map.on("mousemove", l, e => {
+          map.getCanvas().style.cursor = "pointer";
+          const f = e.features[0].properties;
+          const html = l === "venue-pins" ? `<b>${esc(f.title)}</b><span>Meeting location · click for details</span>`
+            : `<b>${esc(byId[f.project_id].name)}</b><span>Click for details</span>`;
+          tip.show(html, e.point);
+        });
+        map.on("mouseleave", l, () => { map.getCanvas().style.cursor = ""; tip.hide(); });
+        map.on("click", l, () => tip.hide());
       });
       render();
     });

@@ -127,5 +127,37 @@ window.Civic = (function () {
       ...(w < 420 ? { padding: 24 } : {}) });
   }
 
-  return { esc, norm, getJSON, placeIndex, miles, circle, mask, bounds, tidy, fc, mapReady, keepPopupInView, frame };
+  // ---------- phase icons: one simple shape per phase, never color alone ----------
+  const PHASES = {
+    Planning:     { cls: "ph-plan",  d: "M5 19l3.5-1 9-9-2.5-2.5-9 9L5 19zM14 7l2.5 2.5" },           // pencil
+    Design:       { cls: "ph-design", d: "M5 19V5l14 14H5zM8 16h3M8 13v3" },                          // set square
+    Construction: { cls: "ph-build", d: "M12 4l6 15H6L12 4zM8.5 13h7M7.3 16h9.4" },                 // traffic cone
+    Operations:   { cls: "ph-ops",   d: "M6 12.5l4 4 8-9" },                                       // check
+    Program:      { cls: "ph-prog",  d: "M12 5l7 4-7 4-7-4 7-4zM5 13l7 4 7-4" },                     // layers
+  };
+  function phaseIcon(phase, size = 32) {
+    const ph = PHASES[phase] || { cls: "ph-other", d: "M12 8v5M12 16h.01" };
+    return `<span class="ph ${ph.cls}" style="width:${size}px;height:${size}px" role="img" aria-label="${esc(phase || "Phase not listed")}" title="${esc(phase || "Phase not listed")}">
+      <svg viewBox="0 0 24 24" width="${Math.round(size * 0.56)}" height="${Math.round(size * 0.56)}" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${ph.d}"/></svg></span>`;
+  }
+
+  // ---------- floating hover label for maps ----------
+  function hoverTip(container) {
+    const el = document.createElement("div");
+    el.className = "maptip"; el.hidden = true; el.setAttribute("aria-hidden", "true");
+    container.style.position = container.style.position || "relative";
+    container.appendChild(el);
+    return {
+      show(html, point) {
+        el.innerHTML = html; el.hidden = false;
+        const w = container.clientWidth, tw = el.offsetWidth;
+        el.style.left = Math.min(point.x + 14, w - tw - 8) + "px";
+        el.style.top = Math.max(point.y - 44, 8) + "px";
+      },
+      hide() { el.hidden = true; },
+    };
+  }
+  const reduceMotion = () => window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  return { esc, norm, getJSON, placeIndex, phaseIcon, PHASES, hoverTip, reduceMotion, miles, circle, mask, bounds, tidy, fc, mapReady, keepPopupInView, frame };
 })();
