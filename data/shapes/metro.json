@@ -885,14 +885,13 @@
     {
      "type": "site",
      "at": {
-      "site": "Division 20",
-      "near": [
-       -118.23,
-       34.0455
-      ],
-      "radius": 2000
+      "point": [
+       -118.2296,
+       34.0447
+      ]
      },
-     "radius_m": 300,
+     "radius_m": 250,
+     "area": "[\"landuse\"=\"railway\"]",
      "label": "Division 20 rail yard"
     }
    ]

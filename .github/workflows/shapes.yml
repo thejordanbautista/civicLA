@@ -20,14 +20,24 @@ concurrency:
 jobs:
   shapes:
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
       - run: pip install shapely
-      - run: python scripts/shapes.py ${{ github.event.inputs.only }}
+      - name: Reuse OpenStreetMap downloads from this week
+        uses: actions/cache@v4
+        with:
+          path: .cache/overpass
+          key: overpass-${{ github.run_id }}
+          restore-keys: overpass-
+      - name: Clear downloads older than a week
+        run: find .cache/overpass -name '*.json' -mtime +6 -delete 2>/dev/null || true
+      - run: python -u scripts/shapes.py ${{ github.event.inputs.only }}
+        timeout-minutes: 35
       - name: Save shapes and report
+        if: always()
         run: |
           git config user.name "coplanla-bot"
           git config user.email "coplanla-bot@users.noreply.github.com"

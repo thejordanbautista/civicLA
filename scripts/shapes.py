@@ -20,11 +20,14 @@ Runs in GitHub Actions (needs internet + shapely).
 from __future__ import annotations
 
 import heapq
+import hashlib
 import json
+import os
 import math
 import re
 import sys
 import time
+import urllib.error
 import urllib.parse
 import urllib.request
 from datetime import datetime, timezone
@@ -36,7 +39,11 @@ from shapely.ops import nearest_points, substring, transform, unary_union
 ROOT = Path(__file__).resolve().parents[1]
 SPECS = ROOT / "data" / "shapes"
 GEO = ROOT / "data" / "geo"
-ENDPOINTS = ["https://overpass-api.de/api/interpreter", "https://overpass.kumi.systems/api/interpreter"]
+ENDPOINTS = ["https://overpass-api.de/api/interpreter", "https://overpass.private.coffee/api/interpreter",
+             "https://overpass.kumi.systems/api/interpreter"]
+CACHE = Path(os.environ.get("OVERPASS_CACHE", ROOT / ".cache" / "overpass"))
+BUDGET_S = float(os.environ.get("SHAPES_BUDGET_S", 30 * 60))   # stop starting new projects after this
+T0 = time.time()
 UA = "coplanla-bot/0.1 (+https://github.com/thejordanbautista/civicLA)"
 MILE = 1609.344
 
@@ -54,19 +61,34 @@ _cache: dict[str, dict] = {}
 def overpass(q: str) -> dict:
     if q in _cache:
         return _cache[q]
+    key = CACHE / (hashlib.sha1(q.encode()).hexdigest() + ".json")
+    if key.exists():
+        _cache[q] = json.loads(key.read_text()); return _cache[q]
     body = urllib.parse.urlencode({"data": f"[out:json][timeout:120];{q}"}).encode()
     last = None
     for attempt in range(4):
         url = ENDPOINTS[attempt % len(ENDPOINTS)]
         try:
-            req = urllib.request.Request(url, data=body, headers={"User-Agent": UA})
-            with urllib.request.urlopen(req, timeout=180) as r:
-                out = json.load(r)
+            req = urllib.request.Request(url, data=body, headers={
+                "User-Agent": UA, "Accept": "application/json", "Content-Type": "application/x-www-form-urlencoded"})
+            t = time.time()
+            with urllib.request.urlopen(req, timeout=100) as r:
+                raw = r.read()
+            try:
+                out = json.loads(raw)
+            except ValueError:
+                raise RuntimeError(f"not JSON ({len(raw)} bytes): {raw[:300]!r}")
             _cache[q] = out
+            CACHE.mkdir(parents=True, exist_ok=True); key.write_text(json.dumps(out))
+            print(f"    overpass {url.split('/')[2]} {time.time() - t:.1f}s {len(out.get('elements', []))} elements", flush=True)
             time.sleep(1.5)                      # be polite to the public servers
             return out
+        except urllib.error.HTTPError as exc:
+            last = f"HTTP {exc.code}: {exc.read()[:300]!r}"; print(f"    overpass {url.split('/')[2]} failed: {last}", flush=True)
+            time.sleep(10 * (attempt + 1))
         except Exception as exc:                 # noqa: BLE001
-            last = exc; time.sleep(5 * (attempt + 1))
+            last = exc; print(f"    overpass {url.split('/')[2]} failed: {exc}", flush=True)
+            time.sleep(10 * (attempt + 1))
     raise RuntimeError(f"Overpass failed: {last}")
 
 
@@ -233,6 +255,20 @@ def site(spec: dict):
         pt, how = resolve_anchor(a, target, P)
     else:
         pt, how = resolve_anchor(a, None, P)
+    if spec.get("area"):
+        # Use the real mapped outline (yard, station, plant) that contains or touches the point.
+        lng, lat = P.inv(pt.x, pt.y)
+        res = overpass(f'(way{spec["area"]}(around:{spec.get("radius_m", 150)},{lat},{lng});'
+                       f'relation{spec["area"]}(around:{spec.get("radius_m", 150)},{lat},{lng}););out geom;')
+        polys = []
+        for el in res.get("elements", []):
+            rings = [el.get("geometry")] if el["type"] == "way" else [m.get("geometry") for m in el.get("members", []) if m.get("role") == "outer"]
+            for g in rings:
+                if g and len(g) > 3:
+                    polys.append(Polygon([P.fwd(c["lon"], c["lat"]) for c in g]).buffer(0))
+        if polys:
+            best = sorted(polys, key=lambda q: (not q.contains(pt), q.distance(pt), -q.area))[0]
+            return transform(P.inv, best), {"at": how + "; outline from OpenStreetMap", "area_m2": round(best.area)}
     poly = transform(P.inv, pt.buffer(spec.get("radius_m", 150), quad_segs=16))
     return poly, {"at": how, "radius_m": spec.get("radius_m", 150)}
 
@@ -254,7 +290,11 @@ def county_outline():
 
 def main(only: list[str]) -> int:
     county = county_outline()
-    report = {"built": datetime.now(timezone.utc).isoformat(timespec="seconds"), "projects": {}}
+    rp = SPECS / "report.json"
+    old = json.loads(rp.read_text())["projects"] if rp.exists() else {}
+    report = {"built": datetime.now(timezone.utc).isoformat(timespec="seconds"), "projects": dict(old)}
+    def save():
+        rp.write_text(json.dumps(report, indent=1) + "\n")
     for spec_file in sorted(SPECS.glob("*.json")):
         if spec_file.name == "report.json":
             continue
@@ -262,6 +302,9 @@ def main(only: list[str]) -> int:
         for pid, spec in specs.items():
             if only and pid not in only:
                 continue
+            if time.time() - T0 > BUDGET_S:
+                print(f"[later] {pid}: time budget used; kept previous shape", flush=True); continue
+            print(f"--- {pid}", flush=True)
             if not spec.get("features"):
                 report["projects"][pid] = {"status": "no shape", "scope": spec.get("scope")}
                 continue
@@ -296,8 +339,9 @@ def main(only: list[str]) -> int:
                     "source": "© OpenStreetMap contributors (ODbL); limits from the agency's project description",
                     "limits": spec.get("limits", ""),
                     "features": feats}, separators=(",", ":")))
-                print(f"[ok] {pid}: " + "; ".join(f"{n.get('length_mi', '')} mi" if "length_mi" in n else n.get("at", "") for n in notes))
-    (SPECS / "report.json").write_text(json.dumps(report, indent=1) + "\n")
+                print(f"[ok] {pid}: " + "; ".join(f"{n.get('length_mi', '')} mi" if "length_mi" in n else n.get("at", "") for n in notes), flush=True)
+            save()
+    save()
     return 0
 
 
