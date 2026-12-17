@@ -20,7 +20,7 @@ from pathlib import Path
 
 API = "https://www.metro.net/wp-json/wp/v2/projects"
 UA = "CivicLA-bot/0.1 (+https://github.com/thejordanbautista/civicLA; open-source civic directory)"
-FIELDS = "id,slug,link,title,modified,parent,project_type,project_type_new"
+FIELDS = "id,slug,link,title,modified,parent,project_type,project_type_new,excerpt"
 
 
 def _get(url: str):
@@ -74,7 +74,8 @@ def run(catalog_path: Path) -> list[dict]:
     cat = old.get("projects", {})
     listing = list_all()
     changed_ids = [it["id"] for it in listing
-                   if str(it["id"]) not in cat or cat[str(it["id"])].get("modified") != it.get("modified")]
+                   if str(it["id"]) not in cat or cat[str(it["id"])].get("modified") != it.get("modified")
+                   or "phase" not in cat[str(it["id"])]]
     info = details(changed_ids) if changed_ids else {}
 
     changes, seen = [], set()
@@ -85,6 +86,7 @@ def run(catalog_path: Path) -> list[dict]:
             "id": it["id"], "slug": it["slug"], "link": it["link"],
             "title": html.unescape((it.get("title") or {}).get("rendered", "")).strip(),
             "modified": it.get("modified"), "parent": it.get("parent") or None,
+            "excerpt": re.sub(r"\s+", " ", _text((it.get("excerpt") or {}).get("rendered", ""))).strip()[:400],
             "first_seen": prev["first_seen"] if prev else now,
             **({k: prev.get(k) for k in ("type", "phase", "completion", "status")} if prev else {}),
         }
