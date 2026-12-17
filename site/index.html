@@ -19,8 +19,11 @@
     <p>Public projects, meetings and comment periods in Los Angeles County, from official sources.</p>
     <form id="search" role="search">
       <label for="q" class="sr">Search a place or project</label>
-      <input id="q" type="search" placeholder="Search a place or project" autocomplete="off">
+      <input id="q" type="search" placeholder="Search a place or project" autocomplete="off"
+             role="combobox" aria-autocomplete="list" aria-controls="suggest" aria-expanded="false">
+      <ul id="suggest" class="suggest" role="listbox" hidden></ul>
     </form>
+    <p class="hint">You can search more than one place, like “Inglewood and Hawthorne”.</p>
     <p id="showing" class="showing" hidden></p>
   </section>
 
@@ -49,6 +52,7 @@
 
   <script src="https://api.mapbox.com/mapbox-gl-js/v3.8.0/mapbox-gl.js"></script>
   <script src="config.js"></script>
+  <script src="common.js"></script>
   <script src="app.js"></script>
 </body>
 </html>

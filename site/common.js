@@ -1,0 +1,101 @@
+// Shared by index.html and places.html: data loading, place lookup, small geometry helpers.
+window.Civic = (function () {
+  const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const norm = s => String(s).normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase()
+    .replace(/[^a-z0-9/ ]+/g, " ").replace(/\s+/g, " ").trim();
+  const getJSON = u => fetch(u).then(r => r.json());
+
+  // ---------- places ----------
+  function placeIndex(placesFC, aliases) {
+    const byName = new Map(), feats = placesFC.features;
+    feats.forEach(f => byName.set(norm(f.properties.name), f));
+    const alias = new Map(Object.entries(aliases || {}).map(([k, v]) => [norm(k), v]));
+    const rank = f => ({ city: 0, neighborhood: 1, unincorporated: 2 }[f.properties.kind] ?? 3);
+    const sorted = [...feats].sort((a, b) => rank(a) - rank(b) || a.properties.name.localeCompare(b.properties.name));
+
+    function resolve(token, allowPrefix) {
+      const t = norm(token);
+      if (!t) return null;
+      if (byName.has(t)) return { feature: byName.get(t) };
+      if (alias.has(t)) {
+        const a = alias.get(t), f = byName.get(norm(a.to));
+        if (f) return { feature: f, note: a.note || "" };
+      }
+      if (!allowPrefix || t.length < 3) return null;
+      const hit = sorted.find(f => norm(f.properties.name).startsWith(t));
+      return hit ? { feature: hit } : null;
+    }
+
+    // "inglewood and hawthorne", "Encino, Sherman Oaks", "van nuys & sherman oaks"
+    function parse(text, allowPrefix) {
+      const whole = resolve(text, false);
+      const tokens = whole ? [text] : text.split(/\s*(?:,|;|&|\+|\band\b|\bor\b|\bplus\b)\s*/i).map(s => s.trim()).filter(Boolean);
+      const found = [], unknown = [], notes = [];
+      tokens.forEach(tok => {
+        const r = resolve(tok, allowPrefix);
+        if (r) {
+          if (!found.includes(r.feature)) found.push(r.feature);
+          if (r.note) notes.push(r.note);
+        } else unknown.push(tok);
+      });
+      return { found, unknown, notes, tokens };
+    }
+
+    function suggest(text, limit = 6) {
+      const parts = text.split(/\s*(?:,|;|&|\+|\band\b|\bor\b|\bplus\b)\s*/i);
+      const last = norm(parts[parts.length - 1] || "");
+      if (last.length < 2) return [];
+      const starts = sorted.filter(f => norm(f.properties.name).startsWith(last));
+      const inside = sorted.filter(f => !starts.includes(f) && norm(f.properties.name).includes(" " + last));
+      const aliasHits = [...alias.entries()].filter(([k]) => k.startsWith(last))
+        .map(([, v]) => byName.get(norm(v.to))).filter(Boolean);
+      return [...new Set([...starts, ...aliasHits, ...inside])].slice(0, limit);
+    }
+    return { feats, byName: n => byName.get(norm(n)), resolve, parse, suggest };
+  }
+
+  // ---------- geometry ----------
+  const R = 3958.8; // earth radius, miles
+  function miles(a, b) {
+    const toR = d => d * Math.PI / 180;
+    const dLat = toR(b[1] - a[1]), dLng = toR(b[0] - a[0]);
+    const h = Math.sin(dLat / 2) ** 2 + Math.cos(toR(a[1])) * Math.cos(toR(b[1])) * Math.sin(dLng / 2) ** 2;
+    return 2 * R * Math.asin(Math.sqrt(h));
+  }
+  function circle(center, mi, steps = 72) {
+    const [lng, lat] = center, ring = [];
+    for (let i = 0; i <= steps; i++) {
+      const a = (i / steps) * 2 * Math.PI;
+      ring.push([lng + (mi / (69.172 * Math.cos(lat * Math.PI / 180))) * Math.cos(a), lat + (mi / 69.0) * Math.sin(a)]);
+    }
+    return { type: "Feature", properties: {}, geometry: { type: "Polygon", coordinates: [ring] } };
+  }
+  const outerRings = g => g.type === "Polygon" ? [g.coordinates[0]] : g.type === "MultiPolygon" ? g.coordinates.map(p => p[0]) : [];
+  // Light grey over everything except the selected areas.
+  function mask(features) {
+    const world = [[-180, -85], [180, -85], [180, 85], [-180, 85], [-180, -85]];
+    return { type: "Feature", properties: {}, geometry: { type: "Polygon",
+      coordinates: [world, ...features.flatMap(f => outerRings(f.geometry))] } };
+  }
+  function bounds(features) {
+    let b = [180, 90, -180, -90];
+    const walk = c => typeof c[0] === "number"
+      ? (b = [Math.min(b[0], c[0]), Math.min(b[1], c[1]), Math.max(b[2], c[0]), Math.max(b[3], c[1])])
+      : c.forEach(walk);
+    features.forEach(f => walk(f.geometry.coordinates));
+    return [[b[0], b[1]], [b[2], b[3]]];
+  }
+  // Drop neighborhoods whose whole city is also selected (avoids overlapping outlines).
+  function tidy(features) {
+    const cities = new Set(features.filter(f => f.properties.split).map(f => f.properties.name));
+    return features.filter(f => !(f.properties.parent && cities.has(f.properties.parent)));
+  }
+  const fc = features => ({ type: "FeatureCollection", features });
+
+  function mapReady(cfg) {
+    return !!(window.mapboxgl && cfg && cfg.mapboxToken && !cfg.mapboxToken.includes("REPLACE")
+      && !(mapboxgl.supported && !mapboxgl.supported()));
+  }
+
+  return { esc, norm, getJSON, placeIndex, miles, circle, mask, bounds, tidy, fc, mapReady };
+})();

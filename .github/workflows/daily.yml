@@ -42,7 +42,7 @@ jobs:
       - name: Give each deploy fresh script/style addresses (avoids stale browser caches)
         run: |
           V="${GITHUB_SHA::8}-$(date -u +%Y%m%d)"
-          sed -i -E "s#(src|href)=\"(app\.js|config\.js|styles\.css)\"#\1=\"\2?v=$V\"#g" site/index.html site/places.html
+          sed -i -E "s#(src|href)=\"(app\.js|common\.js|places\.js|config\.js|styles\.css)\"#\1=\"\2?v=$V\"#g" site/index.html site/places.html
           grep -n "?v=" site/index.html
       - uses: actions/upload-pages-artifact@v3
         with: { path: site }

@@ -1,73 +1,138 @@
-"""Turn project records into the static files the site reads.
+"""Turn project records + county boundaries into the static files the site reads.
 
 Outputs (site/data/):
-  projects.json   search index + project cards
-  events.json     calendar (all events, sorted)
-  map.geojson     project geometry + separate meeting-venue points
+  projects.json    project cards, the places each is listed for, and sample points (for radius search)
+  events.json      calendar (published events only, sorted)
+  map.geojson      project geometry + separate meeting-location points
+  places.geojson   every place in LA County: outline, display name, kind
+  places.json      the All places page: groups of places with project counts
+  aliases.json     other names people type (Sawtelle -> West Los Angeles, ...)
+
+A place is listed for a project when either:
+  - an official document names it (data/projects/*.json -> affected_places), or
+  - the project's mapped area crosses or sits inside the place's county boundary.
+Meeting locations never count.
 """
 from __future__ import annotations
 
 import json
+import re
+import sys
+from collections import Counter
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "scripts"))
+import geo  # noqa: E402
+
 DATA, OUT = ROOT / "data", ROOT / "site" / "data"
+MAP_REASON = "The project area crosses or is inside this place's boundary (LA County boundary data)."
+
+
+def slug(s: str) -> str:
+    return re.sub(r"[^a-z0-9]+", "-", s.lower()).strip("-")
+
+
+def load_places() -> list[dict]:
+    path = DATA / "geo" / "places.geojson"
+    if not path.exists():
+        return []
+    feats = json.loads(path.read_text())["features"]
+    # Unique, readable display names.
+    cities = {f["properties"]["name"] for f in feats if f["properties"]["kind"] == "city"}
+    hood_counts = Counter(f["properties"]["name"] for f in feats if f["properties"]["kind"] == "neighborhood")
+    split = {f["properties"]["parent"] for f in feats if f["properties"]["kind"] == "neighborhood"}
+    taken = cities | set(hood_counts)
+    out = []
+    for f in feats:
+        p = f["properties"]
+        name, kind, parent = p["name"], p["kind"], p.get("parent")
+        if kind == "unincorporated" and name in taken:
+            display = f"Unincorporated {name}"
+        elif kind == "neighborhood" and (hood_counts[name] > 1 or name in cities):
+            display = f"{name} ({parent})"
+        else:
+            display = name
+        out.append({"type": "Feature", "geometry": f["geometry"], "properties": {
+            "id": slug(display), "name": display, "kind": kind, "parent": parent,
+            "split": kind == "city" and name in split,
+            "bbox": [round(v, 5) for v in geo.bbox(f["geometry"])],
+        }})
+    return out
 
 
 def main() -> None:
     OUT.mkdir(parents=True, exist_ok=True)
+    places = load_places()
+    names = {pl["properties"]["name"] for pl in places}
     projects, events, features = [], [], []
 
     for path in sorted((DATA / "projects").glob("*.json")):
         p = json.loads(path.read_text())
-        pub_events = [e for e in p.get("events", []) if not e.get("needs_review")]
-        projects.append({k: p.get(k) for k in (
+        geom_fc = json.loads((ROOT / p["geometry_ref"]).read_text())
+        pts = [pt for f in geom_fc["features"] for pt in geo.samples(f["geometry"])]
+
+        # Places: official first, then map-based.
+        listed = {}
+        for a in p.get("affected_places") or []:
+            listed[a["place"]] = {"place": a["place"], "reason": a["reason"], "basis": "official"}
+        for pl in places:
+            pr = pl["properties"]
+            if pr["name"] in listed:
+                continue
+            if any(geo.contains(pl["geometry"], pt, pr["bbox"]) for pt in pts):
+                listed[pr["name"]] = {"place": pr["name"], "reason": MAP_REASON, "basis": "map"}
+        unknown = [n for n in listed if places and n not in names]
+        if unknown:
+            print(f"[warn] {p['id']}: places not in boundary file: {unknown}")
+
+        card = {k: p.get(k) for k in (
             "id", "name", "agency", "decided_by", "topics", "phase", "summary",
-            "official_url", "affected_places", "geometry_quality", "last_checked")})
-        for e in pub_events:
+            "official_url", "geometry_quality", "last_checked")}
+        card["places"] = list(listed.values())
+        card["samples"] = [[round(x, 5), round(y, 5)] for x, y in pts[::3]] or pts
+        projects.append(card)
+
+        for e in p.get("events", []):
+            if e.get("needs_review"):
+                continue
             events.append({**{k: v for k, v in e.items() if k != "history"},
                            "project_id": p["id"], "project_name": p["name"],
                            "was_rescheduled": bool(e.get("history"))})
             if e.get("venue_coords"):
-                features.append({
-                    "type": "Feature",
-                    "properties": {"layer": "venue", "project_id": p["id"],
-                                   "event_id": e["id"], "title": e["title"],
-                                   "start": e["start"], "venue": e.get("venue", "")},
-                    "geometry": {"type": "Point", "coordinates": e["venue_coords"]},
-                })
-        geo = json.loads((ROOT / p["geometry_ref"]).read_text())
-        for f in geo["features"]:
-            f["properties"] = {**f["properties"], "layer": "project",
-                               "name": p["name"], "phase": p["phase"]}
+                features.append({"type": "Feature",
+                    "properties": {"layer": "venue", "project_id": p["id"], "event_id": e["id"],
+                                   "title": e["title"], "start": e["start"], "venue": e.get("venue", "")},
+                    "geometry": {"type": "Point", "coordinates": e["venue_coords"]}})
+        for f in geom_fc["features"]:
+            f["properties"] = {**f["properties"], "layer": "project", "name": p["name"], "phase": p["phase"]}
             features.append(f)
 
-    # All-places page: every place, with how many projects list it
-    # (a city also counts projects listed for its neighborhoods).
-    places = json.loads((DATA / "places.json").read_text())
-    listed = {}
-    for p in projects:
-        for name in {a["place"] for a in p.get("affected_places") or []}:
-            listed.setdefault(name, set()).add(p["id"])
-    parents = {pl["name"]: pl.get("parent") for g in places["groups"] for pl in g["places"]}
-    for child, parent in parents.items():
-        if parent and child in listed:
-            listed.setdefault(parent, set()).update(listed[child])
-    for p in projects:
-        p["affected_parents"] = sorted({parents[a["place"]] for a in p.get("affected_places") or []
-                                        if parents.get(a["place"])})
-    for g in places["groups"]:
-        for pl in g["places"]:
-            pl["projects"] = len(listed.get(pl["name"], ()))
-    places.pop("_doc", None)
-    (OUT / "places.json").write_text(json.dumps(places, ensure_ascii=False))
+    # All places page
+    counts = Counter(x["place"] for pr in projects for x in pr["places"])
+    def group(title, pred):
+        items = sorted((pl["properties"] for pl in places if pred(pl["properties"])), key=lambda q: q["name"].lower())
+        return {"title": title, "places": [{"name": q["name"], "projects": counts.get(q["name"], 0)} for q in items]}
+    groups = [
+        group("Cities in Los Angeles County", lambda q: q["kind"] == "city"),
+        group("Neighborhoods in the City of Los Angeles", lambda q: q["kind"] == "neighborhood" and q["parent"] == "Los Angeles"),
+        group("Neighborhoods in Long Beach", lambda q: q["kind"] == "neighborhood" and q["parent"] == "Long Beach"),
+        group("Unincorporated communities", lambda q: q["kind"] == "unincorporated"),
+    ]
 
     events.sort(key=lambda e: e["start"])
-    (OUT / "projects.json").write_text(json.dumps(projects, indent=1, ensure_ascii=False))
-    (OUT / "events.json").write_text(json.dumps(events, indent=1, ensure_ascii=False))
-    (OUT / "map.geojson").write_text(json.dumps(
-        {"type": "FeatureCollection", "features": features}, ensure_ascii=False))
-    print(f"built {len(projects)} projects, {len(events)} events, {len(features)} map features")
+    dump = lambda name, obj: (OUT / name).write_text(json.dumps(obj, separators=(",", ":"), ensure_ascii=False))
+    dump("projects.json", projects)
+    dump("events.json", events)
+    dump("map.geojson", {"type": "FeatureCollection", "features": features})
+    dump("places.geojson", {"type": "FeatureCollection",
+                            "attribution": "LA County Enterprise GIS, Countywide Statistical Areas",
+                            "features": places})
+    dump("places.json", {"groups": groups})
+    dump("aliases.json", json.loads((DATA / "aliases.json").read_text())["aliases"])
+    for pr in projects:
+        print(f"{pr['id']}: listed for {[x['place'] for x in pr['places']]}")
+    print(f"built {len(projects)} projects, {len(events)} events, {len(places)} places")
 
 
 if __name__ == "__main__":

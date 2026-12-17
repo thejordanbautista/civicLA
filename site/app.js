@@ -1,51 +1,75 @@
-// CivicLA: one search box, a map, and an upcoming list. No AI, no accounts.
+// CivicLA home: one search box (places or keywords), a map, and an upcoming list.
+// No AI, no accounts. Selection lives in the URL so any view can be shared:
+//   ?place=Inglewood,Hawthorne      one or more places
+//   ?near=34.1612,-118.4676,3       a spot and a radius in miles
 (async function () {
-  const cfg = window.CIVICLA_CONFIG || {};
-  const [projects, events, geo] = await Promise.all([
-    fetch("data/projects.json").then(r => r.json()),
-    fetch("data/events.json").then(r => r.json()),
-    fetch("data/map.geojson").then(r => r.json()),
+  const C = window.Civic, esc = C.esc, cfg = window.CIVICLA_CONFIG || {};
+  const [projects, events, geo, placesFC, aliases] = await Promise.all([
+    C.getJSON("data/projects.json"), C.getJSON("data/events.json"), C.getJSON("data/map.geojson"),
+    C.getJSON("data/places.geojson"), C.getJSON("data/aliases.json"),
   ]);
+  const P = C.placeIndex(placesFC, aliases);
   const byId = Object.fromEntries(projects.map(p => [p.id, p]));
   const now = new Date();
   const upcoming = events.filter(e => new Date(e.end || e.start) >= now);
-  const place = new URLSearchParams(location.search).get("place") || "";
-  let query = "";
 
-  // ---------- wording (keep it neutral and factual) ----------
-  const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  // ---------- state ----------
+  const state = { places: [], near: null, notes: [], unknown: [], text: "" };
+  function readURL() {
+    const u = new URLSearchParams(location.search);
+    const pl = u.get("place"), nr = u.get("near");
+    if (pl) {
+      const r = P.parse(pl.split(",").join(" and "), true);
+      Object.assign(state, { places: r.found, unknown: r.unknown, notes: r.notes });
+    }
+    if (nr) {
+      const [lat, lng, mi] = nr.split(",").map(Number);
+      if ([lat, lng, mi].every(Number.isFinite)) state.near = { center: [lng, lat], mi };
+    }
+  }
+  function writeURL() {
+    const u = new URLSearchParams();
+    if (state.places.length) u.set("place", state.places.map(f => f.properties.name).join(","));
+    if (state.near) u.set("near", `${state.near.center[1].toFixed(5)},${state.near.center[0].toFixed(5)},${state.near.mi}`);
+    history.replaceState(null, "", u.toString() ? "?" + u : location.pathname);
+  }
+
+  // ---------- wording (neutral, factual) ----------
   const tz = { timeZone: "America/Los_Angeles" };
   const day = iso => new Date(iso).toLocaleDateString("en-US", { ...tz, weekday: "short", month: "short", day: "numeric" });
   const time = iso => new Date(iso).toLocaleTimeString("en-US", { ...tz, hour: "numeric", minute: "2-digit" });
   const label = e => e.kind === "comment_deadline" ? "Comments due" : "Public meeting";
-  const when = e => e.kind === "comment_deadline" ? day(e.start)
-    : `${day(e.start)} · ${time(e.start)}${e.end ? "–" + time(e.end) : ""}`;
+  const when = e => e.kind === "comment_deadline" ? day(e.start) : `${day(e.start)} · ${time(e.start)}${e.end ? "–" + time(e.end) : ""}`;
+  const names = list => list.length <= 2 ? list.join(" and ") : list.slice(0, -1).join(", ") + " and " + list.at(-1);
 
-  // ---------- filtering ----------
-  const placesOf = p => (p.affected_places || []).map(a => a.place);
+  // ---------- which projects match ----------
+  const selNames = () => new Set(state.places.map(f => f.properties.name));
   function matches(p) {
-    if (place && !placesOf(p).some(n => n.toLowerCase() === place.toLowerCase())
-        && !(p.affected_parents || []).includes(place)) return false;
-    if (!query) return true;
-    const hay = [p.name, p.agency, p.summary, ...placesOf(p)].join(" ").toLowerCase();
-    return query.toLowerCase().split(/\s+/).every(t => hay.includes(t));
+    if (state.places.length && !p.places.some(x => selNames().has(x.place))) return false;
+    if (state.near && !p.samples.some(pt => C.miles(state.near.center, pt) <= state.near.mi)) return false;
+    if (state.text) {
+      const hay = [p.name, p.agency, p.summary, ...p.places.map(x => x.place)].join(" ").toLowerCase();
+      if (!state.text.toLowerCase().split(/\s+/).every(t => hay.includes(t))) return false;
+    }
+    return true;
   }
-  const reasonFor = p => {
-    const hit = (p.affected_places || []).find(a => a.place.toLowerCase() === place.toLowerCase());
+  function whyHere(p) {
+    if (state.near) return `Within ${state.near.mi} mi of the selected spot.`;
+    const hit = p.places.find(x => selNames().has(x.place));
     return hit ? `Listed for ${hit.place} because: ${hit.reason}` : "";
-  };
+  }
 
-  // ---------- one project card, used in the map popup and the dialog ----------
   function projectCard(p, headingId) {
     const next = upcoming.find(e => e.project_id === p.id);
+    const why = whyHere(p);
     return `<div class="card-body">
       <span class="tag">${esc(p.phase)}</span>
       <h3${headingId ? ` id="${headingId}"` : ""}>${esc(p.name)}</h3>
       <p>${esc(p.summary)}</p>
-      ${place && reasonFor(p) ? `<p class="muted">${esc(reasonFor(p))}</p>` : ""}
+      ${why ? `<p class="muted">${esc(why)}</p>` : ""}
       <dl>
         <dt>Decision by</dt><dd>${esc(p.decided_by)}</dd>
-        <dt>Listed for</dt><dd>${esc(placesOf(p).join(", "))}</dd>
+        <dt>Listed for</dt><dd>${esc(p.places.map(x => x.place).join(", "))}</dd>
       </dl>
       <p class="next">${next ? `<span class="muted">Next: ${label(next)}</span><br><b>${when(next)}</b>${next.venue ? "<br>" + esc(next.venue) : ""}`
         : `<span class="muted">No upcoming meeting found in the sources checked.</span>`}</p>
@@ -53,7 +77,7 @@
     </div>`;
   }
 
-  // ---------- render ----------
+  // ---------- render list + status line ----------
   function render() {
     const ids = new Set(projects.filter(matches).map(p => p.id));
     const items = upcoming.filter(e => ids.has(e.project_id));
@@ -64,40 +88,59 @@
           <span class="muted">${e.kind === "comment_deadline" ? "Comment period closes" : esc(when(e).split(" · ")[1] || "") + (e.venue ? " · " + esc(e.venue) : "")}</span></span>
         <span class="arrow" aria-hidden="true">→</span>
       </a></li>`).join("")
-      || `<li class="empty">No upcoming meeting found in the sources checked.</li>`;
-    if (map && map.isStyleLoaded()) {
-      const f = ["in", ["get", "project_id"], ["literal", [...ids]]];
-      map.setFilter("project-line", ["all", ["==", ["get", "layer"], "project"], f]);
-      map.setFilter("venue-pins", ["all", ["==", ["get", "layer"], "venue"], f]);
-    }
-  }
+      || `<li class="empty">No upcoming meeting found in the sources checked${state.places.length || state.near ? " for this area" : ""}.</li>`;
 
-  if (place) {
     const s = document.getElementById("showing");
-    s.hidden = false;
-    s.innerHTML = `Showing <b>${esc(place)}</b> · <a href="./">Clear</a>`;
+    const parts = [];
+    if (state.places.length) parts.push(`Showing <b>${esc(names(state.places.map(f => f.properties.name)))}</b>`);
+    if (state.near) parts.push(`Showing everything within <b>${state.near.mi} mi</b> of the selected spot`);
+    if (state.text) parts.push(`Projects matching <b>${esc(state.text)}</b>`);
+    const extra = [
+      ...state.notes.map(n => esc(n)),
+      ...state.unknown.map(u => `No place named “${esc(u)}”. <a href="places.html">See all places</a>`),
+    ];
+    s.hidden = !parts.length && !extra.length;
+    s.innerHTML = (parts.length ? parts.join(" · ") + ` · <a href="./" id="clear">Clear</a>` : "")
+      + extra.map(x => `<br><span class="muted">${x}</span>`).join("");
+    drawSelection(ids);
   }
 
   // ---------- map ----------
   let map = null;
   const mapEl = document.getElementById("map");
-  if (!window.mapboxgl || !cfg.mapboxToken || cfg.mapboxToken.includes("REPLACE")) {
-    mapEl.innerHTML = '<div class="map-off">The map appears once a Mapbox token is added. The list below still works.</div>';
-  } else if (mapboxgl.supported && !mapboxgl.supported()) {
-    mapEl.innerHTML = '<div class="map-off">This browser can\'t show the map. The list below has everything.</div>';
+  function drawSelection(ids) {
+    if (!map || !map.getSource("sel")) return;
+    const shapes = state.near ? [C.circle(state.near.center, state.near.mi)] : C.tidy(state.places);
+    map.getSource("sel").setData(C.fc(shapes));
+    map.getSource("mask").setData(C.fc(shapes.length ? [C.mask(shapes)] : []));
+    const active = shapes.length || state.text;
+    map.setPaintProperty("project-line", "line-opacity",
+      active ? ["case", ["in", ["get", "project_id"], ["literal", [...ids]]], 0.95, 0.3] : 0.9);
+    map.setPaintProperty("venue-pins", "circle-opacity",
+      active ? ["case", ["in", ["get", "project_id"], ["literal", [...ids]]], 1, 0.3] : 1);
+    if (shapes.length) map.fitBounds(C.bounds(shapes), { padding: 48, maxZoom: 14, duration: 700 });
+  }
+
+  if (!C.mapReady(cfg)) {
+    mapEl.innerHTML = window.mapboxgl
+      ? '<div class="map-off">This browser can\'t show the map. The list below has everything.</div>'
+      : '<div class="map-off">The map appears once a Mapbox token is added. The list below still works.</div>';
   } else try {
     mapboxgl.accessToken = cfg.mapboxToken;
     map = new mapboxgl.Map({ container: "map", style: "mapbox://styles/mapbox/light-v11",
-      center: cfg.center || [-118.40, 34.10], zoom: cfg.zoom || 10.2, cooperativeGestures: true });
+      center: cfg.center || [-118.30, 34.05], zoom: cfg.zoom || 9.2, cooperativeGestures: true });
     map.addControl(new mapboxgl.NavigationControl({ showCompass: false }), "top-right");
     map.on("load", () => {
+      map.addSource("mask", { type: "geojson", data: C.fc([]) });
+      map.addSource("sel", { type: "geojson", data: C.fc([]) });
       map.addSource("civic", { type: "geojson", data: geo });
-      map.addLayer({ id: "project-line", type: "line", source: "civic",
-        filter: ["==", ["get", "layer"], "project"],
+      map.addLayer({ id: "mask", type: "fill", source: "mask", paint: { "fill-color": "#1b1d21", "fill-opacity": 0.1 } });
+      map.addLayer({ id: "sel-line", type: "line", source: "sel", paint: { "line-color": "#111111", "line-width": 1.5 } });
+      map.addLayer({ id: "project-line", type: "line", source: "civic", filter: ["==", ["get", "layer"], "project"],
+        layout: { "line-cap": "round" },
         paint: { "line-color": "#1f6f8b", "line-width": ["interpolate", ["linear"], ["zoom"], 9, 4, 14, 10],
           "line-dasharray": ["case", ["==", ["get", "quality"], "approximate"], ["literal", [2, 1]], ["literal", [1, 0]]] } });
-      map.addLayer({ id: "venue-pins", type: "circle", source: "civic",
-        filter: ["==", ["get", "layer"], "venue"],
+      map.addLayer({ id: "venue-pins", type: "circle", source: "civic", filter: ["==", ["get", "layer"], "venue"],
         paint: { "circle-radius": 8, "circle-color": "#d64545", "circle-stroke-color": "#fff", "circle-stroke-width": 2 } });
       map.on("click", "project-line", e => {
         new mapboxgl.Popup({ maxWidth: "340px" }).setLngLat(e.lngLat)
@@ -108,7 +151,7 @@
         new mapboxgl.Popup({ maxWidth: "300px" }).setLngLat(e.features[0].geometry.coordinates).setHTML(
           `<div class="card-body"><span class="tag">Meeting location</span><h3>${esc(ev.title)}</h3>
            <p><b>${when(ev)}</b><br>${esc(ev.venue)}<br>${esc(ev.address || "")}</p>
-           <p class="muted">For: ${esc(ev.project_name)}</p>
+           <p class="muted">For: ${esc(ev.project_name)}. A meeting location doesn't mean the project is here.</p>
            <a class="go" href="${esc(ev.source_url)}" target="_blank" rel="noopener">Official notice →</a></div>`).addTo(map);
       });
       ["project-line", "venue-pins"].forEach(l => {
@@ -124,10 +167,51 @@
     mapEl.innerHTML = '<div class="map-off">The map couldn\'t load. The list below has everything.</div>';
   }
 
-  // ---------- wiring ----------
-  const q = document.getElementById("q");
-  q.addEventListener("input", () => { query = q.value.trim(); render(); });
-  document.getElementById("search").addEventListener("submit", e => e.preventDefault());
+  // ---------- search box: places (one or many) or keywords ----------
+  const q = document.getElementById("q"), sug = document.getElementById("suggest");
+  function apply(text, allowPrefix) {
+    const t = text.trim();
+    state.near = null;
+    if (!t) Object.assign(state, { places: [], unknown: [], notes: [], text: "" });
+    else {
+      const r = P.parse(t, allowPrefix);
+      if (r.found.length) Object.assign(state, { places: r.found, unknown: r.unknown, notes: r.notes, text: "" });
+      else Object.assign(state, { places: [], unknown: [], notes: [], text: t });
+    }
+    writeURL(); render();
+  }
+  function showSuggestions() {
+    const list = P.suggest(q.value);
+    sug.hidden = !list.length;
+    sug.innerHTML = list.map((f, i) => `<li role="option" id="sg${i}"><button type="button" data-name="${esc(f.properties.name)}">
+      ${esc(f.properties.name)}<small>${f.properties.kind === "city" ? "City" : f.properties.kind === "neighborhood" ? "Neighborhood · " + esc(f.properties.parent) : "Unincorporated"}</small></button></li>`).join("");
+  }
+  let timer;
+  q.addEventListener("input", () => {
+    showSuggestions();
+    clearTimeout(timer);
+    // Apply on its own only when every part is an exact place name; otherwise wait for Enter.
+    timer = setTimeout(() => {
+      const r = P.parse(q.value.trim(), false);
+      if (!q.value.trim() || (r.found.length && !r.unknown.length)) apply(q.value, false);
+    }, 450);
+  });
+  sug.addEventListener("click", e => {
+    const b = e.target.closest("button[data-name]");
+    if (!b) return;
+    const parts = q.value.split(/(\s*(?:,|;|&|\+|\band\b|\bor\b|\bplus\b)\s*)/i);
+    parts[parts.length - 1] = b.dataset.name;
+    q.value = parts.join("");
+    sug.hidden = true;
+    apply(q.value, true);
+    q.focus();
+  });
+  document.getElementById("search").addEventListener("submit", e => {
+    e.preventDefault(); sug.hidden = true; apply(q.value, true);
+  });
+  q.addEventListener("keydown", e => { if (e.key === "Escape") sug.hidden = true; });
+  document.addEventListener("click", e => { if (!e.target.closest("#search")) sug.hidden = true; });
+
   const dlg = document.getElementById("detail");
   document.body.addEventListener("click", e => {
     const a = e.target.closest("[data-project]");
@@ -138,5 +222,8 @@
     dlg.showModal();
   });
   dlg.addEventListener("click", e => { if (e.target === dlg) dlg.close(); });
+
+  readURL();
+  if (state.places.length) q.value = state.places.map(f => f.properties.name).join(" and ");
   render();
 })();

@@ -4,12 +4,13 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>All places · CivicLA</title>
+  <link href="https://api.mapbox.com/mapbox-gl-js/v3.8.0/mapbox-gl.css" rel="stylesheet">
   <link href="styles.css" rel="stylesheet">
 </head>
 <body>
   <header class="top">
     <a class="logo" href="./">Civic<span>LA</span></a>
-    <a class="toplink" href="./">Map</a>
+    <a class="toplink" href="./">Home</a>
   </header>
 
   <section class="places-head">
@@ -17,7 +18,11 @@
       <h1>All places</h1>
       <p>Pick a place to see projects and meetings listed for it.</p>
     </div>
-    <div>
+    <div class="places-tools">
+      <div class="seg" role="group" aria-label="View">
+        <button type="button" id="v-list" aria-pressed="true">List</button>
+        <button type="button" id="v-map" aria-pressed="false">Map</button>
+      </div>
       <label for="pf" class="sr">Find a place</label>
       <input id="pf" type="search" placeholder="Find a place" autocomplete="off">
     </div>
@@ -25,28 +30,29 @@
 
   <main id="groups" class="places"></main>
 
+  <section id="mapview" class="places-map" hidden>
+    <div id="pmap" aria-label="Map of places in Los Angeles County"></div>
+    <div id="pick" class="pick">
+      <p class="muted" id="pick-help">Tap the map to pick a place. Tap more places to add them.</p>
+      <div id="pick-body" hidden>
+        <p id="pick-names"></p>
+        <a id="pick-go" class="button" href="./">See projects</a>
+        <p class="radius">Or everything around the last spot you tapped:
+          <a data-mi="1" href="#">1 mi</a> · <a data-mi="3" href="#">3 mi</a> · <a data-mi="5" href="#">5 mi</a>
+        </p>
+        <button type="button" id="pick-clear" class="linkish">Start over</button>
+      </div>
+    </div>
+  </section>
+
   <footer>
-    Open source · <a href="https://github.com/thejordanbautista/civicLA">Code and data</a>
+    Open source · <a href="https://github.com/thejordanbautista/civicLA">Code and data</a> ·
+    Boundaries: LA County Enterprise GIS
   </footer>
 
-  <script>
-  (async function () {
-    const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-    const data = await fetch("data/places.json").then(r => r.json());
-    const root = document.getElementById("groups");
-    root.innerHTML = data.groups.map(g => `
-      <section class="group">
-        <h2>${esc(g.title)} <span>· ${g.places.length}</span></h2>
-        ${g.places.length ? `<div class="grid">${g.places.map(p => `
-          <a class="place" data-name="${esc(p.name.toLowerCase())}" href="./?place=${encodeURIComponent(p.name)}">
-            ${esc(p.name)}${p.projects ? `<small>${p.projects} project${p.projects > 1 ? "s" : ""}</small>` : ""}
-          </a>`).join("")}</div>` : `<p class="fine">Added as projects list them.</p>`}
-      </section>`).join("");
-    document.getElementById("pf").addEventListener("input", e => {
-      const q = e.target.value.trim().toLowerCase();
-      document.querySelectorAll(".place").forEach(a => { a.hidden = q && !a.dataset.name.includes(q); });
-    });
-  })();
-  </script>
+  <script src="https://api.mapbox.com/mapbox-gl-js/v3.8.0/mapbox-gl.js"></script>
+  <script src="config.js"></script>
+  <script src="common.js"></script>
+  <script src="places.js"></script>
 </body>
 </html>
