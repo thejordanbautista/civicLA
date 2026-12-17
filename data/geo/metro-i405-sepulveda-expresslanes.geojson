@@ -1,0 +1,29 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "project_id": "metro-i405-sepulveda-expresslanes",
+        "role": "study_corridor",
+        "quality": "approximate",
+        "note": "Hand-traced along I-405 from the I-10 interchange to the US-101 interchange. Replace with official GIS when available; check endpoints against Metro's project map."
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [-118.4337, 34.0263],
+          [-118.4442, 34.0438],
+          [-118.4520, 34.0585],
+          [-118.4677, 34.0711],
+          [-118.4757, 34.0846],
+          [-118.4787, 34.0985],
+          [-118.4799, 34.1160],
+          [-118.4804, 34.1299],
+          [-118.4747, 34.1446],
+          [-118.4706, 34.1560]
+        ]
+      }
+    }
+  ]
+}

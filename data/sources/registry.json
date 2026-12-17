@@ -1,0 +1,32 @@
+{
+  "_doc": "Every page the daily job checks. Add a source once (after review), then it is checked every day.",
+  "sources": [
+    {
+      "id": "metro-i405-deir-notice",
+      "project_id": "metro-i405-sepulveda-expresslanes",
+      "agency": "metro",
+      "kind": "event_notice",
+      "url": "https://www.metro.net/about/metro-caltrans-release-draft-environmental-impact-report-environmental-impact-statement-for-i-405-sepulveda-pass-expresslanes-project-begins-public-comment-period/",
+      "importer": "metro_notice",
+      "approved": true
+    },
+    {
+      "id": "metro-i405-project-page",
+      "project_id": "metro-i405-sepulveda-expresslanes",
+      "agency": "metro",
+      "kind": "project_page",
+      "url": "https://www.metro.net/projects/i-405-expresslanes-project/",
+      "importer": "metro_project_page",
+      "approved": true
+    },
+    {
+      "id": "metro-project-directory",
+      "project_id": null,
+      "agency": "metro",
+      "kind": "directory",
+      "url": "https://www.metro.net/projects/",
+      "importer": "metro_directory",
+      "approved": true
+    }
+  ]
+}

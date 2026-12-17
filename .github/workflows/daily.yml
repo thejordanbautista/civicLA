@@ -1,0 +1,52 @@
+name: Daily update
+
+on:
+  schedule:
+    - cron: "17 13 * * *"   # about 5:17 a.m. Pacific every day
+  push:
+    branches: [main]         # also redeploy whenever code changes
+  workflow_dispatch: {}      # "Run workflow" button on the Actions tab
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: daily-update
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -r requirements.txt
+      - run: python -m pytest -q
+      - run: python scripts/update.py
+      - run: python scripts/build.py
+      - name: Save changed data (git history is the audit trail)
+        run: |
+          git config user.name "civicla-bot"
+          git config user.email "civicla-bot@users.noreply.github.com"
+          git add data site/data
+          git diff --cached --quiet || git commit -m "data: daily update $(date -u +%F)"
+          git push
+      - name: Add the Mapbox token for this deploy only (not committed)
+        env:
+          MAPBOX_TOKEN: ${{ vars.MAPBOX_TOKEN }}
+        run: |
+          printf 'window.CIVICLA_CONFIG = { mapboxToken: "%s", center: [-118.40, 34.10], zoom: 10.2 };\n' "$MAPBOX_TOKEN" > site/config.js
+      - uses: actions/upload-pages-artifact@v3
+        with: { path: site }
+  deploy:
+    needs: update
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

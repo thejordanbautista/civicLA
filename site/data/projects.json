@@ -1,0 +1,46 @@
+[
+ {
+  "id": "metro-i405-sepulveda-expresslanes",
+  "name": "I-405 Sepulveda Pass ExpressLanes",
+  "agency": "LA Metro + Caltrans District 7",
+  "decided_by": "Metro Board, with Caltrans",
+  "topics": [
+   "transportation"
+  ],
+  "phase": "Planning",
+  "summary": "Metro and Caltrans are studying ExpressLanes on the I-405 through the Sepulveda Pass, between the I-10 and the US-101.",
+  "official_url": "https://www.metro.net/projects/i-405-expresslanes-project/",
+  "affected_places": [
+   {
+    "place": "Sherman Oaks",
+    "type": "neighborhood",
+    "reason": "The study area passes through or near this place (Metro fact sheet, fall 2026)"
+   },
+   {
+    "place": "Encino",
+    "type": "neighborhood",
+    "reason": "The study area passes through or near this place (Metro fact sheet, fall 2026)"
+   },
+   {
+    "place": "Bel Air",
+    "type": "neighborhood",
+    "reason": "The study area passes through or near this place (Metro fact sheet, fall 2026)"
+   },
+   {
+    "place": "Brentwood",
+    "type": "neighborhood",
+    "reason": "The study area passes through or near this place (Metro fact sheet, fall 2026)"
+   },
+   {
+    "place": "Westwood",
+    "type": "neighborhood",
+    "reason": "The study area passes through or near this place (Metro fact sheet, fall 2026)"
+   }
+  ],
+  "geometry_quality": "approximate",
+  "last_checked": null,
+  "affected_parents": [
+   "Los Angeles"
+  ]
+ }
+]

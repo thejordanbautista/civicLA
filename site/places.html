@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>All places · CivicLA</title>
+  <link href="styles.css" rel="stylesheet">
+</head>
+<body>
+  <header class="top">
+    <a class="logo" href="./">Civic<span>LA</span></a>
+    <a class="toplink" href="./">Map</a>
+  </header>
+
+  <section class="places-head">
+    <div>
+      <h1>All places</h1>
+      <p>Pick a place to see projects and meetings listed for it.</p>
+    </div>
+    <div>
+      <label for="pf" class="sr">Find a place</label>
+      <input id="pf" type="search" placeholder="Find a place" autocomplete="off">
+    </div>
+  </section>
+
+  <main id="groups" class="places"></main>
+
+  <footer>
+    Open source · <a href="https://github.com/thejordanbautista/civicLA">Code and data</a>
+  </footer>
+
+  <script>
+  (async function () {
+    const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+    const data = await fetch("data/places.json").then(r => r.json());
+    const root = document.getElementById("groups");
+    root.innerHTML = data.groups.map(g => `
+      <section class="group">
+        <h2>${esc(g.title)} <span>· ${g.places.length}</span></h2>
+        ${g.places.length ? `<div class="grid">${g.places.map(p => `
+          <a class="place" data-name="${esc(p.name.toLowerCase())}" href="./?place=${encodeURIComponent(p.name)}">
+            ${esc(p.name)}${p.projects ? `<small>${p.projects} project${p.projects > 1 ? "s" : ""}</small>` : ""}
+          </a>`).join("")}</div>` : `<p class="fine">Added as projects list them.</p>`}
+      </section>`).join("");
+    document.getElementById("pf").addEventListener("input", e => {
+      const q = e.target.value.trim().toLowerCase();
+      document.querySelectorAll(".place").forEach(a => { a.hidden = q && !a.dataset.name.includes(q); });
+    });
+  })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,303 @@
+{
+ "_doc": "Places shown on the All places page. Cities: the 88 incorporated cities of LA County. Neighborhoods/unincorporated: add as projects list them (each needs a parent).",
+ "groups": [
+  {
+   "title": "Cities in Los Angeles County",
+   "places": [
+    {
+     "name": "Agoura Hills"
+    },
+    {
+     "name": "Alhambra"
+    },
+    {
+     "name": "Arcadia"
+    },
+    {
+     "name": "Artesia"
+    },
+    {
+     "name": "Avalon"
+    },
+    {
+     "name": "Azusa"
+    },
+    {
+     "name": "Baldwin Park"
+    },
+    {
+     "name": "Bell"
+    },
+    {
+     "name": "Bell Gardens"
+    },
+    {
+     "name": "Bellflower"
+    },
+    {
+     "name": "Beverly Hills"
+    },
+    {
+     "name": "Bradbury"
+    },
+    {
+     "name": "Burbank"
+    },
+    {
+     "name": "Calabasas"
+    },
+    {
+     "name": "Carson"
+    },
+    {
+     "name": "Cerritos"
+    },
+    {
+     "name": "Claremont"
+    },
+    {
+     "name": "Commerce"
+    },
+    {
+     "name": "Compton"
+    },
+    {
+     "name": "Covina"
+    },
+    {
+     "name": "Cudahy"
+    },
+    {
+     "name": "Culver City"
+    },
+    {
+     "name": "Diamond Bar"
+    },
+    {
+     "name": "Downey"
+    },
+    {
+     "name": "Duarte"
+    },
+    {
+     "name": "El Monte"
+    },
+    {
+     "name": "El Segundo"
+    },
+    {
+     "name": "Gardena"
+    },
+    {
+     "name": "Glendale"
+    },
+    {
+     "name": "Glendora"
+    },
+    {
+     "name": "Hawaiian Gardens"
+    },
+    {
+     "name": "Hawthorne"
+    },
+    {
+     "name": "Hermosa Beach"
+    },
+    {
+     "name": "Hidden Hills"
+    },
+    {
+     "name": "Huntington Park"
+    },
+    {
+     "name": "Industry"
+    },
+    {
+     "name": "Inglewood"
+    },
+    {
+     "name": "Irwindale"
+    },
+    {
+     "name": "La Cañada Flintridge"
+    },
+    {
+     "name": "La Habra Heights"
+    },
+    {
+     "name": "La Mirada"
+    },
+    {
+     "name": "La Puente"
+    },
+    {
+     "name": "La Verne"
+    },
+    {
+     "name": "Lakewood"
+    },
+    {
+     "name": "Lancaster"
+    },
+    {
+     "name": "Lawndale"
+    },
+    {
+     "name": "Lomita"
+    },
+    {
+     "name": "Long Beach"
+    },
+    {
+     "name": "Los Angeles"
+    },
+    {
+     "name": "Lynwood"
+    },
+    {
+     "name": "Malibu"
+    },
+    {
+     "name": "Manhattan Beach"
+    },
+    {
+     "name": "Maywood"
+    },
+    {
+     "name": "Monrovia"
+    },
+    {
+     "name": "Montebello"
+    },
+    {
+     "name": "Monterey Park"
+    },
+    {
+     "name": "Norwalk"
+    },
+    {
+     "name": "Palmdale"
+    },
+    {
+     "name": "Palos Verdes Estates"
+    },
+    {
+     "name": "Paramount"
+    },
+    {
+     "name": "Pasadena"
+    },
+    {
+     "name": "Pico Rivera"
+    },
+    {
+     "name": "Pomona"
+    },
+    {
+     "name": "Rancho Palos Verdes"
+    },
+    {
+     "name": "Redondo Beach"
+    },
+    {
+     "name": "Rolling Hills"
+    },
+    {
+     "name": "Rolling Hills Estates"
+    },
+    {
+     "name": "Rosemead"
+    },
+    {
+     "name": "San Dimas"
+    },
+    {
+     "name": "San Fernando"
+    },
+    {
+     "name": "San Gabriel"
+    },
+    {
+     "name": "San Marino"
+    },
+    {
+     "name": "Santa Clarita"
+    },
+    {
+     "name": "Santa Fe Springs"
+    },
+    {
+     "name": "Santa Monica"
+    },
+    {
+     "name": "Sierra Madre"
+    },
+    {
+     "name": "Signal Hill"
+    },
+    {
+     "name": "South El Monte"
+    },
+    {
+     "name": "South Gate"
+    },
+    {
+     "name": "South Pasadena"
+    },
+    {
+     "name": "Temple City"
+    },
+    {
+     "name": "Torrance"
+    },
+    {
+     "name": "Vernon"
+    },
+    {
+     "name": "Walnut"
+    },
+    {
+     "name": "West Covina"
+    },
+    {
+     "name": "West Hollywood"
+    },
+    {
+     "name": "Westlake Village"
+    },
+    {
+     "name": "Whittier"
+    }
+   ]
+  },
+  {
+   "title": "Neighborhoods in the City of Los Angeles",
+   "places": [
+    {
+     "name": "Bel Air",
+     "parent": "Los Angeles"
+    },
+    {
+     "name": "Brentwood",
+     "parent": "Los Angeles"
+    },
+    {
+     "name": "Encino",
+     "parent": "Los Angeles"
+    },
+    {
+     "name": "Sherman Oaks",
+     "parent": "Los Angeles"
+    },
+    {
+     "name": "Westwood",
+     "parent": "Los Angeles"
+    }
+   ]
+  },
+  {
+   "title": "Unincorporated Los Angeles County",
+   "places": []
+  }
+ ]
+}

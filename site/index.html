@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CivicLA: see what's changing near you</title>
+  <meta name="description" content="Public projects, meetings and comment periods in Los Angeles County, from official sources. No account needed.">
+  <link href="https://api.mapbox.com/mapbox-gl-js/v3.8.0/mapbox-gl.css" rel="stylesheet">
+  <link href="styles.css" rel="stylesheet">
+</head>
+<body>
+  <header class="top">
+    <a class="logo" href="./">Civic<span>LA</span></a>
+    <a class="toplink" href="places.html">All places</a>
+  </header>
+
+  <section class="hero">
+    <h1>See what's changing near you.</h1>
+    <p>Public projects, meetings and comment periods in Los Angeles County, from official sources.</p>
+    <form id="search" role="search">
+      <label for="q" class="sr">Search a place or project</label>
+      <input id="q" type="search" placeholder="Search a place or project" autocomplete="off">
+    </form>
+    <p id="showing" class="showing" hidden></p>
+  </section>
+
+  <main>
+    <div class="mapwrap">
+      <div id="map" aria-label="Map of project areas and meeting locations"></div>
+      <div class="legend" aria-hidden="true">
+        <span><i class="sw line"></i>Project area</span>
+        <span><i class="sw pin"></i>Meeting location</span>
+      </div>
+    </div>
+
+    <section class="upcoming">
+      <h2>Upcoming</h2>
+      <ol id="list"></ol>
+      <p class="fine">Checked daily against official agency pages. Every item links to its source.</p>
+    </section>
+  </main>
+
+  <dialog id="detail" aria-labelledby="detail-title"></dialog>
+
+  <footer>
+    Open source · <a href="https://github.com/thejordanbautista/civicLA">Code and data</a> ·
+    <a href="https://github.com/thejordanbautista/civicLA/issues/new">Report a correction</a>
+  </footer>
+
+  <script src="https://api.mapbox.com/mapbox-gl-js/v3.8.0/mapbox-gl.js"></script>
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
