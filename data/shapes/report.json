@@ -1,0 +1,332 @@
+{
+ "built": "2026-12-17T08:45:23+00:00",
+ "projects": {
+  "metro-i405-sepulveda-expresslanes": {
+   "status": "check",
+   "features": [
+    {
+     "error": "Overpass failed: Expecting value: line 1 column 1 (char 0)",
+     "feature": "I-405, I-10 to US-101"
+    }
+   ]
+  },
+  "metro-91-eastbound-safety-project": {
+   "status": "check",
+   "features": [
+    {
+     "error": "Overpass failed: Expecting value: line 1 column 1 (char 0)",
+     "feature": "SR-91 eastbound, Atlantic Ave to Cherry Ave"
+    }
+   ]
+  },
+  "metro-sr-91-central-avenue-to-acacia-court": {
+   "status": "check",
+   "features": [
+    {
+     "error": "Overpass failed: Expecting value: line 1 column 1 (char 0)",
+     "feature": "SR-91, Central Ave to Acacia Ct"
+    }
+   ]
+  },
+  "metro-i105-expresslanes": {
+   "status": "check",
+   "features": [
+    {
+     "error": "Overpass failed: Expecting value: line 1 column 1 (char 0)",
+     "feature": "I-105, I-405 to I-605"
+    }
+   ]
+  },
+  "metro-i-405-wilmington": {
+   "status": "check",
+   "features": [
+    {
+     "error": "Overpass failed: Expecting value: line 1 column 1 (char 0)",
+     "feature": "I-405, Wilmington Ave to Main St"
+    }
+   ]
+  },
+  "metro-i-605-corridor-improvement-project": {
+   "status": "check",
+   "features": [
+    {
+     "error": "Overpass failed: Expecting value: line 1 column 1 (char 0)",
+     "feature": "I-605, I-105 to I-10"
+    }
+   ]
+  },
+  "metro-i-605-valley": {
+   "status": "check",
+   "features": [
+    {
+     "error": "Overpass failed: Expecting value: line 1 column 1 (char 0)",
+     "feature": "I-605 / Valley Blvd interchange"
+    }
+   ]
+  },
+  "metro-i-5-enhancements": {
+   "status": "check",
+   "features": [
+    {
+     "error": "Overpass failed: Expecting value: line 1 column 1 (char 0)",
+     "feature": "I-5, SR-14 to Parker Rd"
+    }
+   ]
+  },
+  "metro-i-10-extension": {
+   "status": "check",
+   "features": [
+    {
+     "error": "Overpass failed: Expecting value: line 1 column 1 (char 0)",
+     "feature": "I-10, I-605 to county line"
+    }
+   ]
+  },
+  "metro-14safety": {
+   "status": "check",
+   "features": [
+    {
+     "error": "Overpass failed: Expecting value: line 1 column 1 (char 0)",
+     "feature": "SR-14, Newhall Ave to Avenue P"
+    }
+   ]
+  },
+  "metro-florence-av-bus-priority-lanes-project": {
+   "status": "check",
+   "features": [
+    {
+     "error": "Overpass failed: Expecting value: line 1 column 1 (char 0)",
+     "feature": "Florence Ave, West Blvd to Florence A Line Station"
+    }
+   ]
+  },
+  "metro-la-brea-av-bus-priority-lane-project": {
+   "status": "check",
+   "features": [
+    {
+     "error": "Overpass failed: Expecting value: line 1 column 1 (char 0)",
+     "feature": "La Brea Ave, Sunset Blvd to Coliseum St"
+    }
+   ]
+  },
+  "metro-vermont-corridor": {
+   "status": "check",
+   "features": [
+    {
+     "error": "Overpass failed: Expecting value: line 1 column 1 (char 0)",
+     "feature": "Vermont Ave, Sunset Blvd to 120th St"
+    }
+   ]
+  },
+  "metro-sunset-bl-bus-priority-lanes-project": {
+   "status": "check",
+   "features": [
+    {
+     "error": "Overpass failed: Expecting value: line 1 column 1 (char 0)",
+     "feature": "Sunset Blvd, Vermont Ave to Havenhurst Dr"
+    }
+   ]
+  },
+  "metro-broadway-bl-bus-priority-lanes": {
+   "status": "check",
+   "features": [
+    {
+     "error": "Overpass failed: Expecting value: line 1 column 1 (char 0)",
+     "feature": "Broadway, 11th St to MLK Jr Blvd"
+    }
+   ]
+  },
+  "metro-metro-net-olympicbl": {
+   "status": "check",
+   "features": [
+    {
+     "error": "Overpass failed: Expecting value: line 1 column 1 (char 0)",
+     "feature": "Olympic Blvd, Robertson Blvd to Figueroa St"
+    }
+   ]
+  },
+  "metro-east-sfv": {
+   "status": "check",
+   "features": [
+    {
+     "error": "Overpass failed: Expecting value: line 1 column 1 (char 0)",
+     "feature": "Van Nuys Blvd, G Line (Oxnard St) to San Fernando Rd"
+    }
+   ]
+  },
+  "metro-brighton-to-roxford-double-track-regional-rail": {
+   "status": "check",
+   "features": [
+    {
+     "error": "Overpass failed: Expecting value: line 1 column 1 (char 0)",
+     "feature": "Antelope Valley Line track, Hollywood Way to Roxford St"
+    }
+   ]
+  },
+  "metro-lonehill-to-white-double-track": {
+   "status": "check",
+   "features": [
+    {
+     "error": "Overpass failed: Expecting value: line 1 column 1 (char 0)",
+     "feature": "San Bernardino Line track, Lone Hill Ave to White Ave"
+    }
+   ]
+  },
+  "metro-avl": {
+   "status": "check",
+   "features": [
+    {
+     "error": "Overpass failed: Expecting value: line 1 column 1 (char 0)",
+     "feature": "Antelope Valley Line, Lancaster to Union Station"
+    }
+   ]
+  },
+  "metro-orangeline": {
+   "status": "check",
+   "features": [
+    {
+     "error": "Overpass failed: Expecting value: line 1 column 1 (char 0)",
+     "feature": "G Line busway, North Hollywood to Chatsworth"
+    }
+   ]
+  },
+  "metro-westside": {
+   "status": "check",
+   "features": [
+    {
+     "error": "Overpass failed: Expecting value: line 1 column 1 (char 0)",
+     "feature": "D Line extension, Wilshire/Western to Westwood/VA Hospital"
+    }
+   ]
+  },
+  "metro-k-line-extension-to-torrance": {
+   "status": "check",
+   "features": [
+    {
+     "error": "Overpass failed: Expecting value: line 1 column 1 (char 0)",
+     "feature": "K Line extension, Redondo Beach to Torrance Transit Center"
+    }
+   ]
+  },
+  "metro-doran-street-railroad-crossing": {
+   "status": "check",
+   "features": [
+    {
+     "error": "Overpass failed: Expecting value: line 1 column 1 (char 0)",
+     "feature": "Doran St rail crossing"
+    }
+   ]
+  },
+  "metro-chatsworthada": {
+   "status": "check",
+   "features": [
+    {
+     "error": "Overpass failed: Expecting value: line 1 column 1 (char 0)",
+     "feature": "Chatsworth Station"
+    }
+   ]
+  },
+  "metro-division-20": {
+   "status": "check",
+   "features": [
+    {
+     "error": "no feature named 'Division 20' near [-118.23, 34.0455]",
+     "feature": "Division 20 rail yard"
+    }
+   ]
+  },
+  "metro-link-us": {
+   "status": "check",
+   "features": [
+    {
+     "error": "Overpass failed: Expecting value: line 1 column 1 (char 0)",
+     "feature": "Los Angeles Union Station"
+    }
+   ]
+  },
+  "metro-active-transportation-strategic-plan-atsp": {
+   "status": "no shape",
+   "scope": "countywide"
+  },
+  "metro-coordinated-plan-development": {
+   "status": "no shape",
+   "scope": "countywide"
+  },
+  "metro-countywide-brt": {
+   "status": "no shape",
+   "scope": "countywide"
+  },
+  "metro-los-angeles-county-rail-network-integration-study": {
+   "status": "no shape",
+   "scope": "countywide"
+  },
+  "metro-trafficreduction": {
+   "status": "no shape",
+   "scope": "countywide"
+  },
+  "metro-rcn": {
+   "status": "no shape",
+   "scope": "countywide"
+  },
+  "metro-sepulvedacorridor": {
+   "status": "no shape",
+   "scope": "route under study"
+  },
+  "metro-eastside_phase2": {
+   "status": "no shape",
+   "scope": "route under study"
+  },
+  "metro-kline-northern-extension": {
+   "status": "no shape",
+   "scope": "route under study"
+  },
+  "metro-southeastgateway": {
+   "status": "no shape",
+   "scope": "route under study"
+  },
+  "metro-pico-rivera-rail-station-feasibility-study": {
+   "status": "no shape",
+   "scope": "route under study"
+  },
+  "metro-lagmcec": {
+   "status": "no shape",
+   "scope": "route under study"
+  },
+  "metro-east-san-fernando-valley-light-rail-transit-project-northern-segment-study": {
+   "status": "no shape",
+   "scope": "route under study"
+  },
+  "metro-aerial-rapid-transit": {
+   "status": "no shape",
+   "scope": "route under study"
+  },
+  "metro-soundwall-package-10-project": {
+   "status": "no shape",
+   "scope": "several locations"
+  },
+  "metro-i-605-hot-spots-program": {
+   "status": "no shape",
+   "scope": "several locations"
+  },
+  "metro-lb-ela-corridor-plan": {
+   "status": "no shape",
+   "scope": "several locations"
+  },
+  "metro-noho-pasadena-corridor": {
+   "status": "no shape",
+   "scope": "not mapped yet"
+  },
+  "metro-north-sfv-brt": {
+   "status": "no shape",
+   "scope": "not mapped yet"
+  },
+  "metro-lariverpath": {
+   "status": "no shape",
+   "scope": "not mapped yet"
+  },
+  "metro-alameda-street-mobility-project": {
+   "status": "no shape",
+   "scope": "not mapped yet"
+  }
+ }
+}
