@@ -1,6 +1,6 @@
 {
  "source": "https://planning.lacity.gov/development-services/eir",
- "checked": "2026-12-18T00:51:51+00:00",
+ "checked": "2026-12-18T01:02:53+00:00",
  "projects": {
   "ENV-2024-6372-EIR": {
    "case": "ENV-2024-6372-EIR",
@@ -380,7 +380,7 @@
    "latest_date": null,
    "nop_meetings": [],
    "nop_comment_due": null,
-   "fetched": "2026-12-18T00:51:51+00:00",
+   "fetched": "2026-12-18T01:02:53+00:00",
    "topic": "development",
    "stage_key": "finalEIR",
    "desc_v2": true
@@ -102852,7 +102852,7 @@
    "latest_date": "2026-11-22",
    "nop_meetings": [],
    "nop_comment_due": null,
-   "fetched": "2026-12-18T00:51:51+00:00",
+   "fetched": "2026-12-18T01:02:53+00:00",
    "topic": "planning",
    "stage_key": "draftEIR",
    "desc_v2": true
@@ -103120,7 +103120,7 @@
     }
    ],
    "nop_comment_due": null,
-   "fetched": "2026-12-18T00:51:51+00:00",
+   "fetched": "2026-12-18T01:02:53+00:00",
    "topic": "planning",
    "stage_key": "finalEIR",
    "desc_v2": true
@@ -105333,7 +105333,7 @@
    "latest_date": null,
    "nop_meetings": [],
    "nop_comment_due": null,
-   "fetched": "2026-12-18T00:51:51+00:00",
+   "fetched": "2026-12-18T01:02:53+00:00",
    "topic": "planning",
    "stage_key": "finalEIR",
    "desc_v2": true
@@ -105552,7 +105552,7 @@
     ]
    },
    "parcel_ain": null,
-   "fetched": "2026-12-18T00:51:51+00:00",
+   "fetched": "2026-12-18T01:02:53+00:00",
    "parcel_ains": [
     "5072018007",
     "5072018008",
@@ -106093,7 +106093,7 @@
    "latest_date": null,
    "nop_meetings": [],
    "nop_comment_due": null,
-   "fetched": "2026-12-18T00:51:51+00:00",
+   "fetched": "2026-12-18T01:02:53+00:00",
    "topic": "development",
    "stage_key": "finalEIR",
    "desc_v2": true
@@ -108450,7 +108450,7 @@
    "latest_date": null,
    "nop_meetings": [],
    "nop_comment_due": null,
-   "fetched": "2026-12-18T00:51:51+00:00",
+   "fetched": "2026-12-18T01:02:53+00:00",
    "topic": "planning",
    "stage_key": "finalEIR",
    "desc_v2": true
@@ -110544,7 +110544,7 @@
    "latest_date": null,
    "nop_meetings": [],
    "nop_comment_due": null,
-   "fetched": "2026-12-18T00:51:51+00:00",
+   "fetched": "2026-12-18T01:02:53+00:00",
    "desc_v2": true
   },
   "ENV-2023-1348-EIR": {
@@ -113625,7 +113625,7 @@
    "parcels_v5": true,
    "desc_v2": true,
    "parcels_v6": true,
-   "parcels_v7": true
+   "error": "https://geocoding.geo.census.gov/geocoder/locations/onelineaddress?address=275+West+1st+Street%2C+Los+Angeles%2C+CA&benchmark=Public_AR_Current&format=json: <urlopen error [Errno 101] Network is unrea"
   },
   "ENV-2023-4031-EIR": {
    "case": "ENV-2023-4031-EIR",
@@ -113836,7 +113836,7 @@
    "latest_date": null,
    "nop_meetings": [],
    "nop_comment_due": null,
-   "fetched": "2026-12-18T00:51:51+00:00",
+   "fetched": "2026-12-18T01:02:53+00:00",
    "desc_v2": true
   },
   "ENV-2017-506-EIR": {
@@ -114035,7 +114035,7 @@
     ]
    },
    "parcel_ain": null,
-   "fetched": "2026-12-18T00:51:51+00:00",
+   "fetched": "2026-12-18T01:02:53+00:00",
    "parcel_ains": [
     "5145018007",
     "5145018008"
@@ -114075,7 +114075,7 @@
    "latest_date": null,
    "nop_meetings": [],
    "nop_comment_due": null,
-   "fetched": "2026-12-18T00:51:51+00:00",
+   "fetched": "2026-12-18T01:02:53+00:00",
    "desc_v2": true
   },
   "ENV-2023-1819-EIR": {
@@ -114683,7 +114683,7 @@
    "latest_date": null,
    "nop_meetings": [],
    "nop_comment_due": null,
-   "fetched": "2026-12-18T00:51:51+00:00",
+   "fetched": "2026-12-18T01:02:53+00:00",
    "desc_v2": true
   },
   "ENV-2007-0254-EIR": {
@@ -114760,8 +114760,7 @@
    "parcels_v4": true,
    "parcels_v5": true,
    "desc_v2": true,
-   "parcels_v6": true,
-   "parcels_v7": true
+   "error": "https://geocoding.geo.census.gov/geocoder/locations/onelineaddress?address=9503+N.+Andora+Place%2C+Los+Angeles%2C+CA&benchmark=Public_AR_Current&format=json: <urlopen error [Errno 101] Network is unre"
   },
   "ENV-2022-7064-EIR": {
    "case": "ENV-2022-7064-EIR",
@@ -118474,7 +118473,7 @@
     ]
    },
    "parcel_ain": null,
-   "fetched": "2026-12-18T00:51:51+00:00",
+   "fetched": "2026-12-18T01:02:53+00:00",
    "parcel_ains": [
     "4402009055",
     "4402009058"
@@ -118522,7 +118521,7 @@
     }
    ],
    "nop_comment_due": null,
-   "fetched": "2026-12-18T00:51:51+00:00",
+   "fetched": "2026-12-18T01:02:53+00:00",
    "desc_v2": true
   },
   "ENV-2016-1892-EIR": {
@@ -131224,7 +131223,7 @@
    "latest_date": null,
    "nop_meetings": [],
    "nop_comment_due": null,
-   "fetched": "2026-12-18T00:51:51+00:00",
+   "fetched": "2026-12-18T01:02:53+00:00",
    "address": "1756 North Argyle Avenue, Los Angeles, CA 90028",
    "point": [
     -118.3245,
@@ -131636,7 +131635,7 @@
    "latest_date": null,
    "nop_meetings": [],
    "nop_comment_due": null,
-   "fetched": "2026-12-18T00:51:51+00:00",
+   "fetched": "2026-12-18T01:02:53+00:00",
    "address": "1021 ½, Los Angeles, CA 90291",
    "point": [
     -118.471676,
@@ -134870,7 +134869,7 @@
     ]
    },
    "parcel_ain": null,
-   "fetched": "2026-12-18T00:51:51+00:00",
+   "fetched": "2026-12-18T01:02:53+00:00",
    "parcel_ains": [
     "5427006001",
     "5429002030",
@@ -136005,7 +136004,7 @@
     ]
    },
    "parcel_ain": null,
-   "fetched": "2026-12-18T00:51:51+00:00",
+   "fetched": "2026-12-18T01:02:53+00:00",
    "parcel_ains": [
     "2248029010"
    ],
@@ -139261,7 +139260,7 @@
    "latest_date": null,
    "nop_meetings": [],
    "nop_comment_due": null,
-   "fetched": "2026-12-18T00:51:51+00:00",
+   "fetched": "2026-12-18T01:02:53+00:00",
    "desc_v2": true
   },
   "ENV-2015-2026-EIR": {
@@ -140856,7 +140855,7 @@
     ]
    },
    "parcel_ain": null,
-   "fetched": "2026-12-18T00:51:51+00:00",
+   "fetched": "2026-12-18T01:02:53+00:00",
    "parcel_ains": [
     "5550009021",
     "5550009022",
@@ -142336,8 +142335,7 @@
    "parcels_v4": true,
    "parcels_v5": true,
    "desc_v2": true,
-   "parcels_v6": true,
-   "parcels_v7": true
+   "error": "https://geocoding.geo.census.gov/geocoder/locations/onelineaddress?address=1185+%C2%BD%2C+Los+Angeles%2C+CA+90026&benchmark=Public_AR_Current&format=json: <urlopen error [Errno 101] Network is unreach"
   },
   "ENV-2015-2356-EIR": {
    "case": "ENV-2015-2356-EIR",
@@ -142895,8 +142893,7 @@
    "parcels_v3": true,
    "parcels_v5": true,
    "desc_v2": true,
-   "parcels_v6": true,
-   "parcels_v7": true
+   "error": "https://geocoding.geo.census.gov/geocoder/locations/onelineaddress?address=22055+Clarendon+Street%2C+Los+Angeles%2C+CA+91367&benchmark=Public_AR_Current&format=json: <urlopen error [Errno 101] Network"
   },
   "ENV-2015-897-EIR": {
    "case": "ENV-2015-897-EIR",
@@ -143108,7 +143105,7 @@
     ]
    },
    "parcel_ain": null,
-   "fetched": "2026-12-18T00:51:51+00:00",
+   "fetched": "2026-12-18T01:02:53+00:00",
    "parcel_ains": [
     "4334009160"
    ],
@@ -143286,7 +143283,7 @@
     ]
    },
    "parcel_ain": null,
-   "fetched": "2026-12-18T00:51:51+00:00",
+   "fetched": "2026-12-18T01:02:53+00:00",
    "parcel_ains": [
     "4263008065",
     "4263008066",
@@ -143354,7 +143351,7 @@
    "comment_due_time": null,
    "meetings": [],
    "latest_date": null,
-   "fetched": "2026-12-18T00:51:51+00:00",
+   "fetched": "2026-12-18T01:02:53+00:00",
    "desc_v2": true
   },
   "ENV-2014-1458-EIR": {
@@ -143384,7 +143381,7 @@
    "latest_date": null,
    "nop_meetings": [],
    "nop_comment_due": null,
-   "fetched": "2026-12-18T00:51:51+00:00",
+   "fetched": "2026-12-18T01:02:53+00:00",
    "desc_v2": true
   },
   "ENV-2014-572-EIR": {
@@ -144005,7 +144002,7 @@
     ]
    },
    "parcel_ain": null,
-   "fetched": "2026-12-18T00:51:51+00:00",
+   "fetched": "2026-12-18T01:02:53+00:00",
    "parcel_ains": [
     "4401006004",
     "4401006020",
@@ -144055,8 +144052,7 @@
    "parcels_v4": true,
    "parcels_v5": true,
    "desc_v2": true,
-   "parcels_v6": true,
-   "parcels_v7": true
+   "error": "https://geocoding.geo.census.gov/geocoder/locations/onelineaddress?address=6150+North+Laurel+Canyon+Boulevard%2C+Los+Angeles%2C+CA&benchmark=Public_AR_Current&format=json: <urlopen error [Errno 101] N"
   },
   "ENV-2014-4280-EIR": {
    "case": "ENV-2014-4280-EIR",
@@ -144157,8 +144153,7 @@
    "parcels_v3": true,
    "parcels_v5": true,
    "desc_v2": true,
-   "parcels_v6": true,
-   "parcels_v7": true
+   "error": "https://geocoding.geo.census.gov/geocoder/locations/onelineaddress?address=1311+N.+Cahuenga+Blvd.%2C+Los+Angeles%2C+CA+90037&benchmark=Public_AR_Current&format=json: <urlopen error [Errno 101] Network"
   },
   "ENV-2014-4288-EIR": {
    "case": "ENV-2014-4288-EIR",
@@ -144330,7 +144325,7 @@
     ]
    },
    "parcel_ain": null,
-   "fetched": "2026-12-18T00:51:51+00:00",
+   "fetched": "2026-12-18T01:02:53+00:00",
    "parcel_ains": [
     "5586032023",
     "5586035044"
@@ -144433,7 +144428,7 @@
     ]
    },
    "parcel_ain": null,
-   "fetched": "2026-12-18T00:51:51+00:00",
+   "fetched": "2026-12-18T01:02:53+00:00",
    "parcel_ains": [
     "5126030011"
    ],
@@ -145051,7 +145046,7 @@
     ]
    },
    "parcel_ain": null,
-   "fetched": "2026-12-18T00:51:51+00:00",
+   "fetched": "2026-12-18T01:02:53+00:00",
    "parcel_ains": [
     "5555030001",
     "5555030007",
@@ -145157,8 +145152,7 @@
    "parcels_v3": true,
    "parcels_v5": true,
    "desc_v2": true,
-   "parcels_v6": true,
-   "parcels_v7": true
+   "error": "https://geocoding.geo.census.gov/geocoder/locations/onelineaddress?address=5555+Melrose+Ave%2C+Los+Angeles%2C+CA&benchmark=Public_AR_Current&format=json: <urlopen error [Errno 101] Network is unreacha"
   },
   "ENV-2014-4755-EIR": {
    "case": "ENV-2014-4755-EIR",
@@ -145474,7 +145468,7 @@
     ]
    },
    "parcel_ain": null,
-   "fetched": "2026-12-18T00:51:51+00:00",
+   "fetched": "2026-12-18T01:02:53+00:00",
    "parcel_ains": [
     "5546025033",
     "5546026031",
@@ -145587,7 +145581,7 @@
     ]
    },
    "parcel_ain": null,
-   "fetched": "2026-12-18T00:51:51+00:00",
+   "fetched": "2026-12-18T01:02:53+00:00",
    "parcel_ains": [
     "5545009037"
    ],
@@ -145637,8 +145631,7 @@
    "parcels_v4": true,
    "parcels_v5": true,
    "desc_v2": true,
-   "parcels_v6": true,
-   "parcels_v7": true
+   "error": "https://geocoding.geo.census.gov/geocoder/locations/onelineaddress?address=4051+South+Alameda+Street%2C+Los+Angeles%2C+CA+90058&benchmark=Public_AR_Current&format=json: <urlopen error [Errno 101] Netw"
   },
   "ENV-2013-522-EIR": {
    "case": "ENV-2013-522-EIR",
@@ -145667,7 +145660,7 @@
    "latest_date": null,
    "nop_meetings": [],
    "nop_comment_due": null,
-   "fetched": "2026-12-18T00:51:51+00:00",
+   "fetched": "2026-12-18T01:02:53+00:00",
    "address": "1718 North Las Palmas Avenue, Los Angeles, CA 90028",
    "parcel": {
     "type": "MultiPolygon",
@@ -145781,8 +145774,7 @@
    "parcels_v4": true,
    "parcels_v5": true,
    "desc_v2": true,
-   "parcels_v6": true,
-   "parcels_v7": true
+   "error": "https://geocoding.geo.census.gov/geocoder/locations/onelineaddress?address=2000+W.+Prairie+Street%2C+Los+Angeles%2C+CA+91311&benchmark=Public_AR_Current&format=json: <urlopen error [Errno 101] Network"
   },
   "ENV-2012-3063-EIR": {
    "case": "ENV-2012-3063-EIR",
@@ -145948,8 +145940,7 @@
    "parcels_v4": true,
    "parcels_v5": true,
    "desc_v2": true,
-   "parcels_v6": true,
-   "parcels_v7": true
+   "error": "https://geocoding.geo.census.gov/geocoder/locations/onelineaddress?address=1201+W.+Olympic+Blvd.+Los+Angeles%2C+Los+Angeles%2C+CA+90064&benchmark=Public_AR_Current&format=json: <urlopen error [Errno 1"
   },
   "ENV-2013-1938-EIR": {
    "case": "ENV-2013-1938-EIR",
@@ -146026,8 +146017,7 @@
    "parcels_v3": true,
    "parcels_v5": true,
    "desc_v2": true,
-   "parcels_v6": true,
-   "parcels_v7": true
+   "error": "https://geocoding.geo.census.gov/geocoder/locations/onelineaddress?address=6201+West+Sunset+Boulevard%2C+Los+Angeles%2C+CA+90028&benchmark=Public_AR_Current&format=json: <urlopen error [Errno 101] Net"
   },
   "ENV-2013-1531-EIR": {
    "case": "ENV-2013-1531-EIR",
@@ -146108,7 +146098,7 @@
    "comment_due_time": null,
    "meetings": [],
    "latest_date": null,
-   "fetched": "2026-12-18T00:51:51+00:00",
+   "fetched": "2026-12-18T01:02:53+00:00",
    "desc_v2": true
   },
   "ENV-2006-9653-EIR": {
@@ -150025,7 +150015,7 @@
     ]
    },
    "parcel_ain": null,
-   "fetched": "2026-12-18T00:51:51+00:00",
+   "fetched": "2026-12-18T01:02:53+00:00",
    "parcel_ains": [
     "5546016034",
     "5546016033",
@@ -150499,7 +150489,7 @@
     ]
    },
    "parcel_ain": null,
-   "fetched": "2026-12-18T00:51:51+00:00",
+   "fetched": "2026-12-18T01:02:53+00:00",
    "parcel_ains": [
     "5508015009"
    ],
@@ -150663,7 +150653,7 @@
     ]
    },
    "parcel_ain": null,
-   "fetched": "2026-12-18T00:51:51+00:00",
+   "fetched": "2026-12-18T01:02:53+00:00",
    "parcel_ains": [
     "5544020009",
     "5544020025"
@@ -150731,7 +150721,7 @@
    "latest_date": null,
    "nop_meetings": [],
    "nop_comment_due": null,
-   "fetched": "2026-12-18T00:51:51+00:00",
+   "fetched": "2026-12-18T01:02:53+00:00",
    "address": "1720 N. Vine Street, Los Angeles, CA 90028",
    "parcel": {
     "type": "MultiPolygon",
@@ -164237,7 +164227,7 @@
     ]
    },
    "parcel_ain": null,
-   "fetched": "2026-12-18T00:51:51+00:00",
+   "fetched": "2026-12-18T01:02:53+00:00",
    "parcel_ains": [
     "4319001015"
    ],

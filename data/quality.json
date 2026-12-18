@@ -1,6 +1,6 @@
 {
  "projects": 574,
- "mapped": 541,
+ "mapped": 542,
  "by_agency": {
   "LA County Public Works": 285,
   "Caltrans District 7": 200,
@@ -179,6 +179,7 @@
   "name: 'Place - Location' format": 5,
   "shape is approximate": 3,
   "name: internal code in parentheses": 2,
+  "shape is approximate": 2,
   "very short summary": 2,
   "listed for 30 places": 1,
   "listed for 26 places": 1,
