@@ -201,7 +201,14 @@
         tip.show(`<b>${esc(ev.title)}</b><span>${F.day(ev.start)} · ${esc(ev.venue || "")}</span>`, e.point);
       });
       map.on("mouseleave", "venues", () => tip.hide());
-      C.frame(map, feats.filter(f => ["project", "site", "band", "area"].includes(f.properties.layer)), { maxZoom: 15 });
+      // Frame the project, plus any upcoming meeting pin within ~25 km of it, so meetings are on screen.
+      const shapes = feats.filter(f => ["project", "site", "band", "area"].includes(f.properties.layer));
+      const today = new Date().toISOString().slice(0, 10);
+      const [[x0, y0], [x1, y1]] = shapes.length ? C.bounds(shapes) : [[-119, 33.6], [-117.6, 34.8]];
+      const near = feats.filter(f => f.properties.layer === "venue" && (f.properties.start || "").slice(0, 10) >= today &&
+        f.geometry.coordinates[0] > x0 - 0.27 && f.geometry.coordinates[0] < x1 + 0.27 &&
+        f.geometry.coordinates[1] > y0 - 0.22 && f.geometry.coordinates[1] < y1 + 0.22);
+      C.frame(map, shapes.concat(near), { maxZoom: 15 });
     });
   } catch (err) { console.warn("map failed:", err); mapEl.innerHTML = `<div class="map-off">The map couldn't load.</div>`; }
 })();
