@@ -1,5 +1,5 @@
 {
- "built": "2026-12-18T00:17:07+00:00",
+ "built": "2026-12-18T00:18:56+00:00",
  "projects": {
   "metro-i405-sepulveda-expresslanes": {
    "status": "ok",
@@ -2716,11 +2716,17 @@
    ]
   },
   "metrolink-canyon-siding-extension": {
-   "status": "check",
+   "status": "ok",
    "features": [
     {
-     "error": "crossing feature {'name': 'Golden Oak Road'} not found near [-118.445, 34.414]",
-     "feature": "Soledad Canyon Rd to Golden Oak Rd"
+     "from": "closest point to Bouquet Canyon Road",
+     "to": "station Santa Clarita",
+     "osm_ways": [
+      "way643031837",
+      "way643031889"
+     ],
+     "length_mi": 1.05,
+     "straight_mi": 1.02
     }
    ]
   }
