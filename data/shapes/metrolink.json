@@ -159,16 +159,16 @@
        "name": "Golden Oak Road"
       },
       "near": [
-       -118.458,
-       34.421
+       -118.445,
+       34.414
       ],
-      "radius": 3000
+      "radius": 6000
      },
      "label": "Soledad Canyon Rd to Golden Oak Rd",
      "band_m": 40,
      "expect_mi": 1.6,
      "tolerance": 0.5,
-     "pad_m": 4000
+     "pad_m": 6000
     }
    ]
   },
