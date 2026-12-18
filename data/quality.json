@@ -42,12 +42,6 @@
    "problem": "name: internal code in parentheses"
   },
   {
-   "id": "metro-westside",
-   "name": "D Line Subway Extension",
-   "agency": "LA Metro",
-   "problem": "shape is approximate"
-  },
-  {
    "id": "metro-eastside_phase2",
    "name": "Eastside Transit Corridor Phase 2",
    "agency": "LA Metro",
@@ -121,8 +115,8 @@
   }
  ],
  "warning_counts": {
-  "shape is approximate": 6,
   "name: 'Place - Location' format": 5,
+  "shape is approximate": 5,
   "name: internal code in parentheses": 2,
   "very short summary": 2,
   "listed for 30 places": 1,
