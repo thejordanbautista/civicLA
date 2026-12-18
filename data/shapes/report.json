@@ -1,5 +1,5 @@
 {
- "built": "2026-12-17T23:28:22+00:00",
+ "built": "2026-12-18T00:13:34+00:00",
  "projects": {
   "metro-i405-sepulveda-expresslanes": {
    "status": "ok",
@@ -2697,6 +2697,30 @@
      ],
      "length_mi": 10.48,
      "straight_mi": 9.5
+    }
+   ]
+  },
+  "metrolink-balboa-double-track-extension": {
+   "status": "ok",
+   "features": [
+    {
+     "from": "crosses Balboa Boulevard",
+     "to": "crosses Sierra Highway",
+     "osm_ways": [
+      "way643031829",
+      "way643031886"
+     ],
+     "length_mi": 0.9,
+     "straight_mi": 1.03
+    }
+   ]
+  },
+  "metrolink-canyon-siding-extension": {
+   "status": "check",
+   "features": [
+    {
+     "error": "crossing feature {'name': 'Golden Oak Road'} not found near [-118.458, 34.421]",
+     "feature": "Soledad Canyon Rd to Golden Oak Rd"
     }
    ]
   }
