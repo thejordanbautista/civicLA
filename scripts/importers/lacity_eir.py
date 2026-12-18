@@ -374,7 +374,8 @@ def run(path: Path, budget_s: float = 9 * 60, workers: int = 4) -> list[dict]:
             changes.append({"change": f"stage {prev.get('stage')} → {stage}", "id": case, "title": rec["title"], "link": rec.get("stage_url")})
         out[case] = rec
     # newest cases first; cases older than 2015 only once everything else is done
-    todo.sort(key=lambda c: -(case_year(c) or 1990))
+    # cases still missing a description first, then newest cases
+    todo.sort(key=lambda c: (bool(old.get(c, {}).get("description")), -(case_year(c) or 1990)))
 
     def save():
         path.write_text(json.dumps({"source": BASE + "/development-services/eir", "checked": now,
