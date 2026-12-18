@@ -134,6 +134,8 @@ def _local():
 
 
 def _match(tags: dict, f: dict) -> bool:
+    if f.get("any") and not any(tags.get(k) in vs for k, vs in f["any"].items()):
+        return False
     for k in ("highway", "railway"):
         if f.get(k) and tags.get(k) not in f[k]:
             return False

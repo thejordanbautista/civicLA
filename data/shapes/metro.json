@@ -747,11 +747,20 @@
     {
      "type": "line",
      "match": {
-      "highway": [
-       "busway",
-       "bus_guideway",
-       "service"
-      ]
+      "any": {
+       "highway": [
+        "busway",
+        "bus_guideway"
+       ],
+       "bus": [
+        "designated",
+        "yes"
+       ],
+       "psv": [
+        "designated",
+        "yes"
+       ]
+      }
      },
      "from": {
       "station": "North Hollywood",

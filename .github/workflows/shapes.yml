@@ -32,7 +32,7 @@ jobs:
         uses: actions/cache@v4
         with:
           path: .cache/osm
-          key: osm-la-v2-${{ steps.wk.outputs.week }}
+          key: osm-la-v3-${{ steps.wk.outputs.week }}
       - name: Download and trim the OpenStreetMap extract (Geofabrik, once a week)
         timeout-minutes: 25
         continue-on-error: true
@@ -48,7 +48,8 @@ jobs:
           # LA County and a margin (Catalina to the Antelope Valley)
           osmium extract -b -119.05,33.25,-117.55,34.90 /tmp/socal.pbf -o /tmp/la.pbf
           osmium tags-filter /tmp/la.pbf \
-            w/highway=motorway,motorway_link,trunk,trunk_link,primary,primary_link,secondary,secondary_link,tertiary,tertiary_link,unclassified,residential,busway \
+            w/highway=motorway,motorway_link,trunk,trunk_link,primary,primary_link,secondary,secondary_link,tertiary,tertiary_link,unclassified,residential,busway,bus_guideway \
+            w/bus=designated,yes w/psv=designated,yes \
             w/railway=rail,light_rail,subway,tram,construction nwr/railway=station,halt nwr/public_transport=station wr/landuse=railway \
             -o /tmp/la-f.pbf
           date -u
