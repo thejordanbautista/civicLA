@@ -1,5 +1,5 @@
 {
- "built": "2026-12-18T16:39:42+00:00",
+ "built": "2026-12-18T16:49:48+00:00",
  "projects": {
   "metro-i405-sepulveda-expresslanes": {
    "status": "ok",
@@ -3148,6 +3148,94 @@
      "straight_mi": 0.42
     }
    ]
+  },
+  "metrolink-atwood-to-esperanza-third-track": {
+   "status": "no shape",
+   "scope": null
+  },
+  "metrolink-brighton-to-roxford-double-track": {
+   "status": "no shape",
+   "scope": null
+  },
+  "metrolink-cp-riverside-2nd-crossover": {
+   "status": "no shape",
+   "scope": null
+  },
+  "metrolink-eastern-maintenance-facility": {
+   "status": "no shape",
+   "scope": null
+  },
+  "metrolink-fullerton-interlocker": {
+   "status": "no shape",
+   "scope": null
+  },
+  "metrolink-fullerton-to-atwood-third-track": {
+   "status": "no shape",
+   "scope": null
+  },
+  "metrolink-irvine-station-improvements": {
+   "status": "no shape",
+   "scope": null
+  },
+  "metrolink-katherine-rd-and-tampa-ave-grade-crossing-improvements": {
+   "status": "no shape",
+   "scope": "several locations"
+  },
+  "metrolink-lilac-to-sycamore-double-track": {
+   "status": "no shape",
+   "scope": null
+  },
+  "metrolink-link-union-station": {
+   "status": "no shape",
+   "scope": null
+  },
+  "metrolink-marengo-siding-improvements": {
+   "status": "no shape",
+   "scope": "not mapped yet"
+  },
+  "metrolink-ocmf-fencing-and-setout-track": {
+   "status": "no shape",
+   "scope": null
+  },
+  "metrolink-orange-county-maintenance-facility": {
+   "status": "no shape",
+   "scope": null
+  },
+  "metrolink-perris-south-station-and-layover-facility": {
+   "status": "no shape",
+   "scope": null
+  },
+  "metrolink-perris-valley-line-double-track": {
+   "status": "no shape",
+   "scope": null
+  },
+  "metrolink-rancho-cucamonga-siding-extension": {
+   "status": "no shape",
+   "scope": null
+  },
+  "metrolink-riverside-downtown-station-improvements": {
+   "status": "no shape",
+   "scope": null
+  },
+  "metrolink-serra-siding-extension": {
+   "status": "no shape",
+   "scope": null
+  },
+  "metrolink-signal-improvements-avery-to-songs": {
+   "status": "no shape",
+   "scope": null
+  },
+  "metrolink-signal-improvements-la-palma-avery": {
+   "status": "no shape",
+   "scope": null
+  },
+  "metrolink-signals-in-oc-atwood-orange": {
+   "status": "no shape",
+   "scope": null
+  },
+  "metrolink-simi-valley-double-track": {
+   "status": "no shape",
+   "scope": null
   }
  }
 }
