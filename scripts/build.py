@@ -113,7 +113,8 @@ def clean_summary(title: str, text: str, page: str = "") -> str:
         if len(out) > 140:
             break
     if not out.endswith((".", "!", "?")):
-        out = out[:240].rsplit(" ", 1)[0].rstrip(",;:") + "…"
+        # a complete short text without a full stop just needs one; only a long one is cut
+        out = (out.rstrip(",;: -") + ".") if len(out) <= 240 and not cut else out[:240].rsplit(" ", 1)[0].rstrip(",;:") + "…"
     out = out.strip()
     if out in ("", "…") and tagline:
         return clean_summary(title, tagline)
@@ -393,8 +394,22 @@ PLACE_NAMES = set()
 def _pw_name(name, desc, place_names):
     """'Acton - Crown Valley Rd and Antelope Woods Rd' → 'Stop signs at Crown Valley Rd and Antelope Woods Rd, Acton'."""
     n = re.sub(r"\s*\((?:[A-Z]{2,4})\)", "", name)                       # (ABO)(IND)
-    n = re.sub(r"\s*\b(?:PW\d[\d-]*|[A-Z]{2}\d{4}|\d{2}[A-Z]-\d{4})\b\)?", "", n)      # PW15843-016, EM2501, 53C-0970
+    n = re.sub(r"\s*\b(?:PW\d[\d-]*|[A-Z]{2}\d{4}|\d{2}[A-Z]-?\d{4})\b\)?[a-z]?", "", n)      # PW15843-016, EM2501, 53C-0970
     n = re.sub(r"\s*\(\s*\)", "", n)
+    n = re.sub(r"\s+,", ",", n)
+    n = re.sub(r"\s*\b(?:RD|SD)\d{3,}\b", "", n)
+    n = re.sub(r"\s*\((?:\.\d+|[^)]*)$", "", n)          # '(.06)' or an unclosed '(' at the end
+    n = re.sub(r"\s*\(\.\d+\)", "", n).replace("_", " ")
+    n = re.sub(r"\s+Off-System\b", "", n)
+    if n.isupper():
+        n = re.sub(r"[A-Za-z]+", lambda w: w.group(0) if w.group(0) in ("MM", "SR", "US", "LA") else w.group(0).capitalize(), n)
+    t = re.match(r"^(.+?)\s+TSSP\s*-\s*(.+?)\s+to\s+(.+)$", n)
+    if t:
+        out = f"Traffic signal timing on {t.group(1).replace('-', ', ')}, {t.group(2)} to {t.group(3)}"
+        for a, b in PW_ABBR:
+            out = re.sub(a, b, out)
+        out = re.sub(r"\s+and BSP\b.*$", " (with bus signal priority)", out)
+        return re.sub(r"\s+,", ",", out)
     for a, b in PW_ABBR:
         n = re.sub(a, b, n)
     n = n.strip(" -,")
@@ -414,6 +429,20 @@ def _pw_name(name, desc, place_names):
     if loc.startswith(("Various", "various")):
         return f"{work}, {left}"
     return f"{work} {prep} {loc}, {left}"
+
+
+def _pw_summary(rec, desc):
+    """Public Works' own text; when it's only a few words ('Resurface'), say what and where in a full sentence."""
+    text = clean_summary(rec["name"], desc) if desc else (rec.get("scope") or "")
+    if len(text) >= 50:
+        return text
+    what = text.rstrip(". ") or next((lbl for pat, lbl in PW_WORK if re.search(pat, rec["name"], re.I)), "Public works project")
+    where = re.sub(r"\s+", " ", rec.get("limits") or "").strip(" .")
+    out = f"{what[0].upper()}{what[1:]}"
+    if where and where.lower() not in out.lower():
+        out += f" at {where}" if not re.match(r"(?i)(on|at|along|in|various)\b", where) else f", {where[0].lower()}{where[1:]}"
+    when = " – ".join(x for x in [_month(rec.get("start")), _month(rec.get("end"))] if x)
+    return out + "." + (f" Construction is scheduled for {when}." if when and rec.get("status") != "Construction" else "")
 
 
 def add_lacounty_pw(projects, events, features, places):
@@ -452,7 +481,7 @@ def add_lacounty_pw(projects, events, features, places):
             "topics": [topic.get(rec.get("public_type"), "transportation")], "phase": phase,
             "mode": "Street" if rec.get("public_type") == "Road" else None,
             "completion": _month(rec.get("end")), "lead_agencies": ["LA County Public Works"], "steps": steps,
-            "summary": clean_summary(rec["name"], desc) if desc else (rec.get("scope") or ""),
+            "summary": _pw_summary(rec, desc),
             "summary_source": "From LA County Public Works' project record" if desc else None,
             "official_url": url,
             "sources": [{"label": "LA County Public Works projects map", "url": "https://pw.lacounty.gov/gis/projectsmap/",
@@ -564,6 +593,13 @@ def _ct_title(rec):
     return f"{route} {label}", True   # True: needs a place name added after matching
 
 
+def _pm(x):
+    try:
+        return float(re.sub(r"^[A-Z]+", "", str(x or "0")))
+    except ValueError:
+        return 0.0
+
+
 def _ct_summary(rec):
     """Caltrans' own sentence, with acronyms spelled out and its 'In the cities of …' opener kept short."""
     d = re.sub(r"\s+", " ", rec.get("description") or "").strip()
@@ -618,9 +654,11 @@ def add_caltrans(projects, events, features, places):
             shape_note = "Line: Caltrans' own postmile points along the highway between the project's limits."
         elif line or rec.get("point"):
             c = (line or [rec["point"]])[0]
+            spot = _pm(rec.get("end_pm")) - _pm(rec.get("begin_pm")) <= 0.15
             fc = {"type": "FeatureCollection", "features": [{"type": "Feature", "geometry": {"type": "Polygon", "coordinates": [geo_circle(c[0], c[1], 150)]},
-                                                              "properties": {"role": "site", "quality": "approximate"}}]}
-            shape_note = "Location: one postmile point; the exact extent isn't mapped."
+                                                              "properties": {"role": "site", "quality": "mapped" if spot else "approximate"}}]}
+            shape_note = ("Location: Caltrans' postmile marker for this spot on the highway." if spot
+                          else "Location: one postmile point; the exact extent isn't mapped.")
         else:
             fc = None
         if fc:
@@ -803,6 +841,16 @@ def main() -> None:
 
     events.sort(key=lambda e: e["start"])
     dump = lambda name, obj: (OUT / name).write_text(json.dumps(obj, separators=(",", ":"), ensure_ascii=False))
+    for p in projects:                       # tidy every name the same way, whatever the source
+        p["name"] = re.sub(r"\s+", " ", p["name"]).strip(" -,")
+    groups = collections.defaultdict(list)
+    for p in projects:
+        groups[p["name"].lower()].append(p)
+    for same in groups.values():
+        if len(same) > 1:                     # e.g. three separate bridges on one canyon road
+            same.sort(key=lambda p: p["id"])
+            for i, p in enumerate(same, 1):
+                p["name"] += f" ({i} of {len(same)})"
     dump("projects.json", projects)
     dump("events.json", events)
     dump("map.geojson", {"type": "FeatureCollection", "features": features})

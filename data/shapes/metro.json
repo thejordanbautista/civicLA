@@ -749,7 +749,8 @@
      "match": {
       "highway": [
        "busway",
-       "bus_guideway"
+       "bus_guideway",
+       "service"
       ]
      },
      "from": {
@@ -771,8 +772,9 @@
      "expect_mi": 18,
      "directed": false,
      "pad_m": 4000,
-     "max_detour": 2.0,
-     "max_gap_m": 800
+     "max_detour": 1.6,
+     "max_gap_m": 2500,
+     "quality": "approximate"
     }
    ]
   },

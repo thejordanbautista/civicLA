@@ -1,0 +1,175 @@
+{
+ "projects": 574,
+ "mapped": 539,
+ "by_agency": {
+  "LA County Public Works": 285,
+  "Caltrans District 7": 200,
+  "LA Metro": 47,
+  "LA City Planning": 31,
+  "Metrolink": 10,
+  "LA Metro + Caltrans District 7": 1
+ },
+ "errors": [],
+ "warnings": [
+  {
+   "id": "lacity-env-2024-3280-eir",
+   "name": "425 North Mount Holyoke Avenue Residential Project",
+   "agency": "LA City Planning",
+   "problem": "no summary"
+  },
+  {
+   "id": "lacity-env-2022-7064-eir",
+   "name": "6311 Romaine Project",
+   "agency": "LA City Planning",
+   "problem": "no summary"
+  },
+  {
+   "id": "lacity-env-2023-2247-eir",
+   "name": "727 S. Grand Project",
+   "agency": "LA City Planning",
+   "problem": "no summary"
+  },
+  {
+   "id": "lacity-env-2022-8775-eir",
+   "name": "Alameda Crossing Project",
+   "agency": "LA City Planning",
+   "problem": "no summary"
+  },
+  {
+   "id": "metro-avl",
+   "name": "Antelope Valley Line Improvements",
+   "agency": "LA Metro",
+   "problem": "listed for 30 places (over 25)"
+  },
+  {
+   "id": "lacpw-rdc0015921",
+   "name": "Bridge Preventive Maintenance Program - Group 15 City",
+   "agency": "LA County Public Works",
+   "problem": "name: 'Place - Location' format"
+  },
+  {
+   "id": "lacpw-rdc0016189",
+   "name": "Bridge Preventive Maintenance Program - Group 24 City",
+   "agency": "LA County Public Works",
+   "problem": "name: 'Place - Location' format"
+  },
+  {
+   "id": "lacpw-rdc0016190",
+   "name": "Bridge Preventive Maintenance Program - Group 25 Cities",
+   "agency": "LA County Public Works",
+   "problem": "name: 'Place - Location' format"
+  },
+  {
+   "id": "lacity-env-2022-2377-eir",
+   "name": "CMNTY Culture Campus Project",
+   "agency": "LA City Planning",
+   "problem": "no summary"
+  },
+  {
+   "id": "lacity-env-2021-2643-eir-cpc-2021-2642-sp",
+   "name": "Cornfield Arroyo Seco Specific Plan (CASP) Update",
+   "agency": "LA City Planning",
+   "problem": "name: internal code in parentheses"
+  },
+  {
+   "id": "metro-westside",
+   "name": "D Line Subway Extension",
+   "agency": "LA Metro",
+   "problem": "shape is approximate"
+  },
+  {
+   "id": "lacity-env-2025-3744-eir",
+   "name": "Five Points Union Project",
+   "agency": "LA City Planning",
+   "problem": "no summary"
+  },
+  {
+   "id": "lacity-env-2023-1819-eir",
+   "name": "FOX FUTURE Project",
+   "agency": "LA City Planning",
+   "problem": "no summary"
+  },
+  {
+   "id": "caltrans-24737",
+   "name": "I-405 stormwater capture, Carson to Van Nuys",
+   "agency": "Caltrans District 7",
+   "problem": "listed for 26 places (over 25)"
+  },
+  {
+   "id": "caltrans-25694",
+   "name": "I-405 traffic management systems near Del Aire",
+   "agency": "Caltrans District 7",
+   "problem": "listed for 31 places (over 25)"
+  },
+  {
+   "id": "lacity-env-2021-5917-eir",
+   "name": "Morningstar of Granada Hills Project",
+   "agency": "LA City Planning",
+   "problem": "no summary"
+  },
+  {
+   "id": "lacpw-tdsm000386",
+   "name": "Mt Baldy Rd north of Shinn Rd - Southern Tunnel, Angeles National Forest",
+   "agency": "LA County Public Works",
+   "problem": "name: 'Place - Location' format"
+  },
+  {
+   "id": "lacity-env-2022-1960-eir",
+   "name": "Posetano Revello Residential Project",
+   "agency": "LA City Planning",
+   "problem": "no summary"
+  },
+  {
+   "id": "lacity-env-2022-3634-eir",
+   "name": "Romaine and Sycamore Project",
+   "agency": "LA City Planning",
+   "problem": "no summary"
+  },
+  {
+   "id": "lacpw-rmd2501004",
+   "name": "Street repaving on Agua Dulce Canyon Road (Phase II) - Escondido Canyon Road to Castlehaven Road, Agua Dulce",
+   "agency": "LA County Public Works",
+   "problem": "name: 'Place - Location' format"
+  },
+  {
+   "id": "lacity-env-2023-4031-eir",
+   "name": "Sunset Las Palmas Studios Enhancement Plan",
+   "agency": "LA City Planning",
+   "problem": "no summary"
+  },
+  {
+   "id": "lacity-env-2021-8030-eir",
+   "name": "The Star Project",
+   "agency": "LA City Planning",
+   "problem": "no summary"
+  },
+  {
+   "id": "lacpw-tdsm000046",
+   "name": "CEQA TDM Ordinance and VMT Mitigation Bank/Exchange",
+   "agency": "LA County Public Works",
+   "problem": "very short summary (5 characters)"
+  },
+  {
+   "id": "metro-east-san-fernando-valley-light-rail-transit-project-northern-segment-study",
+   "name": "East San Fernando Valley Shared Right-of-Way (ROW) Study",
+   "agency": "LA Metro",
+   "problem": "name: internal code in parentheses"
+  },
+  {
+   "id": "metro-trafficreduction",
+   "name": "Traffic Reduction Study",
+   "agency": "LA Metro",
+   "problem": "very short summary (1 characters)"
+  }
+ ],
+ "warning_counts": {
+  "no summary": 12,
+  "name: 'Place - Location' format": 5,
+  "name: internal code in parentheses": 2,
+  "very short summary": 2,
+  "listed for 30 places": 1,
+  "shape is approximate": 1,
+  "listed for 26 places": 1,
+  "listed for 31 places": 1
+ }
+}
