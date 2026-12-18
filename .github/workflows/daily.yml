@@ -37,6 +37,8 @@ jobs:
         timeout-minutes: 20
         continue-on-error: true
       - run: python scripts/build.py
+      - name: Quality check (stops the deploy on broken data; warnings go to data/quality.json)
+        run: python scripts/quality.py
       - name: Save changed data (git history is the audit trail)
         run: |
           git config user.name "civicla-bot"
