@@ -468,3 +468,4 @@ body { -webkit-font-smoothing: antialiased; }
   .fold-s { display: none; }
   .fold-b { padding: 0 18px 18px; }
 }
+.fold.pj-sec { padding: 0; border-top: 1px solid var(--line); margin-top: 12px; }
