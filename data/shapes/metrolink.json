@@ -109,7 +109,43 @@
   },
   "metrolink-burbank-junction-speed-improvements": {
    "county": "Los Angeles",
-   "scope": "not mapped yet"
+   "limits": "Main line and siding north of Burbank-Downtown Station, between Magnolia Blvd and Burbank Blvd (about half a mile; Metrolink)",
+   "features": [
+    {
+     "type": "line",
+     "match": {
+      "railway": [
+       "rail"
+      ],
+      "no_service": true
+     },
+     "from": {
+      "crosses": {
+       "name": "^Magnolia Boulevard$"
+      },
+      "near": [
+       -118.309,
+       34.178
+      ],
+      "radius": 1500
+     },
+     "to": {
+      "crosses": {
+       "name": "^Burbank Boulevard$"
+      },
+      "near": [
+       -118.318,
+       34.186
+      ],
+      "radius": 1500
+     },
+     "label": "Magnolia Blvd to Burbank Blvd",
+     "band_m": 40,
+     "expect_mi": 0.6,
+     "tolerance": 0.6,
+     "pad_m": 2500
+    }
+   ]
   },
   "metrolink-marengo-siding-improvements": {
    "county": "Los Angeles",
