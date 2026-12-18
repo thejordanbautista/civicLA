@@ -84,6 +84,22 @@ def field(text: str, label: str, stop: str = r"(?:Case Number|Council District|C
     return re.sub(r"\s+", " ", m.group(1)).strip(" .") if m else ""
 
 
+ADDR = (r"\b\d{2,5}(?:\s*[-–]\s*\d+)?\s+(?:[NSEW]\.?\s+|North\s+|South\s+|East\s+|West\s+)?[A-Z0-9][\w.']*(?:\s+[A-Z][\w.']*){0,3}\s+"
+        r"(?:Street|St|Avenue|Ave|Boulevard|Blvd|Drive|Dr|Road|Rd|Way|Place|Pl|Lane|Ln|Court|Ct|Parkway|Pkwy)\b\.?")
+
+
+def _meeting_place(chunk: str) -> dict:
+    """The meeting's street address and the place name just before it ('Hollywood High School, 1521 N Highland Ave')."""
+    m = re.search(ADDR, chunk)
+    if not m:
+        return {}
+    before = re.split(r"(?:Location|Place|Venue|at)\s*:?\s*|[\n;:]|\b(?:p\.m\.|a\.m\.|PM|AM)\b", chunk[max(0, m.start() - 90):m.start()])[-1]
+    name = before.strip(" ,.-–")
+    city = re.match(r"\s*,?\s*(Los Angeles|[A-Z][a-z]+(?: [A-Z][a-z]+)?),?\s*(?:CA|California)?\s*(\d{5})?", chunk[m.end():m.end() + 40])
+    addr = m.group(0).strip() + (f", {city.group(1)}, CA" if city else ", Los Angeles, CA") + (f" {city.group(2)}" if city and city.group(2) else "")
+    return {"venue": name if 3 <= len(name) <= 70 else "", "address": addr}
+
+
 def parse(text: str, title: str) -> dict:
     i = text.find(title)
     body = text[i:] if i >= 0 else text
@@ -125,7 +141,7 @@ def parse(text: str, title: str) -> dict:
         out["meetings"].append({"kind": "scoping" if "SCOPING" in mm.group(1).upper() else "hearing",
                                 "date": to_iso(d.group(1)),
                                 "start": to_hm(t.group(1)) if t else None, "end": to_hm(t.group(2)) if t else None,
-                                "online": online})
+                                "online": online, **_meeting_place(chunk)})
     dates = [to_iso(x) for x in re.findall(rf"(?:{MONTHS})\s+\d{{1,2}},\s+\d{{4}}", body)]
     dates = [x for x in dates if x and x <= f"{date.today().year + 3}-12-31"]
     out["latest_date"] = max(dates) if dates else None
@@ -374,7 +390,9 @@ def run(path: Path, budget_s: float = 9 * 60, workers: int = 4) -> list[dict]:
                 or (prev.get("location") and not prev.get("parcels_v6"))
                 or (prev.get("location") and not prev.get("parcels_v8")
                     and any(c.lower() in (rec["title"] + " " + prev.get("location", "")).lower() for c in COMMUNITY_ZIPS))
-                or (prev.get("fetched") and not prev.get("description") and not prev.get("desc_v4")))
+                or (prev.get("fetched") and not prev.get("description") and not prev.get("desc_v4"))
+                or (any(m.get("date", "") >= today for m in (prev.get("meetings") or []) + (prev.get("nop_meetings") or []))
+                    and not prev.get("meet_v1")))
         if need and rec["stage_url"]:
             todo.append(case)
         if not prev:
@@ -393,7 +411,10 @@ def run(path: Path, budget_s: float = 9 * 60, workers: int = 4) -> list[dict]:
     def work(case):
         rec = out[case]
         d = _details(rec, rec["docs"], rec["stage_key"], need_nop=not old.get(case, {}).get("nop_meetings"))
-        rec["desc_v2"] = rec["desc_v3"] = rec["desc_v4"] = True
+        rec["desc_v2"] = rec["desc_v3"] = rec["desc_v4"] = rec["meet_v1"] = True
+        for mt in (d.get("meetings") or []) + (d.get("nop_meetings") or []):
+            if mt.get("address") and not mt.get("online") and mt["date"] >= (date.today().isoformat()):
+                mt["coords"] = geocode(mt["address"])
         # "The Project Site is located at 10230 Foo Street…": start at the first street address
         locs = d.get("location") or ""
         if locs and not re.match(r"\s*\d", locs):

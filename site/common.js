@@ -281,8 +281,23 @@ window.Civic = (function () {
     map.addLayer({ id: "p-hl", type: "line", source: src, filter: ["==", ["get", "project_id"], "__none__"], layout: { "line-cap": "round", "line-join": "round" },
       paint: { "line-color": "#15171a", "line-width": W(4, 6.5, 11) } });
     map.addLayer({ id: "p-hit", type: "line", source: src, filter: isLayer("project"), paint: { "line-width": 24, "line-opacity": 0 } });
-    map.addLayer({ id: "venues", type: "circle", source: src, filter: isLayer("venue"),
-      paint: { "circle-radius": W(5, 7, 9), "circle-color": "#d13f3f", "circle-stroke-color": "#fff", "circle-stroke-width": 2 } });
+    if (!map.hasImage("meeting-pin")) map.addImage("meeting-pin", pinImage(), { pixelRatio: 2 });
+    map.addLayer({ id: "venues", type: "symbol", source: src, filter: isLayer("venue"),
+      layout: { "icon-image": "meeting-pin", "icon-anchor": "bottom", "icon-allow-overlap": true,
+                "icon-size": ["interpolate", ["linear"], ["zoom"], 8, 0.75, 13, 1] } });
+  }
+  // A map pin (teardrop, white ring, white center) drawn once on a canvas: no image files to load.
+  function pinImage() {
+    const w = 44, h = 58, c = document.createElement("canvas"); c.width = w; c.height = h;
+    const g = c.getContext("2d"), r = 18, cx = w / 2, cy = r + 3;
+    g.shadowColor = "rgba(0,0,0,.28)"; g.shadowBlur = 4; g.shadowOffsetY = 2;
+    g.beginPath(); g.arc(cx, cy, r, Math.PI * 0.82, Math.PI * 0.18, false);
+    g.quadraticCurveTo(cx + r * 0.55, cy + r * 1.25, cx, h - 3);
+    g.quadraticCurveTo(cx - r * 0.55, cy + r * 1.25, cx + r * Math.cos(Math.PI * 0.82), cy + r * Math.sin(Math.PI * 0.82));
+    g.closePath(); g.fillStyle = "#d13f3f"; g.fill();
+    g.shadowColor = "transparent"; g.lineWidth = 3; g.strokeStyle = "#fff"; g.stroke();
+    g.beginPath(); g.arc(cx, cy, 6.5, 0, Math.PI * 2); g.fillStyle = "#fff"; g.fill();
+    return g.getImageData(0, 0, w, h);
   }
   const PROJECT_LAYERS = { "p-area": "area", "p-area-line": "area", "p-band": "band", "p-site": "site", "p-site-line": "site", "p-case": "project", "p-line": "project", "p-hit": "project", "venues": "venue" };
   // Show only these projects (null = all).
@@ -302,8 +317,7 @@ window.Civic = (function () {
     map.setPaintProperty("p-band", "fill-opacity", o(0.11, 0.03));
     map.setPaintProperty("p-site", "fill-opacity", o(0.18, 0.05));
     map.setPaintProperty("p-area", "fill-opacity", o(0.07, 0.02));
-    map.setPaintProperty("venues", "circle-opacity", o(1, 0.3));
-    map.setPaintProperty("venues", "circle-stroke-opacity", o(1, 0.3));
+    if (map.getLayer("venues")) map.setPaintProperty("venues", "icon-opacity", o(1, 0.3));
   }
   function highlightProject(map, id) {
     if (map.getLayer("p-hl")) map.setFilter("p-hl", ["all", isLayer("project"), ["==", ["get", "project_id"], id || "__none__"]]);

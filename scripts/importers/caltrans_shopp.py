@@ -134,6 +134,77 @@ def pm_line(county: str, route_s: str, begin: str, end: str, cache_dir: Path | N
     return [[p["x"], p["y"]] for p in seq]
 
 
+# ---------------------------------------------------------------- official highway linework
+# Caltrans' Linear Referencing System: the highway centerlines, each vertex carrying its postmile as M.
+# Clipping these between a project's begin and end postmiles gives the exact stretch Caltrans means,
+# on Caltrans' own geometry (not a dot every tenth of a mile).
+LRS = "https://caltrans-gis.dot.ca.gov/arcgis/rest/services/CHhighway/SHN_Postmiles/FeatureServer/0/query"
+_lrs_cache: dict[tuple[str, int], list[dict]] = {}
+
+
+def lrs_segments(county: str, route: int, cache_dir: Path | None) -> list[dict]:
+    key = (county, route)
+    if key in _lrs_cache:
+        return _lrs_cache[key]
+    f = cache_dir / f"lrs-{county}-{route}.json" if cache_dir else None
+    if f and f.exists() and time.time() - f.stat().st_mtime < 30 * 86400:
+        segs = json.loads(f.read_text())
+    else:
+        q = urllib.parse.urlencode({"where": f"County='{county}' AND Route={route}",
+                                    "outFields": "PMRouteID,PMPrefix,PMSuffix,bPM,ePM,AlignCode", "outSR": 4326,
+                                    "returnGeometry": "true", "returnM": "true", "f": "json"})
+        page = json.loads(get(f"{LRS}?{q}"))
+        segs = [{"p": (g["attributes"].get("PMPrefix") or "").strip(), "a": g["attributes"].get("AlignCode") or "",
+                 "s": (g["attributes"].get("PMSuffix") or "").strip(),
+                 "paths": [[[round(x, 6), round(y, 6), round(m, 4)] for x, y, m in path] for path in g["geometry"]["paths"]]}
+                for g in page.get("features") or [] if g.get("geometry")]
+        if f:
+            f.parent.mkdir(parents=True, exist_ok=True)
+            f.write_text(json.dumps(segs))
+    _lrs_cache[key] = segs
+    return segs
+
+
+def _clip(path: list[list[float]], lo: float, hi: float) -> list[list[float]]:
+    """The part of an M-measured path between lo and hi, with interpolated ends."""
+    out = []
+    for (x1, y1, m1), (x2, y2, m2) in zip(path, path[1:]):
+        a, b = sorted([m1, m2])
+        if b < lo or a > hi or m1 == m2:
+            continue
+        def at(m):
+            t = (m - m1) / (m2 - m1)
+            return [round(x1 + (x2 - x1) * t, 6), round(y1 + (y2 - y1) * t, 6)]
+        s, e = max(lo, a), min(hi, b)
+        p1, p2 = (at(s), at(e)) if m1 <= m2 else (at(e), at(s))
+        if not out or out[-1] != p1:
+            out.append(p1)
+        out.append(p2)
+    return out
+
+
+def lrs_lines(county: str, route_s: str, begin: str, end: str, cache_dir: Path | None) -> list[list[list[float]]] | None:
+    m = re.match(r"0*(\d+)", route_s or "")
+    b, e = pm_split(begin), pm_split(end)
+    if not (m and b and e) or county not in LINE_COUNTIES:
+        return None
+    lo, hi = sorted([b[1], e[1]])
+    if hi - lo < 0.05:
+        return None
+    prefixes = {b[0], e[0]}
+    segs = lrs_segments(county, int(m.group(1)), cache_dir)
+    # one direction only: the Right alignment (on undivided highways Right and Left are the same line)
+    lines = []
+    for sg in segs:
+        if sg["a"] != "Right" or (sg["p"] not in prefixes and not (sg["p"] == "" and len(prefixes) > 1)):
+            continue
+        for path in sg["paths"]:
+            c = _clip(path, lo, hi)
+            if len(c) >= 2:
+                lines.append(c)
+    return lines or None
+
+
 # ---------------------------------------------------------------- import
 def run(path: Path, cache_dir: Path | None = None) -> list[dict]:
     now = datetime.now(timezone.utc).isoformat(timespec="seconds")
@@ -179,6 +250,13 @@ def run(path: Path, cache_dir: Path | None = None) -> list[dict]:
         if county in LINE_COUNTIES:
             rec["line"] = prev.get("line") if same_limits and prev.get("line") else pm_line(
                 county, route, rec["begin_pm"], rec["end_pm"], cache_dir)
+            if same_limits and prev.get("lines_lrs") is not None:
+                rec["lines_lrs"] = prev["lines_lrs"]
+            else:
+                try:
+                    rec["lines_lrs"] = lrs_lines(county, route, rec["begin_pm"], rec["end_pm"], cache_dir) or []
+                except Exception as exc:          # noqa: BLE001  (keep the postmile-dot line)
+                    print(f"  caltrans-shopp: LRS {route} failed: {exc}")
         out[sid] = rec
         if not prev:
             changes.append({"change": "new", "id": sid, "title": f"{rec['route_label']} ({county_name})", "link": DASHBOARD})
@@ -194,5 +272,6 @@ def run(path: Path, cache_dir: Path | None = None) -> list[dict]:
     for rec in out.values():
         dists[rec.get("district")] += 1
     print(f"caltrans-shopp: {len(out)} projects across districts {dict(sorted(dists.items()))}; "
-          f"{sum(1 for r in out.values() if r.get('line'))} with highway lines")
+          f"{sum(1 for r in out.values() if r.get('line'))} with highway lines, "
+          f"{sum(1 for r in out.values() if r.get('lines_lrs'))} on Caltrans' LRS linework")
     return changes

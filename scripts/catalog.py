@@ -16,7 +16,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
-from importers import caltrans_shopp, lacity_eir, lacounty_pw, legistar, metro_directory, metrolink_score  # noqa: E402
+from importers import caltrans_shopp, lacity_eir, lacounty_pw, legistar, metro_directory, metro_events, metro_gis, metrolink_score  # noqa: E402
 
 CAT = ROOT / "data" / "catalog"
 LEGISTAR_CLIENTS = {"metro": "LA Metro Board of Directors and committees"}
@@ -39,7 +39,9 @@ def main() -> int:
 
     for key, fn in (("lacounty-pw", lambda: lacounty_pw.run(CAT / "lacounty-pw.json")),
                     ("caltrans-shopp", lambda: caltrans_shopp.run(CAT / "caltrans-shopp.json", ROOT / ".cache" / "postmiles")),
-                    ("metrolink-score", lambda: metrolink_score.run(CAT / "metrolink-score.json"))):
+                    ("metrolink-score", lambda: metrolink_score.run(CAT / "metrolink-score.json")),
+                    ("metro-gis", lambda: metro_gis.run(CAT / "metro-gis.json")),
+                    ("metro-events", lambda: metro_events.run(CAT / "metro-events.json"))):
         try:
             changes = fn()
             review += [{"source": key, "found": now, **c} for c in changes]

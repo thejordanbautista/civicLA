@@ -339,13 +339,21 @@ def add_lacity_eirs(projects, events, features, places):
             evs.append({"id": f"{pid}-{m['kind']}-{m['date']}", "kind": "hearing" if m["kind"] == "hearing" else "public_meeting",
                         "title": "Public hearing" if m["kind"] == "hearing" else "Scoping meeting",
                         "start": f"{m['date']}T{st}:00-08:00", "end": f"{m['date']}T{m['end']}:00-08:00" if m.get("end") else None,
-                        "venue": "Online" if m.get("online") else "See the notice", "status": "scheduled", "source_url": url, "history": []})
+                        "venue": "Online" if m.get("online") else (m.get("venue") or m.get("address") or "See the notice"),
+                        "address": "" if m.get("online") else m.get("address", ""),
+                        **({"venue_coords": list(m["coords"])} if m.get("coords") and not m.get("online") else {}),
+                        "status": "scheduled", "source_url": url, "history": []})
         seen = set()
         for e in evs:
             if e["id"] in seen:
                 continue
             seen.add(e["id"])
             events.append({**e, "project_id": pid, "project_name": name, "was_rescheduled": False})
+            if e.get("venue_coords") and e["start"][:10] >= datetime.now(timezone.utc).date().isoformat():
+                features.append({"type": "Feature",
+                                 "properties": {"layer": "venue", "project_id": pid, "event_id": e["id"],
+                                                "title": e["title"], "start": e["start"], "venue": e["venue"]},
+                                 "geometry": {"type": "Point", "coordinates": e["venue_coords"]}})
         card["events_count"] = len(seen)
 
 
@@ -670,7 +678,14 @@ def add_caltrans(projects, events, features, places):
             "last_checked": None, "case": f"SHOPP ID {rec['id']}",
             "corridors": metadata.merge(metadata.extract(rec.get("description") or ""), {"freeways": [rec["route_label"]]}),
         }
-        if line and len(line) >= 2:
+        lrs = rec.get("lines_lrs") or []
+        if lrs:
+            fc = {"type": "FeatureCollection", "features": [{"type": "Feature", "geometry": {"type": "MultiLineString", "coordinates": lrs},
+                                                              "properties": {"role": "project", "quality": "mapped"}}]}
+            shape_note = ("Line: Caltrans' official highway linework (its Linear Referencing System), "
+                          "cut at the project's begin and end postmiles.")
+            line = [pt for ln in lrs for pt in ln]
+        elif line and len(line) >= 2:
             fc = {"type": "FeatureCollection", "features": [{"type": "Feature", "geometry": {"type": "LineString", "coordinates": line},
                                                               "properties": {"role": "project", "quality": "mapped"}}]}
             shape_note = "Line: Caltrans' own postmile points along the highway between the project's limits."
@@ -746,6 +761,93 @@ def add_metrolink(projects, events, features, places, shape_report, recipes):
         projects.append(card)
 
 
+GENERIC = {"project", "projects", "program", "study", "the", "and", "of", "to", "line", "metro", "transit", "corridor",
+           "improvements", "improvement", "plan", "bus", "lanes", "lane", "priority", "rail", "light", "a", "la", "los", "angeles"}
+
+
+def add_metro_events(projects, events, features):
+    """Metro's Eventbrite events, attached to the Metro project they name. Venues with coordinates become pins."""
+    f = DATA / "catalog" / "metro-events.json"
+    if not f.exists():
+        return
+    today = datetime.now(timezone.utc).date().isoformat()
+    metro = [p for p in projects if p["agency"].startswith("LA Metro")]
+
+    def keys(p):
+        words = [w for w in re.findall(r"[a-z0-9]+", p["name"].lower())]
+        core = " ".join(w for w in words if w not in GENERIC)
+        out = {p["name"].lower().replace(" project", "")}
+        if len(core.split()) >= 2 or (len(core) >= 6 and core.split()[0] not in {"north", "south", "east", "west"}):
+            out.add(core)
+        slug = re.search(r"/projects/([^/]+)", p.get("official_url") or "")
+        if slug:
+            out.add(slug.group(1).replace("-", " ").replace("_", " "))
+        return [k for k in out if len(k) >= 6]
+
+    index = [(k, p) for p in metro for k in keys(p)]
+    for ev in json.loads(f.read_text())["events"].values():
+        d = ev.get("details") or {}
+        start = d.get("start") or ev.get("start") or ""
+        if start[:10] < today:
+            continue
+        text = " ".join([ev["title"], ev.get("excerpt", ""), d.get("description", "")]).lower()
+        text = re.sub(r"[^a-z0-9]+", " ", text)
+        hits = {p["id"]: p for k, p in index if f" {re.sub(r'[^a-z0-9]+', ' ', k).strip()} " in f" {text} "}
+        if len(hits) != 1:                  # none, or too vague to say which project
+            continue
+        p = next(iter(hits.values()))
+        eid = f"{p['id']}-eb-{ev['id']}"
+        st = start if re.search(r"[+-]\d\d:\d\d$|Z$", start) else start + "-08:00"
+        e = {"id": eid, "kind": "public_meeting", "title": ev["title"], "start": st, "end": d.get("end") or ev.get("end"),
+             "venue": d.get("venue") or ("Online" if d.get("online") else "See the event page"),
+             "address": d.get("address") or "", "status": "scheduled", "source_url": ev["url"], "history": [],
+             "project_id": p["id"], "project_name": p["name"], "was_rescheduled": False}
+        if d.get("coords"):
+            e["venue_coords"] = d["coords"]
+            features.append({"type": "Feature",
+                             "properties": {"layer": "venue", "project_id": p["id"], "event_id": eid,
+                                            "title": ev["title"], "start": st, "venue": e["venue"]},
+                             "geometry": {"type": "Point", "coordinates": d["coords"]}})
+        events.append(e)
+
+
+METRO_GIS = None
+
+
+def metro_official(url):
+    """Metro's own linework for a metro.net project page (data/catalog/metro-gis.json), as a
+    FeatureCollection, and whether it is drawn on the alignment (no straight stroke over 1 km)."""
+    global METRO_GIS
+    if METRO_GIS is None:
+        f = DATA / "catalog" / "metro-gis.json"
+        METRO_GIS = json.loads(f.read_text())["projects"] if f.exists() else {}
+    m = re.search(r"metro\.net/projects/([^/?#]+)", url or "")
+    rec = METRO_GIS.get(m.group(1).lower()) if m else None
+    if not rec:
+        return None, False
+    lines, spots, good = [], [], True
+    for ft in rec["features"]:
+        if ft["length_km"] < 0.3:
+            spots += [p[0] for p in ft["paths"]]
+        else:
+            lines += ft["paths"]
+            good = good and ft["longest_stroke_km"] <= 1.0
+    feats = []
+    if lines:
+        feats.append({"type": "Feature", "geometry": {"type": "MultiLineString", "coordinates": lines},
+                      "properties": {"role": "project", "quality": "mapped" if good else "approximate"}})
+    for x, y in spots:
+        feats.append({"type": "Feature", "geometry": {"type": "Polygon", "coordinates": [geo_circle(x, y, 150)]},
+                      "properties": {"role": "site", "quality": "approximate", "label": "Project location (Metro)"}})
+    if not feats:
+        return None, False
+    return {"type": "FeatureCollection", "features": feats}, good and bool(lines)
+
+
+METRO_NOTE_GOOD = "Line: LA Metro's own project map layer (Metro GIS), drawn on the alignment."
+METRO_NOTE_ROUGH = "Line: LA Metro's planning map, which draws this project as a rough route; the final alignment may differ."
+
+
 def main() -> None:
     OUT.mkdir(parents=True, exist_ok=True)
     places = load_places()
@@ -756,6 +858,11 @@ def main() -> None:
     for path in sorted((DATA / "projects").glob("*.json")):
         p = json.loads(path.read_text())
         geom_fc = json.loads((ROOT / p["geometry_ref"]).read_text())
+        off, off_good = metro_official(p.get("official_url"))
+        shape_note = None
+        if off and off_good:
+            off["limits"] = geom_fc.get("limits")
+            geom_fc, shape_note = off, METRO_NOTE_GOOD
         placelist, pts, line_pts = match_places(places, geom_fc, p.get("affected_places"))
         listed = {x["place"]: x for x in placelist}
         quals = {f["properties"].get("quality", "approximate") for f in geom_fc["features"]}
@@ -778,6 +885,8 @@ def main() -> None:
         card["corridors"] = metadata.merge(
             metadata.extract(" ".join([p["name"], p.get("summary", "")])), p.get("corridors"))
         card["samples"] = [[round(x, 5), round(y, 5)] for x, y in line_pts[::2]] or line_pts
+        if shape_note:
+            card["shape_note"] = shape_note
         projects.append(card)
 
         for e in p.get("events", []):
@@ -813,7 +922,15 @@ def main() -> None:
             recipe = recipes.get(pid) or {}
             extra = {"mapped": False, "places": [], "samples": [],
                      "scope": SCOPE_LABEL.get(recipe.get("scope"), "Not on the map yet")}
-            if has_shape:
+            off, off_good = metro_official(rec["link"])
+            if off and (off_good or not has_shape):
+                placelist, pts, line_pts = match_places(places, off, [])
+                extra = {"mapped": True, "places": placelist,
+                         "geometry_quality": "mapped" if off_good else "approximate",
+                         "limits": recipe.get("limits"), "shape_note": METRO_NOTE_GOOD if off_good else METRO_NOTE_ROUGH,
+                         "samples": [[round(x, 5), round(y, 5)] for x, y in line_pts[::2]] or line_pts}
+                features.extend(map_features(pid, rec["title"], rec["phase"], off))
+            elif has_shape:
                 gfc = json.loads(shape_file.read_text())
                 placelist, pts, line_pts = match_places(places, gfc, [])
                 q = {f["properties"].get("quality", "mapped") for f in gfc["features"]}
@@ -840,6 +957,7 @@ def main() -> None:
     add_lacounty_pw(projects, events, features, places)
     add_caltrans(projects, events, features, places)
     add_metrolink(projects, events, features, places, shape_report, recipes)
+    add_metro_events(projects, events, features)
     for pr in projects:
         pr.setdefault("mapped", True)
     projects.sort(key=lambda pr: (not pr["mapped"], pr["name"].lower()))
