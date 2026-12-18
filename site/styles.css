@@ -528,3 +528,7 @@ body { -webkit-font-smoothing: antialiased; }
   .cat .shape { width: 96px; height: 96px; }
   .places .grid { grid-template-columns: 1fr; }
 }
+.cats { grid-template-columns: repeat(auto-fill, minmax(min(100%, 480px), 1fr)); }
+.cat { flex-direction: row; align-items: center; }
+.cat .pc-go { margin-left: auto; }
+#pf { padding-left: 46px; }
