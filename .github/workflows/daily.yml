@@ -36,6 +36,9 @@ jobs:
         run: python -u scripts/catalog.py
         timeout-minutes: 20
         continue-on-error: true
+      - name: Ledger (per-field fingerprints; today's changes go to data/catalog/changes.json)
+        run: python scripts/ledger.py
+        continue-on-error: true
       - run: python scripts/build.py
       - name: Quality check (stops the deploy on broken data; warnings go to data/quality.json)
         run: python scripts/quality.py

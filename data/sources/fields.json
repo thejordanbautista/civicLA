@@ -1,0 +1,340 @@
+{
+  "_doc": [
+    "Field map for every source coplanla reads or plans to read. One entry per source.",
+    "Use it before fetching anything: it says where each fact lives, the cheapest way to tell if it changed,",
+    "and whether the GitHub Actions job can reach it or a browser is needed.",
+    "scripts/ledger.py reads `catalog`, `id_field` and `tracked` to fingerprint every item every day;",
+    "only items whose tracked fields changed need a person, an agent or a page fetch.",
+    "Keep `status`, `access` and `checked` current; the daily review task updates them."
+  ],
+  "status_key": {
+    "live": "importer runs in the daily job and feeds the site",
+    "catalog_only": "importer runs and fills data/catalog/, but nothing is published from it yet",
+    "tested": "endpoint confirmed by hand; importer not written",
+    "blocked": "endpoint exists but automated access is refused",
+    "planned": "not yet tested"
+  },
+  "sources": [
+    {
+      "id": "lacounty-pw",
+      "agency": "LA County Public Works",
+      "status": "live",
+      "importer": "scripts/importers/lacounty_pw.py",
+      "catalog": "data/catalog/lacounty-pw.json",
+      "collection": "projects",
+      "id_field": "id",
+      "public_page": "https://pw.lacounty.gov/gis/projectsmap/",
+      "endpoints": [
+        {"name": "project layers (attributes + shapes)", "method": "GET ArcGIS query",
+         "url": "https://dpw.gis.lacounty.gov/dpw/rest/services/Regional_Projects/PW_Project_Locations/MapServer/{layer}/query",
+         "layers": {"3": "points", "4": "lines", "5": "polygons", "6": "merged polygons (not read)", "1": "in construction (not read)", "2": "in development (not read)"},
+         "filter": "SHOW_ON_INTERNET='1'", "page_size": 500},
+        {"name": "project search used by the public map (adds outreach text and schedule)", "method": "POST JSON",
+         "url": "https://pw.lacounty.gov/GIS/ProjectsMap/Home/iKSearchResult",
+         "body": {"project_search": "", "statConcept": "1", "statDes": "1", "statCons": "1", "statCompleted": "", "statOther": "",
+                  "D1": "1", "D2": "2", "D3": "3", "D4": "4", "D5": "5", "project_startdate": null, "project_enddate": null,
+                  "cP1": "true", "cP25": "true", "cPCurrent": "true"},
+         "note": "Behind Incapsula bot protection: works from a browser; may be refused from GitHub Actions. Optional."},
+        {"name": "edit dates per shape", "method": "GET ArcGIS query",
+         "url": "https://dpw.gis.lacounty.gov/dpw/rest/services/V_PIW_PROJECTS/MapServer/{0,1,2}/query",
+         "note": "EDITED_DATE per project shape; 5,226 IDs including completed work. Use to spot edits cheaply."}
+      ],
+      "freshness_signal": "status or any milestone date changes (tracked fields); EDITED_DATE on V_PIW_PROJECTS",
+      "access": {"github_actions": "ok", "browser": "ok"},
+      "fields": [
+        {"source": "PROJECT_ID", "ours": "id (site id lacpw-<id>)"},
+        {"source": "PROJECT_NAME", "ours": "name"},
+        {"source": "PROJECT_STATUS", "ours": "status -> phase", "values": "Concept, Design, Construction (site shows Design, Construction)"},
+        {"source": "PROJECT_SCOPE / PROJECT_SCOPE_DESC", "ours": "scope / description -> summary"},
+        {"source": "PROJECT_LIMIT", "ours": "limits"},
+        {"source": "PROJECT_TYPE / PUBLIC_PROJECT_TYPE", "ours": "type / public_type -> topics, mode"},
+        {"source": "PROJECT_STARTDATE / PROJECT_ENDDATE", "ours": "start / end (MM/DD/YYYY) -> steps, completion"},
+        {"source": "CON_BEGIN_PUBLIC_DISP", "ours": "construction_begins"},
+        {"source": "ADVERTISE", "ours": "milestones.advertise", "format": "epoch ms"},
+        {"source": "AWARD", "ours": "milestones.award", "format": "epoch ms"},
+        {"source": "DESIGN_PLANS_SIGNED", "ours": "milestones.design_plans_signed", "format": "epoch ms"},
+        {"source": "ACTUAL_START", "ours": "milestones.actual_start", "format": "epoch ms"},
+        {"source": "ACTUAL_FINISH", "ours": "milestones.actual_finish", "format": "epoch ms"},
+        {"source": "PROJECTED_FINISH", "ours": "milestones.projected_finish", "format": "epoch ms"},
+        {"source": "CONSTRUCTION_END", "ours": "milestones.construction_end", "format": "epoch ms"},
+        {"source": "BOARD_ACCEPT / BOARD_ADOPT", "ours": "milestones.board_accept / board_adopt", "format": "epoch ms"},
+        {"source": "ENGINEER_EST / CONTRACT_COST / PROJECT_BUDGET / PROJ_BUDGET_TPCE", "ours": "costs.*"},
+        {"source": "WEBSITE", "ours": "website (kept only if an official domain)"},
+        {"source": "CITY_COMMUNITY", "ours": "communities"},
+        {"source": "RECORD_MANAGER", "ours": "division"},
+        {"source": "COMMUNITY_OUTREACH (search endpoint only)", "ours": "outreach", "note": "what neighbors are told and when"},
+        {"source": "SCHEDULE (search endpoint only)", "ours": "schedule_text"},
+        {"source": "geometry layers 3/4/5", "ours": "geometry.points/lines/polygons"}
+      ],
+      "tracked": ["name", "status", "start", "end", "construction_begins", "milestones", "costs", "outreach", "website"],
+      "known_gaps": [
+        "2026-12-18: live search lists 346 projects; site shows 283. 66 missing: 43 facility (Project Management Construction), 22 Concept, 1 other.",
+        "3 site projects no longer listed live: RDC0015986, RDC0016479, FCC0001316."
+      ],
+      "checked": "2026-12-18"
+    },
+    {
+      "id": "caltrans-shopp",
+      "agency": "Caltrans (all districts; site shows District 7 LA County)",
+      "status": "live",
+      "importer": "scripts/importers/caltrans_shopp.py",
+      "catalog": "data/catalog/caltrans-shopp.json",
+      "collection": "projects",
+      "id_field": "id",
+      "public_page": "https://projectbook.dot.ca.gov/",
+      "endpoints": [
+        {"name": "SHOPP Ten-Year Project Book, full data", "method": "GET CSV",
+         "url": "https://tableau-public.dot.ca.gov/views/SHOPPProjectBook/ProjectBookDashboard.csv",
+         "note": "~11,000 rows (one per activity), 1,754 SHOPP IDs statewide. Group by SHOPP ID."},
+        {"name": "postmile points for map lines", "method": "GET ArcGIS query",
+         "url": "https://gisdata.dot.ca.gov/arcgis/rest/services/CHhighway/SHN_Postmiles_Tenth/FeatureServer/0/query"}
+      ],
+      "freshness_signal": "status, advertise year or cost changes per SHOPP ID",
+      "access": {"github_actions": "ok", "browser": "ok"},
+      "fields": [
+        {"source": "SHOPP ID", "ours": "id (site id caltrans-<id>)"},
+        {"source": "District / County / Route / Begin Mile / End Mile", "ours": "district / county / route / begin_pm / end_pm"},
+        {"source": "Project Description", "ours": "description -> summary"},
+        {"source": "Project Status", "ours": "status -> phase", "values": "Conceptual, In Planning, In Design"},
+        {"source": "Planning or Post-Planning?", "ours": "planning_stage"},
+        {"source": "Advertised Year", "ours": "advertise_year -> Construction step 'Advertised <year>'"},
+        {"source": "Project Cost ($K)", "ours": "cost"},
+        {"source": "Activities / Activity / Units / Measure Values", "ours": "activities, category"},
+        {"source": "Avg. Latitude / Longitude", "ours": "point"}
+      ],
+      "tracked": ["status", "advertise_year", "cost", "description", "planning_stage"],
+      "known_gaps": [
+        "Only projects not yet under construction. Projects in construction drop off the book: need District 7 project pages or the lane-closure feed (caltrans-lcs).",
+        "2026-12-18: all 200 LA County District 7 projects match the site."
+      ],
+      "checked": "2026-12-18"
+    },
+    {
+      "id": "metro-projects",
+      "agency": "LA Metro",
+      "status": "live",
+      "importer": "scripts/importers/metro_directory.py",
+      "catalog": "data/catalog/metro.json",
+      "collection": "projects",
+      "id_field": "slug",
+      "public_page": "https://www.metro.net/projects/",
+      "endpoints": [
+        {"name": "WordPress projects feed", "method": "GET JSON",
+         "url": "https://www.metro.net/wp-json/wp/v2/projects?per_page=100&_fields=id,slug,link,title,modified,parent",
+         "note": "61 projects. `modified` is the change signal; only changed pages are re-read."},
+        {"name": "project page header", "method": "GET HTML", "url": "https://www.metro.net/projects/{slug}/",
+         "note": "Project Type, Current Phase, Estimated Project Completion; meeting notices appear in page text"}
+      ],
+      "freshness_signal": "modified",
+      "access": {"github_actions": "ok", "browser": "ok"},
+      "fields": [
+        {"source": "slug / link", "ours": "slug / link"},
+        {"source": "title.rendered", "ours": "title"},
+        {"source": "modified", "ours": "modified"},
+        {"source": "page: Project Type", "ours": "type"},
+        {"source": "page: Current Phase", "ours": "phase"},
+        {"source": "page: Estimated Project Completion", "ours": "completion"}
+      ],
+      "tracked": ["title", "modified", "phase", "completion", "status"],
+      "known_gaps": [
+        "2026-12-18: 61 live, 48 on site. Real projects not on site: foothill-extension, eastside-access-improvements-1st-central-station. Others are programs/committees."
+      ],
+      "checked": "2026-12-18"
+    },
+    {
+      "id": "metro-events",
+      "agency": "LA Metro",
+      "status": "live",
+      "importer": "scripts/importers/metro_events.py",
+      "catalog": "data/catalog/metro-events.json",
+      "collection": "events",
+      "id_field": "id",
+      "endpoints": [{"name": "Eventbrite widget feed", "method": "GET JSON", "url": "https://www.metro.net/wp-json/widget-for-eventbrite-api/v1/eb_events"}],
+      "freshness_signal": "new event id or changed start",
+      "access": {"github_actions": "ok", "browser": "ok"},
+      "fields": [{"source": "title / start / end / url / excerpt", "ours": "title / start / end / url / excerpt"}],
+      "tracked": ["title", "start", "end", "url"],
+      "known_gaps": ["Mostly outreach events (sign-ups, tours); project meetings are usually on project pages or Metro news notices."],
+      "checked": "2026-12-18"
+    },
+    {
+      "id": "lacity-eir",
+      "agency": "LA City Planning",
+      "status": "live",
+      "importer": "scripts/importers/lacity_eir.py",
+      "catalog": "data/catalog/lacity-eir.json",
+      "collection": "projects",
+      "id_field": "case",
+      "public_page": "https://planning.lacity.gov/development-services/eir",
+      "endpoints": [
+        {"name": "EIR list (JSON behind the page)", "method": "GET JSON", "url": "https://planning.lacity.gov/rest/api/eir/0/0",
+         "note": "312 cases: title, case numbers, links to NOP / Draft / Final / additional docs. No dates."},
+        {"name": "each document page", "method": "GET HTML", "url": "https://planning.lacity.gov/development-services/eir/{slug}",
+         "note": "plan area, address, description, comment deadline, meetings"}
+      ],
+      "freshness_signal": "a case's set of document links changes (new Draft, Final or additional docs), or its comment period is open",
+      "access": {"github_actions": "ok", "browser": "ok"},
+      "fields": [
+        {"source": "eirNumber", "ours": "case / cases"},
+        {"source": "projectTitle", "ours": "title"},
+        {"source": "noticeOfPreparation / draftEIR / finalEIR / additionalDocs", "ours": "docs -> stage, stage_url"},
+        {"source": "page text", "ours": "plan_areas, council_district, address, description, comment_due, meetings, nop_meetings"}
+      ],
+      "tracked": ["title", "docs", "stage", "comment_due", "meetings", "nop_meetings", "latest_date"],
+      "known_gaps": [
+        "Site shows 31 of ~296 catalogued cases. Hearing calendar and non-EIR cases not yet read."
+      ],
+      "checked": "2026-12-18"
+    },
+    {
+      "id": "metrolink-score",
+      "agency": "Metrolink (SCRRA)",
+      "status": "live",
+      "importer": "scripts/importers/metrolink_score.py",
+      "catalog": "data/catalog/metrolink-score.json",
+      "collection": "projects",
+      "id_field": "id",
+      "endpoints": [{"name": "SCORE program list page", "method": "GET HTML",
+                     "url": "https://metrolinktrains.com/about/agency/program-delivery-engineering/programs-projects/score/"}],
+      "freshness_signal": "list membership, name, link or summary changes",
+      "access": {"github_actions": "ok", "browser": "ok"},
+      "fields": [{"source": "list row: number / name / lead / link; project page summary", "ours": "number / name / lead / link / summary"}],
+      "tracked": ["name", "link", "lead", "summary", "program"],
+      "checked": "2026-12-18"
+    },
+    {
+      "id": "metro-gis",
+      "agency": "LA Metro",
+      "status": "live",
+      "importer": "scripts/importers/metro_gis.py",
+      "catalog": "data/catalog/metro-gis.json",
+      "collection": "projects",
+      "id_field": null,
+      "endpoints": [{"name": "Metro Transit, Highway, and Active Transportation Projects", "method": "GET ArcGIS query",
+                     "url": "https://services8.arcgis.com/TNoJFjk1LsD45Juj/arcgis/rest/services/Metro_Transit_and_Highway_Projects/FeatureServer/0/query"}],
+      "freshness_signal": "layer editingInfo.lastEditDate (stored as layer_edited)",
+      "access": {"github_actions": "ok", "browser": "ok"},
+      "tracked": ["features"],
+      "checked": "2026-12-18"
+    },
+    {
+      "id": "legistar",
+      "agency": "Agencies on Granicus Legistar (meetings and agenda items)",
+      "status": "catalog_only",
+      "importer": "scripts/importers/legistar.py",
+      "catalog": "data/catalog/legistar-{client}.json",
+      "collection": "events",
+      "id_field": "id",
+      "endpoints": [
+        {"name": "meetings", "method": "GET JSON", "url": "https://webapi.legistar.com/v1/{client}/events?$filter=EventDate ge datetime'YYYY-MM-DD'"},
+        {"name": "agenda items", "method": "GET JSON", "url": "https://webapi.legistar.com/v1/{client}/matters?$filter=MatterIntroDate ge datetime'YYYY-MM-DD'"}
+      ],
+      "clients_confirmed": {
+        "metro": "LA Metro Board", "lacounty": "LA County Board of Supervisors", "lacdrp": "LA County Regional Planning Commission and Hearing Officer",
+        "sanbernardino": "San Bernardino County Board of Supervisors", "riversideca": "City of Riverside", "fontana": "City of Fontana", "pomona": "City of Pomona"
+      },
+      "clients_refused_403": ["ventura", "venturacounty", "rivco", "sbcounty", "lacity", "pasadena", "glendale", "burbank", "santamonica", "anaheim", "irvine", "santaana", "oxnard", "ontario", "torrance", "inglewood", "downey", "thousandoaks", "simivalley"],
+      "clients_stale": {"longbeach": "nothing after 2023-10; Long Beach moved to another system"},
+      "freshness_signal": "new EventId / MatterId, or EventLastModifiedUtc / MatterLastModifiedUtc",
+      "access": {"github_actions": "403 for metro (2026-12-18 status.json), even with Accept: application/json; likely the runner's IP",
+                 "browser": "ok, no key (tested 2026-12-17/18 for metro, octa, lacounty, lacdrp, sanbernardino)"},
+      "fields": [
+        {"source": "EventId / EventBodyName / EventDate / EventTime / EventLocation / EventAgendaFile / EventInSiteURL", "ours": "id / body / date / time / location / agenda_url / details_url"},
+        {"source": "MatterFile / MatterTitle / MatterTypeName / MatterStatusName / MatterIntroDate", "ours": "agenda item for a project"}
+      ],
+      "tracked": ["date", "time", "location", "agenda_status", "agenda_url"],
+      "known_gaps": ["Runs from a browser (daily review task) until the job can reach it."],
+      "checked": "2026-12-18"
+    },
+    {
+      "id": "ceqanet",
+      "agency": "State Clearinghouse (every CEQA lead agency)",
+      "status": "blocked",
+      "endpoints": [{"name": "search", "method": "GET HTML", "url": "https://ceqanet.lci.ca.gov/Search/Advanced"}],
+      "access": {"github_actions": "blocked (bot check)", "browser": "blocked (Cloudflare 'Verify you are human'; a person's click did not clear it on 2026-12-17)"},
+      "known_gaps": ["Ask state.clearinghouse@lci.ca.gov for a feed or bulk export. Partial substitute: aqmd-ceqa-letters."],
+      "checked": "2026-12-17"
+    },
+    {
+      "id": "aqmd-ceqa-letters",
+      "agency": "South Coast AQMD (comment letters on other agencies' CEQA documents)",
+      "status": "tested",
+      "endpoints": [{"name": "monthly comment letters", "method": "GET HTML",
+                     "url": "https://www.aqmd.gov/home/rules-compliance/ceqa/commenting-agency/comment-letters-year-{YYYY}/{month}-{YYYY}-igr-comment-letters"}],
+      "freshness_signal": "new letter code in the current month's page",
+      "fields": [{"source": "code like LAC261014-01 (county prefix LAC/ORC/RVC/SBC + date)", "ours": "id, county, received date"},
+                 {"source": "document type + project title", "ours": "stage, title"}],
+      "known_gaps": ["Lead agency only inside each PDF."],
+      "checked": "2026-12-17"
+    },
+    {
+      "id": "lacounty-planning-ceqa",
+      "agency": "LA County Regional Planning",
+      "status": "tested",
+      "endpoints": [{"name": "CEQA notices list", "method": "GET HTML", "url": "https://planning.lacounty.gov/environmental-review/public-notice/"}],
+      "freshness_signal": "new 'Posted MM/DD/YYYY' entry",
+      "checked": "2026-12-17"
+    },
+    {
+      "id": "port-la-ceqa",
+      "agency": "Port of Los Angeles",
+      "status": "tested",
+      "endpoints": [{"name": "environmental documents", "method": "GET HTML", "url": "https://portoflosangeles.org/ceqa",
+                     "note": "Three lists (review open / closed / certified). Dates show only after expanding an entry."}],
+      "freshness_signal": "project moves between lists; new document row",
+      "checked": "2026-12-17"
+    },
+    {
+      "id": "port-lb-ceqa",
+      "agency": "Port of Long Beach",
+      "status": "tested",
+      "endpoints": [{"name": "CEQA/NEPA notices", "method": "GET HTML", "url": "https://www.polb.com/ceqa"}],
+      "freshness_signal": "list between 'NOTICE TYPE KEY' and 'DOCUMENT ARCHIVE' changes",
+      "checked": "2026-12-17"
+    },
+    {
+      "id": "ladwp-construction",
+      "agency": "LADWP",
+      "status": "tested",
+      "endpoints": [{"name": "construction projects by area", "method": "GET HTML",
+                     "url": "https://www.ladwp.com/community/construction-projects/{west-valley|east-valley|west-la|metro-central-area|harbor-san-pedro|other}?page={n}",
+                     "note": "Parse 'Learn more about <title>' links; ~55 active projects"}],
+      "freshness_signal": "link list per area changes",
+      "checked": "2026-12-17"
+    },
+    {
+      "id": "sce-projects",
+      "agency": "Southern California Edison",
+      "status": "tested",
+      "endpoints": [{"name": "projects in progress by county", "method": "GET HTML", "url": "https://www.sce.com/about-us/reliability/upgrading-transmission"}],
+      "freshness_signal": "link list under /projects-in-progress/ changes",
+      "checked": "2026-12-17"
+    },
+    {
+      "id": "cpuc-ceqa",
+      "agency": "CPUC (utility projects under CEQA review)",
+      "status": "tested",
+      "endpoints": [{"name": "current projects", "method": "GET HTML", "url": "https://www.cpuc.ca.gov/industries-and-topics/electrical-energy/infrastructure/permitting-and-environmental-review/current-projects"}],
+      "freshness_signal": "project status text per proceeding number",
+      "checked": "2026-12-17"
+    },
+    {
+      "id": "ladbs-permits",
+      "agency": "LA Building & Safety",
+      "status": "tested",
+      "endpoints": [{"name": "building permits issued 2020-present", "method": "GET Socrata",
+                     "url": "https://data.lacity.org/resource/pi9x-tg5x.json?$where=issue_date >= 'YYYY-MM-DD' AND permit_type in('Bldg-New','Bldg-Addition') AND valuation::number >= 5000000"}],
+      "freshness_signal": "issue_date",
+      "checked": "2026-12-17"
+    },
+    {
+      "id": "caltrans-lcs",
+      "agency": "Caltrans lane closures (projects under construction)",
+      "status": "tested",
+      "endpoints": [{"name": "lane closure feed", "method": "GET JSON", "url": "https://cwwp2.dot.ca.gov/data/d7/lcs/lcsStatusD07.json",
+                     "note": "4,000+ closures in D7; keep durationOfClosure = 'Long Term' and group by route + place + work type"}],
+      "freshness_signal": "closure index / end date",
+      "checked": "2026-12-17"
+    }
+  ]
+}

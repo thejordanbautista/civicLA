@@ -18,7 +18,7 @@ from __future__ import annotations
 import collections
 import json
 import math
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 import re
 import sys
 from collections import Counter
@@ -495,7 +495,8 @@ def add_lacounty_pw(projects, events, features, places):
     topic = {"Transportation": "transportation", "Road": "transportation", "Water Resources": "water"}
     global PLACE_NAMES
     PLACE_NAMES = {pl["properties"]["name"] for pl in places} | {"Florence Firestone", "Covina", "Industry", "Azusa"}
-    for rec in json.loads(path.read_text())["projects"].values():
+    pw_catalog = json.loads(path.read_text())
+    for rec in pw_catalog["projects"].values():
         if rec.get("status_on_site") or rec.get("status") not in ("Design", "Construction", "Planning"):
             continue
         pid = "lacpw-" + _slug(rec["id"])
@@ -535,7 +536,9 @@ def add_lacounty_pw(projects, events, features, places):
                          "used_for": "name, status, description, dates, project extent"}]
                        + ([{"label": "Project page", "url": rec["website"], "used_for": "details"}] if rec.get("website") else []),
             "timeline": [{"date": (rec.get("first_seen") or "")[:10], "change": "Added to coplanla from Public Works' projects map", "source": url}],
-            "last_checked": None, "corridors": metadata.extract(" ".join([rec["name"], rec.get("limits") or "", desc[:400]])),
+            "last_checked": pw_catalog.get("checked"), "corridors": metadata.extract(" ".join([rec["name"], rec.get("limits") or "", desc[:400]])),
+            "milestones": rec.get("milestones") or None,
+            "outreach": rec.get("outreach") or None,
         }
         if feats:
             placelist, pts, line_pts = match_places(places, fc, [])
@@ -663,7 +666,8 @@ def add_caltrans(projects, events, features, places):
     path = DATA / "catalog" / "caltrans-shopp.json"
     if not path.exists():
         return
-    for rec in json.loads(path.read_text())["projects"].values():
+    ct_catalog = json.loads(path.read_text())
+    for rec in ct_catalog["projects"].values():
         if rec.get("county") != "LA" or rec.get("status_in_book"):
             continue
         pid = "caltrans-" + _slug(rec["id"])
@@ -692,7 +696,7 @@ def add_caltrans(projects, events, features, places):
                         {"label": "Caltrans District 7 projects", "url": "https://dot.ca.gov/caltrans-near-me/district-7/district-7-projects",
                          "used_for": "project pages and public meetings"}],
             "timeline": [{"date": (rec.get("first_seen") or "")[:10], "change": "Added to coplanla from the SHOPP Project Book", "source": "https://projectbook.dot.ca.gov/"}],
-            "last_checked": None, "case": f"SHOPP ID {rec['id']}",
+            "last_checked": ct_catalog.get("checked"), "case": f"SHOPP ID {rec['id']}",
             "corridors": metadata.merge(metadata.extract(rec.get("description") or ""), {"freeways": [rec["route_label"]]}),
         }
         lrs = rec.get("lines_lrs") or []
@@ -748,7 +752,8 @@ def add_metrolink(projects, events, features, places, shape_report, recipes):
     path = DATA / "catalog" / "metrolink-score.json"
     if not path.exists():
         return
-    for rec in json.loads(path.read_text())["projects"].values():
+    ml_catalog = json.loads(path.read_text())
+    for rec in ml_catalog["projects"].values():
         pid = rec["id"]
         rc = recipes.get(pid) or {}
         if rec.get("status") == "removed_from_site" or "Los Angeles" not in (rc.get("county") or "") or rc.get("same_as"):
@@ -765,7 +770,7 @@ def add_metrolink(projects, events, features, places, shape_report, recipes):
             "sources": [{"label": "Metrolink SCORE projects", "url": "https://metrolinktrains.com/about/agency/program-delivery-engineering/programs-projects/score/",
                          "used_for": "name, program, lead agency"}] + ([{"label": "Project page", "url": rec["link"], "used_for": "description"}] if rec.get("link") else []),
             "timeline": [{"date": (rec.get("first_seen") or "")[:10], "change": "Added to coplanla from Metrolink's SCORE list", "source": url}],
-            "last_checked": None, "corridors": metadata.extract(rec["name"] + " " + (rec.get("summary") or "")[:400]),
+            "last_checked": ml_catalog.get("checked"), "corridors": metadata.extract(rec["name"] + " " + (rec.get("summary") or "")[:400]),
         }
         shape_file = DATA / "geo" / f"{pid}.geojson"
         if shape_file.exists() and (shape_report.get(pid) or {}).get("status") == "ok":
@@ -1035,6 +1040,11 @@ def main() -> None:
               lambda q: q["kind"] == "unincorporated"),
     ]
 
+    today = datetime.now(timezone.utc).astimezone(timezone(timedelta(hours=-8))).date().isoformat()
+    for e in events:                          # a date that has gone by is no longer "scheduled"
+        if (e.get("end") or e["start"])[:10] < today and e.get("status") in ("scheduled", "rescheduled"):
+            e["status_before_past"] = e["status"]
+            e["status"] = "past"
     events.sort(key=lambda e: e["start"])
     dump = lambda name, obj: (OUT / name).write_text(json.dumps(obj, separators=(",", ":"), ensure_ascii=False))
     for p in projects:                       # tidy every name the same way, whatever the source

@@ -13,6 +13,16 @@ Status key: ✅ working in the daily job · 🔎 confirmed it exists, importer n
 ```
 Nothing reaches the site without step 3. Meetings and deadlines then update on their own.
 
+## Field map and ledger (read these before fetching anything)
+
+- `data/sources/fields.json`: every source, its endpoints and layers, which of its fields map to ours,
+  the cheapest change signal, whether GitHub Actions or only a browser can reach it, and known gaps.
+- `data/catalog/ledger.json`: every catalog item with first/last seen, last changed, and a short hash per
+  tracked field (written daily by `scripts/ledger.py`, after the catalog step).
+- `data/catalog/changes.json`: only today's new / changed / missing items. This is the daily to-do list:
+  nothing outside it needs a page fetch or a review.
+- `data/catalog/changes-log.jsonl`: running history of those changes.
+
 ## Wide nets first (one importer covers many agencies)
 
 | Source | Covers | Mechanic | Status |
