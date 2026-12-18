@@ -375,7 +375,7 @@ PW_WORK = [
     (r"bike|bicycle", "Bike lanes"), (r"curb ramp|\bADA\b", "Curb ramp upgrades"),
     (r"concrete repair|curb and gutter|\bC&G\b|driveway", "Sidewalk and curb repairs"),
     (r"sidewalk|pedestrian|crosswalk", "Sidewalk and crosswalk work"),
-    (r"micro-?mill|resurfac|repav|pavement|slurry|overlay|asphalt|road rehab", "Street repaving"),
+    (r"micro-?mill|resurfac|repav|pavement|slurry|overlay|asphalt|road rehab|reconstruct[\w ]{0,30}(?:streets|roads)", "Street repaving"),
     (r"water main|water line|8-inch|pipeline", "Water main replacement"), (r"pump (?:station|plant)", "Pump station upgrade"),
     (r"spreading ground|stormwater|infiltration|multi-benefit", "Stormwater capture"), (r"\bwells?\b", "Water wells"),
     (r"storm drain|catch basin|drainage|culvert", "Storm drain work"), (r"bridge", "Bridge work"),
@@ -389,6 +389,12 @@ PW_ABBR = [(r"\bBl\b\.?", "Blvd"), (r"\bAv\b\.?", "Ave"), (r"\bCyn\b", "Canyon")
 
 
 PLACE_NAMES = set()
+
+
+def _first_work(desc):
+    """The kind of work the description names first ('micro-mill … and ADA curb ramps' is repaving)."""
+    hits = [(m.start(), lbl) for pat, lbl in PW_WORK if (m := re.search(pat, desc or "", re.I))]
+    return min(hits)[1] if hits else None
 
 
 def _pw_name(name, desc, place_names):
@@ -421,7 +427,7 @@ def _pw_name(name, desc, place_names):
     right = re.sub(r"\s+(?:btwn?|between)\s+(.+?)\s+and\s+(.+)$", r", \1 to \2", right)
     if base not in place_names and left not in place_names:
         return f"{left}: {right}" if re.search(r"TSSP|Program", left) is None else n
-    work = next((lbl for pat, lbl in PW_WORK if re.search(pat, desc or "", re.I)), None)
+    work = _first_work(desc)
     if not work or re.search(r"(?i)[a-z]{3,}\s+(?:repair|replacement|upgrade|improvement|project|rehabilitation)", right, re.I):
         return f"{right}, {left}"
     loc = re.sub(r"(\w) at (\w)", r"\1 and \2", right) if not re.match(r"^\d", right) else right
