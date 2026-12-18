@@ -1,6 +1,6 @@
 {
  "source": "https://planning.lacity.gov/development-services/eir",
- "checked": "2026-12-18T01:44:38+00:00",
+ "checked": "2026-12-18T01:57:19+00:00",
  "projects": {
   "ENV-2024-6372-EIR": {
    "case": "ENV-2024-6372-EIR",
@@ -380,11 +380,12 @@
    "latest_date": null,
    "nop_meetings": [],
    "nop_comment_due": null,
-   "fetched": "2026-12-18T01:35:52+00:00",
+   "fetched": "2026-12-18T01:57:19+00:00",
    "topic": "development",
    "stage_key": "finalEIR",
    "desc_v2": true,
-   "desc_v3": true
+   "desc_v3": true,
+   "desc_v4": true
   },
   "ENV-2016-3343-EIR": {
    "case": "ENV-2016-3343-EIR",
@@ -102857,11 +102858,12 @@
    "latest_date": "2026-11-22",
    "nop_meetings": [],
    "nop_comment_due": null,
-   "fetched": "2026-12-18T01:35:52+00:00",
+   "fetched": "2026-12-18T01:57:19+00:00",
    "topic": "planning",
    "stage_key": "draftEIR",
    "desc_v2": true,
-   "desc_v3": true
+   "desc_v3": true,
+   "desc_v4": true
   },
   "ENV-2022-1960-EIR": {
    "case": "ENV-2022-1960-EIR",
@@ -102881,12 +102883,12 @@
    "plan_areas": "Brentwood-Pacific Palisades",
    "council_district": "11 - Park",
    "location": "17502 and 17508 West Revello Drive, 17488 and 17496 West Revello Drive, and 17501 and 17509 West Posetano Road, Los Angeles, CA 902727",
-   "description": "",
+   "description": "The Project would construct three two-story, single-family residences (SFRs) on a 0.5- acre Project Site. Each SFR would include a main residence with basement, pool and spa, retaining walls, decks Notice of Preparation for Revello-Posetano Residential Project Page 2 of 4 with trellises, attached garage, and an attached Accessory Dwelling Unit (ADU). The three SFRs (including the attached ADUs) would range in size from 4,864 square feet to 5,186 square feet.",
    "comment_due": null,
    "comment_due_time": null,
    "meetings": [],
    "latest_date": null,
-   "fetched": "2026-12-18T01:44:38+00:00",
+   "fetched": "2026-12-18T01:57:19+00:00",
    "topic": "development",
    "address": "17502 West Revello Drive, Los Angeles, CA",
    "stage_key": "noticeOfPreparation",
@@ -102900,7 +102902,8 @@
    "desc_v3": true,
    "parcels_v6": true,
    "parcels_v7": true,
-   "parcels_v8": true
+   "parcels_v8": true,
+   "desc_v4": true
   },
   "ENV-2023-2307-EIR": {
    "case": "ENV-2023-2307-EIR",
@@ -103134,11 +103137,12 @@
     }
    ],
    "nop_comment_due": null,
-   "fetched": "2026-12-18T01:35:52+00:00",
+   "fetched": "2026-12-18T01:57:19+00:00",
    "topic": "planning",
    "stage_key": "finalEIR",
    "desc_v2": true,
-   "desc_v3": true
+   "desc_v3": true,
+   "desc_v4": true
   },
   "ENV-2023-6757-EIR": {
    "case": "ENV-2023-6757-EIR",
@@ -105348,11 +105352,12 @@
    "latest_date": null,
    "nop_meetings": [],
    "nop_comment_due": null,
-   "fetched": "2026-12-18T01:35:52+00:00",
+   "fetched": "2026-12-18T01:57:19+00:00",
    "topic": "planning",
    "stage_key": "finalEIR",
    "desc_v2": true,
-   "desc_v3": true
+   "desc_v3": true,
+   "desc_v4": true
   },
   "ENV-2015-3033-EIR": {
    "case": "ENV-2015-3033-EIR",
@@ -105568,7 +105573,7 @@
     ]
    },
    "parcel_ain": null,
-   "fetched": "2026-12-18T01:35:52+00:00",
+   "fetched": "2026-12-18T01:57:19+00:00",
    "parcel_ains": [
     "5072018007",
     "5072018008",
@@ -105583,7 +105588,8 @@
    "parcel_match": "exact",
    "parcels_v5": true,
    "parcels_v6": true,
-   "desc_v3": true
+   "desc_v3": true,
+   "desc_v4": true
   },
   "ENV-2022-6688-EIR": {
    "case": "ENV-2022-6688-EIR",
@@ -106110,11 +106116,12 @@
    "latest_date": null,
    "nop_meetings": [],
    "nop_comment_due": null,
-   "fetched": "2026-12-18T01:35:52+00:00",
+   "fetched": "2026-12-18T01:57:19+00:00",
    "topic": "development",
    "stage_key": "finalEIR",
    "desc_v2": true,
-   "desc_v3": true
+   "desc_v3": true,
+   "desc_v4": true
   },
   "ENV-2017-1015-EIR": {
    "case": "ENV-2017-1015-EIR",
@@ -107606,11 +107613,12 @@
    "latest_date": null,
    "nop_meetings": [],
    "nop_comment_due": null,
-   "fetched": "2026-12-18T01:35:52+00:00",
+   "fetched": "2026-12-18T01:57:19+00:00",
    "topic": "planning",
    "stage_key": "finalEIR",
    "desc_v2": true,
-   "desc_v3": true
+   "desc_v3": true,
+   "desc_v4": true
   },
   "ENV-2016-4064-EIR": {
    "case": "ENV-2016-4064-EIR",
@@ -107632,7 +107640,7 @@
    "plan_areas": "Central City North",
    "council_district": "1",
    "location": "1251 N SPRING ST, 1310, 1322, 1380, 1030, 1040, 1050 N BROADWAY",
-   "description": "The Elysian Park Lofts Project involves development of a mixed-use residential and commercial retail project (Project) consisting of approximately 920 residential units, including 17 live-work units, approximately 17,941 square feet (sf) of neighborhood-serving retail uses, and approximately 5,465 sf of leasing offices. All existing structures on the Project site would be demolished, including a one-story, wood modular building at the southwestern corner of the Project site, a rectangular one-story metal building at the western boundary of the Project site, a wood trailer shed at the southeastern boundary of the Project site, a metal storage container, and a one-story building that is attached to an adjacent off-site building, as well as surface parking, site improvements, and fences at the southern portion of the Project site. Upon completion, the Project would result in 1,159,800 square feet of new floor area with a 3.3 floor to area ratio (FAR). The Project site consists of a north parcel (“North Parcel”) and a south parcel (“South Parcel”). The North Parcel would be developed with approximately 469 dwelling units, including 10 live-work units, in 3 buildings over a 3-level subterranean parking garage. Building A on the North Parcel would be 7 stories and approximately 85 feet high; Building B would be 14 stories and approximately 170 feet high; and Building C would be 8 stories and approximately 100 feet high. The North Parcel would include 8,070 sf of neighborhood-servin",
+   "description": "The Elysian Park Lofts Project involves development of a mixed-use residential and commercial retail project (Project) consisting of approximately 920 residential units, including 17 live-work units, approximately 17,941 square feet (sf) of neighborhood-serving retail uses, and approximately 5,465 sf of leasing offices. All existing structures on the Project site would be demolished, including a one-story, wood modular building at the southwestern corner of the Project site, a rectangular one-story metal building at the western boundary of the Project site, a wood trailer shed at the southeastern boundary of the Project site, a metal storage container, and a one-story building that is attached to an adjacent off-site building, as well as surface parking, site improvements, and fences at the southern portion of the Project site. Upon completion, the Project would result in 1,159,800 square feet of new floor area with a 3.3 floor to area ratio (FAR). The Project site consists of a north parcel (“North Parcel”) and a south parcel (“South Parcel”). The North Parcel would be developed with approximately 469 dwelling units, including 10 live-work units, in 3 buildings over a 3-level subterranean parking garage. Building A on the North Parcel would be 7 stories and approximately 85 feet high; Building B would be 14 stories and approximately 170 feet high; and Building C would be 8 stories and approximately 100 feet high. The North Parcel would include 8,070 sf of neig",
    "comment_due": null,
    "comment_due_time": null,
    "meetings": [],
@@ -107932,7 +107940,7 @@
     ]
    },
    "parcel_ain": null,
-   "fetched": "2026-12-18T01:44:38+00:00",
+   "fetched": "2026-12-18T01:57:19+00:00",
    "parcel_ains": [
     "5414016002"
    ],
@@ -107943,7 +107951,8 @@
    "parcels_v5": true,
    "parcels_v6": true,
    "parcels_v7": true,
-   "parcels_v8": true
+   "parcels_v8": true,
+   "desc_v4": true
   },
   "ENV-2019-6645-EIR": {
    "case": "ENV-2019-6645-EIR",
@@ -108141,7 +108150,7 @@
    "plan_areas": "Central City North",
    "council_district": "14 - Jurado",
    "location": "1614 E 7th Street (1600-1620 and 1621 East 7th Place; 1524-1732 East 7th Street; 712-726 and 735 South Lawrence Street; 713-735 South Decatur Street; and 725 South Channing Street), Los Angeles, California 90021",
-   "description": "",
+   "description": "The Alameda Crossing Project (Project) would develop a 364,027 sf entertainment studio campus comprised of four buildings on an approximately nine-acre site1, and consisting of 174,356 square feet of sound stage uses, 132,657 square feet of ancillary office uses, and 57,014 square feet of accessory uses (such as mill, production support, commissary, and cafe). Building heights would range from 64 feet for the sound stage uses to a maximum of 132 feet for a single office building. The Project also proposes to merge the adjacent Channing Street, Lawrence Street, and 7th Place public rights-of-way into the Project Site. Two existing buildings totaling 136,438 sf would be demolished. The following table identifies the existing and proposed uses for the Project: Summary of Existing and Proposed Floor Areaa Land Use Floor Area Existing (All to Be Removed) Industrial 106,238 sf Office 30,200 sf Total Existing Floor Area to Be Removed 136,438 sf New Construction Soundstages 174,356 sf Office 132,657 sf Production Support 27,492 sf Mill Space 17,555 sf Café 622 sf Commissary 6,103 sf Covered Open Space 5,242 sf Total Floor Area Upon Completion 364,027 sfb sf = square feet a Square footage is calculated pursuant to the Los Angeles Municipal Code (LAMC) definition of floor area for the purpose of calculating FAR. In accordance with LAMC Section 12.03, floor area is defined as “[t]he area in square feet confined within the exterior walls of a building, but not including the area of the f",
    "comment_due": null,
    "comment_due_time": null,
    "meetings": [],
@@ -108477,7 +108486,7 @@
     ]
    },
    "parcel_ain": null,
-   "fetched": "2026-12-18T01:44:38+00:00",
+   "fetched": "2026-12-18T01:57:19+00:00",
    "parcel_ains": [
     "5166034008",
     "5164022002",
@@ -108494,7 +108503,8 @@
    "parcels_v5": true,
    "parcels_v6": true,
    "parcels_v7": true,
-   "parcels_v8": true
+   "parcels_v8": true,
+   "desc_v4": true
   },
   "ENV-2020-3533-EIR": {
    "case": "ENV-2020-3533-EIR",
@@ -109713,9 +109723,10 @@
    "latest_date": null,
    "nop_meetings": [],
    "nop_comment_due": null,
-   "fetched": "2026-12-18T01:35:52+00:00",
+   "fetched": "2026-12-18T01:57:19+00:00",
    "desc_v2": true,
-   "desc_v3": true
+   "desc_v3": true,
+   "desc_v4": true
   },
   "ENV-2023-1348-EIR": {
    "case": "ENV-2023-1348-EIR",
@@ -112813,12 +112824,12 @@
    "stage": "Notice of Preparation",
    "stage_url": "https://planning.lacity.gov/development-services/eir/sunset-las-palmas-studios-enhancement-plan",
    "first_seen": "2026-12-17T18:00:42+00:00",
-   "topic": "planning",
+   "topic": "development",
    "stage_key": "noticeOfPreparation",
    "plan_areas": "Hollywood",
    "council_district": "13 - Soto-Martinez",
    "location": "6650 West Romaine Street and 6619 West Barton Avenue, Los Angeles, CA 90038",
-   "description": "",
+   "description": "The Sunset Las Palmas Studios Enhancement Plan Project involves the construction of 129,783 square feet of entertainment studio uses within five buildings on an approximately 3- acre site, comprised of four sound stages totaling 59,900 square feet and a production support building with 69,883 square feet of floor area, and a maximum building height of 63 feet and two subterranean parking levels. All existing buildings and structures, including 25,367 square feet of production support and office uses and a parking structure, would be removed. The following table identifies the existing and proposed uses for the Project: Summary of Existing and Proposed Floor Areaa Land Use Floor Area Existing (All to Be Removed) Office 6,950 sf Studio Support Uses 18,417 sf Total Existing Floor Area to Be Removed 25,367 sf New Construction Soundstages 59,900 sf Production Support (including Mill Space) 69,883 sf Total New Construction 129,783 sf Total Floor Area Upon Completion 129,783 sf a Square footage is calculated pursuant to the LAMC definition of floor area for the purpose of calculating FAR. In accordance with LAMC Section 12.03, floor area is defined as “[t]he area in square feet confined within the exterior walls of a building, but not including the area of the following: exterior walls, stairways, shafts, rooms housing building-operating equipment or machinery, parking areas with associated driveways and ramps, space for the landing and storage of helicopters, and basement storage a",
    "comment_due": null,
    "comment_due_time": null,
    "meetings": [],
@@ -112902,7 +112913,7 @@
     ]
    },
    "parcel_ain": null,
-   "fetched": "2026-12-18T01:44:38+00:00",
+   "fetched": "2026-12-18T01:57:19+00:00",
    "parcel_ains": [
     "5532014039"
    ],
@@ -112913,7 +112924,8 @@
    "parcels_v5": true,
    "parcels_v6": true,
    "parcels_v7": true,
-   "parcels_v8": true
+   "parcels_v8": true,
+   "desc_v4": true
   },
   "ENV-2021-2232-EIR": {
    "case": "ENV-2021-2232-EIR",
@@ -113013,9 +113025,10 @@
    "latest_date": null,
    "nop_meetings": [],
    "nop_comment_due": null,
-   "fetched": "2026-12-18T01:35:52+00:00",
+   "fetched": "2026-12-18T01:57:19+00:00",
    "desc_v2": true,
-   "desc_v3": true
+   "desc_v3": true,
+   "desc_v4": true
   },
   "ENV-2017-506-EIR": {
    "case": "ENV-2017-506-EIR",
@@ -113037,7 +113050,7 @@
    "plan_areas": "Central City",
    "council_district": "14",
    "location": "745 South Hope Street, 609, 611, 613, 615, 617, 619, 621, 623, 625 West 8th Street, Los Angeles, CA 90017",
-   "description": "",
+   "description": "The Project would demolish the existing four-level parking structure and surface parking lot containing 324 parking spaces on the Project Site and would construct a mixed-use development on a 34,694-square-foot site located within the Central City Community Plan area of the City of Los Angeles. The Project includes up to 409 residential units and approximately 7,329 square feet of ground level commercial/retail/restaurant uses. The Project would provide 494 vehicle parking spaces within three subterranean and three above-grade parking levels that would utilize a mechanical lift system that is operated by an attendant. The proposed uses would be located within a 39-story building, including a five-story podium, and would have approximately 403,316 square feet of total floor area, a maximum height of 499 feet above ground level, and a proposed Floor Area Ratio (FAR) of 11.62:1. The entire Project Site is zoned by the Los Angeles Municipal Code (LAMC) as C2-4D (Commercial, Height District No. 4) and has a Community Plan designation of Regional Center Commercial. In accordance with the requirements of the LAMC, the Project would include a number of open space areas and recreational amenities, totaling 43,776 square feet spread over four levels. Notice of Preparation for 8th, Hope, and Grand Page 2 of 3 Proposed Uses Commercial Land Uses Total Commercial (Retail/Restaurant) 7,329 sf Residential Land Uses Residential Units 409 units Total Residential 395,987 sf Open Space Total Ope",
    "comment_due": null,
    "comment_due_time": null,
    "meetings": [],
@@ -113089,7 +113102,7 @@
     ]
    },
    "parcel_ain": null,
-   "fetched": "2026-12-18T01:44:38+00:00",
+   "fetched": "2026-12-18T01:57:19+00:00",
    "parcels_v2": true,
    "parcel_ains": [
     "5144011010"
@@ -113101,7 +113114,8 @@
    "desc_v3": true,
    "parcels_v6": true,
    "parcels_v7": true,
-   "parcels_v8": true
+   "parcels_v8": true,
+   "desc_v4": true
   },
   "ENV-2012-3003-EIR": {
    "case": "ENV-2012-3003-EIR",
@@ -113258,9 +113272,10 @@
    "latest_date": null,
    "nop_meetings": [],
    "nop_comment_due": null,
-   "fetched": "2026-12-18T01:35:52+00:00",
+   "fetched": "2026-12-18T01:57:19+00:00",
    "desc_v2": true,
-   "desc_v3": true
+   "desc_v3": true,
+   "desc_v4": true
   },
   "ENV-2023-1819-EIR": {
    "case": "ENV-2023-1819-EIR",
@@ -113830,7 +113845,7 @@
     ]
    },
    "parcel_ain": null,
-   "fetched": "2026-12-18T01:44:38+00:00",
+   "fetched": "2026-12-18T01:57:19+00:00",
    "parcel_ains": [
     "4315014004",
     "4315014092",
@@ -113844,7 +113859,8 @@
    "parcels_v5": true,
    "parcels_v6": true,
    "parcels_v7": true,
-   "parcels_v8": true
+   "parcels_v8": true,
+   "desc_v4": true
   },
   "ENV-2017-470-EIR": {
    "case": "ENV-2017-470-EIR",
@@ -113873,9 +113889,10 @@
    "latest_date": null,
    "nop_meetings": [],
    "nop_comment_due": null,
-   "fetched": "2026-12-18T01:35:52+00:00",
+   "fetched": "2026-12-18T01:57:19+00:00",
    "desc_v2": true,
-   "desc_v3": true
+   "desc_v3": true,
+   "desc_v4": true
   },
   "ENV-2007-0254-EIR": {
    "case": "ENV-2007-0254-EIR",
@@ -114147,7 +114164,7 @@
     ]
    },
    "parcel_ain": null,
-   "fetched": "2026-12-18T01:44:38+00:00",
+   "fetched": "2026-12-18T01:57:19+00:00",
    "parcel_ains": [
     "5533009900",
     "5533020023"
@@ -114159,7 +114176,8 @@
    "parcels_v5": true,
    "parcels_v6": true,
    "parcels_v7": true,
-   "parcels_v8": true
+   "parcels_v8": true,
+   "desc_v4": true
   },
   "ENV-2023-2247-EIR": {
    "case": "ENV-2023-2247-EIR",
@@ -114262,12 +114280,12 @@
    "plan_areas": "Granada Hills-Knollwood",
    "council_district": "12 - Lee",
    "location": "17601 W. Rinaldi Street, and 11515-11525 N. Shoshone Avenue, Los Angeles, CA 91344, Los Angeles, CA 91344",
-   "description": "",
+   "description": "The Project proposes a 98-unit eldercare facility, including the construction of a 112,723-square-foot building in the central portion of the Project Site to house 65 assisted living units (AL Units) and 30 memory care units (MC units), and the preservation and conversion of three existing single-family residential structures into three independent living units (IL Units). The AL/MC Building would be two to three stories, with a maximum building height of 45 feet. The Project would preserve 89 existing on-site trees and remove 129 on-site trees, including 19 protected trees, and would remove six street trees. Six new retaining walls would be installed and approximately 5,605 cubic yards of soil would be exported from the site. All other remaining structures would be demolished. Proposed Uses Proposed Uses # of Units Floor Area (SF) Residential Land Uses Assisted Living 65 units 47,806 sf Memory Care 30 units 15,574 sf Independent Living 3 units 8,850 sf Common Area - 40,493 sf Total: 98 units 112,723 sf Open Space Private Outdoor (IL Open Space) - 1,400 sf Common Outdoor (AL & MC Courtyard Open Space) - 10,504 sf Total Open Space - 11,904 sf",
    "comment_due": null,
    "comment_due_time": null,
    "meetings": [],
    "latest_date": "2024-01-02",
-   "fetched": "2026-12-18T01:44:38+00:00",
+   "fetched": "2026-12-18T01:57:19+00:00",
    "location_text": "Assessor’s Parcel Numbers (APNs) 2601-040-049 and -090,17551, 17563, 17601 W. Rinaldi Street, and 11515-11525 N. Shoshone Avenue, Los Angeles, CA 91344, Los Angeles, CA 91344",
    "address": "17601 W. Rinaldi Street, Los Angeles, CA 91344",
    "point": [
@@ -114515,7 +114533,8 @@
    "desc_v3": true,
    "parcels_v6": true,
    "parcels_v7": true,
-   "parcels_v8": true
+   "parcels_v8": true,
+   "desc_v4": true
   },
   "ENV-2021-4091-EIR": {
    "case": "ENV-2021-4091-EIR",
@@ -116391,7 +116410,7 @@
    "plan_areas": "Hollywood",
    "council_district": "13 - Soto-Martinez",
    "location": "7000 W. Romaine Street, 930-956 N. Sycamore Avenue, and 931-953 N. Orange Drive, Los Angeles CA 90038",
-   "description": "",
+   "description": "The Project proposes a new commercial development on an 89,396-square-foot (2.05 acre) Project Site located in the Hollywood Community Plan Area of the City of Los Angeles (the Project). As shown below, the Project would include 200,990 square feet of new commercial development comprised of 194,597 square feet of office uses (including 5,200 square feet of amenities open only to employees) and 6,393 square feet of ground floor retail and/or restaurant uses, in a new 14-story, 196-foot tall (216 feet to the top of the elevator penthouse) building. The existing 66,904-square-foot historic Howard Hughes Headquarters Building would be retained on- site with no alterations or change in use, while three existing buildings comprising 3,535 square feet and a surface parking lot would be removed to accommodate the new building. Upon completion, 267,894 square feet of floor area would be located within the Project Site, including the existing floor area to remain, resulting in a maximum floor area ratio (FAR) of 3:1. The Project would provide approximately 809 vehicular parking spaces and 64 bicycle parking spaces within four subterranean parking levels and five above-ground levels. Construction of the Project would require a maximum depth of excavation of up to 73 feet, resulting in the export of approximately 149,946 cubic yards of soil. Proposed Uses Proposed Uses Maximum Sizes Existing Development to Remain Office 66,904 sf Proposed New Development Office 194,597 sf* Retail/Restaur",
    "comment_due": null,
    "comment_due_time": null,
    "meetings": [],
@@ -116683,7 +116702,7 @@
     ]
    },
    "parcel_ain": null,
-   "fetched": "2026-12-18T01:44:38+00:00",
+   "fetched": "2026-12-18T01:57:19+00:00",
    "parcel_ains": [
     "5532010050",
     "5532010059",
@@ -116696,7 +116715,8 @@
    "parcels_v5": true,
    "parcels_v6": true,
    "parcels_v7": true,
-   "parcels_v8": true
+   "parcels_v8": true,
+   "desc_v4": true
   },
   "ENV-2020-1239-EIR": {
    "case": "ENV-2020-1239-EIR",
@@ -117029,7 +117049,7 @@
    "plan_areas": "Hollywood",
    "council_district": "13 - O'Farrell",
    "location": "6749–6767 W. Sunset Boulevard, 1518–1538 N. Highland Avenue, and 1505–1511 and 1533–1539 N. McCadden Place, Los Angeles, California 90028",
-   "description": "",
+   "description": "The CMNTY Culture Campus Project (Project) is a new mixed-used commercial campus geared toward the entertainment and creative industries. The Project would be located within an 82,011-square-foot (1.88-acre) site at the northeast corner of the intersection of Sunset Boulevard and Highland Avenue at 6767 West Sunset Boulevard (Project Site) in the Hollywood Community Plan area of the City of Los Angeles (City). The Project would include the development of a new 503,520-square-foot building comprised of approximately 443,170 square feet of creative office space; 5,330 square feet of retail/restaurant space; and 55,020 square feet of commercial space anticipated to be occupied by recording and production studio and ancillary uses, including an auditorium and live performance venue. The proposed uses would be allocated throughout the new building, which would consist of two interconnected towers—a 12-story tower and a 14-story tower constructed with four shared floors. The maximum height of the taller of the two interconnected towers would be 285 feet. In accordance with the Los Angeles Municipal Code (LAMC), the Project would provide 1,000 vehicular parking spaces within six subterranean parking levels. The Project would remove 10 of the 12 non-protected street trees and remove six non-protected on-site trees and replace them with 39 street trees. Approximately 367,000 cubic yards of export would be hauled from the Project Site. The existing buildings totaling approximately 67,8",
    "comment_due": null,
    "comment_due_time": null,
    "meetings": [],
@@ -117521,7 +117541,7 @@
     ]
    },
    "parcel_ain": null,
-   "fetched": "2026-12-18T01:44:38+00:00",
+   "fetched": "2026-12-18T01:57:19+00:00",
    "parcel_ains": [
     "5547020019",
     "5547020041",
@@ -117538,7 +117558,8 @@
    "parcels_v5": true,
    "parcels_v6": true,
    "parcels_v7": true,
-   "parcels_v8": true
+   "parcels_v8": true,
+   "desc_v4": true
   },
   "ENV-2011-2689-EIR": {
    "case": "ENV-2011-2689-EIR",
@@ -117746,9 +117767,10 @@
     }
    ],
    "nop_comment_due": null,
-   "fetched": "2026-12-18T01:35:52+00:00",
+   "fetched": "2026-12-18T01:57:19+00:00",
    "desc_v2": true,
-   "desc_v3": true
+   "desc_v3": true,
+   "desc_v4": true
   },
   "ENV-2016-1892-EIR": {
    "case": "ENV-2016-1892-EIR",
@@ -117770,7 +117792,7 @@
    "plan_areas": "Southeast Los Angeles",
    "council_district": "9",
    "location": "3900 S. Figueroa Street",
-   "description": "",
+   "description": "The Fig Project (Project) is a seven-story mixed-use development comprised of Hotel, Student Housing, and Mixed-Income Housing components, within three separate buildings with maximum building heights of up to 78 feet. The Hotel Component includes 298 guest rooms, 15,335 square feet of retail and restaurant uses, 13,553 square feet of shared guest and public amenities, and 7,203 square feet of public meeting spaces, and includes a basement level. The Student Housing Component includes 222 student housing units and 32,991 square feet of retail and restaurant uses. The Mixed-Income Housing Component includes 186 dwelling units (82 dwelling units reserved for Very Low Income households), 20,364 square feet of office, and 7,000 square feet of retail and restaurant uses. All three components would be served by a central eight-story above-ground parking structure, containing one subterranean parking level and a rooftop amenity level, with a maximum building height of up to 88 feet. The Project results in up to 620,687 square feet of floor area*, and a floor area ratio (FAR) of 3.25:1, including a commercial FAR of 0.50:1. The Project includes the removal of eight multi-family residential buildings within the Flower Drive Historic District, the removal of surface parking areas, and the export of approximately 60,800 cubic yards of soil. *Note: Following release of the Draft EIR, the Project’s total floor area decreased from 624,167 to 620,687 square feet. PREPAR",
    "comment_due": null,
    "comment_due_time": null,
    "meetings": [],
@@ -117856,7 +117878,7 @@
     ]
    },
    "parcel_ain": null,
-   "fetched": "2026-12-18T01:44:38+00:00",
+   "fetched": "2026-12-18T01:57:19+00:00",
    "parcel_ains": [
     "5037032049"
    ],
@@ -117867,7 +117889,8 @@
    "parcels_v5": true,
    "parcels_v6": true,
    "parcels_v7": true,
-   "parcels_v8": true
+   "parcels_v8": true,
+   "desc_v4": true
   },
   "ENV-2017-625-EIR": {
    "case": "ENV-2017-625-EIR",
@@ -120223,7 +120246,7 @@
     ]
    },
    "parcel_ain": null,
-   "fetched": "2026-12-18T01:44:38+00:00",
+   "fetched": "2026-12-18T01:57:19+00:00",
    "parcel_ains": [
     "5545008044",
     "5545008011",
@@ -120243,7 +120266,8 @@
    "parcels_v5": true,
    "parcels_v6": true,
    "parcels_v7": true,
-   "parcels_v8": true
+   "parcels_v8": true,
+   "desc_v4": true
   },
   "ENV-2017-575-EIR": {
    "case": "ENV-2017-575-EIR",
@@ -120278,9 +120302,10 @@
     }
    ],
    "latest_date": "2022-06-01",
-   "fetched": "2026-12-18T01:44:38+00:00",
+   "fetched": "2026-12-18T01:57:19+00:00",
    "desc_v2": true,
-   "desc_v3": true
+   "desc_v3": true,
+   "desc_v4": true
   },
   "ENV-2018-2771-EIR": {
    "case": "ENV-2018-2771-EIR",
@@ -122234,7 +122259,8 @@
    "stage_key": "finalEIR",
    "error": "https://geocoding.geo.census.gov/geocoder/locations/onelineaddress?address=6+city+blocks-Pico+on+the+south-Olympic+on+the+north-Flower+on+the+east-Cherry+on+the+west%2C+Los+Angeles%2C+CA&benchmark=Pub",
    "desc_v2": true,
-   "desc_v3": true
+   "desc_v3": true,
+   "desc_v4": true
   },
   "ENV-2018-177-EIR": {
    "case": "ENV-2018-177-EIR",
@@ -123510,9 +123536,10 @@
    "comment_due_time": null,
    "meetings": [],
    "latest_date": null,
-   "fetched": "2026-12-18T01:35:52+00:00",
+   "fetched": "2026-12-18T01:57:19+00:00",
    "desc_v2": true,
-   "desc_v3": true
+   "desc_v3": true,
+   "desc_v4": true
   },
   "ENV-2018-7182-EIR": {
    "case": "ENV-2018-7182-EIR",
@@ -123968,7 +123995,7 @@
    "plan_areas": "Wilshire",
    "council_district": "4 - Raman",
    "location": "5700-5780 Wilshire Boulevard; 712-752 South Curson Avenue; 5721-5773 West 8th Street; and 715-761 South Masselin Avenue, Los Angeles, CA 90036",
-   "description": "",
+   "description": "The Project includes the renovation of the existing Wilshire Courtyard office campus. The Project Site is currently developed with two, six-story primarily office buildings comprising approximately 1,002,990 square feet of floor area as well as three levels of subterranean parking beneath the two buildings. The Project would retain and renovate the southern portion of the existing buildings comprised of 416,715 square feet, demolish the northern portion of the two existing office buildings comprised of 586,275 square feet, and construct approximately 1,923,837 square feet of new floor area consisting of 1,806,237 square feet of office uses and 117,600 square feet of ground floor commercial space. The proposed uses would be located within two new high-rise towers ranging from 35- to 41-stories with approximate heights of 535 feet to 625 feet, respectively. Specifically, the northwestern tower would comprise 35 stories and reach a maximum height of 535 feet and the northeastern tower would comprise 41 stories and reach a maximum height of 625 feet. A portion of the existing parking would also be removed, and the remaining parking area would be renovated. In addition, the Project would provide 2,901 new vehicular parking spaces for a total of 4,650 vehicular spaces. Proposed parking would be provided within seven above-grade parking levels. The Project would also redesign the existing landscaping and open space within the Project Site to include a podium, courtyards, exterior te",
    "comment_due": null,
    "comment_due_time": null,
    "meetings": [],
@@ -124752,7 +124779,7 @@
     ]
    },
    "parcel_ain": null,
-   "fetched": "2026-12-18T01:44:38+00:00",
+   "fetched": "2026-12-18T01:57:19+00:00",
    "parcel_ains": [
     "5089008031",
     "5089008032",
@@ -124772,7 +124799,8 @@
    "parcels_v5": true,
    "parcels_v6": true,
    "parcels_v7": true,
-   "parcels_v8": true
+   "parcels_v8": true,
+   "desc_v4": true
   },
   "ENV-2016-2319-EIR": {
    "case": "ENV-2016-2319-EIR",
@@ -125471,7 +125499,7 @@
    "plan_areas": "Hollywood",
    "council_district": "13 - O'Farrell",
    "location": "1708-1726 Cahuenga Boulevard and 6381-6385 Hollywood Boulevard, Los Angeles, California 90028",
-   "description": "",
+   "description": "The Project includes the development of 217,269 square feet of floor area consisting of approximately 210,769 square feet of office uses and 6,500 square feet of ground floor commercial (restaurant) space. The proposed uses would be located within a single, 14-story building with a maximum height of 213 feet. The Project would also provide approximately 9,872 square feet of open space and amenities. In accordance with the LAMC, the Project would provide a total of 858 vehicular parking spaces within eight subterranean levels, one ground floor parking level, and one above grade parking level. Two existing commercial buildings (an existing restaurant and a vacant building) totaling 21,413 square feet would be demolished to accommodate the Project. The SPB Building (which is on the Project Site, but not part of the Project) would remain on the Project Site and would continue to be used as office space. Upon completion, the Project would result in a net increase of 195,856 square feet of floor area within the Project Site with a total floor area, including the existing SPB Building to remain, of 284,850 square feet which results in a floor area ration (FAR) of 6:1 across the Project Site. Project construction is anticipated to be completed in Q4 2026. The following tables identify the existing Project Site uses and proposed uses for the Project for environmental impact analysis purposes: Existing Project Site Uses Existing Uses Floor Area (sf) Existing Uses to be Removed Restaura",
    "comment_due": null,
    "comment_due_time": null,
    "meetings": [],
@@ -125719,7 +125747,7 @@
     ]
    },
    "parcel_ain": null,
-   "fetched": "2026-12-18T01:44:38+00:00",
+   "fetched": "2026-12-18T01:57:19+00:00",
    "parcel_ains": [
     "5546005006",
     "5546005007",
@@ -125733,7 +125761,8 @@
    "parcels_v5": true,
    "parcels_v6": true,
    "parcels_v7": true,
-   "parcels_v8": true
+   "parcels_v8": true,
+   "desc_v4": true
   },
   "ENV-2018-3273-EIR": {
    "case": "ENV-2018-3273-EIR",
@@ -128202,9 +128231,10 @@
    "latest_date": null,
    "nop_meetings": [],
    "nop_comment_due": null,
-   "fetched": "2026-12-18T01:44:38+00:00",
+   "fetched": "2026-12-18T01:57:19+00:00",
    "desc_v2": true,
-   "desc_v3": true
+   "desc_v3": true,
+   "desc_v4": true
   },
   "ENV-2018-1509-EIR": {
    "case": "ENV-2018-1509-EIR",
@@ -129167,7 +129197,7 @@
     ]
    },
    "parcel_ain": null,
-   "fetched": "2026-12-18T01:35:52+00:00",
+   "fetched": "2026-12-18T01:57:19+00:00",
    "parcel_ains": [
     "2076023019"
    ],
@@ -129178,7 +129208,8 @@
    "parcels_v6": true,
    "parcels_v7": true,
    "parcels_v8": true,
-   "desc_v3": true
+   "desc_v3": true,
+   "desc_v4": true
   },
   "ENV-2018-2116-EIR": {
    "case": "ENV-2018-2116-EIR",
@@ -132645,7 +132676,7 @@
     ]
    },
    "parcel_ain": null,
-   "fetched": "2026-12-18T01:44:38+00:00",
+   "fetched": "2026-12-18T01:57:19+00:00",
    "parcel_ains": [
     "5144009093",
     "5144009095"
@@ -132657,7 +132688,8 @@
    "parcels_v5": true,
    "parcels_v6": true,
    "parcels_v7": true,
-   "parcels_v8": true
+   "parcels_v8": true,
+   "desc_v4": true
   },
   "ENV-2008-2368-EIR": {
    "case": "ENV-2008-2368-EIR",
@@ -133007,7 +133039,7 @@
    "comment_due_time": null,
    "meetings": [],
    "latest_date": null,
-   "fetched": "2026-12-18T01:35:52+00:00",
+   "fetched": "2026-12-18T01:57:19+00:00",
    "address": "2300 South Flower Street, Los Angeles, CA",
    "point": [
     -118.272963,
@@ -133052,7 +133084,8 @@
    "parcels_v6": true,
    "parcels_v7": true,
    "parcels_v8": true,
-   "desc_v3": true
+   "desc_v3": true,
+   "desc_v4": true
   },
   "ENV-2019-2732-EIR": {
    "case": "ENV-2019-2732-EIR",
@@ -134766,7 +134799,7 @@
    "meetings": [],
    "latest_date": "2009-08-19",
    "address": "6433 La Tuna Canyon Road, Los Angeles, CA",
-   "fetched": "2026-12-18T01:35:52+00:00",
+   "fetched": "2026-12-18T01:57:19+00:00",
    "parcel": {
     "type": "MultiPolygon",
     "coordinates": [
@@ -134918,7 +134951,8 @@
    "parcels_v6": true,
    "parcels_v7": true,
    "parcels_v8": true,
-   "desc_v3": true
+   "desc_v3": true,
+   "desc_v4": true
   },
   "ENV-2016-3480-EIR": {
    "case": "ENV-2016-3480-EIR",
@@ -136735,7 +136769,7 @@
     ]
    },
    "parcel_ain": null,
-   "fetched": "2026-12-18T01:44:38+00:00",
+   "fetched": "2026-12-18T01:57:19+00:00",
    "parcel_ains": [
     "5527013016",
     "5527014026"
@@ -136747,7 +136781,8 @@
    "parcels_v5": true,
    "parcels_v6": true,
    "parcels_v7": true,
-   "parcels_v8": true
+   "parcels_v8": true,
+   "desc_v4": true
   },
   "ENV-2007-5750-EIR": {
    "case": "ENV-2007-5750-EIR",
@@ -136991,7 +137026,7 @@
     ]
    },
    "parcel_ain": null,
-   "fetched": "2026-12-18T01:44:38+00:00",
+   "fetched": "2026-12-18T01:57:19+00:00",
    "parcels_v2": true,
    "parcel_ains": [
     "5122046028"
@@ -137003,7 +137038,8 @@
    "desc_v3": true,
    "parcels_v6": true,
    "parcels_v7": true,
-   "parcels_v8": true
+   "parcels_v8": true,
+   "desc_v4": true
   },
   "ENV-2017-2422-EIR": {
    "case": "ENV-2017-2422-EIR",
@@ -137297,7 +137333,7 @@
     ]
    },
    "parcel_ain": null,
-   "fetched": "2026-12-18T01:44:38+00:00",
+   "fetched": "2026-12-18T01:57:19+00:00",
    "parcel_ains": [
     "5409015027"
    ],
@@ -137308,7 +137344,8 @@
    "parcels_v5": true,
    "parcels_v6": true,
    "parcels_v7": true,
-   "parcels_v8": true
+   "parcels_v8": true,
+   "desc_v4": true
   },
   "ENV-2016-4889-EIR": {
    "case": "ENV-2016-4889-EIR",
@@ -137716,7 +137753,7 @@
     ]
    },
    "parcel_ain": null,
-   "fetched": "2026-12-18T01:44:38+00:00",
+   "fetched": "2026-12-18T01:57:19+00:00",
    "parcel_ains": [
     "5138005026",
     "5138005032",
@@ -137736,7 +137773,8 @@
    "parcels_v5": true,
    "parcels_v6": true,
    "parcels_v7": true,
-   "parcels_v8": true
+   "parcels_v8": true,
+   "desc_v4": true
   },
   "ENV-2012-2055-EIR": {
    "case": "ENV-2012-2055-EIR",
@@ -137758,7 +137796,7 @@
    "plan_areas": "Central City North",
    "council_district": "1 - Cedillo",
    "location": "129-135 W. College Street and 924 N. Spring Street, Los Angeles, California 90012",
-   "description": "",
+   "description": "The construction and operation of a seven-story mixed-use development with up to 725 multi-family residential units and 51,600 square feet of commercial uses, totaling up to 618,580 square feet of floor area on a 4.92-acre vacant site. Residential uses would be located within five, five-story buildings with a maximum building height of 80 feet, arranged around a series of central courtyards on top of a two-story podium. The podium would contain parking uses wrapped with ground-floor commercial uses along College Street and Spring Street (including a 37,600 square foot grocery market, 8,000 square feet of restaurants, and 6,000 square feet of retail uses). The Project includes the removal and export of approximately 125,000 cubic yards of soil for one level of subterranean parking. PREPARED FOR: The City of Los Angeles Department of City Planning PREPARED BY: ESA APPLICANT: Chinatown Station Owner, LLC College Station Project E-1 City of Los Angeles Errata - Final Environmental Impact Report November 2018 COLLEGE STATION PROJECT Errata - Final Environmental Impact Report A. Introduction This Errata has been prepared to make minor corrections to the Draft and Final Environmental Impact Report (EIR) (Case Number: ENV-2012-2055-EIR, State Clearinghouse Number: 2014061066) for the College Station Project. The information provided herein does not represent significant new information as the term is defined by the California Environmental Quality Ac",
    "comment_due": null,
    "comment_due_time": null,
    "meetings": [],
@@ -137936,7 +137974,7 @@
     ]
    },
    "parcel_ain": null,
-   "fetched": "2026-12-18T01:44:38+00:00",
+   "fetched": "2026-12-18T01:57:19+00:00",
    "parcel_ains": [
     "5409007003"
    ],
@@ -137948,7 +137986,8 @@
    "parcels_v5": true,
    "parcels_v6": true,
    "parcels_v7": true,
-   "parcels_v8": true
+   "parcels_v8": true,
+   "desc_v4": true
   },
   "ENV-2014-1988-EIR": {
    "case": "ENV-2014-1988-EIR",
@@ -137978,7 +138017,7 @@
    "nop_meetings": [],
    "nop_comment_due": null,
    "address": "1209 S. 6th Avenue, Los Angeles, CA 90291",
-   "fetched": "2026-12-18T01:44:38+00:00",
+   "fetched": "2026-12-18T01:57:19+00:00",
    "point": [
     -118.467061,
     33.992858
@@ -138024,7 +138063,8 @@
    "parcels_v5": true,
    "parcels_v6": true,
    "parcels_v7": true,
-   "parcels_v8": true
+   "parcels_v8": true,
+   "desc_v4": true
   },
   "ENV-2015-3603-EIR": {
    "case": "ENV-2015-3603-EIR",
@@ -138180,7 +138220,7 @@
     ]
    },
    "parcel_ain": null,
-   "fetched": "2026-12-18T01:44:38+00:00",
+   "fetched": "2026-12-18T01:57:19+00:00",
    "parcel_ains": [
     "5546025001",
     "5546026037",
@@ -138193,7 +138233,8 @@
    "parcels_v5": true,
    "parcels_v6": true,
    "parcels_v7": true,
-   "parcels_v8": true
+   "parcels_v8": true,
+   "desc_v4": true
   },
   "ENV-2018-6667-EIR": {
    "case": "ENV-2018-6667-EIR",
@@ -138338,7 +138379,7 @@
     ]
    },
    "parcel_ain": null,
-   "fetched": "2026-12-18T01:44:38+00:00",
+   "fetched": "2026-12-18T01:57:19+00:00",
    "parcel_ains": [
     "5163024012"
    ],
@@ -138349,7 +138390,8 @@
    "parcels_v5": true,
    "parcels_v6": true,
    "parcels_v7": true,
-   "parcels_v8": true
+   "parcels_v8": true,
+   "desc_v4": true
   },
   "ENV-2018-3724-EIR": {
    "case": "ENV-2018-3724-EIR",
@@ -138405,9 +138447,10 @@
    "comment_due_time": null,
    "meetings": [],
    "latest_date": "2016-02-09",
-   "fetched": "2026-12-18T01:44:38+00:00",
+   "fetched": "2026-12-18T01:57:19+00:00",
    "desc_v2": true,
-   "desc_v3": true
+   "desc_v3": true,
+   "desc_v4": true
   },
   "ENV-2018-3732-EIR": {
    "case": "ENV-2018-3732-EIR",
@@ -138465,9 +138508,10 @@
    "latest_date": null,
    "nop_meetings": [],
    "nop_comment_due": null,
-   "fetched": "2026-12-18T01:35:52+00:00",
+   "fetched": "2026-12-18T01:57:19+00:00",
    "desc_v2": true,
-   "desc_v3": true
+   "desc_v3": true,
+   "desc_v4": true
   },
   "ENV-2015-2026-EIR": {
    "case": "ENV-2015-2026-EIR",
@@ -141574,9 +141618,10 @@
    "comment_due_time": null,
    "meetings": [],
    "latest_date": "2015-10-01",
-   "fetched": "2026-12-18T01:44:38+00:00",
+   "fetched": "2026-12-18T01:57:19+00:00",
    "desc_v2": true,
-   "desc_v3": true
+   "desc_v3": true,
+   "desc_v4": true
   },
   "ENV-2015-4612-EIR": {
    "case": "ENV-2015-4612-EIR",
@@ -142017,9 +142062,10 @@
    "comment_due_time": null,
    "meetings": [],
    "latest_date": null,
-   "fetched": "2026-12-18T01:35:52+00:00",
+   "fetched": "2026-12-18T01:57:19+00:00",
    "desc_v2": true,
-   "desc_v3": true
+   "desc_v3": true,
+   "desc_v4": true
   },
   "ENV-2015-1193-EIR": {
    "case": "ENV-2015-1193-EIR",
@@ -142040,7 +142086,8 @@
    "stage_key": "finalEIR",
    "error": "https://geocoding.geo.census.gov/geocoder/locations/onelineaddress?address=1119+N.+McCadden+Place+%2F+1118%E2%80%931136+N.+McCadden+Place+%2F+6719%E2%80%936733+Santa+Monica+Boulevard%2C+Los+Angeles%2C",
    "desc_v2": true,
-   "desc_v3": true
+   "desc_v3": true,
+   "desc_v4": true
   },
   "ENV-2015-1853-EIR": {
    "case": "ENV-2015-1853-EIR",
@@ -142544,9 +142591,10 @@
    "comment_due_time": null,
    "meetings": [],
    "latest_date": "2013-04-12",
-   "fetched": "2026-12-18T01:44:38+00:00",
+   "fetched": "2026-12-18T01:57:19+00:00",
    "desc_v2": true,
-   "desc_v3": true
+   "desc_v3": true,
+   "desc_v4": true
   },
   "ENV-2012-1962-EIR": {
    "case": "ENV-2012-1962-EIR",
@@ -142573,9 +142621,10 @@
    "comment_due_time": null,
    "meetings": [],
    "latest_date": null,
-   "fetched": "2026-12-18T01:35:52+00:00",
+   "fetched": "2026-12-18T01:57:19+00:00",
    "desc_v2": true,
-   "desc_v3": true
+   "desc_v3": true,
+   "desc_v4": true
   },
   "ENV-2014-1458-EIR": {
    "case": "ENV-2014-1458-EIR",
@@ -142604,9 +142653,10 @@
    "latest_date": null,
    "nop_meetings": [],
    "nop_comment_due": null,
-   "fetched": "2026-12-18T01:35:52+00:00",
+   "fetched": "2026-12-18T01:57:19+00:00",
    "desc_v2": true,
-   "desc_v3": true
+   "desc_v3": true,
+   "desc_v4": true
   },
   "ENV-2014-572-EIR": {
    "case": "ENV-2014-572-EIR",
@@ -144404,14 +144454,15 @@
    "plan_areas": "",
    "council_district": "",
    "location": "",
-   "description": "The subject of this Initial Study (IS) is the proposed Cumulus Transit Oriented/Mixed-Use Project. The City’s Department of City Planning is the Lead Agency under the California Environmental Quality Act (CEQA). The Initial Study is a preliminary analysis prepared by the Lead Agency to determine whether an Environmental Impact Report (EIR) or a Mitigated Negative Declaration must be prepared or to identify the significant environmental effects to be analyzed in an EIR. Project Information Project Title: Cumulus Transit Oriented/Mixed-Use Project Project Location: 3321, 3351 S. La Cienega Blvd.; 5707, 5717, 5727, 5733, 5735 W. Jefferson Blvd., Los Angeles, CA 90016 Project Applicant: CP V Cumulus, LLC 1000 Sansome Street, Suite 180, San Francisco, CA 94111 Lead Agency: City of Los Angeles Department of City Planning 200 North Spring Street, Room 750, Los Angeles, California 90012 Attn: Sergio Ibarra___ Regulatory Framework According to CEQA Guidelines, Article 5. Preliminary Review of Projects and Conduct of Initial Study: 15063. INITIAL STUDY (a) Following preliminary review, the Lead Agency shall conduct an Initial Study to determine if the project may have a significant effect on the environment. If the Lead Agency can determine that an EIR will clearly be required for the project, an Initial Study is not required but may still be desirable. (1) All phases of project planning, implementation, and operation must be considered in the Initial Study of the project. (2) To meet ",
+   "description": "The proposed Project consists of the demolition of an existing office building, accessory structures and four light industrial structures (approximately 63,313 square feet), two existing radio tower structures and the development of an approximately 1,900,000-square foot transit oriented, mixed-use development consisting of podium style buildings, that vary in number of stories and height up to approximately 300 feet. The Applicant may seek flexible land use entitlements (based on equivalent environmental impacts) with a base plan of approximately 1,218 multi-family residential units (up to 1,600,000 square feet of residential floor area) and up to 300,000 square feet of commercial floor area on the lower ground floors. The commercial space would include 200,000 square feet of office space, 50,000 square feet of grocery store, 20,000 square feet of restaurant space, and 30,000 square feet of general retail. Parking would be provided within a combination of above ground and subterranean parking levels and will follow the LAMC requirements. The Project Site is on approximately 11.19 acres (± 487,535 square feet). In order to implement the Project, the Project Applicant is requesting approval of the following discretionary actions from the City: General Plan Amendment from Limited Manufacturing to Community Commercial; a Zone Change from MR1 to C2; a Height District Change from 1VL to Height District 2; Site Plan Review Findings; a Conditional Use Permit to allow fo",
    "comment_due": null,
    "comment_due_time": null,
    "meetings": [],
    "latest_date": "2015-03-12",
-   "fetched": "2026-12-18T01:44:38+00:00",
+   "fetched": "2026-12-18T01:57:19+00:00",
    "desc_v2": true,
-   "desc_v3": true
+   "desc_v3": true,
+   "desc_v4": true
   },
   "ENV-2014-751-EIR": {
    "case": "ENV-2014-751-EIR",
@@ -145310,8 +145361,10 @@
    "comment_due_time": null,
    "meetings": [],
    "latest_date": "2008-05-19",
-   "fetched": "2026-12-17T23:29:02+00:00",
-   "error": "cannot use a string pattern on a bytes-like object"
+   "fetched": "2026-12-18T01:57:19+00:00",
+   "desc_v2": true,
+   "desc_v3": true,
+   "desc_v4": true
   },
   "ENV-2013-0911-EIR": {
    "case": "ENV-2013-0911-EIR",
@@ -145338,9 +145391,10 @@
    "comment_due_time": null,
    "meetings": [],
    "latest_date": null,
-   "fetched": "2026-12-18T01:35:52+00:00",
+   "fetched": "2026-12-18T01:57:19+00:00",
    "desc_v2": true,
-   "desc_v3": true
+   "desc_v3": true,
+   "desc_v4": true
   },
   "ENV-2006-9653-EIR": {
    "case": "ENV-2006-9653-EIR",
@@ -145686,9 +145740,10 @@
    "comment_due_time": null,
    "meetings": [],
    "latest_date": null,
-   "fetched": "2026-12-18T01:35:52+00:00",
+   "fetched": "2026-12-18T01:57:19+00:00",
    "desc_v2": true,
-   "desc_v3": true
+   "desc_v3": true,
+   "desc_v4": true
   },
   "ENV-2008-478-EIR": {
    "case": "ENV-2008-478-EIR",
@@ -145715,9 +145770,10 @@
    "comment_due_time": null,
    "meetings": [],
    "latest_date": null,
-   "fetched": "2026-12-18T01:35:52+00:00",
+   "fetched": "2026-12-18T01:57:19+00:00",
    "desc_v2": true,
-   "desc_v3": true
+   "desc_v3": true,
+   "desc_v4": true
   },
   "ENV-2009-2519-EIR": {
    "case": "ENV-2009-2519-EIR",
@@ -148542,9 +148598,10 @@
    "comment_due_time": null,
    "meetings": [],
    "latest_date": null,
-   "fetched": "2026-12-18T01:35:52+00:00",
+   "fetched": "2026-12-18T01:57:19+00:00",
    "desc_v2": true,
-   "desc_v3": true
+   "desc_v3": true,
+   "desc_v4": true
   },
   "ENV-2009-339-EIR": {
    "case": "ENV-2009-339-EIR",
@@ -149317,14 +149374,15 @@
    "plan_areas": "",
    "council_district": "",
    "location": "",
-   "description": "",
+   "description": ", Initial Study, and the Lead Agency’s understanding of the environmental issues associated with the proposed project, the following topics have tentatively been identified to be analyzed in detail in the EIR: • Air Quality • Land Use and Planning • Noise • Traffic and Parking Alternatives to be analyzed in the EIR will be defined based on their potential to reduce or eliminate significant environmental impacts associated with the proposed project. The specific alternatives to be evaluated in the EIR may include, but are not limited to, the “No Project” alternative as required by CEQA and alternative land use configurations. Submittal of Written Comments: The Lead Agency solicits comments regarding the scope, content and specificity of the EIR from all interested parties requesting notice, responsible agencies, agencies with jurisdiction by law, trustee agencies, and involved agencies. Please send your written/typed comments (including a name, telephone number, and contact information) to the following: David Somers, Citywide Section Department of City Planning 200 N. Spring Street, Room 667 Los Angeles, CA 90012 Phone: (213) 978-3307 Fax: (213) 978-1477 E-Mail: david.somers@lacity.org Because of time limits mandated by state law, written comments must be provided to the City of Los Angeles at the earliest possible date, but no later than 5:00 p.m. on July 30th. SOURCE: ESRI and TAHA, 2012. taha 2011-068 Bicycle Lane “My Figueroa” Stre",
    "comment_due": null,
    "comment_due_time": null,
    "meetings": [],
    "latest_date": "2012-06-28",
-   "fetched": "2026-12-18T01:44:38+00:00",
+   "fetched": "2026-12-18T01:57:19+00:00",
    "desc_v2": true,
-   "desc_v3": true
+   "desc_v3": true,
+   "desc_v4": true
   },
   "ENV-2011-675-EIR": {
    "case": "ENV-2011-675-EIR",
@@ -149841,9 +149899,10 @@
    "comment_due_time": null,
    "meetings": [],
    "latest_date": "2011-11-21",
-   "fetched": "2026-12-18T01:35:52+00:00",
+   "fetched": "2026-12-18T01:57:19+00:00",
    "desc_v2": true,
-   "desc_v3": true
+   "desc_v3": true,
+   "desc_v4": true
   },
   "ENV-2008-3471-EIR": {
    "case": "ENV-2008-3471-EIR",
@@ -149872,9 +149931,10 @@
    "latest_date": null,
    "nop_meetings": [],
    "nop_comment_due": null,
-   "fetched": "2026-12-18T01:35:52+00:00",
+   "fetched": "2026-12-18T01:57:19+00:00",
    "desc_v2": true,
-   "desc_v3": true
+   "desc_v3": true,
+   "desc_v4": true
   },
   "ENV-2008-1421-EIR": {
    "case": "ENV-2008-1421-EIR",
@@ -162398,8 +162458,10 @@
    "comment_due_time": null,
    "meetings": [],
    "latest_date": "2009-06-16",
-   "fetched": "2026-12-17T23:29:02+00:00",
-   "error": "cannot use a string pattern on a bytes-like object"
+   "fetched": "2026-12-18T01:57:19+00:00",
+   "desc_v2": true,
+   "desc_v3": true,
+   "desc_v4": true
   },
   "ENV-2011-0540-EIR": {
    "case": "ENV-2011-0540-EIR",
@@ -162772,9 +162834,10 @@
    "latest_date": null,
    "nop_meetings": [],
    "nop_comment_due": null,
-   "fetched": "2026-12-18T01:35:52+00:00",
+   "fetched": "2026-12-18T01:57:19+00:00",
    "desc_v2": true,
-   "desc_v3": true
+   "desc_v3": true,
+   "desc_v4": true
   },
   "ENV-2008-1799-EIR": {
    "case": "ENV-2008-1799-EIR",
@@ -164408,8 +164471,10 @@
    "comment_due_time": null,
    "meetings": [],
    "latest_date": "2008-12-01",
-   "fetched": "2026-12-17T23:29:02+00:00",
-   "error": "cannot use a string pattern on a bytes-like object"
+   "fetched": "2026-12-18T01:57:19+00:00",
+   "desc_v2": true,
+   "desc_v3": true,
+   "desc_v4": true
   },
   "ENV-2009-1577-EIR-GB": {
    "case": "ENV-2009-1577-EIR-GB",
@@ -164790,9 +164855,10 @@
    "comment_due_time": null,
    "meetings": [],
    "latest_date": null,
-   "fetched": "2026-12-18T01:35:52+00:00",
+   "fetched": "2026-12-18T01:57:19+00:00",
    "desc_v2": true,
-   "desc_v3": true
+   "desc_v3": true,
+   "desc_v4": true
   },
   "ENV-2008-0729-EIR": {
    "case": "ENV-2008-0729-EIR",
@@ -175100,7 +175166,7 @@
    "plan_areas": "Central City",
    "council_district": "14",
    "location": "945 W. 8th Street (Project Site), 951 W. 8th Street, 1013 W. 8th Street; 959 W. 7th Street, 725 S. Figueroa Street, and 777 S. Figueroa Street (Unified Development Site), Los Angeles, CA, 90015",
-   "description": "",
+   "description": "\\Fig A-1 - Regional Location and Vicinity Map - 8x11 - 05-18-17.mxd, dkaneshiro 8/3/2017 SOURCE: Open Street Map, 2016. Project Site Unified Development Site 0 600 Feet 945 W. 8th Street Project Figure 1 Regional Location and Vicinity Map N Project Site",
    "comment_due": null,
    "comment_due_time": null,
    "meetings": [],
@@ -175112,7 +175178,7 @@
    ],
    "parcel": null,
    "parcel_ain": null,
-   "fetched": "2026-12-18T01:44:38+00:00",
+   "fetched": "2026-12-18T01:57:19+00:00",
    "parcels_v2": true,
    "parcels_v3": true,
    "parcels_v4": true,
@@ -175121,7 +175187,8 @@
    "desc_v3": true,
    "parcels_v6": true,
    "parcels_v7": true,
-   "parcels_v8": true
+   "parcels_v8": true,
+   "desc_v4": true
   },
   "ENV-2017-352-EIR": {
    "case": "ENV-2017-352-EIR",
@@ -175752,9 +175819,10 @@
    "comment_due_time": null,
    "meetings": [],
    "latest_date": "2017-07-28",
-   "fetched": "2026-12-18T01:44:38+00:00",
+   "fetched": "2026-12-18T01:57:19+00:00",
    "desc_v2": true,
-   "desc_v3": true
+   "desc_v3": true,
+   "desc_v4": true
   },
   "ENV-2017-174-EIR": {
    "case": "ENV-2017-174-EIR",
@@ -175805,14 +175873,15 @@
    "plan_areas": "",
    "council_district": "",
    "location": "",
-   "description": "",
+   "description": "The Applicant proposes development of the Treeland Homes Project on the property located at 23475 and 23485 Long Valley Road (APNs 2047001004; 2047001005; 2047001001; 2044020022; 2047001002) (Project Site) in the Canoga Park-Winnetka-Woodland Hills-West Hills Community Plan Area of the City of Los Angeles, north of the US 101 (Ventura Freeway. The approximately 32.41-acre Project Site is currently developed with Boething Treeland Nursery, which houses a retail nursery and greenhouse and associated buildings and structures, including a single-family house and the nursery’s administrative headquarters, all of which are to be demolished. The Project would include an eldercare building with Assisted Living Care and Memory Care rooms (Eldercare Building), residential small lot single family dwelling units (Small Lot Homes), and single-family dwelling units (Single Family Homes), for a total of 121 residential dwelling units proposed. The proposed Eldercare Building would be located in the southernmost portion of the Project Site west of Valley Circle Boulevard and would contain approximately 87 beds for Assisted Living and Memory Care rooms in a two- story building of approximately 60,527 square feet in floor area and a maximum height of 30 feet. Approximately 95 three-story Small Lot Homes are proposed, each at a maximum height of 37 feet, with 70 small lot units on the central portion of the Project Site west of Valley Circle Boulevard and 25 units on the east side of Valley Cir",
    "comment_due": null,
    "comment_due_time": null,
    "meetings": [],
    "latest_date": "2017-06-19",
-   "fetched": "2026-12-18T01:44:38+00:00",
+   "fetched": "2026-12-18T01:57:19+00:00",
    "desc_v2": true,
-   "desc_v3": true
+   "desc_v3": true,
+   "desc_v4": true
   },
   "ENV-2016-3758-EIR": {
    "case": "ENV-2016-3758-EIR",
@@ -175868,9 +175937,10 @@
    "comment_due_time": null,
    "meetings": [],
    "latest_date": "2017-02-15",
-   "fetched": "2026-12-18T01:44:38+00:00",
+   "fetched": "2026-12-18T01:57:19+00:00",
    "desc_v2": true,
-   "desc_v3": true
+   "desc_v3": true,
+   "desc_v4": true
   },
   "ENV-2017-433-EIR": {
    "case": "ENV-2017-433-EIR",
@@ -175992,9 +176062,10 @@
    "comment_due_time": null,
    "meetings": [],
    "latest_date": "2015-12-03",
-   "fetched": "2026-12-18T01:44:38+00:00",
+   "fetched": "2026-12-18T01:57:19+00:00",
    "desc_v2": true,
-   "desc_v3": true
+   "desc_v3": true,
+   "desc_v4": true
   },
   "ENV-2015-1192-EIR": {
    "case": "ENV-2015-1192-EIR",
@@ -176079,9 +176150,10 @@
    "comment_due_time": null,
    "meetings": [],
    "latest_date": "2014-11-20",
-   "fetched": "2026-12-18T01:44:38+00:00",
+   "fetched": "2026-12-18T01:57:19+00:00",
    "desc_v2": true,
-   "desc_v3": true
+   "desc_v3": true,
+   "desc_v4": true
   },
   "ENV-2013-3847-EIR": {
    "case": "ENV-2013-3847-EIR",
@@ -176103,14 +176175,15 @@
    "plan_areas": "",
    "council_district": "",
    "location": "",
-   "description": "",
+   "description": "The proposed project is the demolition of an approximately 4,000 SF multi-family residential building on 0.161 acre lot. The building is two stories in height and contains four residential units. All structures and all associated improvements would be removed as part of the proposed demolition. No development is proposed following the demolition and the project site would remain vacant. Consequently, any subsequent development proposal for the project site would be subject to separate environmental review under the California Environmental Quality Act (CEQA). The proposed project is located within the Exposition/University Park Redevelopment Project Are which requires a project permit for the demolition. Permits issued by the Department of Building and Safety are also required. . APPLICANT: CAST Real Estate Holdings 850 S. Broadway, Penthouse Floor Los Angeles, CA 90014 ON BEHALF OF: City of Los Angeles Department of City Planning Environmental Analysis Section PREPARED BY: Rincon Consultants, Inc. 180 North Ashwood Avenue Ventura, California 93003 3931 S. Flower Drive Demolition Initial Study Prepared for: City of Los Angeles 200 North Spring Street, Suite 750 Los Angeles, CA 90012 Prepared with the assistance of: Rincon Consultants, Inc. 180 North Ashwood Avenue Ventura, California 93003 November 2014 Initial Study 3931 S. Flower Drive Demolition i TABLE OF CONTENTS Page Initial Study 1. Project title .........................................................................",
    "comment_due": null,
    "comment_due_time": null,
    "meetings": [],
    "latest_date": "2014-11-21",
-   "fetched": "2026-12-18T01:44:38+00:00",
+   "fetched": "2026-12-18T01:57:19+00:00",
    "desc_v2": true,
-   "desc_v3": true
+   "desc_v3": true,
+   "desc_v4": true
   },
   "ENV-2013-903-EIR": {
    "case": "ENV-2013-903-EIR",
@@ -176137,9 +176210,10 @@
    "comment_due_time": null,
    "meetings": [],
    "latest_date": "2013-07-05",
-   "fetched": "2026-12-18T01:44:38+00:00",
+   "fetched": "2026-12-18T01:57:19+00:00",
    "desc_v2": true,
-   "desc_v3": true
+   "desc_v3": true,
+   "desc_v4": true
   },
   "ENV-2013-911-EIR": {
    "case": "ENV-2013-911-EIR",
@@ -176174,9 +176248,10 @@
     }
    ],
    "latest_date": "2013-04-04",
-   "fetched": "2026-12-18T01:44:38+00:00",
+   "fetched": "2026-12-18T01:57:19+00:00",
    "desc_v2": true,
-   "desc_v3": true
+   "desc_v3": true,
+   "desc_v4": true
   },
   "ENV-2011-2849-EIR": {
    "case": "ENV-2011-2849-EIR",
@@ -176203,8 +176278,10 @@
    "comment_due_time": null,
    "meetings": [],
    "latest_date": "2011-12-19",
-   "fetched": "2026-12-17T18:21:11+00:00",
-   "error": "cannot use a string pattern on a bytes-like object"
+   "fetched": "2026-12-18T01:57:19+00:00",
+   "desc_v2": true,
+   "desc_v3": true,
+   "desc_v4": true
   },
   "ENV-2011-0623-EIR": {
    "case": "ENV-2011-0623-EIR",
@@ -176231,8 +176308,10 @@
    "comment_due_time": null,
    "meetings": [],
    "latest_date": "2011-04-01",
-   "fetched": "2026-12-17T18:21:11+00:00",
-   "error": "cannot use a string pattern on a bytes-like object"
+   "fetched": "2026-12-18T01:57:19+00:00",
+   "desc_v2": true,
+   "desc_v3": true,
+   "desc_v4": true
   },
   "ENV-2009-3085-EIR": {
    "case": "ENV-2009-3085-EIR",
@@ -176259,8 +176338,10 @@
    "comment_due_time": null,
    "meetings": [],
    "latest_date": "2010-12-20",
-   "fetched": "2026-12-17T18:21:11+00:00",
-   "error": "cannot use a string pattern on a bytes-like object"
+   "fetched": "2026-12-18T01:57:19+00:00",
+   "desc_v2": true,
+   "desc_v3": true,
+   "desc_v4": true
   },
   "ENV-2008-3808-EIR": {
    "case": "ENV-2008-3808-EIR",
@@ -176287,8 +176368,10 @@
    "comment_due_time": null,
    "meetings": [],
    "latest_date": "2009-03-19",
-   "fetched": "2026-12-17T18:21:11+00:00",
-   "error": "cannot use a string pattern on a bytes-like object"
+   "fetched": "2026-12-18T01:57:19+00:00",
+   "desc_v2": true,
+   "desc_v3": true,
+   "desc_v4": true
   },
   "ENV-2008-4960-EIR": {
    "case": "ENV-2008-4960-EIR",
@@ -176315,8 +176398,10 @@
    "comment_due_time": null,
    "meetings": [],
    "latest_date": null,
-   "fetched": "2026-12-17T18:21:11+00:00",
-   "error": "cannot use a string pattern on a bytes-like object"
+   "fetched": "2026-12-18T01:57:19+00:00",
+   "desc_v2": true,
+   "desc_v3": true,
+   "desc_v4": true
   },
   "ENV-2008-524-EIR": {
    "case": "ENV-2008-524-EIR",
@@ -176343,8 +176428,10 @@
    "comment_due_time": null,
    "meetings": [],
    "latest_date": "2008-11-17",
-   "fetched": "2026-12-17T18:21:11+00:00",
-   "error": "cannot use a string pattern on a bytes-like object"
+   "fetched": "2026-12-18T01:57:19+00:00",
+   "desc_v2": true,
+   "desc_v3": true,
+   "desc_v4": true
   },
   "ENV-2008-1659-EIR": {
    "case": "ENV-2008-1659-EIR",
@@ -176366,13 +176453,15 @@
    "plan_areas": "",
    "council_district": "",
    "location": "",
-   "description": "",
+   "description": "and potential environmental effects are included below. Also included below are the date, time and location of the scoping meeting that will be held in order to solicit input regarding the content of the Draft EIR. A copy of the Initial Study prepared for the project is not attached, but is available for review at the Department of City Planning, 200 North Spring Street, Room 750, Los Angeles, California, 90012. PROJECT DESCRIPTION: Los Angeles Dodgers, Inc. proposes to enhance the immediate areas surrounding Dodger Stadium as a Project in celebration of Dodger Stadium’s 50th Anniversary and for “The Next 50 Years”. This Project would provide new fan and cultural amenities, improve the ease of pedestrian circulation around the Stadium, and create a destination for fans to gather at Dodger Stadium. The Project would include four principal components: (1) Dodger Way, (2) the landscaped “Green Necklace”, (3) the Top of the Park, and (4) Parking Enhancements. The Dodger Way component of the Project would include: (a) a grand entry to Dodger Stadium, (b) Dodger Plaza and Promenade, (c) the Dodger Museum Experience, (d) Dining, Retail, and Ticketing Enhancements, (e) Dodger Offices, and (f) Operational Enhancements. The Green Necklace would create an outdoor concourse providing landscaping and enhancing pedestrian circulation around the perimeter of the Stadium. The Top of the Park would transform the existing surface parking area into a landscaped plaza. The Parking Enhancements w",
    "comment_due": null,
    "comment_due_time": null,
    "meetings": [],
    "latest_date": "2008-06-16",
-   "fetched": "2026-12-17T18:21:11+00:00",
-   "error": "cannot use a string pattern on a bytes-like object"
+   "fetched": "2026-12-18T01:57:19+00:00",
+   "desc_v2": true,
+   "desc_v3": true,
+   "desc_v4": true
   },
   "ENV-2008-530-EIR": {
    "case": "ENV-2008-530-EIR",
@@ -176399,8 +176488,10 @@
    "comment_due_time": null,
    "meetings": [],
    "latest_date": "2008-05-21",
-   "fetched": "2026-12-17T18:21:11+00:00",
-   "error": "cannot use a string pattern on a bytes-like object"
+   "fetched": "2026-12-18T01:57:19+00:00",
+   "desc_v2": true,
+   "desc_v3": true,
+   "desc_v4": true
   },
   "ENV-2006-5624-EIR": {
    "case": "ENV-2006-5624-EIR",
@@ -176422,13 +176513,15 @@
    "plan_areas": "",
    "council_district": "",
    "location": "",
-   "description": "",
+   "description": "and the Lead Agency's understanding of the environmental issues associated with the project, the following topics will be analyzed in detail in the EIR: Aesthetics Geology and Soils Population and Housing Agricultural Resources Hazards and Hazardous Public Services Materials Air Quality Hydrology and Water Recreation Quality Biological Resources Land Use and Planning Transportation/ Traffic Cultural Resources Noise Utilities and Service Systems Alternatives to be analyzed in the EIR will be defined based on their potential to reduce or eliminate significant environmental impacts associated with the proposed Community Plan project. The specific alternatives to be evaluated in the EIR may include, but are not limited to, the \"No Project n alternative as required by CEQA and alternative land use configurations. Submittal of Written Comments: The Lead Agency solicits comments regarding the scope and content of the EIR from all interested parties requesting notice, responsible agencies, agencies with jurisdiction by law, trustee agencies, and involved agencies. In accordance with the time limits established by CEQA, please send your response at the earliest possible date, but no later than thirty days after receipt of this notice. Please send your writtenltyped comments (including a name, telephone number, and contact information) to the following: City of Los Angeles Department of City Planning Anita Cerna 6262 Van Nuys Blvd., Room 351, Van Nuys. CA 91401 (818) 374.5042 (81 8) 37",
    "comment_due": null,
    "comment_due_time": null,
    "meetings": [],
    "latest_date": "2008-02-19",
-   "fetched": "2026-12-17T18:21:11+00:00",
-   "error": "cannot use a string pattern on a bytes-like object"
+   "fetched": "2026-12-18T01:57:19+00:00",
+   "desc_v2": true,
+   "desc_v3": true,
+   "desc_v4": true
   },
   "ENV-2007-4063-EAF": {
    "case": "ENV-2007-4063-EAF",
@@ -176455,8 +176548,10 @@
    "comment_due_time": null,
    "meetings": [],
    "latest_date": "2008-01-02",
-   "fetched": "2026-12-17T18:21:11+00:00",
-   "error": "cannot use a string pattern on a bytes-like object"
+   "fetched": "2026-12-18T01:57:19+00:00",
+   "desc_v2": true,
+   "desc_v3": true,
+   "desc_v4": true
   },
   "ENV-2007-3083-EIR": {
    "case": "ENV-2007-3083-EIR",
@@ -176483,8 +176578,10 @@
    "comment_due_time": null,
    "meetings": [],
    "latest_date": null,
-   "fetched": "2026-12-17T18:21:11+00:00",
-   "error": "cannot use a string pattern on a bytes-like object"
+   "fetched": "2026-12-18T01:57:19+00:00",
+   "desc_v2": true,
+   "desc_v3": true,
+   "desc_v4": true
   },
   "ENV-2007-5091-EIR": {
    "case": "ENV-2007-5091-EIR",
@@ -176511,8 +176608,10 @@
    "comment_due_time": null,
    "meetings": [],
    "latest_date": "2007-12-14",
-   "fetched": "2026-12-17T18:21:11+00:00",
-   "error": "cannot use a string pattern on a bytes-like object"
+   "fetched": "2026-12-18T01:57:19+00:00",
+   "desc_v2": true,
+   "desc_v3": true,
+   "desc_v4": true
   },
   "ENV-2007-1150-EIR": {
    "case": "ENV-2007-1150-EIR",
@@ -176539,8 +176638,10 @@
    "comment_due_time": null,
    "meetings": [],
    "latest_date": "2007-10-25",
-   "fetched": "2026-12-17T18:21:11+00:00",
-   "error": "cannot use a string pattern on a bytes-like object"
+   "fetched": "2026-12-18T01:57:19+00:00",
+   "desc_v2": true,
+   "desc_v3": true,
+   "desc_v4": true
   }
  }
 }

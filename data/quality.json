@@ -18,12 +18,6 @@
    "problem": "no summary"
   },
   {
-   "id": "lacity-env-2022-8775-eir",
-   "name": "Alameda Crossing Project",
-   "agency": "LA City Planning",
-   "problem": "no summary"
-  },
-  {
    "id": "metro-avl",
    "name": "Antelope Valley Line Improvements",
    "agency": "LA Metro",
@@ -46,12 +40,6 @@
    "name": "Bridge Preventive Maintenance Program - Group 25 Cities",
    "agency": "LA County Public Works",
    "problem": "name: 'Place - Location' format"
-  },
-  {
-   "id": "lacity-env-2022-2377-eir",
-   "name": "CMNTY Culture Campus Project",
-   "agency": "LA City Planning",
-   "problem": "no summary"
   },
   {
    "id": "lacity-env-2021-2643-eir-cpc-2021-2642-sp",
@@ -90,12 +78,6 @@
    "problem": "listed for 31 places (over 25)"
   },
   {
-   "id": "lacity-env-2021-5917-eir",
-   "name": "Morningstar of Granada Hills Project",
-   "agency": "LA City Planning",
-   "problem": "no summary"
-  },
-  {
    "id": "lacpw-tdsm000386",
    "name": "Mt Baldy Rd north of Shinn Rd - Southern Tunnel, Angeles National Forest",
    "agency": "LA County Public Works",
@@ -108,28 +90,10 @@
    "problem": "shape is approximate"
   },
   {
-   "id": "lacity-env-2022-1960-eir",
-   "name": "Posetano Revello Residential Project",
-   "agency": "LA City Planning",
-   "problem": "no summary"
-  },
-  {
-   "id": "lacity-env-2022-3634-eir",
-   "name": "Romaine and Sycamore Project",
-   "agency": "LA City Planning",
-   "problem": "no summary"
-  },
-  {
    "id": "lacpw-rmd2501004",
    "name": "Street repaving on Agua Dulce Canyon Road (Phase II) - Escondido Canyon Road to Castlehaven Road, Agua Dulce",
    "agency": "LA County Public Works",
    "problem": "name: 'Place - Location' format"
-  },
-  {
-   "id": "lacity-env-2023-4031-eir",
-   "name": "Sunset Las Palmas Studios Enhancement Plan",
-   "agency": "LA City Planning",
-   "problem": "no summary"
   },
   {
    "id": "lacity-env-2021-8030-eir",
@@ -157,8 +121,8 @@
   }
  ],
  "warning_counts": {
-  "no summary": 9,
   "name: 'Place - Location' format": 5,
+  "no summary": 3,
   "shape is approximate": 3,
   "name: internal code in parentheses": 2,
   "very short summary": 2,
