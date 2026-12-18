@@ -332,7 +332,7 @@ def _details(rec: dict, docs: dict, stage_key: str, need_nop: bool) -> dict:
     html = get(rec["stage_url"])
     d = parse(page_text(html), rec["title"])
     if not d["description"]:
-        d["description"] = pdf_description(html)
+        d["description"] = pdf_description(html.decode("utf-8", "replace") if isinstance(html, bytes) else html)
     if stage_key != "noticeOfPreparation" and docs.get("noticeOfPreparation") and need_nop:
         nop = parse(page_text(get(docs["noticeOfPreparation"])), rec["title"])
         d["nop_meetings"] = nop["meetings"]
