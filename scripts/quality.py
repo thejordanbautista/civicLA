@@ -86,6 +86,13 @@ def main() -> int:
     projects = projects if isinstance(projects, list) else projects.get("projects", [])
     features = json.loads((SITE / "map.geojson").read_text())["features"]
     rep = check(projects, features)
+    # the pages' own data shapes: a wrong shape here blanks a whole page
+    pl = json.loads((SITE / "places.json").read_text())
+    if not (isinstance(pl.get("groups"), list) and all(isinstance(g.get("places"), list) for g in pl["groups"])):
+        rep["errors"].append({"id": "places.json", "name": "", "agency": "", "problem": "places.json groups are not a list of groups"})
+    ev = json.loads((SITE / "events.json").read_text())
+    if not isinstance(ev if isinstance(ev, list) else ev.get("events"), list):
+        rep["errors"].append({"id": "events.json", "name": "", "agency": "", "problem": "events.json is not a list"})
     (ROOT / "data" / "quality.json").write_text(json.dumps(rep, indent=1, ensure_ascii=False) + "\n")
     print(f"quality: {rep['projects']} projects, {rep['mapped']} on the map, "
           f"{len(rep['errors'])} errors, {len(rep['warnings'])} warnings")
