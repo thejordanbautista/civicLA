@@ -423,20 +423,41 @@ def build_snap(spec: dict):
             d = off.distance(Point(mx, my))
             new.append((v, w * (1 + (d / scale) ** 2), wid))
         adj[u] = new
-    out, wids_all, info = [], set(), {}
+    out, wids_all, info = [], set(), {"legs": 0, "legs_snapped": 0}
+    step = spec.get("step_m", 600)
     for ln in off_lines:
-        A, B = Point(ln.coords[0]), Point(ln.coords[-1])
-        coords, wids = route(nodes, adj, A, B, k=20, snap_m=spec.get("snap_m", 300))
-        got = LineString(coords).simplify(1.0)
-        ratio = got.length / max(ln.length, 1)
-        worst = max(got.distance(ln.interpolate(t, normalized=True)) for t in [i / 100 for i in range(101)])
-        if not (spec.get("min_ratio", 0.85) <= ratio <= spec.get("max_ratio", 1.35)) or worst > spec.get("max_off_m", 400):
-            raise ValueError(f"snapped line doesn't match the official one (length ratio {ratio:.2f}, "
-                             f"farthest {worst:.0f} m from it)")
-        out.append(got); wids_all |= {w for w in wids if w != "gap"}
-        info.setdefault("ratios", []).append(round(ratio, 2)); info.setdefault("max_off_m", []).append(round(worst))
+        # Leg by leg along the official line: each leg is routed on the street network; a leg that can't be
+        # (a tunnel, a stretch of private right-of-way) keeps the agency's own stroke.
+        n = max(1, round(ln.length / step))
+        cuts = [ln.interpolate(i / n, normalized=True) for i in range(n + 1)]
+        coords = []
+        for A, B in zip(cuts, cuts[1:]):
+            info["legs"] += 1
+            seg = substring(ln, ln.project(A), ln.project(B))
+            leg = None
+            try:
+                c, wids = route(nodes, adj, A, B, k=12, snap_m=spec.get("snap_m", 150))
+                cand = LineString(c) if len(c) > 1 else None
+                if cand is not None:
+                    off_by = max(cand.distance(seg.interpolate(t, normalized=True)) for t in (0, .25, .5, .75, 1))
+                    back = max(seg.distance(Point(xy)) for xy in c[:: max(1, len(c) // 20)])
+                    if off_by <= spec.get("max_off_m", 120) and back <= spec.get("max_off_m", 120) and cand.length <= seg.length * 1.5 + 100:
+                        leg = list(cand.coords); wids_all |= {w for w in wids if w != "gap"}
+                        info["legs_snapped"] += 1
+            except ValueError:
+                pass
+            leg = leg or list(seg.coords)
+            coords += leg if not coords else leg[1:] if math.dist(coords[-1], leg[0]) < 1 else leg
+        out.append(LineString(coords).simplify(1.0))
+    share = info["legs_snapped"] / max(1, info["legs"])
+    if share < spec.get("min_share", 0.6):
+        raise ValueError(f"only {info['legs_snapped']} of {info['legs']} legs follow mapped streets")
+    info["snapped_share"] = round(share, 2)
+    if share < 0.9:
+        spec = {**spec, "quality": "approximate"}
     line = unary_union(out) if len(out) > 1 else out[0]
-    info.update({"source": spec["source"], "osm_ways": sorted(wids_all, key=str), "length_mi": round(line.length / MILE, 2)})
+    info.update({"source": spec["source"], "osm_ways": sorted(wids_all, key=str)[:200], "length_mi": round(line.length / MILE, 2),
+                 "quality": spec.get("quality", "mapped")})
     return line, P, info
 
 
@@ -536,7 +557,7 @@ def main(only: list[str]) -> int:
                     elif f["type"] == "snap":
                         line_m, P, info = build_snap(f)
                         feats.append({"type": "Feature", "geometry": rnd(transform(P.inv, line_m)),
-                                      "properties": {"role": "project", "quality": f.get("quality", "mapped"), "snapped": True,
+                                      "properties": {"role": "project", "snapped": True,
                                                      "label": f.get("label", ""), **info}})
                         if f.get("band_m", 0):
                             feats.append({"type": "Feature", "geometry": rnd(band(line_m, P, f["band_m"])),
