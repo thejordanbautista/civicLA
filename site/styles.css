@@ -421,3 +421,5 @@ body { -webkit-font-smoothing: antialiased; }
 @media (min-width: 1280px) { .facts { display: flex; } }
 .sw.site { width: 14px; height: 12px; border-radius: 3px; background: #1b6b882e; box-shadow: inset 0 0 0 2px var(--sea); }
 .pj-mapcol { min-width: 0; }
+
+.sw.stop { width: 10px; height: 10px; border-radius: 50%; background: #fff; border: 2px solid var(--sea, #1b6b88); box-sizing: border-box; }

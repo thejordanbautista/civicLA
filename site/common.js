@@ -281,6 +281,8 @@ window.Civic = (function () {
     map.addLayer({ id: "p-hl", type: "line", source: src, filter: ["==", ["get", "project_id"], "__none__"], layout: { "line-cap": "round", "line-join": "round" },
       paint: { "line-color": "#15171a", "line-width": W(4, 6.5, 11) } });
     map.addLayer({ id: "p-hit", type: "line", source: src, filter: isLayer("project"), paint: { "line-width": 24, "line-opacity": 0 } });
+    map.addLayer({ id: "p-stop", type: "circle", source: src, filter: isLayer("stop"),
+      paint: { "circle-radius": W(2.5, 4.5, 6.5), "circle-color": "#ffffff", "circle-stroke-color": SEA, "circle-stroke-width": W(1.5, 2.2, 3) } });
     if (!map.hasImage("meeting-pin")) map.addImage("meeting-pin", pinImage(), { pixelRatio: 2 });
     map.addLayer({ id: "venues", type: "symbol", source: src, filter: isLayer("venue"),
       layout: { "icon-image": "meeting-pin", "icon-anchor": "bottom", "icon-allow-overlap": true,
@@ -299,7 +301,7 @@ window.Civic = (function () {
     g.beginPath(); g.arc(cx, cy, 6.5, 0, Math.PI * 2); g.fillStyle = "#fff"; g.fill();
     return g.getImageData(0, 0, w, h);
   }
-  const PROJECT_LAYERS = { "p-area": "area", "p-area-line": "area", "p-band": "band", "p-site": "site", "p-site-line": "site", "p-case": "project", "p-line": "project", "p-hit": "project", "venues": "venue" };
+  const PROJECT_LAYERS = { "p-area": "area", "p-area-line": "area", "p-band": "band", "p-site": "site", "p-site-line": "site", "p-case": "project", "p-line": "project", "p-hit": "project", "p-stop": "stop", "venues": "venue" };
   // Show only these projects (null = all).
   function showProjects(map, ids) {
     for (const [lid, kind] of Object.entries(PROJECT_LAYERS)) {
@@ -317,6 +319,7 @@ window.Civic = (function () {
     map.setPaintProperty("p-band", "fill-opacity", o(0.11, 0.03));
     map.setPaintProperty("p-site", "fill-opacity", o(0.18, 0.05));
     map.setPaintProperty("p-area", "fill-opacity", o(0.07, 0.02));
+    if (map.getLayer("p-stop")) map.setPaintProperty("p-stop", "circle-opacity", o(1, 0.3)), map.setPaintProperty("p-stop", "circle-stroke-opacity", o(1, 0.3));
     if (map.getLayer("venues")) map.setPaintProperty("venues", "icon-opacity", o(1, 0.3));
   }
   function highlightProject(map, id) {

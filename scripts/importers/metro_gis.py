@@ -20,6 +20,15 @@ from pathlib import Path
 
 LAYER = ("https://services8.arcgis.com/TNoJFjk1LsD45Juj/arcgis/rest/services/"
          "Metro_Transit_and_Highway_Projects/FeatureServer/0")
+# Point layers: where along a project its stations or works are.
+POINTS = [
+    # (layer, attribute naming the project, {project name → metro.net slug}, what the points are)
+    ("https://services8.arcgis.com/TNoJFjk1LsD45Juj/arcgis/rest/services/Measure_M_Transit_Points/FeatureServer/0",
+     "Public_Project", {"G Line (Orange) Improvements": "orangeline", "Airport Metro Connector": "airport-metro-connector"},
+     "Improvement location"),
+    ("https://services1.arcgis.com/tp9wqSVX1AitKgjd/arcgis/rest/services/East_SFV_Rail_Line_and_Stops/FeatureServer/1",
+     None, {None: "east-sfv"}, "Planned station"),
+]
 UA = "coplanla/1.0 (+https://github.com/thejordanbautista/civicLA; public civic directory)"
 
 
@@ -56,6 +65,17 @@ def run(path: Path) -> list[dict]:
         out.setdefault(slug, {"features": []})["features"].append({
             "name": a.get("Name"), "mode": a.get("Mode"), "paths": paths,
             "length_km": round(length, 3), "longest_stroke_km": round(longest, 3)})
+    for layer, field, names, what in POINTS:
+        try:
+            q = urllib.parse.urlencode({"where": "1=1", "outFields": field or "*", "returnGeometry": "true", "outSR": 4326, "f": "json"})
+            for f in get(f"{layer}/query?{q}").get("features") or []:
+                slug = names.get((f.get("attributes") or {}).get(field) if field else None)
+                g = f.get("geometry") or {}
+                if slug and "x" in g:
+                    out.setdefault(slug, {"features": []}).setdefault("points", []).append(
+                        {"coords": [round(g["x"], 6), round(g["y"], 6)], "what": what, "source": layer})
+        except Exception as exc:            # noqa: BLE001
+            print(f"metro-gis: points from {layer[:60]} failed: {exc}")
     edited = (info.get("editingInfo") or {}).get("lastEditDate")
     path.write_text(json.dumps({"source": LAYER, "checked": now,
                                 "layer_edited": datetime.fromtimestamp(edited / 1000, timezone.utc).date().isoformat() if edited else None,

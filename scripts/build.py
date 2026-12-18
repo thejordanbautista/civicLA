@@ -125,7 +125,7 @@ def clean_summary(title: str, text: str, page: str = "") -> str:
     return out
 
 
-ROLE_TO_LAYER = {"project": "project", "study_corridor": "project", "band": "band", "site": "site", "area": "area"}
+ROLE_TO_LAYER = {"project": "project", "study_corridor": "project", "band": "band", "site": "site", "area": "area", "stop": "stop"}
 
 
 def shape_info():
@@ -194,6 +194,16 @@ def match_places(places, geom_fc, official):
     line_pts = [pt for f in geom_fc["features"] if f["properties"].get("role", "project") in ("project", "study_corridor", "site")
                 for pt in geo.samples(f["geometry"])]
     return list(listed.values()), pts, line_pts
+
+
+def metro_points(url):
+    """Stations or work locations Metro (or LADOT) publishes for a project, as 'stop' map features."""
+    if METRO_GIS is None:
+        metro_official(url)
+    m = re.search(r"metro\.net/projects/([^/?#]+)", url or "")
+    rec = METRO_GIS.get(m.group(1).lower()) if m else None
+    return [{"type": "Feature", "geometry": {"type": "Point", "coordinates": p["coords"]},
+             "properties": {"role": "stop", "label": p["what"]}} for p in (rec or {}).get("points", [])]
 
 
 def map_features(pid, name, phase, geom_fc):
@@ -921,6 +931,10 @@ def main() -> None:
                                    "title": e["title"], "start": e["start"], "venue": e.get("venue", "")},
                     "geometry": {"type": "Point", "coordinates": e["venue_coords"]}})
         features.extend(map_features(p["id"], p["name"], p["phase"], geom_fc))
+        stops = metro_points(p.get("official_url"))
+        features.extend(map_features(p["id"], p["name"], p["phase"], {"features": stops}))
+        if stops:
+            card["stop_label"] = stops[0]["properties"]["label"]
 
     # Catalog projects not yet given a record: listed (real title, phase, link, agency text),
     # but with no map shape or places until someone adds them.
@@ -962,6 +976,10 @@ def main() -> None:
                     extra["shape_note"] = ("Line: LA Metro's own project map, snapped onto the streets it follows "
                                            "(street geometry © OpenStreetMap).")
                 features.extend(map_features(pid, rec["title"], rec["phase"], gfc))
+            stops = metro_points(rec["link"]) if extra.get("mapped") else []
+            if stops:
+                features.extend(map_features(pid, rec["title"], rec["phase"], {"features": stops}))
+                extra["stop_label"] = stops[0]["properties"]["label"]
             projects.append({
                 "id": pid, "name": rec["title"], "agency": agency,
                 "decided_by": None, "topics": ["transportation"], "phase": rec["phase"],
