@@ -3,110 +3,6 @@
   "source": "lacounty-pw",
   "found": "2026-12-17T23:28:24+00:00",
   "change": "new",
-  "id": "WWD2900076",
-  "title": "Las Flores Mesa Water Main Improvements",
-  "link": "http://toroenterprises.com/"
- },
- {
-  "source": "lacounty-pw",
-  "found": "2026-12-17T23:28:24+00:00",
-  "change": "new",
-  "id": "WWD2900090",
-  "title": "Trancas Creek Crossing Permanent Waterline (Phase II)",
-  "link": "https://pw.lacounty.gov/gis/projectsmap/"
- },
- {
-  "source": "lacounty-pw",
-  "found": "2026-12-17T23:28:24+00:00",
-  "change": "new",
-  "id": "WWD2900094",
-  "title": "Malibu Road Water Main Improvements",
-  "link": "https://pw.lacounty.gov/gis/projectsmap/"
- },
- {
-  "source": "lacounty-pw",
-  "found": "2026-12-17T23:28:24+00:00",
-  "change": "new",
-  "id": "WWD2900095",
-  "title": "Grand View Drive 8-Inch Water Main",
-  "link": "https://pw.lacounty.gov/gis/projectsmap/"
- },
- {
-  "source": "lacounty-pw",
-  "found": "2026-12-17T23:28:24+00:00",
-  "change": "new",
-  "id": "WWD2900096",
-  "title": "Sweetwater Mesa Water Line Improvements",
-  "link": "https://pw.lacounty.gov/gis/projectsmap/"
- },
- {
-  "source": "lacounty-pw",
-  "found": "2026-12-17T23:28:24+00:00",
-  "change": "new",
-  "id": "WWD4039008",
-  "title": "Avenue W-11 Water Main Replacement Project",
-  "link": "https://pw.lacounty.gov/gis/projectsmap/"
- },
- {
-  "source": "lacounty-pw",
-  "found": "2026-12-17T23:28:24+00:00",
-  "change": "new",
-  "id": "FCC0001272",
-  "title": "Santa Anita Debris Dam Seismic Strengthening Project",
-  "link": "https://www.amesconstruction.com/"
- },
- {
-  "source": "lacounty-pw",
-  "found": "2026-12-17T23:28:24+00:00",
-  "change": "new",
-  "id": "FCC0001358",
-  "title": "Big Dalton Spreading Grounds Improvement Project",
-  "link": "https://pw.lacounty.gov/gis/projectsmap/"
- },
- {
-  "source": "lacounty-pw",
-  "found": "2026-12-17T23:28:24+00:00",
-  "change": "new",
-  "id": "FCC0001401",
-  "title": "BI 0107 Channel Invert Repair and East Canyon Channel Wall Replacement",
-  "link": "https://pw.lacounty.gov/gis/projectsmap/"
- },
- {
-  "source": "lacounty-pw",
-  "found": "2026-12-17T23:28:24+00:00",
-  "change": "new",
-  "id": "SWQ0000017",
-  "title": "Alondra Park Multi-benefit Stormwater Capture Project",
-  "link": "https://pw.lacounty.gov/gis/projectsmap/"
- },
- {
-  "source": "lacounty-pw",
-  "found": "2026-12-17T23:28:24+00:00",
-  "change": "new",
-  "id": "TDS0001826",
-  "title": "On-Call Traffic Signal & Safety Construction Contract A, Fiscal Years 2023-27",
-  "link": "https://pw.lacounty.gov/gis/projectsmap/"
- },
- {
-  "source": "lacounty-pw",
-  "found": "2026-12-17T23:28:24+00:00",
-  "change": "new",
-  "id": "TDS0001831",
-  "title": "On-Call Traffic Signal & Safety Construction Contract F, Fiscal Years 2023-27",
-  "link": "https://pw.lacounty.gov/gis/projectsmap/"
- },
- {
-  "source": "lacounty-pw",
-  "found": "2026-12-17T23:28:24+00:00",
-  "change": "new",
-  "id": "TDSM000046",
-  "title": "CEQA_TDM Ordinance and VMT Mitigation Bank/Exchange",
-  "link": "https://pw.lacounty.gov/gis/projectsmap/"
- },
- {
-  "source": "lacounty-pw",
-  "found": "2026-12-17T23:28:24+00:00",
-  "change": "new",
   "id": "TDSM000303",
   "title": "Truck Route Master Plan",
   "link": "https://pw.lacounty.gov/gis/projectsmap/"
@@ -15994,6 +15890,110 @@
  {
   "source": "lacity-eir",
   "found": "2026-12-18T17:05:36+00:00",
+  "change": "stage Notice of Preparation → Final EIR",
+  "id": "ENV-2008-2610-EIR",
+  "title": "Playa Manchester",
+  "link": "https://planning.lacity.gov/development-services/eir/playa-manchester"
+ },
+ {
+  "source": "lacity-eir",
+  "found": "2026-12-18T17:13:34+00:00",
+  "change": "stage Notice of Preparation → Draft EIR",
+  "id": "ENV-2016-4064-EIR",
+  "title": "Buena Vista Project",
+  "link": "https://planning.lacity.gov/development-services/eir/buena-vista-project-0"
+ },
+ {
+  "source": "lacity-eir",
+  "found": "2026-12-18T17:13:34+00:00",
+  "change": "stage Notice of Preparation → Final EIR",
+  "id": "ENV-2017-506-EIR",
+  "title": "8th, Grand and Hope Project",
+  "link": "https://planning.lacity.gov/development-services/eir/8th-grand-and-hope-project-1"
+ },
+ {
+  "source": "lacity-eir",
+  "found": "2026-12-18T17:13:34+00:00",
+  "change": "stage Final EIR → Notice of Preparation",
+  "id": "ENV-2006-9471-EIR",
+  "title": "Palmer Lorenzo Project",
+  "link": "https://planning.lacity.gov/development-services/eir/palmer-lorenzo-project"
+ },
+ {
+  "source": "lacity-eir",
+  "found": "2026-12-18T17:13:34+00:00",
+  "change": "stage Draft EIR → Final EIR",
+  "id": "ENV-2007-3038-EIR",
+  "title": "6433 La Tuna Canyon Road (Formerly Verdugo Hills Golf Course) Project",
+  "link": "https://planning.lacity.gov/development-services/eir/6433-la-tuna-canyon-road-formerly-verdugo-hills-golf-course-project-0"
+ },
+ {
+  "source": "lacity-eir",
+  "found": "2026-12-18T17:13:34+00:00",
+  "change": "stage Notice of Preparation → Final EIR",
+  "id": "ENV-2014-4031-EIR",
+  "title": "Single-Family Residence in Studio City Project",
+  "link": "https://planning.lacity.gov/development-services/eir/single-family-residence-studio-city-project"
+ },
+ {
+  "source": "lacity-eir",
+  "found": "2026-12-18T17:13:34+00:00",
+  "change": "stage Notice of Preparation → Final EIR",
+  "id": "ENV-2015-2356-EIR",
+  "title": "Spring Street Hotel Project",
+  "link": "https://planning.lacity.gov/development-services/eir/spring-street-hotel-project-0"
+ },
+ {
+  "source": "lacity-eir",
+  "found": "2026-12-18T17:13:34+00:00",
+  "change": "stage Notice of Preparation → Final EIR",
+  "id": "ENV-2013-015-EIR",
+  "title": "Harvard-Westlake Parking Improvement Plan",
+  "link": "https://planning.lacity.gov/development-services/eir/harvard-westlake-parking-improvement-plan"
+ },
+ {
+  "source": "lacity-eir",
+  "found": "2026-12-18T17:13:34+00:00",
+  "change": "stage Notice of Preparation → Final EIR",
+  "id": "ENV-2014-4755-EIR",
+  "title": "Jefferson & La Cienega Project",
+  "link": "https://planning.lacity.gov/development-services/eir/jefferson-la-cienega-project"
+ },
+ {
+  "source": "lacity-eir",
+  "found": "2026-12-18T17:13:34+00:00",
+  "change": "stage Notice of Preparation → Draft EIR",
+  "id": "ENV-2001-1196-EIR",
+  "title": "Studio City Senior Living Center",
+  "link": "https://planning.lacity.gov/development-services/eir/studio-city-senior-living-center"
+ },
+ {
+  "source": "lacity-eir",
+  "found": "2026-12-18T17:13:34+00:00",
+  "change": "stage Final EIR → Draft EIR",
+  "id": "ENV-2006-5623-EIR",
+  "title": "Granada Hills-Knollwood and Sylmar Community Plan Updates",
+  "link": "https://planning.lacity.gov/development-services/eir/granada-hills-knollwood-and-sylmar-community-plan-updates"
+ },
+ {
+  "source": "lacity-eir",
+  "found": "2026-12-18T17:13:34+00:00",
+  "change": "stage Notice of Preparation → Final EIR",
+  "id": "ENV-2012-1470-EIR",
+  "title": "The Figueroa Streetscape Project",
+  "link": "https://planning.lacity.gov/development-services/eir/figueroa-streetscape-project"
+ },
+ {
+  "source": "lacity-eir",
+  "found": "2026-12-18T17:13:34+00:00",
+  "change": "stage Notice of Preparation → Final EIR",
+  "id": "ENV-2009-1065-EIR",
+  "title": "Green Hollow Square",
+  "link": "https://planning.lacity.gov/development-services/eir/green-hollow-square"
+ },
+ {
+  "source": "lacity-eir",
+  "found": "2026-12-18T17:13:34+00:00",
   "change": "stage Notice of Preparation → Final EIR",
   "id": "ENV-2008-2610-EIR",
   "title": "Playa Manchester",
