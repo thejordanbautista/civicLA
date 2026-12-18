@@ -12,20 +12,8 @@
  "errors": [],
  "warnings": [
   {
-   "id": "lacity-env-2024-3280-eir",
-   "name": "425 North Mount Holyoke Avenue Residential Project",
-   "agency": "LA City Planning",
-   "problem": "no summary"
-  },
-  {
    "id": "lacity-env-2022-7064-eir",
    "name": "6311 Romaine Project",
-   "agency": "LA City Planning",
-   "problem": "no summary"
-  },
-  {
-   "id": "lacity-env-2023-2247-eir",
-   "name": "727 S. Grand Project",
    "agency": "LA City Planning",
    "problem": "no summary"
   },
@@ -76,12 +64,6 @@
    "name": "D Line Subway Extension",
    "agency": "LA Metro",
    "problem": "shape is approximate"
-  },
-  {
-   "id": "lacity-env-2025-3744-eir",
-   "name": "Five Points Union Project",
-   "agency": "LA City Planning",
-   "problem": "no summary"
   },
   {
    "id": "lacity-env-2023-1819-eir",
@@ -175,7 +157,7 @@
   }
  ],
  "warning_counts": {
-  "no summary": 12,
+  "no summary": 9,
   "name: 'Place - Location' format": 5,
   "shape is approximate": 3,
   "name: internal code in parentheses": 2,
