@@ -90,6 +90,12 @@
    "problem": "no summary"
   },
   {
+   "id": "metro-orangeline",
+   "name": "G Line Improvements",
+   "agency": "LA Metro",
+   "problem": "shape is approximate"
+  },
+  {
    "id": "caltrans-24737",
    "name": "I-405 stormwater capture, Carson to Van Nuys",
    "agency": "Caltrans District 7",
@@ -112,6 +118,12 @@
    "name": "Mt Baldy Rd north of Shinn Rd - Southern Tunnel, Angeles National Forest",
    "agency": "LA County Public Works",
    "problem": "name: 'Place - Location' format"
+  },
+  {
+   "id": "lacity-env-2021-10633-eir",
+   "name": "One San Pedro Project",
+   "agency": "LA City Planning",
+   "problem": "shape is approximate"
   },
   {
    "id": "lacity-env-2022-1960-eir",
@@ -165,10 +177,10 @@
  "warning_counts": {
   "no summary": 12,
   "name: 'Place - Location' format": 5,
+  "shape is approximate": 3,
   "name: internal code in parentheses": 2,
   "very short summary": 2,
   "listed for 30 places": 1,
-  "shape is approximate": 1,
   "listed for 26 places": 1,
   "listed for 31 places": 1
  }
