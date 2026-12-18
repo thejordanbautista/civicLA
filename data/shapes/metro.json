@@ -963,22 +963,29 @@
      "source": "metro-gis:eastside_phase2",
      "match": {
       "highway": [
-       "motorway",
-       "trunk",
-       "primary",
-       "secondary",
-       "tertiary",
-       "residential",
-       "unclassified",
        "busway",
+       "motorway",
+       "motorway_link",
+       "primary",
        "primary_link",
+       "residential",
+       "secondary",
        "secondary_link",
-       "trunk_link"
+       "service",
+       "tertiary",
+       "tertiary_link",
+       "trunk",
+       "trunk_link",
+       "unclassified"
       ]
      },
      "label": "E Line Eastside Phase 2 (Washington Blvd alignment)",
-     "corridor_m": 300,
-     "quality": "approximate"
+     "corridor_m": 350,
+     "quality": "approximate",
+     "snap_m": 250,
+     "max_off_m": 200,
+     "stray_m": 90,
+     "step_m": 500
     }
    ]
   },
@@ -1026,21 +1033,28 @@
      "source": "metro-gis:noho-pasadena-corridor",
      "match": {
       "highway": [
-       "motorway",
-       "trunk",
-       "primary",
-       "secondary",
-       "tertiary",
-       "residential",
-       "unclassified",
        "busway",
+       "motorway",
+       "motorway_link",
+       "primary",
        "primary_link",
+       "residential",
+       "secondary",
        "secondary_link",
-       "trunk_link"
+       "service",
+       "tertiary",
+       "tertiary_link",
+       "trunk",
+       "trunk_link",
+       "unclassified"
       ]
      },
      "label": "North Hollywood to Pasadena BRT route",
-     "corridor_m": 250
+     "corridor_m": 350,
+     "snap_m": 250,
+     "max_off_m": 200,
+     "stray_m": 90,
+     "step_m": 500
     }
    ]
   },
