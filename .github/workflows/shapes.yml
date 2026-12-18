@@ -72,4 +72,4 @@ jobs:
           git config user.email "coplanla-bot@users.noreply.github.com"
           git add data/geo data/shapes/report.json
           git diff --cached --quiet || git commit -m "data: project shapes from OpenStreetMap $(date -u +%F)"
-          git pull --rebase && git push
+          for i in 1 2 3 4; do git pull --rebase -X theirs && git push && break; sleep $((i * 7)); done
