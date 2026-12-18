@@ -476,7 +476,12 @@ def add_lacounty_pw(projects, events, features, places):
                               "properties": {"role": "site", "quality": "mapped", "label": "Project location"}})
         fc = {"type": "FeatureCollection", "features": feats}
         phase = {"Design": "Design", "Construction": "Construction", "Planning": "Planning"}[rec["status"]]
-        url = rec.get("website") or "https://pw.lacounty.gov/gis/projectsmap/"
+        site = rec.get("website") or ""
+        # only official pages: Public Works' records sometimes list a consultant's website
+        if not re.search(r"^https?://([\w-]+\.)*(lacounty\.gov|ca\.gov|lacity\.org|lacity\.gov|metro\.net)(/|$)", site, re.I):
+            site = ""
+        rec = {**rec, "website": site or None}
+        url = site or "https://pw.lacounty.gov/gis/projectsmap/"
         steps = [{"name": "Design", "status": "current" if phase in ("Planning", "Design") else "done"},
                  {"name": "Construction", "status": "current" if phase == "Construction" else "upcoming",
                   "when": " – ".join(x for x in [_month(rec.get("start")), _month(rec.get("end"))] if x)},

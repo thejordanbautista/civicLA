@@ -55,7 +55,7 @@
   },
   "metrolink-el-monte-siding-and-station-improvements": {
    "county": "Los Angeles",
-   "limits": "San Bernardino Line from El Monte Station east past Peck Road (segment 1); segment 2 continues to the I-10 overcrossing (Metrolink)",
+   "limits": "San Bernardino Line from El Monte Station (near Tyler Ave) east to the Peck Rd bridge (segment 1); segment 2 continues to the I-10 overcrossing (Metrolink)",
    "features": [
     {
      "type": "line",
@@ -74,7 +74,7 @@
      },
      "to": {
       "crosses": {
-       "name": "Peck Road$"
+       "name": "^Peck Road$"
       },
       "near": [
        -118.014,
@@ -84,7 +84,11 @@
      },
      "label": "El Monte Station to Peck Rd (segment 1)",
      "band_m": 40,
-     "pad_m": 2500
+     "pad_m": 2500,
+     "expect_mi": 1.1,
+     "tolerance": 0.45,
+     "directed": false,
+     "max_detour": 1.4
     }
    ]
   },
