@@ -14,6 +14,7 @@ so a daily run makes a handful of requests.
 from __future__ import annotations
 
 import html
+import html as html_mod
 import json
 import re
 import time
@@ -301,7 +302,8 @@ def topic_of(title: str, desc: str) -> str:
 def pdf_description(html: str) -> str:
     """Some notice pages carry no description, only the notice as a PDF (an NOP or Initial Study).
     Read the PDF's first pages and take its PROJECT DESCRIPTION section."""
-    links = re.findall(r'href="([^"]*odocument[^"]*)"', html)
+    links = [html_mod.unescape(u) for u in re.findall(r"""href=["']([^"']*(?:odocument|\.pdf)[^"']*)["']""", html, re.I)]
+    links = list(dict.fromkeys(links))
     links.sort(key=lambda u: (not re.search(r"NOP|Notice", u, re.I), not re.search(r"\.pdf", u, re.I)))
     for url in links[:2]:
         try:
@@ -311,7 +313,8 @@ def pdf_description(html: str) -> str:
             with urllib.request.urlopen(req, timeout=60) as r:
                 pdf = PdfReader(io.BytesIO(r.read(25_000_000)))
             text = " ".join((pg.extract_text() or "") for pg in pdf.pages[:6])
-        except Exception:                   # noqa: BLE001
+        except Exception as e:              # noqa: BLE001
+            print(f"  lacity-eir: pdf {url[:90]} failed: {e}", flush=True)
             continue
         m = re.search(r"PROJECT DESCRIPTION\s*:?\s*(.+?)(?=\b(?:ANTICIPATED|POTENTIAL ENVIRONMENTAL|ENVIRONMENTAL (?:FACTORS|ISSUES)|PUBLIC SCOPING|FILE REVIEW|REQUESTED ENTITLEMENTS|PROJECT LOCATION|EXISTING (?:CONDITIONS|SITE))\b|$)",
                       text, re.S)
@@ -319,6 +322,9 @@ def pdf_description(html: str) -> str:
             desc = re.sub(r"\s+", " ", m.group(1)).strip()
             if len(desc) > 80:
                 return desc[:1500]
+        print(f"  lacity-eir: pdf {url[:90]}: no PROJECT DESCRIPTION in {len(text)} chars", flush=True)
+    if not links:
+        print(f"  lacity-eir: no document links on the page ({len(html)} chars)", flush=True)
     return ""
 
 
@@ -365,7 +371,7 @@ def run(path: Path, budget_s: float = 9 * 60, workers: int = 4) -> list[dict]:
                 or (prev.get("location") and not prev.get("parcels_v6"))
                 or (prev.get("location") and not prev.get("parcels_v8")
                     and any(c.lower() in (rec["title"] + " " + prev.get("location", "")).lower() for c in COMMUNITY_ZIPS))
-                or (prev.get("fetched") and not prev.get("description") and not prev.get("desc_v2")))
+                or (prev.get("fetched") and not prev.get("description") and not prev.get("desc_v3")))
         if need and rec["stage_url"]:
             todo.append(case)
         if not prev:
@@ -384,7 +390,7 @@ def run(path: Path, budget_s: float = 9 * 60, workers: int = 4) -> list[dict]:
     def work(case):
         rec = out[case]
         d = _details(rec, rec["docs"], rec["stage_key"], need_nop=not old.get(case, {}).get("nop_meetings"))
-        rec["desc_v2"] = True
+        rec["desc_v2"] = rec["desc_v3"] = True
         # "The Project Site is located at 10230 Foo Street…": start at the first street address
         locs = d.get("location") or ""
         if locs and not re.match(r"\s*\d", locs):
