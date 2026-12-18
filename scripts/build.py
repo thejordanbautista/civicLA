@@ -375,7 +375,7 @@ PW_WORK = [
     (r"bike|bicycle", "Bike lanes"), (r"curb ramp|\bADA\b", "Curb ramp upgrades"),
     (r"concrete repair|curb and gutter|\bC&G\b|driveway", "Sidewalk and curb repairs"),
     (r"sidewalk|pedestrian|crosswalk", "Sidewalk and crosswalk work"),
-    (r"micro-?mill|resurfac|repav|pavement|slurry|overlay|asphalt|road rehab|reconstruct[\w ]{0,30}(?:streets|roads)", "Street repaving"),
+    (r"micro-?mill|resurfac|repav|pavement|slurry|overlay|asphalt|road rehab|reconstruct[\w .]{0,30}(?:streets|roads)", "Street repaving"),
     (r"water main|water line|8-inch|pipeline", "Water main replacement"), (r"pump (?:station|plant)", "Pump station upgrade"),
     (r"spreading ground|stormwater|infiltration|multi-benefit", "Stormwater capture"), (r"\bwells?\b", "Water wells"),
     (r"storm drain|catch basin|drainage|culvert", "Storm drain work"), (r"bridge", "Bridge work"),
