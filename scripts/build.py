@@ -196,14 +196,21 @@ def match_places(places, geom_fc, official):
     return list(listed.values()), pts, line_pts
 
 
-def metro_points(url):
-    """Stations or work locations Metro (or LADOT) publishes for a project, as 'stop' map features."""
+def metro_points(url, geom_fc=None):
+    """Stations or work locations Metro (or LADOT) publishes for a project, as 'stop' map features.
+    With the project's drawn shape, only points within 300 m of it are kept (a station on a later phase
+    of the same corridor isn't this project's)."""
     if METRO_GIS is None:
         metro_official(url)
     m = re.search(r"metro\.net/projects/([^/?#]+)", url or "")
     rec = METRO_GIS.get(m.group(1).lower()) if m else None
+    pts = (rec or {}).get("points", [])
+    if geom_fc and pts:
+        near = [q for f in geom_fc["features"] for q in geo.samples(f["geometry"])]
+        dist = lambda a, b: math.hypot((a[0] - b[0]) * 92500, (a[1] - b[1]) * 111000)
+        pts = [p for p in pts if near and min(dist(p["coords"], q) for q in near) <= 300]
     return [{"type": "Feature", "geometry": {"type": "Point", "coordinates": p["coords"]},
-             "properties": {"role": "stop", "label": p["what"]}} for p in (rec or {}).get("points", [])]
+             "properties": {"role": "stop", "label": p["what"]}} for p in pts]
 
 
 def map_features(pid, name, phase, geom_fc):
@@ -937,7 +944,7 @@ def main() -> None:
                                    "title": e["title"], "start": e["start"], "venue": e.get("venue", "")},
                     "geometry": {"type": "Point", "coordinates": e["venue_coords"]}})
         features.extend(map_features(p["id"], p["name"], p["phase"], geom_fc))
-        stops = metro_points(p.get("official_url"))
+        stops = metro_points(p.get("official_url"), geom_fc)
         features.extend(map_features(p["id"], p["name"], p["phase"], {"features": stops}))
         if stops:
             card["stop_label"] = stops[0]["properties"]["label"]
@@ -982,7 +989,8 @@ def main() -> None:
                     extra["shape_note"] = ("Line: LA Metro's own project map, snapped onto the streets it follows "
                                            "(street geometry © OpenStreetMap).")
                 features.extend(map_features(pid, rec["title"], rec["phase"], gfc))
-            stops = metro_points(rec["link"]) if extra.get("mapped") else []
+            stops = metro_points(rec["link"], off if (off and not snapped and (off_good or not has_shape)) else
+                                 json.loads(shape_file.read_text()) if has_shape else None) if extra.get("mapped") else []
             if stops:
                 features.extend(map_features(pid, rec["title"], rec["phase"], {"features": stops}))
                 extra["stop_label"] = stops[0]["properties"]["label"]
