@@ -3,110 +3,6 @@
   "source": "lacounty-pw",
   "found": "2026-12-17T23:28:24+00:00",
   "change": "new",
-  "id": "TDSM000384",
-  "title": "Valinda - Glenhope Dr btw Echelon Ave and Helmsdale Ave",
-  "link": "https://pw.lacounty.gov/gis/projectsmap/"
- },
- {
-  "source": "lacounty-pw",
-  "found": "2026-12-17T23:28:24+00:00",
-  "change": "new",
-  "id": "TDSM000385",
-  "title": "East Los Angeles - City Terrace Dr btw Eastern Ave and Helen Dr",
-  "link": "https://pw.lacounty.gov/gis/projectsmap/"
- },
- {
-  "source": "lacounty-pw",
-  "found": "2026-12-17T23:28:24+00:00",
-  "change": "new",
-  "id": "TDSM000386",
-  "title": "Angeles National Forest - Mt Baldy Rd NO Shinn Rd - Southern Tunnel",
-  "link": "https://pw.lacounty.gov/gis/projectsmap/"
- },
- {
-  "source": "lacounty-pw",
-  "found": "2026-12-17T23:28:24+00:00",
-  "change": "new",
-  "id": "TDSM000387",
-  "title": "East Pasadena - La Presa Dr btw Martha Cir and George Cir",
-  "link": "https://pw.lacounty.gov/gis/projectsmap/"
- },
- {
-  "source": "lacounty-pw",
-  "found": "2026-12-17T23:28:24+00:00",
-  "change": "new",
-  "id": "TDSM000388",
-  "title": "Northeast San Gabriel - Willard Ave btw Sheffield Rd and Elm Ave",
-  "link": "https://pw.lacounty.gov/gis/projectsmap/"
- },
- {
-  "source": "lacounty-pw",
-  "found": "2026-12-17T23:28:24+00:00",
-  "change": "new",
-  "id": "TDSM000389",
-  "title": "San Jose Hills - La Seda Rd btw Renault St and Rorimer St",
-  "link": "https://pw.lacounty.gov/gis/projectsmap/"
- },
- {
-  "source": "lacounty-pw",
-  "found": "2026-12-17T23:28:24+00:00",
-  "change": "new",
-  "id": "TDSM000390",
-  "title": "Northeast San Gabriel - Bion Ave btw Longden Ave and Beverly Dr",
-  "link": "https://pw.lacounty.gov/gis/projectsmap/"
- },
- {
-  "source": "lacounty-pw",
-  "found": "2026-12-17T23:28:24+00:00",
-  "change": "new",
-  "id": "TDSM000393",
-  "title": "Walnut Park - Flower St btw Seville Ave and Mountain View Ave",
-  "link": "https://pw.lacounty.gov/gis/projectsmap/"
- },
- {
-  "source": "lacounty-pw",
-  "found": "2026-12-17T23:28:24+00:00",
-  "change": "new",
-  "id": "TDSM000395",
-  "title": "Long Beach - Harco St btw Woodruff Ave and Conquista Ave",
-  "link": "https://pw.lacounty.gov/gis/projectsmap/"
- },
- {
-  "source": "lacounty-pw",
-  "found": "2026-12-17T23:28:24+00:00",
-  "change": "new",
-  "id": "TDSM000398",
-  "title": "Duarte - Lincoln Ave/Benrud St btw Shrode Ave and California Ave",
-  "link": "https://pw.lacounty.gov/gis/projectsmap/"
- },
- {
-  "source": "lacounty-pw",
-  "found": "2026-12-17T23:28:24+00:00",
-  "change": "new",
-  "id": "TDSM000404",
-  "title": "Azusa - Calera Ave btw Chadley St and Arrow Hwy",
-  "link": "https://pw.lacounty.gov/gis/projectsmap/"
- },
- {
-  "source": "lacounty-pw",
-  "found": "2026-12-17T23:28:24+00:00",
-  "change": "new",
-  "id": "TDSM000405",
-  "title": "South Whittier - Guilford Ave btw Mystic St and Mulberry Dr",
-  "link": "https://pw.lacounty.gov/gis/projectsmap/"
- },
- {
-  "source": "lacounty-pw",
-  "found": "2026-12-17T23:28:24+00:00",
-  "change": "new",
-  "id": "TDSM000406",
-  "title": "Whittier - Strong Ave btw Pioneer Bl and Workman Mill Rd",
-  "link": "https://pw.lacounty.gov/gis/projectsmap/"
- },
- {
-  "source": "lacounty-pw",
-  "found": "2026-12-17T23:28:24+00:00",
-  "change": "new",
   "id": "TDSM000407",
   "title": "Hacienda Heights - Park Lawn Rd btw Wedgeworth Dr and Colima Rd",
   "link": "https://pw.lacounty.gov/gis/projectsmap/"
@@ -15994,6 +15890,110 @@
  {
   "source": "lacity-eir",
   "found": "2026-12-18T02:55:14+00:00",
+  "change": "stage Notice of Preparation → Final EIR",
+  "id": "ENV-2008-2610-EIR",
+  "title": "Playa Manchester",
+  "link": "https://planning.lacity.gov/development-services/eir/playa-manchester"
+ },
+ {
+  "source": "lacity-eir",
+  "found": "2026-12-18T16:30:27+00:00",
+  "change": "stage Notice of Preparation → Draft EIR",
+  "id": "ENV-2016-4064-EIR",
+  "title": "Buena Vista Project",
+  "link": "https://planning.lacity.gov/development-services/eir/buena-vista-project-0"
+ },
+ {
+  "source": "lacity-eir",
+  "found": "2026-12-18T16:30:27+00:00",
+  "change": "stage Notice of Preparation → Final EIR",
+  "id": "ENV-2017-506-EIR",
+  "title": "8th, Grand and Hope Project",
+  "link": "https://planning.lacity.gov/development-services/eir/8th-grand-and-hope-project-1"
+ },
+ {
+  "source": "lacity-eir",
+  "found": "2026-12-18T16:30:27+00:00",
+  "change": "stage Final EIR → Notice of Preparation",
+  "id": "ENV-2006-9471-EIR",
+  "title": "Palmer Lorenzo Project",
+  "link": "https://planning.lacity.gov/development-services/eir/palmer-lorenzo-project"
+ },
+ {
+  "source": "lacity-eir",
+  "found": "2026-12-18T16:30:27+00:00",
+  "change": "stage Draft EIR → Final EIR",
+  "id": "ENV-2007-3038-EIR",
+  "title": "6433 La Tuna Canyon Road (Formerly Verdugo Hills Golf Course) Project",
+  "link": "https://planning.lacity.gov/development-services/eir/6433-la-tuna-canyon-road-formerly-verdugo-hills-golf-course-project-0"
+ },
+ {
+  "source": "lacity-eir",
+  "found": "2026-12-18T16:30:27+00:00",
+  "change": "stage Notice of Preparation → Final EIR",
+  "id": "ENV-2014-4031-EIR",
+  "title": "Single-Family Residence in Studio City Project",
+  "link": "https://planning.lacity.gov/development-services/eir/single-family-residence-studio-city-project"
+ },
+ {
+  "source": "lacity-eir",
+  "found": "2026-12-18T16:30:27+00:00",
+  "change": "stage Notice of Preparation → Final EIR",
+  "id": "ENV-2015-2356-EIR",
+  "title": "Spring Street Hotel Project",
+  "link": "https://planning.lacity.gov/development-services/eir/spring-street-hotel-project-0"
+ },
+ {
+  "source": "lacity-eir",
+  "found": "2026-12-18T16:30:27+00:00",
+  "change": "stage Notice of Preparation → Final EIR",
+  "id": "ENV-2013-015-EIR",
+  "title": "Harvard-Westlake Parking Improvement Plan",
+  "link": "https://planning.lacity.gov/development-services/eir/harvard-westlake-parking-improvement-plan"
+ },
+ {
+  "source": "lacity-eir",
+  "found": "2026-12-18T16:30:27+00:00",
+  "change": "stage Notice of Preparation → Final EIR",
+  "id": "ENV-2014-4755-EIR",
+  "title": "Jefferson & La Cienega Project",
+  "link": "https://planning.lacity.gov/development-services/eir/jefferson-la-cienega-project"
+ },
+ {
+  "source": "lacity-eir",
+  "found": "2026-12-18T16:30:27+00:00",
+  "change": "stage Notice of Preparation → Draft EIR",
+  "id": "ENV-2001-1196-EIR",
+  "title": "Studio City Senior Living Center",
+  "link": "https://planning.lacity.gov/development-services/eir/studio-city-senior-living-center"
+ },
+ {
+  "source": "lacity-eir",
+  "found": "2026-12-18T16:30:27+00:00",
+  "change": "stage Final EIR → Draft EIR",
+  "id": "ENV-2006-5623-EIR",
+  "title": "Granada Hills-Knollwood and Sylmar Community Plan Updates",
+  "link": "https://planning.lacity.gov/development-services/eir/granada-hills-knollwood-and-sylmar-community-plan-updates"
+ },
+ {
+  "source": "lacity-eir",
+  "found": "2026-12-18T16:30:27+00:00",
+  "change": "stage Notice of Preparation → Final EIR",
+  "id": "ENV-2012-1470-EIR",
+  "title": "The Figueroa Streetscape Project",
+  "link": "https://planning.lacity.gov/development-services/eir/figueroa-streetscape-project"
+ },
+ {
+  "source": "lacity-eir",
+  "found": "2026-12-18T16:30:27+00:00",
+  "change": "stage Notice of Preparation → Final EIR",
+  "id": "ENV-2009-1065-EIR",
+  "title": "Green Hollow Square",
+  "link": "https://planning.lacity.gov/development-services/eir/green-hollow-square"
+ },
+ {
+  "source": "lacity-eir",
+  "found": "2026-12-18T16:30:27+00:00",
   "change": "stage Notice of Preparation → Final EIR",
   "id": "ENV-2008-2610-EIR",
   "title": "Playa Manchester",

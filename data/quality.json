@@ -1,8 +1,8 @@
 {
- "projects": 574,
- "mapped": 551,
+ "projects": 572,
+ "mapped": 550,
  "by_agency": {
-  "LA County Public Works": 285,
+  "LA County Public Works": 283,
   "Caltrans District 7": 200,
   "LA Metro": 47,
   "LA City Planning": 31,
@@ -50,12 +50,6 @@
   {
    "id": "metro-eastside_phase2",
    "name": "Eastside Transit Corridor Phase 2",
-   "agency": "LA Metro",
-   "problem": "shape is approximate"
-  },
-  {
-   "id": "metro-orangeline",
-   "name": "G Line Improvements",
    "agency": "LA Metro",
    "problem": "shape is approximate"
   },
@@ -133,7 +127,7 @@
   }
  ],
  "warning_counts": {
-  "shape is approximate": 8,
+  "shape is approximate": 7,
   "name: 'Place - Location' format": 5,
   "name: internal code in parentheses": 2,
   "very short summary": 2,

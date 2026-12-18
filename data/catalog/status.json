@@ -1,11 +1,12 @@
 {
- "checked": "2026-12-18T02:55:14+00:00",
+ "checked": "2026-12-18T16:30:27+00:00",
  "sources": {
   "metro-projects": "ok, 0 new/changed",
   "lacounty-pw": "ok, 0 new/changed",
   "caltrans-shopp": "ok, 0 new/changed",
   "metrolink-score": "ok, 0 new/changed",
   "metro-gis": "ok, 0 new/changed",
+  "metro-gtfs": "ok, 0 new/changed",
   "metro-events": "ok, 0 new/changed",
   "lacity-eir": "ok, 13 new/changed",
   "legistar-metro": "failed: HTTP Error 403: Forbidden"
