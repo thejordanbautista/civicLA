@@ -469,3 +469,14 @@ body { -webkit-font-smoothing: antialiased; }
   .fold-b { padding: 0 18px 18px; }
 }
 .fold.pj-sec { padding: 0; border-top: 1px solid var(--line); margin-top: 12px; }
+#cards { grid-template-columns: minmax(0, 1fr); }
+.pp-list, .pp-main > * { min-width: 0; }
+.pcard { min-width: 0; }
+@media (max-width: 640px) {
+  /* one swipeable row of filters instead of three stacked rows */
+  .filters { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin: 0 -20px; padding: 2px 20px 6px; }
+  .filters::-webkit-scrollbar { display: none; }
+  .filters > * { flex: none; }
+  .dd-panel { position: fixed; left: 16px; right: 16px; top: auto; width: auto; }
+  .dd summary, .toggle-f, #sort { min-height: 46px; font-size: 15px; padding: 0 16px; }
+}
