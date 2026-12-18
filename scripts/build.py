@@ -236,6 +236,16 @@ def tight_cluster(geom, near=None, max_m=700):
     return {"type": "MultiPolygon", "coordinates": keep or geom["coordinates"]}
 
 
+def _eir_fallback(rec):
+    """When the notice's description can't be read: what it is and where, from the notice's own fields."""
+    where = rec.get("address") or (rec.get("location") or "").split(";")[0][:120]
+    stage = {"Notice of Preparation": "the start of its environmental review", "Draft EIR": "its draft environmental report",
+             "Final EIR": "its final environmental report"}.get(rec.get("stage"), "environmental review")
+    area = f" in the {rec['plan_areas']} community plan area" if rec.get("plan_areas") else ""
+    return (f"A proposed project at {where}{area}. LA City Planning has published {stage}; "
+            f"the official page has the full description.") if where else ""
+
+
 def add_lacity_eirs(projects, events, features, places):
     """LA City Planning EIR cases: current ones (recent case, recent dates, or an open comment period)."""
     path = DATA / "catalog" / "lacity-eir.json"
@@ -281,7 +291,8 @@ def add_lacity_eirs(projects, events, features, places):
             "id": pid, "name": name, "agency": "LA City Planning", "decided_by": None,
             "topics": [rec.get("topic", "development")], "phase": "Planning", "mode": None, "completion": None,
             "lead_agencies": ["Los Angeles City Planning"], "steps": steps,
-            "summary": summary, "summary_source": "From the City Planning notice" if summary else None,
+            "summary": summary or _eir_fallback(rec), "summary_source": "From the City Planning notice" if summary else
+                       "The notice has no description coplanla can read; see the official page for details",
             "official_url": url,
             "sources": [{"label": f"City Planning: {rec['stage']}", "url": url,
                          "used_for": "description, location, comment deadline"}],
