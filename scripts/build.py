@@ -1031,10 +1031,10 @@ def main() -> None:
     dump = lambda name, obj: (OUT / name).write_text(json.dumps(obj, separators=(",", ":"), ensure_ascii=False))
     for p in projects:                       # tidy every name the same way, whatever the source
         p["name"] = re.sub(r"\s+", " ", p["name"]).strip(" -,")
-    groups = collections.defaultdict(list)
+    by_name = collections.defaultdict(list)
     for p in projects:
-        groups[p["name"].lower()].append(p)
-    for same in groups.values():
+        by_name[p["name"].lower()].append(p)
+    for same in by_name.values():
         if len(same) > 1:                     # e.g. three separate bridges on one canyon road
             same.sort(key=lambda p: p["id"])
             for i, p in enumerate(same, 1):
