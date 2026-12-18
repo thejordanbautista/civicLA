@@ -1,6 +1,6 @@
 {
  "source": "https://www.metro.net/wp-json/widget-for-eventbrite-api/v1/eb_events",
- "checked": "2026-12-18T18:59:29+00:00",
+ "checked": "2026-12-18T19:07:00+00:00",
  "events": {
   "2004832291352": {
    "id": "2004832291352",
@@ -18,27 +18,6 @@
     "description": "Share Your Feedback. Help Shape Metro’s Future!",
     "start": "2026-12-03T18:00:00-08:00",
     "end": "2026-12-23"
-   }
-  },
-  "1998386291192": {
-   "id": "1998386291192",
-   "title": "Crenshaw Coffee - Station Activation",
-   "url": "https://www.eventbrite.com/e/crenshaw-coffee-station-activation-tickets-1998386291192",
-   "excerpt": "Grab a cup of high-quality, craft coffee on the Wilshire/La Brea plaza that gives back to the community with Crenshaw Coffee.",
-   "start": "2026-12-18T07:00:00",
-   "end": "2026-12-18T11:00:00",
-   "first_seen": "2026-12-18T02:39:16+00:00",
-   "details": {
-    "online": false,
-    "venue": "Wilshire/La Brea D Line Station",
-    "address": "5301 Wilshire Boulevard, Los Angeles, CA 90036, Los Angeles, CA",
-    "coords": [
-     -118.345167,
-     34.062361
-    ],
-    "description": "Grab a cup of high-quality, craft coffee on the Wilshire/La Brea plaza that gives back to the community with Crenshaw Coffee.",
-    "start": "2026-12-18T07:00:00-08:00",
-    "end": "2026-12-18T11:00:00-08:00"
    }
   },
   "2004314062315": {
@@ -102,6 +81,27 @@
     "description": "LIFE program participating as an exhibitor at Health and Wellness Event APAIT to enroll low-income riders into the LIFE program.",
     "start": "2026-12-18T11:00:00-08:00",
     "end": "2026-12-18T15:00:00-08:00"
+   }
+  },
+  "2006891018059": {
+   "id": "2006891018059",
+   "title": "LIFE Program Sign-Up Event at Annual Toy Giveaway - Northeast Valley Health",
+   "url": "https://www.eventbrite.com/e/life-program-sign-up-event-at-annual-toy-giveaway-northeast-valley-health-tickets-2006891018059",
+   "excerpt": "LIFE program participating as an exhibitor at Annual Toy Giveaway - Northeast Valley Corp to enroll low-income riders into the LIFE program.",
+   "start": "2026-12-19T09:00:00",
+   "end": "2026-12-19T13:00:00",
+   "first_seen": "2026-12-18T19:07:00+00:00",
+   "details": {
+    "online": false,
+    "venue": "13356 Eldridge Ave",
+    "address": "13356 Eldridge Avenue, Los Angeles, CA 91342, Los Angeles, CA",
+    "coords": [
+     -118.420837,
+     34.314962
+    ],
+    "description": "LIFE program participating as an exhibitor at Annual Toy Giveaway - Northeast Valley Corp to enroll low-income riders into the LIFE program.",
+    "start": "2026-12-19T09:00:00-08:00",
+    "end": "2026-12-19T13:00:00-08:00"
    }
   }
  }
