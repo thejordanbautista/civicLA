@@ -52,7 +52,8 @@
       root.innerHTML = `<div class="cats">${data.groups.map(x => `
         <a class="cat" href="#${x.id}">
           ${outline(x.places.map(p => shapeOf.get(p.name)).filter(Boolean), 132, 0.6, "#f4f2ed")}
-          <span class="cat-text"><b>${esc(x.title)}</b><span class="muted">${esc(x.blurb)}</span><span class="count">${x.places.length} places</span></span>
+          <span class="cat-text"><b>${esc(x.title)}</b><span class="count">${x.places.length} places</span></span>
+          <span class="pc-go" aria-hidden="true">→</span>
         </a>`).join("")}</div>`;
     }
   }

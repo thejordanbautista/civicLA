@@ -120,18 +120,25 @@
   let showAll = false;
   function renderProjects(ids) {
     const list = projects.filter(p => ids.has(p.id));
-    const shown = showAll ? list : list.slice(0, 12);
+    const shown = showAll ? list : list.slice(0, 6);
     document.getElementById("pcount").textContent = `· ${list.length}`;
-    document.getElementById("plist").innerHTML = shown.map(p => `
-      <li><a href="project.html?id=${encodeURIComponent(p.id)}">
-        <span><b>${esc(p.name)}</b><span class="sr"> · ${esc(p.phase || "")}</span><br><span class="muted">${esc(p.agency)}${p.mapped ? "" : " · " + esc(p.scope || "Not on the map yet")}</span></span>
-        ${C.phaseIcon(p.phase, 34)}
-      </a></li>`).join("") || `<li class="empty">No projects match.</li>`;
+    const nextOf = id => upcoming.find(e => e.project_id === id);
+    document.getElementById("plist").innerHTML = shown.map(p => {
+      const n = nextOf(p.id);
+      const where = p.mapped ? (p.places.length > 2 ? `${p.places.slice(0, 2).map(x => x.place).join(", ")} +${p.places.length - 2}` : p.places.map(x => x.place).join(", ")) : (p.scope || "");
+      return `<li><a class="pcard" href="project.html?id=${encodeURIComponent(p.id)}">
+        <span class="pc-body">
+          <span class="pc-kind">${C.phaseIcon(p.phase, 22)}<span>${esc([p.mode, p.phase].filter(Boolean).join(" · "))}</span></span>
+          <b class="pc-title">${esc(p.name)}</b>
+          ${where ? `<span class="pc-where">${esc(where)}</span>` : ""}
+          ${n ? `<span class="pc-next ${n.kind === "comment_deadline" ? "open" : ""}">${day(n.start)} · ${label(n)}</span>` : ""}
+        </span><span class="pc-go" aria-hidden="true">→</span></a></li>`;
+    }).join("") || `<li class="empty">No projects match.</li>`;
     const more = document.getElementById("pmore");
-    more.hidden = list.length <= 12;
+    more.hidden = list.length <= 6;
     more.textContent = showAll ? "Show fewer" : `Show all ${list.length}`;
     const present = Object.keys(C.PHASES).filter(ph => list.some(p => p.phase === ph));
-    document.getElementById("pkey").innerHTML = present.map(ph => `<span>${C.phaseIcon(ph, 22)}${ph}</span>`).join("");
+    document.getElementById("pkey").innerHTML = "";
     const unmapped = projects.filter(p => !p.mapped).length;
     document.getElementById("pnote").textContent = (state.places.length || state.near) && unmapped
       ? `${unmapped} more projects don't have a map area yet, so they can't be matched to a place. They appear when you search by name.` : "";
@@ -153,10 +160,9 @@
       return `<a class="next-card" href="project.html?id=${encodeURIComponent(e.project_id)}">
         <span class="nd"><span class="nd-m">${d.toLocaleDateString("en-US", { ...tz, month: "short" })}</span><span class="nd-d">${d.toLocaleDateString("en-US", { ...tz, day: "numeric" })}</span></span>
         <span class="nc">
-          <span class="nc-when">${inDays(daysTo(e.start))} · ${d.toLocaleDateString("en-US", { ...tz, weekday: "long" })}</span>
-          <b>${label(e)}</b>
-          <span class="nc-proj">${esc(e.project_name)}</span>
-        </span></a>`;
+          <span class="nc-when">${label(e)} · ${inDays(daysTo(e.start)).toLowerCase()}</span>
+          <b class="nc-title">${esc(e.project_name)}</b>
+        </span><span class="pc-go" aria-hidden="true">→</span></a>`;
     }).join("");
   }
 
@@ -173,8 +179,8 @@
     document.getElementById("list").innerHTML = items.map(e => `
       <li><a href="project.html?id=${encodeURIComponent(e.project_id)}">
         <b class="d">${day(e.start)}</b>
-        <span><b>${label(e)}</b> · ${esc(e.project_name)}<br>
-          <span class="muted">${e.kind === "comment_deadline" ? "Comment period closes" : esc(when(e).split(" · ")[1] || "") + (e.venue ? " · " + esc(e.venue) : "")}</span></span>
+        <span><b class="up-title">${esc(e.project_name)}</b><br>
+          <span class="muted">${label(e)}${e.kind === "comment_deadline" ? "" : " · " + esc(when(e).split(" · ")[1] || "")}</span></span>
         <span class="arrow" aria-hidden="true">→</span>
       </a></li>`).join("")
       || `<li class="empty">No upcoming meeting found in the sources checked${state.places.length || state.near ? " for this area" : ""}.</li>`;
