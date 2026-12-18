@@ -303,7 +303,7 @@ def pdf_description(html: str) -> str:
     """Some notice pages carry no description, only the notice as a PDF (an NOP or Initial Study).
     Read the PDF's first pages and take its PROJECT DESCRIPTION section."""
     links = [html_mod.unescape(u) for u in re.findall(r"""href=["']([^"']*(?:odocument|\.pdf)[^"']*)["']""", html, re.I)]
-    links = list(dict.fromkeys(links))
+    links = [u for u in dict.fromkeys(links) if not re.search(r"Health_Atlas|Appx|Appendix|Addendum", u, re.I)]
     links.sort(key=lambda u: (not re.search(r"NOP|Notice", u, re.I), not re.search(r"\.pdf", u, re.I)))
     for url in links[:2]:
         try:
@@ -316,10 +316,13 @@ def pdf_description(html: str) -> str:
         except Exception as e:              # noqa: BLE001
             print(f"  lacity-eir: pdf {url[:90]} failed: {e}", flush=True)
             continue
-        m = re.search(r"PROJECT DESCRIPTION\s*:?\s*(.+?)(?=\b(?:ANTICIPATED|POTENTIAL ENVIRONMENTAL|ENVIRONMENTAL (?:FACTORS|ISSUES)|PUBLIC SCOPING|FILE REVIEW|REQUESTED ENTITLEMENTS|PROJECT LOCATION|EXISTING (?:CONDITIONS|SITE))\b|$)",
-                      text, re.S)
+        m = re.search(r"PROJECT DESCRIPTION\s*[:.]?\s*", text, re.I)
         if m:
-            desc = re.sub(r"\s+", " ", m.group(1)).strip()
+            rest = text[m.end():m.end() + 6000]
+            stop = re.search(r"\b(?:ANTICIPATED|POTENTIAL(?:LY)? (?:SIGNIFICANT )?ENVIRONMENTAL|ENVIRONMENTAL (?:FACTORS|ISSUES|EFFECTS)|PUBLIC SCOPING|SCOPING MEETING|FILE REVIEW|"
+                             r"REQUESTED (?:ENTITLEMENTS|ACTIONS|APPROVALS)|PROJECT LOCATION|EXISTING (?:CONDITIONS|SITE|SETTING)|Anticipated Significant|"
+                             r"Potential Environmental|Environmental Factors|Requested Entitlements|Requested Actions|Scoping Meeting|Project Location)\b", rest)
+            desc = re.sub(r"\s+", " ", rest[: stop.start() if stop else 1500]).strip()
             if len(desc) > 80:
                 return desc[:1500]
         print(f"  lacity-eir: pdf {url[:90]}: no PROJECT DESCRIPTION in {len(text)} chars", flush=True)
@@ -371,7 +374,7 @@ def run(path: Path, budget_s: float = 9 * 60, workers: int = 4) -> list[dict]:
                 or (prev.get("location") and not prev.get("parcels_v6"))
                 or (prev.get("location") and not prev.get("parcels_v8")
                     and any(c.lower() in (rec["title"] + " " + prev.get("location", "")).lower() for c in COMMUNITY_ZIPS))
-                or (prev.get("fetched") and not prev.get("description") and not prev.get("desc_v3")))
+                or (prev.get("fetched") and not prev.get("description") and not prev.get("desc_v4")))
         if need and rec["stage_url"]:
             todo.append(case)
         if not prev:
@@ -390,7 +393,7 @@ def run(path: Path, budget_s: float = 9 * 60, workers: int = 4) -> list[dict]:
     def work(case):
         rec = out[case]
         d = _details(rec, rec["docs"], rec["stage_key"], need_nop=not old.get(case, {}).get("nop_meetings"))
-        rec["desc_v2"] = rec["desc_v3"] = True
+        rec["desc_v2"] = rec["desc_v3"] = rec["desc_v4"] = True
         # "The Project Site is located at 10230 Foo Street…": start at the first street address
         locs = d.get("location") or ""
         if locs and not re.match(r"\s*\d", locs):
