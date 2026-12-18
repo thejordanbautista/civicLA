@@ -1,6 +1,6 @@
 {
  "source": "https://www.metro.net/wp-json/widget-for-eventbrite-api/v1/eb_events",
- "checked": "2026-12-18T17:14:06+00:00",
+ "checked": "2026-12-18T18:12:19+00:00",
  "events": {
   "2004832291352": {
    "id": "2004832291352",
@@ -62,27 +62,6 @@
     "end": "2026-12-18T15:00:00-08:00"
    }
   },
-  "2006808140169": {
-   "id": "2006808140169",
-   "title": "LIFE Program Sign-Up Event at Lanark Park Food Pantry",
-   "url": "https://www.eventbrite.com/e/life-program-sign-up-event-at-lanark-park-food-pantry-tickets-2006808140169",
-   "excerpt": "LIFE program participating as an exhibitor at Lanark Park Food Pantry to enroll low-income riders into the LIFE program.",
-   "start": "2026-12-18T08:00:00",
-   "end": "2026-12-18T10:00:00",
-   "first_seen": "2026-12-18T02:39:16+00:00",
-   "details": {
-    "online": false,
-    "venue": "21816 Lanark St",
-    "address": "21816 Lanark Street, Los Angeles, CA 91304, Los Angeles, CA",
-    "coords": [
-     -118.603294,
-     34.217515
-    ],
-    "description": "LIFE program participating as an exhibitor at Lanark Park Food Pantry to enroll low-income riders into the LIFE program.",
-    "start": "2026-12-18T08:00:00-08:00",
-    "end": "2026-12-18T10:00:00-08:00"
-   }
-  },
   "2006808078986": {
    "id": "2006808078986",
    "title": "LIFE Program Sign-Up Event at Resource Fair",
@@ -102,6 +81,27 @@
     "description": "LIFE program participating as an exhibitor at Resource Fair to enroll low-income riders into the LIFE program.",
     "start": "2026-12-18T09:00:00-08:00",
     "end": "2026-12-18T12:00:00-08:00"
+   }
+  },
+  "2006809000743": {
+   "id": "2006809000743",
+   "title": "LIFE Program Sign-Up Event at Health and Wellness Event APAIT",
+   "url": "https://www.eventbrite.com/e/life-program-sign-up-event-at-health-and-wellness-event-apait-tickets-2006809000743",
+   "excerpt": "LIFE program participating as an exhibitor at Health and Wellness Event APAIT to enroll low-income riders into the LIFE program.",
+   "start": "2026-12-18T11:00:00",
+   "end": "2026-12-18T15:00:00",
+   "first_seen": "2026-12-18T18:12:19+00:00",
+   "details": {
+    "online": false,
+    "venue": "2701 N Broadway",
+    "address": "2701 North Broadway, Los Angeles, CA 90031, Los Angeles, CA",
+    "coords": [
+     -118.214293,
+     34.073717
+    ],
+    "description": "LIFE program participating as an exhibitor at Health and Wellness Event APAIT to enroll low-income riders into the LIFE program.",
+    "start": "2026-12-18T11:00:00-08:00",
+    "end": "2026-12-18T15:00:00-08:00"
    }
   }
  }
