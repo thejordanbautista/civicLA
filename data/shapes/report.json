@@ -1,5 +1,5 @@
 {
- "built": "2026-12-18T00:30:51+00:00",
+ "built": "2026-12-18T00:38:30+00:00",
  "projects": {
   "metro-i405-sepulveda-expresslanes": {
    "status": "ok",
@@ -2676,19 +2676,11 @@
    ]
   },
   "metrolink-el-monte-siding-and-station-improvements": {
-   "status": "ok",
+   "status": "check",
    "features": [
     {
-     "from": "station El Monte",
-     "to": "crosses Peck Road$",
-     "osm_ways": [
-      "way44555600",
-      "way44555605",
-      "way645336455",
-      "way645336463"
-     ],
-     "length_mi": 0.43,
-     "straight_mi": 0.68
+     "error": "length 0.43 mi vs stated 1.1 mi",
+     "feature": "El Monte Station to Peck Rd (segment 1)"
     }
    ]
   },
