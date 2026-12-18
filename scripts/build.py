@@ -866,6 +866,12 @@ def metro_official(url):
                       "properties": {"role": "site", "quality": "approximate", "label": "Project location (Metro)"}})
     if not feats:
         return None, False
+    if over and over[0] == "gis":
+        # chosen by hand after checking the line against the official project map (a tunnel straight under
+        # Wilshire is one long stroke and still exact)
+        good = True
+        for f in feats:
+            f["properties"]["quality"] = "mapped" if f["properties"]["role"] == "project" else f["properties"]["quality"]
     return {"type": "FeatureCollection", "features": feats}, good and bool(lines)
 
 
