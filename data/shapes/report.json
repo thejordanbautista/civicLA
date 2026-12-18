@@ -1,5 +1,5 @@
 {
- "built": "2026-12-18T00:13:34+00:00",
+ "built": "2026-12-18T00:17:07+00:00",
  "projects": {
   "metro-i405-sepulveda-expresslanes": {
    "status": "ok",
@@ -2719,7 +2719,7 @@
    "status": "check",
    "features": [
     {
-     "error": "crossing feature {'name': 'Golden Oak Road'} not found near [-118.458, 34.421]",
+     "error": "crossing feature {'name': 'Golden Oak Road'} not found near [-118.445, 34.414]",
      "feature": "Soledad Canyon Rd to Golden Oak Rd"
     }
    ]
