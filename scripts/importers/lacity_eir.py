@@ -363,7 +363,7 @@ def run(path: Path, budget_s: float = 9 * 60, workers: int = 4) -> list[dict]:
         need = (not prev.get("fetched") or prev.get("docs") != docs or (prev.get("comment_due") or "") >= today
                 or (prev.get("location") and (not prev.get("parcels_v2") or ((not prev.get("parcel") or prev.get("parcel_match") == "nearest") and not prev.get("parcels_v5"))))
                 or (prev.get("location") and not prev.get("parcels_v6"))
-                or (prev.get("location") and not prev.get("parcels_v7")
+                or (prev.get("location") and not prev.get("parcels_v8")
                     and any(c.lower() in (rec["title"] + " " + prev.get("location", "")).lower() for c in COMMUNITY_ZIPS))
                 or (prev.get("fetched") and not prev.get("description") and not prev.get("desc_v2")))
         if need and rec["stage_url"]:
@@ -394,7 +394,7 @@ def run(path: Path, budget_s: float = 9 * 60, workers: int = 4) -> list[dict]:
         addr = first_address(d.get("location") or "")
         loc = {}
         if addr and (rec.get("address") != addr or not rec.get("parcels_v2") or ((not rec.get("parcel") or rec.get("parcel_match") == "nearest") and not rec.get("parcels_v5")) or not rec.get("parcels_v6")
-                     or (not rec.get("parcels_v7") and any(c.lower() in (rec["title"] + " " + (d.get("location") or "")).lower() for c in COMMUNITY_ZIPS))):
+                     or (not rec.get("parcels_v8") and any(c.lower() in (rec["title"] + " " + (d.get("location") or "")).lower() for c in COMMUNITY_ZIPS))):
             loc["address"] = addr
             zipm = re.findall(r"\b(9\d{4})\b", d.get("location") or "")
             found = parcels_for(parse_addresses(d.get("location") or ""), zipm[-1] if zipm else None,
@@ -410,7 +410,10 @@ def run(path: Path, budget_s: float = 9 * 60, workers: int = 4) -> list[dict]:
                             "point": [round(sum(xs) / len(xs), 6), round(sum(ys) / len(ys), 6)]})
                 loc["parcel_match"] = "exact"
             else:
-                pt = geocode(addr)
+                hint = " ".join([rec.get("title") or "", d.get("location") or ""])
+                comm = next((c for c in COMMUNITY_ZIPS if c.lower() in hint.lower()), None)
+                pt = (geocode(re.sub(r"Los Angeles", comm, addr, count=1) if "Los Angeles" in addr else f"{addr}, {comm}, CA")
+                      if comm else None) or geocode(addr)
                 loc.update({"point": list(pt) if pt else None, "parcel": None})
                 addrs = parse_addresses(d.get("location") or "")
                 if pt and addrs:
@@ -423,6 +426,7 @@ def run(path: Path, budget_s: float = 9 * 60, workers: int = 4) -> list[dict]:
             loc["parcels_v5"] = True
             loc["parcels_v6"] = True
             loc["parcels_v7"] = True
+            loc["parcels_v8"] = True
         return case, d, loc
 
     done = 0
