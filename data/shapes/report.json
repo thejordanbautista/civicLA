@@ -1,5 +1,5 @@
 {
- "built": "2026-12-18T00:51:11+00:00",
+ "built": "2026-12-18T16:30:26+00:00",
  "projects": {
   "metro-i405-sepulveda-expresslanes": {
    "status": "ok",
@@ -2611,8 +2611,13 @@
    "scope": "route under study"
   },
   "metro-eastside_phase2": {
-   "status": "no shape",
-   "scope": "route under study"
+   "status": "check",
+   "features": [
+    {
+     "error": "no connected path between start and end along this feature; from the start it reaches 2111 nodes, closest 3356 m from the end at (-10903955.318282878, 3759118.9676400004)",
+     "feature": "E Line Eastside Phase 2 (Washington Blvd alignment)"
+    }
+   ]
   },
   "metro-kline-northern-extension": {
    "status": "no shape",
@@ -2651,8 +2656,13 @@
    "scope": "several locations"
   },
   "metro-noho-pasadena-corridor": {
-   "status": "no shape",
-   "scope": "not mapped yet"
+   "status": "check",
+   "features": [
+    {
+     "error": "snapped line doesn't match the official one (length ratio 0.42, farthest 52 m from it)",
+     "feature": "North Hollywood to Pasadena BRT route"
+    }
+   ]
   },
   "metro-north-sfv-brt": {
    "status": "no shape",
