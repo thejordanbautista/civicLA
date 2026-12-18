@@ -205,6 +205,13 @@ def _cluster(feats: list[dict], max_m: float = 700) -> list[dict]:
     return [f for f, ci in zip(feats, cs) if near(cs[best], ci)]
 
 
+# Communities of the City of LA whose street numbers repeat elsewhere in the city (W 1st St in San Pedro
+# and downtown): when a notice names one and gives no ZIP, its ZIP codes narrow the search.
+COMMUNITY_ZIPS = {"San Pedro": ("90731", "90732"), "Wilmington": ("90744",), "Harbor City": ("90710",),
+                  "Venice": ("90291",), "Pacific Palisades": ("90272",), "Sunland": ("91040",), "Tujunga": ("91042",),
+                  "Sylmar": ("91342",), "Chatsworth": ("91311",), "Watts": ("90002", "90059")}
+
+
 def parcels_for(addresses: list[tuple], zipcode: str | None, hint: str = "") -> list[dict]:
     """Assessor parcels whose situs address falls in the stated ranges (City of LA only). Where the same
     number and street exist twice (E vs W 5th St; W 1st St downtown vs San Pedro), the notice's direction
@@ -215,8 +222,9 @@ def parcels_for(addresses: list[tuple], zipcode: str | None, hint: str = "") -> 
         lo_s, hi_s = str(lo), str(hi)
         where = (f"SitusStreet LIKE '{core.replace(chr(39), '')}%' AND TaxRateCity = 'LOS ANGELES' "
                  f"AND SitusHouseNo >= '{lo_s}' AND SitusHouseNo <= '{hi_s}'")
-        if zipcode:
-            where += f" AND SitusZIP LIKE '{zipcode}%'"
+        zips = (zipcode,) if zipcode else next((z for c, z in COMMUNITY_ZIPS.items() if c.lower() in hint.lower()), ())
+        if zips:
+            where += " AND (" + " OR ".join(f"SitusZIP LIKE '{z}%'" for z in zips) + ")"
         q = urllib.parse.urlencode({"where": where, "outFields": "*",
                                     "returnGeometry": "true", "outSR": 4326, "f": "geojson"})
         try:
@@ -355,6 +363,8 @@ def run(path: Path, budget_s: float = 9 * 60, workers: int = 4) -> list[dict]:
         need = (not prev.get("fetched") or prev.get("docs") != docs or (prev.get("comment_due") or "") >= today
                 or (prev.get("location") and (not prev.get("parcels_v2") or ((not prev.get("parcel") or prev.get("parcel_match") == "nearest") and not prev.get("parcels_v5"))))
                 or (prev.get("location") and not prev.get("parcels_v6"))
+                or (prev.get("location") and not prev.get("parcels_v7")
+                    and any(c.lower() in (rec["title"] + " " + prev.get("location", "")).lower() for c in COMMUNITY_ZIPS))
                 or (prev.get("fetched") and not prev.get("description") and not prev.get("desc_v2")))
         if need and rec["stage_url"]:
             todo.append(case)
@@ -383,7 +393,8 @@ def run(path: Path, budget_s: float = 9 * 60, workers: int = 4) -> list[dict]:
                 d["location_text"] = locs
         addr = first_address(d.get("location") or "")
         loc = {}
-        if addr and (rec.get("address") != addr or not rec.get("parcels_v2") or ((not rec.get("parcel") or rec.get("parcel_match") == "nearest") and not rec.get("parcels_v5")) or not rec.get("parcels_v6")):
+        if addr and (rec.get("address") != addr or not rec.get("parcels_v2") or ((not rec.get("parcel") or rec.get("parcel_match") == "nearest") and not rec.get("parcels_v5")) or not rec.get("parcels_v6")
+                     or (not rec.get("parcels_v7") and any(c.lower() in (rec["title"] + " " + (d.get("location") or "")).lower() for c in COMMUNITY_ZIPS))):
             loc["address"] = addr
             zipm = re.findall(r"\b(9\d{4})\b", d.get("location") or "")
             found = parcels_for(parse_addresses(d.get("location") or ""), zipm[-1] if zipm else None,
@@ -411,6 +422,7 @@ def run(path: Path, budget_s: float = 9 * 60, workers: int = 4) -> list[dict]:
             loc["parcels_v2"] = True
             loc["parcels_v5"] = True
             loc["parcels_v6"] = True
+            loc["parcels_v7"] = True
         return case, d, loc
 
     done = 0
