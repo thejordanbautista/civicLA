@@ -1,6 +1,6 @@
 {
  "source": "https://planning.lacity.gov/development-services/eir",
- "checked": "2026-12-18T01:57:19+00:00",
+ "checked": "2026-12-18T02:07:50+00:00",
  "projects": {
   "ENV-2024-6372-EIR": {
    "case": "ENV-2024-6372-EIR",
@@ -380,7 +380,7 @@
    "latest_date": null,
    "nop_meetings": [],
    "nop_comment_due": null,
-   "fetched": "2026-12-18T01:57:19+00:00",
+   "fetched": "2026-12-18T02:07:50+00:00",
    "topic": "development",
    "stage_key": "finalEIR",
    "desc_v2": true,
@@ -102858,7 +102858,7 @@
    "latest_date": "2026-11-22",
    "nop_meetings": [],
    "nop_comment_due": null,
-   "fetched": "2026-12-18T01:57:19+00:00",
+   "fetched": "2026-12-18T02:07:50+00:00",
    "topic": "planning",
    "stage_key": "draftEIR",
    "desc_v2": true,
@@ -103137,7 +103137,7 @@
     }
    ],
    "nop_comment_due": null,
-   "fetched": "2026-12-18T01:57:19+00:00",
+   "fetched": "2026-12-18T02:07:50+00:00",
    "topic": "planning",
    "stage_key": "finalEIR",
    "desc_v2": true,
@@ -105352,7 +105352,7 @@
    "latest_date": null,
    "nop_meetings": [],
    "nop_comment_due": null,
-   "fetched": "2026-12-18T01:57:19+00:00",
+   "fetched": "2026-12-18T02:07:50+00:00",
    "topic": "planning",
    "stage_key": "finalEIR",
    "desc_v2": true,
@@ -105573,7 +105573,7 @@
     ]
    },
    "parcel_ain": null,
-   "fetched": "2026-12-18T01:57:19+00:00",
+   "fetched": "2026-12-18T02:07:50+00:00",
    "parcel_ains": [
     "5072018007",
     "5072018008",
@@ -106116,7 +106116,7 @@
    "latest_date": null,
    "nop_meetings": [],
    "nop_comment_due": null,
-   "fetched": "2026-12-18T01:57:19+00:00",
+   "fetched": "2026-12-18T02:07:50+00:00",
    "topic": "development",
    "stage_key": "finalEIR",
    "desc_v2": true,
@@ -107613,7 +107613,7 @@
    "latest_date": null,
    "nop_meetings": [],
    "nop_comment_due": null,
-   "fetched": "2026-12-18T01:57:19+00:00",
+   "fetched": "2026-12-18T02:07:50+00:00",
    "topic": "planning",
    "stage_key": "finalEIR",
    "desc_v2": true,
@@ -107940,7 +107940,7 @@
     ]
    },
    "parcel_ain": null,
-   "fetched": "2026-12-18T01:57:19+00:00",
+   "fetched": "2026-12-18T02:07:50+00:00",
    "parcel_ains": [
     "5414016002"
    ],
@@ -109723,7 +109723,7 @@
    "latest_date": null,
    "nop_meetings": [],
    "nop_comment_due": null,
-   "fetched": "2026-12-18T01:57:19+00:00",
+   "fetched": "2026-12-18T02:07:50+00:00",
    "desc_v2": true,
    "desc_v3": true,
    "desc_v4": true
@@ -113025,7 +113025,7 @@
    "latest_date": null,
    "nop_meetings": [],
    "nop_comment_due": null,
-   "fetched": "2026-12-18T01:57:19+00:00",
+   "fetched": "2026-12-18T02:07:50+00:00",
    "desc_v2": true,
    "desc_v3": true,
    "desc_v4": true
@@ -113102,7 +113102,7 @@
     ]
    },
    "parcel_ain": null,
-   "fetched": "2026-12-18T01:57:19+00:00",
+   "fetched": "2026-12-18T02:07:50+00:00",
    "parcels_v2": true,
    "parcel_ains": [
     "5144011010"
@@ -113272,7 +113272,7 @@
    "latest_date": null,
    "nop_meetings": [],
    "nop_comment_due": null,
-   "fetched": "2026-12-18T01:57:19+00:00",
+   "fetched": "2026-12-18T02:07:50+00:00",
    "desc_v2": true,
    "desc_v3": true,
    "desc_v4": true
@@ -113889,7 +113889,7 @@
    "latest_date": null,
    "nop_meetings": [],
    "nop_comment_due": null,
-   "fetched": "2026-12-18T01:57:19+00:00",
+   "fetched": "2026-12-18T02:07:50+00:00",
    "desc_v2": true,
    "desc_v3": true,
    "desc_v4": true
@@ -117767,7 +117767,7 @@
     }
    ],
    "nop_comment_due": null,
-   "fetched": "2026-12-18T01:57:19+00:00",
+   "fetched": "2026-12-18T02:07:50+00:00",
    "desc_v2": true,
    "desc_v3": true,
    "desc_v4": true
@@ -120302,7 +120302,7 @@
     }
    ],
    "latest_date": "2022-06-01",
-   "fetched": "2026-12-18T01:57:19+00:00",
+   "fetched": "2026-12-18T02:07:50+00:00",
    "desc_v2": true,
    "desc_v3": true,
    "desc_v4": true
@@ -123536,7 +123536,7 @@
    "comment_due_time": null,
    "meetings": [],
    "latest_date": null,
-   "fetched": "2026-12-18T01:57:19+00:00",
+   "fetched": "2026-12-18T02:07:50+00:00",
    "desc_v2": true,
    "desc_v3": true,
    "desc_v4": true
@@ -129197,7 +129197,7 @@
     ]
    },
    "parcel_ain": null,
-   "fetched": "2026-12-18T01:57:19+00:00",
+   "fetched": "2026-12-18T02:07:50+00:00",
    "parcel_ains": [
     "2076023019"
    ],
@@ -133039,7 +133039,7 @@
    "comment_due_time": null,
    "meetings": [],
    "latest_date": null,
-   "fetched": "2026-12-18T01:57:19+00:00",
+   "fetched": "2026-12-18T02:07:50+00:00",
    "address": "2300 South Flower Street, Los Angeles, CA",
    "point": [
     -118.272963,
@@ -134799,7 +134799,7 @@
    "meetings": [],
    "latest_date": "2009-08-19",
    "address": "6433 La Tuna Canyon Road, Los Angeles, CA",
-   "fetched": "2026-12-18T01:57:19+00:00",
+   "fetched": "2026-12-18T02:07:50+00:00",
    "parcel": {
     "type": "MultiPolygon",
     "coordinates": [
@@ -138447,7 +138447,7 @@
    "comment_due_time": null,
    "meetings": [],
    "latest_date": "2016-02-09",
-   "fetched": "2026-12-18T01:57:19+00:00",
+   "fetched": "2026-12-18T02:07:50+00:00",
    "desc_v2": true,
    "desc_v3": true,
    "desc_v4": true
@@ -138508,7 +138508,7 @@
    "latest_date": null,
    "nop_meetings": [],
    "nop_comment_due": null,
-   "fetched": "2026-12-18T01:57:19+00:00",
+   "fetched": "2026-12-18T02:07:50+00:00",
    "desc_v2": true,
    "desc_v3": true,
    "desc_v4": true
@@ -141618,7 +141618,7 @@
    "comment_due_time": null,
    "meetings": [],
    "latest_date": "2015-10-01",
-   "fetched": "2026-12-18T01:57:19+00:00",
+   "fetched": "2026-12-18T02:07:50+00:00",
    "desc_v2": true,
    "desc_v3": true,
    "desc_v4": true
@@ -142062,7 +142062,7 @@
    "comment_due_time": null,
    "meetings": [],
    "latest_date": null,
-   "fetched": "2026-12-18T01:57:19+00:00",
+   "fetched": "2026-12-18T02:07:50+00:00",
    "desc_v2": true,
    "desc_v3": true,
    "desc_v4": true
@@ -142591,7 +142591,7 @@
    "comment_due_time": null,
    "meetings": [],
    "latest_date": "2013-04-12",
-   "fetched": "2026-12-18T01:57:19+00:00",
+   "fetched": "2026-12-18T02:07:50+00:00",
    "desc_v2": true,
    "desc_v3": true,
    "desc_v4": true
@@ -142621,7 +142621,7 @@
    "comment_due_time": null,
    "meetings": [],
    "latest_date": null,
-   "fetched": "2026-12-18T01:57:19+00:00",
+   "fetched": "2026-12-18T02:07:50+00:00",
    "desc_v2": true,
    "desc_v3": true,
    "desc_v4": true
@@ -142653,7 +142653,7 @@
    "latest_date": null,
    "nop_meetings": [],
    "nop_comment_due": null,
-   "fetched": "2026-12-18T01:57:19+00:00",
+   "fetched": "2026-12-18T02:07:50+00:00",
    "desc_v2": true,
    "desc_v3": true,
    "desc_v4": true
@@ -144459,7 +144459,7 @@
    "comment_due_time": null,
    "meetings": [],
    "latest_date": "2015-03-12",
-   "fetched": "2026-12-18T01:57:19+00:00",
+   "fetched": "2026-12-18T02:07:50+00:00",
    "desc_v2": true,
    "desc_v3": true,
    "desc_v4": true
@@ -145361,7 +145361,7 @@
    "comment_due_time": null,
    "meetings": [],
    "latest_date": "2008-05-19",
-   "fetched": "2026-12-18T01:57:19+00:00",
+   "fetched": "2026-12-18T02:07:50+00:00",
    "desc_v2": true,
    "desc_v3": true,
    "desc_v4": true
@@ -145391,7 +145391,7 @@
    "comment_due_time": null,
    "meetings": [],
    "latest_date": null,
-   "fetched": "2026-12-18T01:57:19+00:00",
+   "fetched": "2026-12-18T02:07:50+00:00",
    "desc_v2": true,
    "desc_v3": true,
    "desc_v4": true
@@ -145740,7 +145740,7 @@
    "comment_due_time": null,
    "meetings": [],
    "latest_date": null,
-   "fetched": "2026-12-18T01:57:19+00:00",
+   "fetched": "2026-12-18T02:07:50+00:00",
    "desc_v2": true,
    "desc_v3": true,
    "desc_v4": true
@@ -145770,7 +145770,7 @@
    "comment_due_time": null,
    "meetings": [],
    "latest_date": null,
-   "fetched": "2026-12-18T01:57:19+00:00",
+   "fetched": "2026-12-18T02:07:50+00:00",
    "desc_v2": true,
    "desc_v3": true,
    "desc_v4": true
@@ -148598,7 +148598,7 @@
    "comment_due_time": null,
    "meetings": [],
    "latest_date": null,
-   "fetched": "2026-12-18T01:57:19+00:00",
+   "fetched": "2026-12-18T02:07:50+00:00",
    "desc_v2": true,
    "desc_v3": true,
    "desc_v4": true
@@ -149379,7 +149379,7 @@
    "comment_due_time": null,
    "meetings": [],
    "latest_date": "2012-06-28",
-   "fetched": "2026-12-18T01:57:19+00:00",
+   "fetched": "2026-12-18T02:07:50+00:00",
    "desc_v2": true,
    "desc_v3": true,
    "desc_v4": true
@@ -149899,7 +149899,7 @@
    "comment_due_time": null,
    "meetings": [],
    "latest_date": "2011-11-21",
-   "fetched": "2026-12-18T01:57:19+00:00",
+   "fetched": "2026-12-18T02:07:50+00:00",
    "desc_v2": true,
    "desc_v3": true,
    "desc_v4": true
@@ -149931,7 +149931,7 @@
    "latest_date": null,
    "nop_meetings": [],
    "nop_comment_due": null,
-   "fetched": "2026-12-18T01:57:19+00:00",
+   "fetched": "2026-12-18T02:07:50+00:00",
    "desc_v2": true,
    "desc_v3": true,
    "desc_v4": true
@@ -162458,7 +162458,7 @@
    "comment_due_time": null,
    "meetings": [],
    "latest_date": "2009-06-16",
-   "fetched": "2026-12-18T01:57:19+00:00",
+   "fetched": "2026-12-18T02:07:50+00:00",
    "desc_v2": true,
    "desc_v3": true,
    "desc_v4": true
@@ -162834,7 +162834,7 @@
    "latest_date": null,
    "nop_meetings": [],
    "nop_comment_due": null,
-   "fetched": "2026-12-18T01:57:19+00:00",
+   "fetched": "2026-12-18T02:07:50+00:00",
    "desc_v2": true,
    "desc_v3": true,
    "desc_v4": true
@@ -164471,7 +164471,7 @@
    "comment_due_time": null,
    "meetings": [],
    "latest_date": "2008-12-01",
-   "fetched": "2026-12-18T01:57:19+00:00",
+   "fetched": "2026-12-18T02:07:50+00:00",
    "desc_v2": true,
    "desc_v3": true,
    "desc_v4": true
@@ -164855,7 +164855,7 @@
    "comment_due_time": null,
    "meetings": [],
    "latest_date": null,
-   "fetched": "2026-12-18T01:57:19+00:00",
+   "fetched": "2026-12-18T02:07:50+00:00",
    "desc_v2": true,
    "desc_v3": true,
    "desc_v4": true

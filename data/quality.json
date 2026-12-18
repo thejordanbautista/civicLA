@@ -12,12 +12,6 @@
  "errors": [],
  "warnings": [
   {
-   "id": "lacity-env-2022-7064-eir",
-   "name": "6311 Romaine Project",
-   "agency": "LA City Planning",
-   "problem": "no summary"
-  },
-  {
    "id": "metro-avl",
    "name": "Antelope Valley Line Improvements",
    "agency": "LA Metro",
@@ -52,12 +46,6 @@
    "name": "D Line Subway Extension",
    "agency": "LA Metro",
    "problem": "shape is approximate"
-  },
-  {
-   "id": "lacity-env-2023-1819-eir",
-   "name": "FOX FUTURE Project",
-   "agency": "LA City Planning",
-   "problem": "no summary"
   },
   {
    "id": "metro-orangeline",
@@ -96,12 +84,6 @@
    "problem": "name: 'Place - Location' format"
   },
   {
-   "id": "lacity-env-2021-8030-eir",
-   "name": "The Star Project",
-   "agency": "LA City Planning",
-   "problem": "no summary"
-  },
-  {
    "id": "lacpw-tdsm000046",
    "name": "CEQA TDM Ordinance and VMT Mitigation Bank/Exchange",
    "agency": "LA County Public Works",
@@ -122,7 +104,6 @@
  ],
  "warning_counts": {
   "name: 'Place - Location' format": 5,
-  "no summary": 3,
   "shape is approximate": 3,
   "name: internal code in parentheses": 2,
   "very short summary": 2,
