@@ -1,6 +1,6 @@
 {
  "projects": 574,
- "mapped": 542,
+ "mapped": 551,
  "by_agency": {
   "LA County Public Works": 285,
   "Caltrans District 7": 200,
@@ -48,6 +48,12 @@
    "problem": "shape is approximate"
   },
   {
+   "id": "metro-eastside_phase2",
+   "name": "Eastside Transit Corridor Phase 2",
+   "agency": "LA Metro",
+   "problem": "shape is approximate"
+  },
+  {
    "id": "metro-orangeline",
    "name": "G Line Improvements",
    "agency": "LA Metro",
@@ -55,15 +61,27 @@
   },
   {
    "id": "caltrans-24737",
-   "name": "I-405 stormwater capture, Carson to Van Nuys",
+   "name": "I-405 stormwater capture, Lennox to Del Aire (postmiles 10–42.97)",
    "agency": "Caltrans District 7",
    "problem": "listed for 26 places (over 25)"
   },
   {
    "id": "caltrans-25694",
-   "name": "I-405 traffic management systems near Del Aire",
+   "name": "I-405 traffic management systems, Lennox to Del Aire",
    "agency": "Caltrans District 7",
    "problem": "listed for 31 places (over 25)"
+  },
+  {
+   "id": "metro-i-605-hot-spots-program",
+   "name": "I-605 Corridor “Hot Spots”",
+   "agency": "LA Metro",
+   "problem": "shape is approximate"
+  },
+  {
+   "id": "metro-kline-northern-extension",
+   "name": "K Line Northern Extension",
+   "agency": "LA Metro",
+   "problem": "shape is approximate"
   },
   {
    "id": "lacpw-tdsm000386",
@@ -72,9 +90,21 @@
    "problem": "name: 'Place - Location' format"
   },
   {
+   "id": "metro-noho-pasadena-corridor",
+   "name": "North Hollywood to Pasadena Bus Rapid Transit",
+   "agency": "LA Metro",
+   "problem": "shape is approximate"
+  },
+  {
    "id": "lacity-env-2021-10633-eir",
    "name": "One San Pedro Project",
    "agency": "LA City Planning",
+   "problem": "shape is approximate"
+  },
+  {
+   "id": "metro-sepulvedacorridor",
+   "name": "Sepulveda Transit Corridor",
+   "agency": "LA Metro",
    "problem": "shape is approximate"
   },
   {
@@ -103,8 +133,8 @@
   }
  ],
  "warning_counts": {
+  "shape is approximate": 8,
   "name: 'Place - Location' format": 5,
-  "shape is approximate": 3,
   "name: internal code in parentheses": 2,
   "very short summary": 2,
   "listed for 30 places": 1,

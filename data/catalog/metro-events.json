@@ -1,0 +1,108 @@
+{
+ "source": "https://www.metro.net/wp-json/widget-for-eventbrite-api/v1/eb_events",
+ "checked": "2026-12-18T02:39:16+00:00",
+ "events": {
+  "2004832291352": {
+   "id": "2004832291352",
+   "title": "Metro Virtual Community Listening Session",
+   "url": "https://www.eventbrite.com/e/metro-virtual-community-listening-session-tickets-2004832291352",
+   "excerpt": "Share Your Feedback. Help Shape Metro’s Future!",
+   "start": "2026-12-03T18:00:00",
+   "end": "2026-12-23T19:30:00",
+   "first_seen": "2026-12-18T02:39:16+00:00",
+   "details": {
+    "online": true,
+    "venue": "Online",
+    "address": "",
+    "coords": null,
+    "description": "Share Your Feedback. Help Shape Metro’s Future!",
+    "start": "2026-12-03T18:00:00-08:00",
+    "end": "2026-12-23"
+   }
+  },
+  "1998386291192": {
+   "id": "1998386291192",
+   "title": "Crenshaw Coffee - Station Activation",
+   "url": "https://www.eventbrite.com/e/crenshaw-coffee-station-activation-tickets-1998386291192",
+   "excerpt": "Grab a cup of high-quality, craft coffee on the Wilshire/La Brea plaza that gives back to the community with Crenshaw Coffee.",
+   "start": "2026-12-18T07:00:00",
+   "end": "2026-12-18T11:00:00",
+   "first_seen": "2026-12-18T02:39:16+00:00",
+   "details": {
+    "online": false,
+    "venue": "Wilshire/La Brea D Line Station",
+    "address": "5301 Wilshire Boulevard, Los Angeles, CA 90036, Los Angeles, CA",
+    "coords": [
+     -118.345167,
+     34.062361
+    ],
+    "description": "Grab a cup of high-quality, craft coffee on the Wilshire/La Brea plaza that gives back to the community with Crenshaw Coffee.",
+    "start": "2026-12-18T07:00:00-08:00",
+    "end": "2026-12-18T11:00:00-08:00"
+   }
+  },
+  "2004314062315": {
+   "id": "2004314062315",
+   "title": "Ella's Coffee Bar - Station Activation",
+   "url": "https://www.eventbrite.com/e/ellas-coffee-bar-station-activation-tickets-2004314062315",
+   "excerpt": "Ella’s Coffee Bar transforms the Wilshire/Fairfax Plaza by bringing fresh, handcrafted coffee with local flavor to our D Line riders.",
+   "start": "2026-12-18T08:00:00",
+   "end": "2026-12-18T15:00:00",
+   "first_seen": "2026-12-18T02:39:16+00:00",
+   "details": {
+    "online": false,
+    "venue": "El Monte Station",
+    "address": "3501 Santa Anita Avenue, El Monte, CA 91731, El Monte, CA",
+    "coords": [
+     -118.042278,
+     34.072023
+    ],
+    "description": "Ella’s Coffee Bar transforms the Wilshire/Fairfax Plaza by bringing fresh, handcrafted coffee with local flavor to our D Line riders.",
+    "start": "2026-12-18T08:00:00-08:00",
+    "end": "2026-12-18T15:00:00-08:00"
+   }
+  },
+  "2006808140169": {
+   "id": "2006808140169",
+   "title": "LIFE Program Sign-Up Event at Lanark Park Food Pantry",
+   "url": "https://www.eventbrite.com/e/life-program-sign-up-event-at-lanark-park-food-pantry-tickets-2006808140169",
+   "excerpt": "LIFE program participating as an exhibitor at Lanark Park Food Pantry to enroll low-income riders into the LIFE program.",
+   "start": "2026-12-18T08:00:00",
+   "end": "2026-12-18T10:00:00",
+   "first_seen": "2026-12-18T02:39:16+00:00",
+   "details": {
+    "online": false,
+    "venue": "21816 Lanark St",
+    "address": "21816 Lanark Street, Los Angeles, CA 91304, Los Angeles, CA",
+    "coords": [
+     -118.603294,
+     34.217515
+    ],
+    "description": "LIFE program participating as an exhibitor at Lanark Park Food Pantry to enroll low-income riders into the LIFE program.",
+    "start": "2026-12-18T08:00:00-08:00",
+    "end": "2026-12-18T10:00:00-08:00"
+   }
+  },
+  "2006808078986": {
+   "id": "2006808078986",
+   "title": "LIFE Program Sign-Up Event at Resource Fair",
+   "url": "https://www.eventbrite.com/e/life-program-sign-up-event-at-resource-fair-tickets-2006808078986",
+   "excerpt": "LIFE program participating as an exhibitor at Resource Fair to enroll low-income riders into the LIFE program.",
+   "start": "2026-12-18T09:00:00",
+   "end": "2026-12-18T12:00:00",
+   "first_seen": "2026-12-18T02:39:16+00:00",
+   "details": {
+    "online": false,
+    "venue": "12426 Whittier Blvd",
+    "address": "12426 Whittier Boulevard, Whittier, CA 90602, Whittier, CA",
+    "coords": [
+     -118.047908,
+     33.976937
+    ],
+    "description": "LIFE program participating as an exhibitor at Resource Fair to enroll low-income riders into the LIFE program.",
+    "start": "2026-12-18T09:00:00-08:00",
+    "end": "2026-12-18T12:00:00-08:00"
+   }
+  }
+ }
+}
