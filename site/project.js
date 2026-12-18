@@ -101,16 +101,16 @@
   }).filter(x => x.score).sort((a, b) => b.score - a.score).slice(0, 3);
 
   // ---------- page ----------
-  const shownPlaces = p.places.slice(0, 6);
+  const shownPlaces = p.places.slice(0, 3);
   const placeRow = x => `<li><a href="./?place=${encodeURIComponent(x.place)}">${esc(x.place)}</a><span>${x.basis === "official" ? "Named by the agency" : "Inside the project area"}</span></li>`;
   root.innerHTML = `
     <nav class="crumbs" aria-label="Breadcrumb"><a href="projects.html">Projects</a> › <a href="projects.html?type=${esc((p.topics || [])[0] || "")}">${esc(typeLabel.split(" · ")[0] || "All")}</a> › <span>${esc(p.name)}</span></nav>
     <section class="pj-hero">
       <div class="pj-what">
-        <div class="phase-row">${C.phaseIcon(p.phase, 34)}<span><b>${esc(p.phase || "Phase not listed")}</b> · ${esc(status)}</span></div>
+        <div class="phase-row">${C.phaseIcon(p.phase, 34)}<span><b>${esc(p.phase || "Phase not listed")}</b> · ${esc(p.agency)}</span></div>
         <h1>${esc(p.name)}</h1>
-        ${p.summary ? `<p class="lede">${esc(p.summary)}${p.summary_source ? ` <span class="muted small">${esc(p.summary_source)}</span>` : ""}</p>` : ""}
-        <dl class="facts">${facts.map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl>
+        ${p.summary ? `<p class="lede clamp" id="lede">${esc(p.summary)}${p.summary_source ? ` <span class="muted small">${esc(p.summary_source)}</span>` : ""}</p>
+          <button type="button" class="readmore" id="readmore" hidden>Read more</button>` : ""}
       </div>
       ${takePart}
     </section>
@@ -136,17 +136,26 @@
       </div>
     </section>
 
-    <section class="pj-sec pj-two" id="dates">
-      ${process}
-      <div>
-        <h2>All dates</h2>
-        ${evs.length ? `<ul class="dates">${evs.map(dateRow).join("")}</ul>${upcoming.length ? `<button type="button" class="linkish" id="ics">Add upcoming dates to my calendar (.ics)</button>` : ""}`
-          : `<p class="muted">No meetings or comment periods found in the sources checked.</p>`}
-      </div>
+    <section class="pj-sec folds" id="dates">
+      <details class="fold" ${upcoming.length ? "open" : ""}>
+        <summary><span class="fold-t">Dates</span><span class="fold-s">${upcoming.length ? `${upcoming.length} upcoming · next ${F.day(upcoming[0].start)}` : evs.length ? `${evs.length} past` : "None found yet"}</span></summary>
+        <div class="fold-b">
+          ${evs.length ? `<ul class="dates">${evs.map(dateRow).join("")}</ul>${upcoming.length ? `<button type="button" class="linkish" id="ics">Add upcoming dates to my calendar (.ics)</button>` : ""}`
+            : `<p class="muted">No meetings or comment periods found in the sources checked.</p>`}
+        </div>
+      </details>
+      <details class="fold">
+        <summary><span class="fold-t">How it gets decided</span><span class="fold-s">${esc((steps || []).find(s => s.status === "current")?.name || p.phase || "")}</span></summary>
+        <div class="fold-b">${process.replace(/<h2 id="proc">How it gets decided<\/h2>|<h2>How it gets decided<\/h2>/, "")}</div>
+      </details>
+      <details class="fold">
+        <summary><span class="fold-t">Project details</span><span class="fold-s">${esc(typeLabel)}</span></summary>
+        <div class="fold-b"><dl class="facts">${facts.map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl></div>
+      </details>
     </section>
 
-    <details class="more-info pj-sec">
-      <summary>Sources and history</summary>
+    <details class="fold pj-sec">
+      <summary><span class="fold-t">Sources and history</span><span class="fold-s">${(p.sources || []).length} source${(p.sources || []).length === 1 ? "" : "s"}</span></summary>
       <div class="cols">
         <div><b>Sources</b>
           <ul class="sources">${(p.sources || []).map(s => `<li><a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.label)} ↗</a><br><span class="muted small">Used for ${esc(s.used_for || "")}</span></li>`).join("")}</ul>
@@ -162,6 +171,11 @@
       <a class="rcard" href="project.html?id=${encodeURIComponent(r.o.id)}">${C.phaseIcon(r.o.phase, 38)}<span><b>${esc(r.o.name)}</b><br><span class="muted small">${esc(r.why)} · ${esc(r.o.phase || "")}</span></span></a>`).join("")}</div></section>` : ""}
   `;
 
+  const lede = document.getElementById("lede"), rm = document.getElementById("readmore");
+  if (lede && rm && lede.scrollHeight > lede.clientHeight + 2) {
+    rm.hidden = false;
+    rm.onclick = () => { const open = lede.classList.toggle("clamp"); rm.textContent = open ? "Read more" : "Show less"; };
+  }
   const ap = document.getElementById("allplaces");
   if (ap) ap.onclick = () => {
     document.getElementById("whylist").innerHTML = p.places.map(placeRow).join("");

@@ -150,17 +150,18 @@
   }
   const PAGE = 20;
   function card(p) {
+    // Built for scrolling: what it is, where, and the next date. Everything else is one tap away.
     const n = nextFor(p.id);
-    const along = [...(p.corridors?.freeways || []), ...(p.corridors?.transit || []), ...(p.corridors?.streets || [])].slice(0, 3).join(" · ");
-    const places = p.mapped ? (p.places.length > 2 ? `${p.places.slice(0, 2).map(x => x.place).join(", ")} +${p.places.length - 2}` : p.places.map(x => x.place).join(", ")) : (p.scope || "Not on the map yet");
+    const kind = [p.mode || "", p.phase || ""].filter(Boolean).join(" · ");
+    const places = p.mapped ? (p.places.length > 2 ? `${p.places.slice(0, 2).map(x => x.place).join(", ")} +${p.places.length - 2}` : p.places.map(x => x.place).join(", ")) : (p.scope || "");
     return `<a class="pcard" href="project.html?id=${encodeURIComponent(p.id)}" data-id="${esc(p.id)}">
-      ${C.phaseIcon(p.phase, 36)}
       <span class="pc-body">
-        <span class="pc-top"><b>${esc(p.name)}</b><span class="muted pc-ph">${esc(p.phase || "")}</span></span>
-        ${p.summary ? `<span class="pc-sum">${esc(p.summary)}</span>` : ""}
-        <span class="pc-meta">${[p.agency, places, along ? "Along " + along : ""].filter(Boolean).map(x => `<span>${esc(x)}</span>`).join("")}</span>
+        <span class="pc-kind">${C.phaseIcon(p.phase, 22)}<span>${esc(kind)}</span></span>
+        <b class="pc-title">${esc(p.name)}</b>
+        ${places ? `<span class="pc-where">${esc(places)}</span>` : ""}
         ${n ? `<span class="pc-next ${n.kind === "comment_deadline" ? "open" : ""}">${C.fmt.day(n.start)} · ${C.eventLabel(n)}</span>` : ""}
-      </span></a>`;
+      </span>
+      <span class="pc-go" aria-hidden="true">→</span></a>`;
   }
   function renderList(list) {
     document.getElementById("summary").innerHTML = summaryText(list.length);
