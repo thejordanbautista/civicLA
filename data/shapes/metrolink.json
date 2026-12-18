@@ -134,11 +134,83 @@
   },
   "metrolink-canyon-siding-extension": {
    "county": "Los Angeles",
-   "scope": "not mapped yet"
+   "limits": "Antelope Valley Line from Soledad Canyon Rd to Golden Oak Rd, with a second platform at Santa Clarita Station (about 1.6 miles; Metrolink)",
+   "features": [
+    {
+     "type": "line",
+     "match": {
+      "railway": [
+       "rail"
+      ],
+      "no_service": true
+     },
+     "from": {
+      "crosses": {
+       "name": "Soledad Canyon Road"
+      },
+      "near": [
+       -118.487,
+       34.408
+      ],
+      "radius": 3000
+     },
+     "to": {
+      "crosses": {
+       "name": "Golden Oak Road"
+      },
+      "near": [
+       -118.458,
+       34.421
+      ],
+      "radius": 3000
+     },
+     "label": "Soledad Canyon Rd to Golden Oak Rd",
+     "band_m": 40,
+     "expect_mi": 1.6,
+     "tolerance": 0.5,
+     "pad_m": 4000
+    }
+   ]
   },
   "metrolink-balboa-double-track-extension": {
    "county": "Los Angeles",
-   "scope": "not mapped yet"
+   "limits": "Antelope Valley Line from Balboa Blvd north to the Sierra Highway overpass, Sylmar (about 1.2 miles; Metrolink)",
+   "features": [
+    {
+     "type": "line",
+     "match": {
+      "railway": [
+       "rail"
+      ],
+      "no_service": true
+     },
+     "from": {
+      "crosses": {
+       "name": "Balboa Boulevard"
+      },
+      "near": [
+       -118.489,
+       34.309
+      ],
+      "radius": 2500
+     },
+     "to": {
+      "crosses": {
+       "name": "Sierra Highway"
+      },
+      "near": [
+       -118.497,
+       34.322
+      ],
+      "radius": 2500
+     },
+     "label": "Balboa Blvd to Sierra Hwy",
+     "band_m": 40,
+     "expect_mi": 1.2,
+     "tolerance": 0.5,
+     "pad_m": 3000
+    }
+   ]
   },
   "metrolink-brighton-to-roxford-double-track": {
    "county": "Los Angeles",

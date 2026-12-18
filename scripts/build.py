@@ -15,7 +15,9 @@ Meeting locations never count.
 """
 from __future__ import annotations
 
+import collections
 import json
+import math
 from datetime import datetime, timezone
 import re
 import sys
@@ -136,13 +138,41 @@ def shape_info():
     return report, recipes
 
 
+def place_at(places, pt):
+    """The most specific place (smallest outline) that holds a point: a neighborhood before its city."""
+    best = None
+    for pl in places:
+        b = pl["properties"]["bbox"]
+        if geo.contains(pl["geometry"], pt, b):
+            area = (b[2] - b[0]) * (b[3] - b[1])
+            if best is None or area < best[0]:
+                best = (area, pl["properties"]["name"])
+    return best[1] if best else None
+
+
+def _inner(geom):
+    """Points that say where a project is without grazing its neighbors: a line's own points, and for a
+    site its outline pulled 25% toward its middle plus the middle (an outline drawn along a street or
+    city line would otherwise 'touch' the place across it)."""
+    if geom["type"] not in ("Polygon", "MultiPolygon"):
+        return geo.samples(geom)
+    out = []
+    for poly in geo.polygons(geom):
+        ring = poly[0]
+        cx, cy = sum(x for x, _ in ring) / len(ring), sum(y for _, y in ring) / len(ring)
+        out.append([cx, cy])
+        out += [[cx + (x - cx) * 0.75, cy + (y - cy) * 0.75] for x, y in geo.densify(ring, 100)]
+    return out
+
+
 def match_places(places, geom_fc, official):
     """Official places first; then any place the project's line, band or site crosses or sits in."""
     pts = [pt for f in geom_fc["features"] for pt in geo.samples(f["geometry"])]
+    test = [pt for f in geom_fc["features"] if f["properties"].get("role") != "area" for pt in _inner(f["geometry"])]
     listed = {a["place"]: {"place": a["place"], "reason": a["reason"], "basis": "official"} for a in official or []}
     for pl in places:
         pr = pl["properties"]
-        if pr["name"] not in listed and any(geo.contains(pl["geometry"], pt, pr["bbox"]) for pt in pts):
+        if pr["name"] not in listed and any(geo.contains(pl["geometry"], pt, pr["bbox"]) for pt in test):
             listed[pr["name"]] = {"place": pr["name"], "reason": MAP_REASON, "basis": "map"}
     for f in geom_fc["features"]:
         if f["geometry"]["type"] in ("Polygon", "MultiPolygon") and f["properties"].get("role") == "area":
@@ -152,6 +182,9 @@ def match_places(places, geom_fc, official):
                 c = [(b[0] + b[2]) / 2, (b[1] + b[3]) / 2]
                 if pr["name"] not in listed and geo.contains(f["geometry"], c, fb) and geo.contains(pl["geometry"], c, b):
                     listed[pr["name"]] = {"place": pr["name"], "reason": MAP_REASON, "basis": "map"}
+    # The county's "Unincorporated Florence-Firestone" and the neighborhood "Florence-Firestone" are one place to a reader.
+    for nm in [n for n in listed if n.startswith("Unincorporated ") and n[len("Unincorporated "):] in listed]:
+        del listed[nm]
     # A neighborhood is more useful than its whole city: drop "Los Angeles" when Exposition Park is listed.
     parents = {pl["properties"].get("parent") for pl in places if pl["properties"]["name"] in listed}
     for par in parents:
@@ -190,6 +223,18 @@ def _title(t: str) -> str:
     return a.strip() if b and re.search(r"[áéíóúñÁÉÍÓÚÑ]|\b(del|de la|Actualizaci)", b) else t.strip()
 
 
+def tight_cluster(geom, near=None, max_m=700):
+    """Drop stray parcels: a same-numbered address on a same-named street across town (W 5th vs E 5th).
+    Parts more than max_m from the geocoded address (or from the parts' median) are left out."""
+    if geom.get("type") != "MultiPolygon" or len(geom["coordinates"]) < 2:
+        return geom
+    cents = [(sum(x for x, _ in poly[0]) / len(poly[0]), sum(y for _, y in poly[0]) / len(poly[0])) for poly in geom["coordinates"]]
+    dist = lambda a, b: math.hypot((a[0] - b[0]) * 92500, (a[1] - b[1]) * 111000)
+    ref = near or cents[max(range(len(cents)), key=lambda i: sum(dist(cents[i], c) <= max_m for c in cents))]
+    keep = [poly for poly, c in zip(geom["coordinates"], cents) if dist(c, ref) <= max_m]
+    return {"type": "MultiPolygon", "coordinates": keep or geom["coordinates"]}
+
+
 def add_lacity_eirs(projects, events, features, places):
     """LA City Planning EIR cases: current ones (recent case, recent dates, or an open comment period)."""
     path = DATA / "catalog" / "lacity-eir.json"
@@ -218,7 +263,7 @@ def add_lacity_eirs(projects, events, features, places):
         fc = None
         if rec.get("parcel"):
             fc = {"type": "FeatureCollection", "features": [
-                {"type": "Feature", "geometry": rec["parcel"], "properties": {"role": "site", "quality": "mapped",
+                {"type": "Feature", "geometry": tight_cluster(rec["parcel"]), "properties": {"role": "site", "quality": "mapped",
                  "label": "Parcels at the addresses on the notice (LA County Assessor)"}}]}
         elif not rec.get("point"):
             cpas = cpa_matches(" ".join([rec["title"], rec.get("plan_areas") or "", (rec.get("location") or "")[:1500]]))
@@ -321,12 +366,64 @@ def _county_poly(places):
     return lambda pt: any(geo.contains(pl["geometry"], pt, pl["properties"]["bbox"]) for pl in places)
 
 
+PW_WORK = [
+    (r"roundabout", "Roundabout"), (r"LED stop sign", "LED stop signs"),
+    (r"multi-?way stop|all-?way stop|stop control|stop sign", "Stop signs"),
+    (r"TSSP|synchroni[sz]", "Traffic signal timing"), (r"traffic signal|signal", "Traffic signal upgrades"),
+    (r"speed hump|speed cushion|traffic calming|bulb-?out", "Traffic calming"),
+    (r"bike|bicycle", "Bike lanes"), (r"curb ramp|\bADA\b", "Curb ramp upgrades"),
+    (r"concrete repair|curb and gutter|\bC&G\b|driveway", "Sidewalk and curb repairs"),
+    (r"sidewalk|pedestrian|crosswalk", "Sidewalk and crosswalk work"),
+    (r"micro-?mill|resurfac|repav|pavement|slurry|overlay|asphalt|road rehab", "Street repaving"),
+    (r"water main|water line|8-inch|pipeline", "Water main replacement"), (r"pump (?:station|plant)", "Pump station upgrade"),
+    (r"spreading ground|stormwater|infiltration|multi-benefit", "Stormwater capture"), (r"\bwells?\b", "Water wells"),
+    (r"storm drain|catch basin|drainage|culvert", "Storm drain work"), (r"bridge", "Bridge work"),
+    (r"guardrail", "Guardrail"), (r"street ?light|lighting", "Street lights"), (r"striping|signing|signage", "Signs and striping"),
+    (r"trail", "Trail work"), (r"slope|landslide|slide", "Slope repair"),
+]
+PW_ABBR = [(r"\bBl\b\.?", "Blvd"), (r"\bAv\b\.?", "Ave"), (r"\bCyn\b", "Canyon"), (r"\bHwy\b", "Hwy"),
+           (r"\bNO\b", "north of"), (r"\bSO\b", "south of"), (r"\bEO\b", "east of"), (r"\bWO\b", "west of"),
+           (r"(?i),?\s*\bet\.? al\b\.?,?", " and nearby streets"), (r"\s*@\s*", " at "), (r"(?i)its easterly terminus", "the east end"),
+           (r"(?i)its westerly terminus", "the west end"), (r"Florence Firestone", "Florence-Firestone"), (r"\s+", " ")]
+
+
+PLACE_NAMES = set()
+
+
+def _pw_name(name, desc, place_names):
+    """'Acton - Crown Valley Rd and Antelope Woods Rd' → 'Stop signs at Crown Valley Rd and Antelope Woods Rd, Acton'."""
+    n = re.sub(r"\s*\((?:[A-Z]{2,4})\)", "", name)                       # (ABO)(IND)
+    n = re.sub(r"\s*\b(?:PW\d[\d-]*|[A-Z]{2}\d{4}|\d{2}[A-Z]-\d{4})\b\)?", "", n)      # PW15843-016, EM2501, 53C-0970
+    n = re.sub(r"\s*\(\s*\)", "", n)
+    for a, b in PW_ABBR:
+        n = re.sub(a, b, n)
+    n = n.strip(" -,")
+    m = re.match(r"^(.+?)\s+-\s*(.+)$", n)
+    if not m:
+        return n
+    left, right = m.group(1).strip(), m.group(2).strip()
+    base = re.sub(r"\s*\(.*\)$", "", left)
+    right = re.sub(r"\s+(?:btwn?|between)\s+(.+?)\s+and\s+(.+)$", r", \1 to \2", right)
+    if base not in place_names and left not in place_names:
+        return f"{left}: {right}" if re.search(r"TSSP|Program", left) is None else n
+    work = next((lbl for pat, lbl in PW_WORK if re.search(pat, desc or "", re.I)), None)
+    if not work or re.search(r"(?i)[a-z]{3,}\s+(?:repair|replacement|upgrade|improvement|project|rehabilitation)", right, re.I):
+        return f"{right}, {left}"
+    loc = re.sub(r"(\w) at (\w)", r"\1 and \2", right) if not re.match(r"^\d", right) else right
+    prep = "at" if re.search(r"\band\b|\bat\b|^\d", loc) and "," not in loc and "nearby streets" not in loc else "on"
+    if loc.startswith(("Various", "various")):
+        return f"{work}, {left}"
+    return f"{work} {prep} {loc}, {left}"
+
+
 def add_lacounty_pw(projects, events, features, places):
     """LA County Public Works projects in design or construction, drawn from the department's own project extents."""
     path = DATA / "catalog" / "lacounty-pw.json"
     if not path.exists():
         return
     topic = {"Transportation": "transportation", "Road": "transportation", "Water Resources": "water"}
+    global PLACE_NAMES
+    PLACE_NAMES = {pl["properties"]["name"] for pl in places} | {"Florence Firestone", "Covina", "Industry", "Azusa"}
     for rec in json.loads(path.read_text())["projects"].values():
         if rec.get("status_on_site") or rec.get("status") not in ("Design", "Construction", "Planning"):
             continue
@@ -351,7 +448,7 @@ def add_lacounty_pw(projects, events, features, places):
                  {"name": "Complete", "status": "upcoming"}]
         desc = re.sub(r"\s+", " ", rec.get("description") or rec.get("scope") or "")
         card = {
-            "id": pid, "name": rec["name"], "agency": "LA County Public Works", "decided_by": "LA County Board of Supervisors",
+            "id": pid, "name": _pw_name(rec["name"], desc, PLACE_NAMES), "agency": "LA County Public Works", "decided_by": "LA County Board of Supervisors",
             "topics": [topic.get(rec.get("public_type"), "transportation")], "phase": phase,
             "mode": "Street" if rec.get("public_type") == "Road" else None,
             "completion": _month(rec.get("end")), "lead_agencies": ["LA County Public Works"], "steps": steps,
@@ -370,7 +467,12 @@ def add_lacounty_pw(projects, events, features, places):
                          "limits": f"Site: {rec['limits']}" if rec.get("limits") and not g.get("lines") else rec.get("limits") or None,
                          "shape_note": "Outline: the project extent drawn by LA County Public Works.",
                          "samples": [[round(x, 5), round(y, 5)] for x, y in (line_pts or pts)[::2][:200]]})
-            features.extend(map_features(pid, rec["name"], phase, fc))
+            if len(placelist) > 25 or (len(placelist) > 8 and re.search(r"\bvarious\b|throughout|all 5|unincorporated communities", rec.get("limits") or "", re.I)):
+                # a countywide program drawn as every community at once: list it as a program, not as 100 places
+                card.update({"mapped": False, "places": [], "samples": [], "scope": "Countywide", "mode": "Program",
+                             "limits": rec.get("limits") or None})
+            else:
+                features.extend(map_features(pid, card["name"], phase, fc))
         else:
             card.update({"mapped": False, "places": [], "samples": [], "scope": "Not on the map yet"})
         projects.append(card)
@@ -379,22 +481,98 @@ def add_lacounty_pw(projects, events, features, places):
 CT_PHASE = {"In Construction": "Construction", "In Design": "Design", "In Planning": "Planning", "Conceptual": "Planning"}
 
 
+CT_WORK = [  # (pattern in Caltrans' description, plain label); first match wins
+    (r"roundabout", "roundabout"), (r"seismic", "bridge seismic retrofit"), (r"scour", "bridge scour protection"),
+    (r"bridge rail", "bridge railing upgrades"), (r"\bbridge|overcrossing|undercrossing|viaduct", "bridge repairs"),
+    (r"slope|slide|rockfall|embankment", "slope repair"), (r"sink ?hole", "sinkhole repair"),
+    (r"storm damage|emergency|fire damage", "storm damage repair"),
+    (r"dry wells?|bioretention|infiltration|stormwater|storm runoff|treatment BMP|biofiltration|bioswale", "stormwater capture"),
+    (r"trash", "trash capture"), (r"pavement|repave|resurface|overlay", "pavement repair"),
+    (r"culvert|drainage|sewer", "drainage repairs"), (r"roundabout", "roundabout"),
+    (r"bike|bicycle|pedestrian|sidewalk|crosswalk", "walking and biking upgrades"),
+    (r"curb ramp|Americans with Disabilities|\bADA\b", "accessibility upgrades"),
+    (r"guardrail|median barrier|safety|collision|rumble", "safety upgrades"),
+    (r"lighting|light", "lighting upgrades"), (r"sign", "sign upgrades"),
+    (r"ramp meter|detection|traffic management|TMS|changeable message|camera", "traffic management systems"),
+    (r"auxiliary lane|operational|delay|congestion|lane", "traffic flow improvements"),
+    (r"plant|landscap|irrigation", "landscaping"), (r"relinquish", "handover to local control"),
+    (r"weigh|scale", "truck weigh station"), (r"charging", "EV charging"), (r"solar", "solar panels"),
+    (r"fence|gate", "fencing"), (r"census|count", "traffic counting station"), (r"facilit|maintenance station|building", "facility upgrades"),
+]
+INTERSTATES = {"5", "10", "15", "105", "110", "210", "405", "605", "710", "40", "8", "80", "215", "805", "880", "680", "580", "280", "380", "505", "780", "980"}
+
+
+def _route_name(n):
+    n = n.lstrip("0") or "0"
+    return f"I-{n}" if n in INTERSTATES else "US-101" if n == "101" else f"SR-{n}"
+
+
+def _ct_place(t):
+    t = re.sub(r"\s+", " ", t).strip(" .,;")
+    t = re.sub(r"\bRoute (\d+)", lambda m: _route_name(m.group(1)), t)
+    t = re.sub(r"^(?:the\s+)?(?:(?:about|approximately)\s+)?[\d.]+\s+miles?\s+(?:\w+\s+)?(?:of\s+)?", "", t)
+    t = re.sub(r"^(?:north|south|east|west|northeast|northwest|southeast|southwest)\s+of\s+", "", t, flags=re.I)
+    t = re.sub(r"\s*\([^)]*\)", "", t)
+    t = re.sub(r",?\s+No\.?\s*[\d-].*$", "", t)
+    t = re.sub(r"\s+located$", "", t)
+    t = re.sub(r"^the\s+", "", t)
+    t = re.sub(r"(?<=\w )\b(Boulevard|Avenue|Street|Road|Drive|Highway|Parkway|Place)\b",
+               lambda m: {"Boulevard": "Blvd", "Avenue": "Ave", "Street": "St", "Road": "Rd", "Drive": "Dr", "Highway": "Hwy", "Parkway": "Pkwy", "Place": "Pl"}[m.group(1)], t)
+    t = re.sub(r"\b(North|South|East|West)\s+(?=\w)", lambda m: m.group(1)[0] + " ", t)
+    t = re.sub(r"\bthe intersection with\s+", "", t)
+    t = re.sub(r"\s+(?:UC|OC|POC|OH)$", "", t)
+    ok = re.search(r"[A-Za-z]{2}", t) or re.fullmatch(r"(?:I|US|SR)-\d+", t)
+    if re.match(r"^(?:north|south|east|west|beginning|end|various)\b", t, re.I):
+        return ""
+    return t if 2 < len(t) <= 38 and ok and not re.match(r"^[\d.]+(?: miles?)?$", t) else ""
+
+
+def _ct_work(rec):
+    d = re.sub(r"\s+", " ", rec.get("description") or "")
+    m = next((m for m in re.finditer(r"(?<=[a-z0-9\)])\.\s+(?=[A-Z])", d)
+              if not re.search(r"\b(?:Jr|Sr|St|No|Ave|Blvd|Mt|Dr)$", d[:m.start()])), None)
+    parts = [d[:m.start()], d[m.end():]] if m else [d]
+    work = parts[1] if len(parts) > 1 else ""
+    work = re.sub(r"^Financial Contribution Only \(FCO\)[^.]*?\bto\s+", "", work)
+    for text in (re.split(r",|\band\b", work)[0], work, rec.get("category") or "", " ".join(rec.get("activities") or [])):
+        for pat, label in CT_WORK:
+            if text and re.search(pat, text, re.I):
+                return label, parts[0]
+    return "highway work", parts[0]
+
+
 def _ct_title(rec):
-    """'I-405 pavement work, Wilshire Blvd to Mulholland Dr' / 'SR-2 drainage work near Glendale'."""
-    d = rec.get("description") or ""
-    acts = [a for a in rec.get("activities") or [] if a]
-    what = (rec.get("category") or (acts[0] if acts else "highway")).split(" - ")[-1].strip()
-    what = what if what.isupper() else what.lower()
-    abbrev = lambda t: re.sub(r"\b(Boulevard|Avenue|Street|Road|Drive|Route)\b",
-                              lambda m: {"Boulevard": "Blvd", "Avenue": "Ave", "Street": "St", "Road": "Rd", "Drive": "Dr", "Route": "Route"}[m.group(1)], t)
-    ft = re.search(r"\bfrom\s+(?:(?:about|approximately)\s+[\d.]+\s+miles?\s+\w+\s+of\s+)?(.+?)\s+to\s+(?:(?:about|approximately)\s+[\d.]+\s+miles?\s+\w+\s+of\s+)?(.+?)(?:\.|;|,|$)", d)
-    if ft and len(ft.group(1)) < 40 and len(ft.group(2)) < 40:
-        return f"{rec['route_label']} {what} work, {abbrev(ft.group(1).strip())} to {abbrev(ft.group(2).strip())}"
-    for m in re.finditer(r"\b(?:in|near)\s+(?:and near\s+)?(?:the\s+)?(?:cities? of\s+)?([A-Z][A-Za-z .'-]+?)(?:,| and | from | at | on |\.)", d):
-        if "County" not in m.group(1):
-            return f"{rec['route_label']} {what} work near {m.group(1).strip()}"
-    at = re.search(r"\bat\s+(.+?)(?:\.|,|$)", d)
-    return f"{rec['route_label']} {what} work" + (f" at {abbrev(at.group(1).strip())}" if at and len(at.group(1)) < 40 else "")
+    """Plain, specific names: 'I-405 drainage repairs, S of Normandie Ave to I-10' / 'SR-138 roundabout at 90th St W'."""
+    label, where = _ct_work(rec)
+    route = rec["route_label"]
+    if "under development" in (rec.get("description") or ""):
+        return f"{route} {label}", True
+    where = re.split(r";|\s+also\b", where)[0]
+    ft = re.search(r"\bfrom\s+(.+?)\s+to\s+(.+)$", where)
+    if ft:
+        a, b = _ct_place(ft.group(1)), _ct_place(ft.group(2))
+        if a and b and a != b:
+            return f"{route} {label}, {a} to {b}", False
+        of = re.search(r"\bof\s+(.+)$", ft.group(2))
+        if not a and of and _ct_place(of.group(1)):
+            return f"{route} {label} near {_ct_place(of.group(1))}", False
+    at = re.search(r"\bat\s+(.+)$", where)
+    if at:
+        spot = _ct_place(re.split(r"\s+at\s+|\s+from\s+|,", at.group(1))[0])
+        if spot:
+            return f"{route} {label} at {spot}", False
+    return f"{route} {label}", True   # True: needs a place name added after matching
+
+
+def _ct_summary(rec):
+    """Caltrans' own sentence, with acronyms spelled out and its 'In the cities of …' opener kept short."""
+    d = re.sub(r"\s+", " ", rec.get("description") or "").strip()
+    d = d.replace("Financial Contribution Only (FCO) to", "Caltrans will fund").replace("Americans with Disabilities Act (ADA)", "ADA")
+    d = re.sub(r"Best Management Practices? \(BMPs?\)", "stormwater treatment", d)
+    d = re.sub(r"\bRoute (\d+)", lambda m: _route_name(m.group(1)), d)
+    d = re.sub(r",?\s*\(?(?:Bridge\s+)?No\.\s*[\dA-Za-z-]+\)?", "", d)
+    d = re.sub(r"\s*\((?:Long Lead Project|PM [^)]*)\)", "", d)
+    return re.sub(r"\s+([.,])", r"\1", d)
 
 
 def add_caltrans(projects, events, features, places):
@@ -407,7 +585,9 @@ def add_caltrans(projects, events, features, places):
             continue
         pid = "caltrans-" + _slug(rec["id"])
         phase = CT_PHASE.get(rec.get("status"), "Planning")
-        name = _ct_title(rec)
+        name, needs_place = _ct_title(rec)
+        early = "under development" in (rec.get("description") or "")
+        label = _ct_work(rec)[0]
         acts = ", ".join((rec.get("activities") or [])[:6])
         line = rec.get("line")
         steps = [{"name": "Planning", "status": "current" if rec.get("status") in ("In Planning", "Conceptual") else "done"},
@@ -419,7 +599,9 @@ def add_caltrans(projects, events, features, places):
             "id": pid, "name": name, "agency": "Caltrans District 7", "decided_by": "California Transportation Commission (funding)",
             "topics": ["transportation"], "phase": phase, "mode": "Freeway" if rec["route_label"].startswith(("I-", "US-")) else "Highway",
             "completion": None, "lead_agencies": ["Caltrans District 7"], "steps": steps,
-            "summary": clean_summary(name, rec.get("description") or "") or acts,
+            "summary": (f"Caltrans has scheduled {label} on {rec['route_label']} here. It is early: the exact scope is still being worked out."
+                        + (f" {m.group(0)}" if (m := re.search(r"Project will address [\d.]+ lane miles of pavement\.", rec.get("description") or "")) else "")
+                        if early else _ct_summary(rec)),
             "summary_source": "From Caltrans' SHOPP Ten-Year Project Book",
             "official_url": "https://projectbook.dot.ca.gov/",
             "sources": [{"label": "Caltrans SHOPP Ten-Year Project Book", "url": "https://projectbook.dot.ca.gov/",
@@ -443,6 +625,14 @@ def add_caltrans(projects, events, features, places):
             fc = None
         if fc:
             placelist, pts, line_pts = match_places(places, fc, [])
+            if needs_place and placelist:
+                ends = [place_at(places, p) for p in ((line[0], line[len(line) // 2], line[-1]) if line and len(line) >= 2 else ())]
+                a, mid, b = (ends + [None, None, None])[:3]
+                if a and b and a != b and len(placelist) > 3:
+                    name = f"{name}, {a} to {b}"
+                else:
+                    name = f"{name} near {mid or a or placelist[0]['place']}"
+                card["name"] = name
             card.update({"mapped": True, "places": placelist, "geometry_quality": fc["features"][0]["properties"]["quality"],
                          "limits": f"{rec['route_label']}, postmiles {rec.get('begin_pm')} to {rec.get('end_pm')} (Caltrans)",
                          "shape_note": shape_note,
@@ -451,6 +641,12 @@ def add_caltrans(projects, events, features, places):
         else:
             card.update({"mapped": False, "places": [], "samples": [], "scope": "Not on the map yet"})
         projects.append(card)
+    seen = collections.Counter(p["name"] for p in projects if p["agency"] == "Caltrans District 7")
+    for p in projects:
+        if p["agency"] == "Caltrans District 7" and seen[p["name"]] > 1 and p.get("limits"):
+            pm = re.search(r"postmiles (\S+) to (\S+) ", p["limits"])
+            if pm:
+                p["name"] += f" (postmile {pm.group(1)})" if pm.group(1) == pm.group(2) else f" (postmiles {pm.group(1)}–{pm.group(2)})"
 
 
 def add_metrolink(projects, events, features, places, shape_report, recipes):
@@ -468,7 +664,7 @@ def add_metrolink(projects, events, features, places, shape_report, recipes):
             "id": pid, "name": rec["name"], "agency": "Metrolink", "decided_by": "Metrolink (SCRRA) Board",
             "topics": ["transportation"], "phase": "Planning", "mode": "Rail", "completion": None,
             "lead_agencies": ["Metrolink" if rec.get("lead") == "Metrolink" else "Member agency, with Metrolink"],
-            "steps": None, "summary": clean_summary(rec["name"], rec.get("summary") or "") if rec.get("summary") else
+            "steps": None, "summary": clean_summary(rec["name"], re.sub(r"^(?:[A-Z0-9&,.'()/+-]{2,}:?\s+)+", "", rec.get("summary") or "")) if rec.get("summary") else
             "Part of Metrolink's SCORE program of track, signal, station and crossing upgrades.",
             "summary_source": "From Metrolink's project page" if rec.get("summary") else "From Metrolink's SCORE project list",
             "official_url": url,

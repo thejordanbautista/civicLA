@@ -164,10 +164,11 @@ def parse_addresses(loc: str) -> list[tuple[int, int, str]]:
     out, pending = [], []
     for part in parts:
         part = part.strip().replace("½", "").replace("–", "-")
-        m = re.match(rf"^(\d+)(?:\s*-\s*(\d+))?\s*(?:{DIRS}\s+)?(.*)$", part)
+        m = re.match(rf"^(\d+)(?:\s*-\s*(\d+))?\s*(?:({DIRS})\s+)?(.*)$", part)
         if not m:
             continue
-        lo, hi, rest = int(m.group(1)), int(m.group(2) or m.group(1)), m.group(3).strip()
+        lo, hi, rest = int(m.group(1)), int(m.group(2) or m.group(1)), m.group(4).strip()
+        dr = (m.group(3) or "")[:1].upper()
         if hi < lo and len(m.group(2) or "") < len(m.group(1)):        # '3822-28' style
             hi = int(m.group(1)[: -len(m.group(2))] + m.group(2))
         if hi < lo or hi - lo > 400:
@@ -179,21 +180,44 @@ def parse_addresses(loc: str) -> list[tuple[int, int, str]]:
             continue
         core = re.sub(r"[^A-Za-z0-9 ]", "", street).upper().strip()
         for a, b in pending + [(lo, hi)]:
-            out.append((a, b, core))
+            out.append((a, b, core, dr))
         pending = []
     return out[:8]
 
 
-def parcels_for(addresses: list[tuple[int, int, str]], zipcode: str | None) -> list[dict]:
-    """Assessor parcels whose situs address falls in the stated ranges (City of LA only)."""
+def _situs_dir(pr: dict) -> str:
+    d = (pr.get("SitusDirection") or pr.get("SitusDir") or "").strip()
+    if d:
+        return d[:1].upper()
+    full = pr.get("SitusFullAddress") or pr.get("SitusAddress") or ""
+    m = re.match(r"^\s*\d+\S*\s+([NSEW])\s", full.upper())
+    return m.group(1) if m else ""
+
+
+def _cluster(feats: list[dict], max_m: float = 700) -> list[dict]:
+    """The largest group of parcels that sit together; strays across town are dropped."""
+    def c(f):
+        g = f["geometry"]; ring = (g["coordinates"][0] if g["type"] == "Polygon" else g["coordinates"][0][0])
+        return sum(x for x, _ in ring) / len(ring), sum(y for _, y in ring) / len(ring)
+    cs = [c(f) for f in feats]
+    near = lambda a, b: ((a[0] - b[0]) * 92500) ** 2 + ((a[1] - b[1]) * 111000) ** 2 <= max_m ** 2
+    best = max(range(len(feats)), key=lambda i: sum(near(cs[i], cj) for cj in cs)) if feats else 0
+    return [f for f, ci in zip(feats, cs) if near(cs[best], ci)]
+
+
+def parcels_for(addresses: list[tuple], zipcode: str | None, hint: str = "") -> list[dict]:
+    """Assessor parcels whose situs address falls in the stated ranges (City of LA only). Where the same
+    number and street exist twice (E vs W 5th St; W 1st St downtown vs San Pedro), the notice's direction
+    and any community it names (San Pedro, Van Nuys …) pick the right one."""
     feats = {}
-    for lo, hi, core in addresses:
+    for lo, hi, core, *rest in addresses:
+        dr = rest[0] if rest else ""
         lo_s, hi_s = str(lo), str(hi)
         where = (f"SitusStreet LIKE '{core.replace(chr(39), '')}%' AND TaxRateCity = 'LOS ANGELES' "
                  f"AND SitusHouseNo >= '{lo_s}' AND SitusHouseNo <= '{hi_s}'")
         if zipcode:
             where += f" AND SitusZIP LIKE '{zipcode}%'"
-        q = urllib.parse.urlencode({"where": where, "outFields": "AIN,SitusHouseNo,SitusStreet",
+        q = urllib.parse.urlencode({"where": where, "outFields": "*",
                                     "returnGeometry": "true", "outSR": 4326, "f": "geojson"})
         try:
             res = json.loads(get(f"{PARCELS}?{q}"))
@@ -205,9 +229,15 @@ def parcels_for(addresses: list[tuple[int, int, str]], zipcode: str | None) -> l
                 n = int(pr.get("SitusHouseNo") or -1)
             except ValueError:
                 continue
-            if lo <= n <= hi and f.get("geometry"):
+            sd = _situs_dir(pr)
+            if lo <= n <= hi and f.get("geometry") and not (dr and sd and sd != dr):
                 feats[pr.get("AIN")] = f
-    return list(feats.values())
+    out = list(feats.values())
+    cities = {(f["properties"].get("SitusCity") or "").upper().replace(" CA", "").strip() for f in out}
+    named = {c for c in cities if c and c != "LOS ANGELES" and c in hint.upper()}
+    if named:
+        out = [f for f in out if (f["properties"].get("SitusCity") or "").upper().replace(" CA", "").strip() in named]
+    return _cluster(out)
 
 
 def nearest_parcel(pt, lo: int, core: str) -> dict | None:
@@ -260,8 +290,35 @@ def topic_of(title: str, desc: str) -> str:
     return "development"
 
 
+def pdf_description(html: str) -> str:
+    """Some notice pages carry no description, only the notice as a PDF (an NOP or Initial Study).
+    Read the PDF's first pages and take its PROJECT DESCRIPTION section."""
+    links = re.findall(r'href="([^"]*odocument[^"]*)"', html)
+    links.sort(key=lambda u: (not re.search(r"NOP|Notice", u, re.I), not re.search(r"\.pdf", u, re.I)))
+    for url in links[:2]:
+        try:
+            import io
+            from pypdf import PdfReader
+            req = urllib.request.Request(urllib.parse.urljoin(BASE, url), headers={"User-Agent": UA})
+            with urllib.request.urlopen(req, timeout=60) as r:
+                pdf = PdfReader(io.BytesIO(r.read(25_000_000)))
+            text = " ".join((pg.extract_text() or "") for pg in pdf.pages[:6])
+        except Exception:                   # noqa: BLE001
+            continue
+        m = re.search(r"PROJECT DESCRIPTION\s*:?\s*(.+?)(?=\b(?:ANTICIPATED|POTENTIAL ENVIRONMENTAL|ENVIRONMENTAL (?:FACTORS|ISSUES)|PUBLIC SCOPING|FILE REVIEW|REQUESTED ENTITLEMENTS|PROJECT LOCATION|EXISTING (?:CONDITIONS|SITE))\b|$)",
+                      text, re.S)
+        if m:
+            desc = re.sub(r"\s+", " ", m.group(1)).strip()
+            if len(desc) > 80:
+                return desc[:1500]
+    return ""
+
+
 def _details(rec: dict, docs: dict, stage_key: str, need_nop: bool) -> dict:
-    d = parse(page_text(get(rec["stage_url"])), rec["title"])
+    html = get(rec["stage_url"])
+    d = parse(page_text(html), rec["title"])
+    if not d["description"]:
+        d["description"] = pdf_description(html)
     if stage_key != "noticeOfPreparation" and docs.get("noticeOfPreparation") and need_nop:
         nop = parse(page_text(get(docs["noticeOfPreparation"])), rec["title"])
         d["nop_meetings"] = nop["meetings"]
@@ -296,7 +353,9 @@ def run(path: Path, budget_s: float = 9 * 60, workers: int = 4) -> list[dict]:
                "first_seen": prev.get("first_seen", now)}
         rec.pop("status", None)
         need = (not prev.get("fetched") or prev.get("docs") != docs or (prev.get("comment_due") or "") >= today
-                or (prev.get("location") and (not prev.get("parcels_v2") or ((not prev.get("parcel") or prev.get("parcel_match") == "nearest") and not prev.get("parcels_v5")))))
+                or (prev.get("location") and (not prev.get("parcels_v2") or ((not prev.get("parcel") or prev.get("parcel_match") == "nearest") and not prev.get("parcels_v5"))))
+                or (prev.get("location") and not prev.get("parcels_v6"))
+                or (prev.get("fetched") and not prev.get("description") and not prev.get("desc_v2")))
         if need and rec["stage_url"]:
             todo.append(case)
         if not prev:
@@ -314,6 +373,7 @@ def run(path: Path, budget_s: float = 9 * 60, workers: int = 4) -> list[dict]:
     def work(case):
         rec = out[case]
         d = _details(rec, rec["docs"], rec["stage_key"], need_nop=not old.get(case, {}).get("nop_meetings"))
+        rec["desc_v2"] = True
         # "The Project Site is located at 10230 Foo Street…": start at the first street address
         locs = d.get("location") or ""
         if locs and not re.match(r"\s*\d", locs):
@@ -323,10 +383,11 @@ def run(path: Path, budget_s: float = 9 * 60, workers: int = 4) -> list[dict]:
                 d["location_text"] = locs
         addr = first_address(d.get("location") or "")
         loc = {}
-        if addr and (rec.get("address") != addr or not rec.get("parcels_v2") or ((not rec.get("parcel") or rec.get("parcel_match") == "nearest") and not rec.get("parcels_v5"))):
+        if addr and (rec.get("address") != addr or not rec.get("parcels_v2") or ((not rec.get("parcel") or rec.get("parcel_match") == "nearest") and not rec.get("parcels_v5")) or not rec.get("parcels_v6")):
             loc["address"] = addr
             zipm = re.findall(r"\b(9\d{4})\b", d.get("location") or "")
-            found = parcels_for(parse_addresses(d.get("location") or ""), zipm[-1] if zipm else None)
+            found = parcels_for(parse_addresses(d.get("location") or ""), zipm[-1] if zipm else None,
+                                " ".join([rec.get("title") or "", d.get("location") or "", (d.get("description") or "")[:800]]))
             if found:
                 polys = []
                 for f in found:
@@ -349,6 +410,7 @@ def run(path: Path, budget_s: float = 9 * 60, workers: int = 4) -> list[dict]:
                                     "parcel_ains": [f["properties"].get("AIN")], "parcel_match": "nearest"})
             loc["parcels_v2"] = True
             loc["parcels_v5"] = True
+            loc["parcels_v6"] = True
         return case, d, loc
 
     done = 0
