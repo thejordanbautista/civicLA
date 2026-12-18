@@ -194,14 +194,30 @@ def lrs_lines(county: str, route_s: str, begin: str, end: str, cache_dir: Path |
     prefixes = {b[0], e[0]}
     segs = lrs_segments(county, int(m.group(1)), cache_dir)
     # one direction only: the Right alignment (on undivided highways Right and Left are the same line)
-    lines = []
-    for sg in segs:
-        if sg["a"] != "Right" or (sg["p"] not in prefixes and not (sg["p"] == "" and len(prefixes) > 1)):
+    lines, covered = [], []
+    right = [sg for sg in segs if sg["a"] == "Right"]
+    for sg in right:
+        if sg["p"] not in prefixes:
             continue
         for path in sg["paths"]:
             c = _clip(path, lo, hi)
             if len(c) >= 2:
                 lines.append(c)
+                ms = [m for *_, m in path]
+                covered.append((max(lo, min(ms)), min(hi, max(ms))))
+    # A realigned stretch (prefix R, C …) can sit inside the limits with its own numbering: fill the
+    # gaps it covers, but never draw a stretch twice.
+    for sg in right:
+        if sg["p"] in prefixes:
+            continue
+        for path in sg["paths"]:
+            ms = [m for *_, m in path]
+            a, b = max(lo, min(ms)), min(hi, max(ms))
+            if b - a > 0.01 and not any(x < b - 0.01 and y > a + 0.01 for x, y in covered):
+                c = _clip(path, a, b)
+                if len(c) >= 2:
+                    lines.append(c)
+                    covered.append((a, b))
     return lines or None
 
 
@@ -250,11 +266,12 @@ def run(path: Path, cache_dir: Path | None = None) -> list[dict]:
         if county in LINE_COUNTIES:
             rec["line"] = prev.get("line") if same_limits and prev.get("line") else pm_line(
                 county, route, rec["begin_pm"], rec["end_pm"], cache_dir)
-            if same_limits and prev.get("lines_lrs") is not None:
-                rec["lines_lrs"] = prev["lines_lrs"]
+            if same_limits and prev.get("lines_lrs") is not None and prev.get("lrs_v") == 2:
+                rec["lines_lrs"], rec["lrs_v"] = prev["lines_lrs"], 2
             else:
                 try:
                     rec["lines_lrs"] = lrs_lines(county, route, rec["begin_pm"], rec["end_pm"], cache_dir) or []
+                    rec["lrs_v"] = 2
                 except Exception as exc:          # noqa: BLE001  (keep the postmile-dot line)
                     print(f"  caltrans-shopp: LRS {route} failed: {exc}")
         out[sid] = rec
