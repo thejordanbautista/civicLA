@@ -1,6 +1,6 @@
 {
  "source": "https://www.metro.net/wp-json/widget-for-eventbrite-api/v1/eb_events",
- "checked": "2026-12-18T18:12:19+00:00",
+ "checked": "2026-12-18T18:17:06+00:00",
  "events": {
   "2004832291352": {
    "id": "2004832291352",
@@ -90,7 +90,7 @@
    "excerpt": "LIFE program participating as an exhibitor at Health and Wellness Event APAIT to enroll low-income riders into the LIFE program.",
    "start": "2026-12-18T11:00:00",
    "end": "2026-12-18T15:00:00",
-   "first_seen": "2026-12-18T18:12:19+00:00",
+   "first_seen": "2026-12-18T18:17:06+00:00",
    "details": {
     "online": false,
     "venue": "2701 N Broadway",
