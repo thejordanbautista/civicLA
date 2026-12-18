@@ -134,7 +134,7 @@
   },
   "metrolink-canyon-siding-extension": {
    "county": "Los Angeles",
-   "limits": "Antelope Valley Line from Soledad Canyon Rd to Golden Oak Rd, with a second platform at Santa Clarita Station (about 1.6 miles; Metrolink)",
+   "limits": "Antelope Valley Line from Bouquet Canyon Rd to Santa Clarita Station (about 4,700 feet of new track, plus a second platform; Metrolink 2025 fact sheet)",
    "features": [
     {
      "type": "line",
@@ -146,29 +146,27 @@
      },
      "from": {
       "crosses": {
-       "name": "Soledad Canyon Road"
+       "name": "Bouquet Canyon Road"
       },
       "near": [
-       -118.487,
-       34.408
+       -118.54,
+       34.41
       ],
-      "radius": 3000
+      "radius": 3500
      },
      "to": {
-      "crosses": {
-       "name": "Golden Oak Road"
-      },
+      "station": "Santa Clarita",
       "near": [
-       -118.445,
-       34.414
+       -118.5253,
+       34.4136
       ],
-      "radius": 6000
+      "radius": 1500
      },
-     "label": "Soledad Canyon Rd to Golden Oak Rd",
+     "label": "Bouquet Canyon Rd to Santa Clarita Station",
      "band_m": 40,
-     "expect_mi": 1.6,
-     "tolerance": 0.5,
-     "pad_m": 6000
+     "expect_mi": 0.9,
+     "tolerance": 0.6,
+     "pad_m": 4000
     }
    ]
   },
