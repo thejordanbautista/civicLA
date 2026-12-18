@@ -956,7 +956,31 @@
   },
   "metro-eastside_phase2": {
    "scope": "route under study",
-   "features": []
+   "limits": "East LA to Whittier along the Washington Blvd alignment, as drawn on LA Metro's project map",
+   "features": [
+    {
+     "type": "snap",
+     "source": "metro-gis:eastside_phase2",
+     "match": {
+      "highway": [
+       "motorway",
+       "trunk",
+       "primary",
+       "secondary",
+       "tertiary",
+       "residential",
+       "unclassified",
+       "busway",
+       "primary_link",
+       "secondary_link",
+       "trunk_link"
+      ]
+     },
+     "label": "E Line Eastside Phase 2 (Washington Blvd alignment)",
+     "corridor_m": 300,
+     "quality": "approximate"
+    }
+   ]
   },
   "metro-kline-northern-extension": {
    "scope": "route under study",
@@ -995,8 +1019,30 @@
    "features": []
   },
   "metro-noho-pasadena-corridor": {
-   "scope": "not mapped yet",
-   "features": []
+   "limits": "North Hollywood to Pasadena via Burbank, Glendale and Eagle Rock, as drawn on LA Metro's project map",
+   "features": [
+    {
+     "type": "snap",
+     "source": "metro-gis:noho-pasadena-corridor",
+     "match": {
+      "highway": [
+       "motorway",
+       "trunk",
+       "primary",
+       "secondary",
+       "tertiary",
+       "residential",
+       "unclassified",
+       "busway",
+       "primary_link",
+       "secondary_link",
+       "trunk_link"
+      ]
+     },
+     "label": "North Hollywood to Pasadena BRT route",
+     "corridor_m": 250
+    }
+   ]
   },
   "metro-north-sfv-brt": {
    "scope": "not mapped yet",

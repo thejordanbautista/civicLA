@@ -689,12 +689,14 @@ def add_caltrans(projects, events, features, places):
             fc = {"type": "FeatureCollection", "features": [{"type": "Feature", "geometry": {"type": "LineString", "coordinates": line},
                                                               "properties": {"role": "project", "quality": "mapped"}}]}
             shape_note = "Line: Caltrans' own postmile points along the highway between the project's limits."
-        elif line or rec.get("point"):
-            c = (line or [rec["point"]])[0]
+        elif line or rec.get("point") or rec.get("point_lrs"):
+            exact = rec.get("point_lrs")
+            c = exact or (line or [rec["point"]])[0]
             spot = _pm(rec.get("end_pm")) - _pm(rec.get("begin_pm")) <= 0.15
-            fc = {"type": "FeatureCollection", "features": [{"type": "Feature", "geometry": {"type": "Polygon", "coordinates": [geo_circle(c[0], c[1], 150)]},
+            fc = {"type": "FeatureCollection", "features": [{"type": "Feature", "geometry": {"type": "Polygon", "coordinates": [geo_circle(c[0], c[1], 60 if exact else 150)]},
                                                               "properties": {"role": "site", "quality": "mapped" if spot else "approximate"}}]}
-            shape_note = ("Location: Caltrans' postmile marker for this spot on the highway." if spot
+            shape_note = ("Location: this postmile's exact spot on Caltrans' official highway linework." if exact
+                          else "Location: Caltrans' postmile marker for this spot on the highway." if spot
                           else "Location: one postmile point; the exact extent isn't mapped.")
         else:
             fc = None
@@ -822,7 +824,20 @@ def metro_official(url):
         f = DATA / "catalog" / "metro-gis.json"
         METRO_GIS = json.loads(f.read_text())["projects"] if f.exists() else {}
     m = re.search(r"metro\.net/projects/([^/?#]+)", url or "")
-    rec = METRO_GIS.get(m.group(1).lower()) if m else None
+    slug = m.group(1).lower() if m else None
+    over = METRO_OVERRIDE.get(slug)
+    if over and over[0] == "gtfs":
+        g = DATA / "catalog" / "metro-gtfs.json"
+        r = json.loads(g.read_text())["routes"].get(over[1]) if g.exists() else None
+        if r and r["paths"]:
+            return {"type": "FeatureCollection", "features": [{"type": "Feature",
+                    "geometry": {"type": "MultiLineString", "coordinates": r["paths"]},
+                    "properties": {"role": "project", "quality": "mapped"}}], "note": over[2]}, True
+    if over and over[0] == "gis":
+        parts = [METRO_GIS[s2] for s2 in over[1] if s2 in METRO_GIS]
+        rec = {"features": [f for p in parts for f in p["features"]]} if parts else None
+    else:
+        rec = METRO_GIS.get(slug) if slug else None
     if not rec:
         return None, False
     lines, spots, good = [], [], True
@@ -844,6 +859,11 @@ def metro_official(url):
     return {"type": "FeatureCollection", "features": feats}, good and bool(lines)
 
 
+# Where Metro's page and its map layer use different addresses, or a better official source exists.
+METRO_OVERRIDE = {
+    "westside": ("gis", ["purple-section1", "purple-section2", "purple-section3"]),
+    "orangeline": ("gtfs", "901", "Line: the G Line's own route from LA Metro's GTFS schedule data (the path its buses drive)."),
+}
 METRO_NOTE_GOOD = "Line: LA Metro's own project map layer (Metro GIS), drawn on the alignment."
 METRO_NOTE_ROUGH = "Line: LA Metro's planning map, which draws this project as a rough route; the final alignment may differ."
 
@@ -862,7 +882,7 @@ def main() -> None:
         shape_note = None
         if off and off_good:
             off["limits"] = geom_fc.get("limits")
-            geom_fc, shape_note = off, METRO_NOTE_GOOD
+            geom_fc, shape_note = off, off.get("note") or METRO_NOTE_GOOD
         placelist, pts, line_pts = match_places(places, geom_fc, p.get("affected_places"))
         listed = {x["place"]: x for x in placelist}
         quals = {f["properties"].get("quality", "approximate") for f in geom_fc["features"]}
@@ -923,11 +943,12 @@ def main() -> None:
             extra = {"mapped": False, "places": [], "samples": [],
                      "scope": SCOPE_LABEL.get(recipe.get("scope"), "Not on the map yet")}
             off, off_good = metro_official(rec["link"])
-            if off and (off_good or not has_shape):
+            snapped = has_shape and any(f["properties"].get("snapped") for f in json.loads(shape_file.read_text())["features"])
+            if off and not snapped and (off_good or not has_shape):
                 placelist, pts, line_pts = match_places(places, off, [])
                 extra = {"mapped": True, "places": placelist,
                          "geometry_quality": "mapped" if off_good else "approximate",
-                         "limits": recipe.get("limits"), "shape_note": METRO_NOTE_GOOD if off_good else METRO_NOTE_ROUGH,
+                         "limits": recipe.get("limits"), "shape_note": off.get("note") or (METRO_NOTE_GOOD if off_good else METRO_NOTE_ROUGH),
                          "samples": [[round(x, 5), round(y, 5)] for x, y in line_pts[::2]] or line_pts}
                 features.extend(map_features(pid, rec["title"], rec["phase"], off))
             elif has_shape:
@@ -937,6 +958,9 @@ def main() -> None:
                 extra = {"mapped": True, "places": placelist, "geometry_quality": "mapped" if q == {"mapped"} else "approximate",
                          "limits": recipe.get("limits"),
                          "samples": [[round(x, 5), round(y, 5)] for x, y in line_pts[::2]] or line_pts}
+                if snapped:
+                    extra["shape_note"] = ("Line: LA Metro's own project map, snapped onto the streets it follows "
+                                           "(street geometry © OpenStreetMap).")
                 features.extend(map_features(pid, rec["title"], rec["phase"], gfc))
             projects.append({
                 "id": pid, "name": rec["title"], "agency": agency,

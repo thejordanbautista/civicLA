@@ -388,6 +388,58 @@ def build_line(spec: dict, county_boundary_ll):
     return line, P, info
 
 
+def official_paths(source: str) -> list[list[list[float]]]:
+    """Lines an agency publishes itself, e.g. 'metro-gis:noho-pasadena-corridor' (LA Metro's project layer)."""
+    kind, key = source.split(":", 1)
+    if kind == "metro-gis":
+        rec = json.loads((ROOT / "data" / "catalog" / "metro-gis.json").read_text())["projects"][key]
+        return [p for f in rec["features"] for p in f["paths"]]
+    raise ValueError(f"unknown source {source}")
+
+
+def build_snap(spec: dict):
+    """Snap an official but schematic line (a planning map drawn with long straight strokes) onto the real
+    streets or tracks it follows. Only OpenStreetMap ways within corridor_m of the official line are used,
+    and each one costs more the farther it strays from it, so the route keeps to the line the agency drew
+    while taking every real curve and corner."""
+    paths = official_paths(spec["source"])
+    allpts = [pt for p in paths for pt in p]
+    P = Proj(sum(y for _, y in allpts) / len(allpts))
+    corridor = spec.get("corridor_m", 250)
+    off_lines = [ln for ln in (LineString([P.fwd(*pt) for pt in p]) for p in paths) if ln.length >= 100]
+    off = unary_union(off_lines)
+    zone = off.buffer(corridor)
+    ws = [w for w in ways(spec["match"], bbox_of(allpts, corridor + 500))
+          if len(w["geometry"]) > 1 and LineString([P.fwd(g["lon"], g["lat"]) for g in w["geometry"]]).intersects(zone)]
+    if not ws:
+        raise ValueError(f"no OpenStreetMap ways match {spec['match']} along the official line")
+    nodes, adj = build_graph(ws, P, directed=False, gap_m=spec.get("gap_m", 60))
+    # re-weight every edge by how far it sits from the official line
+    scale = spec.get("stray_m", 60)
+    for u, edges in adj.items():
+        new = []
+        for v, w, wid in edges:
+            mx, my = (nodes[u][0] + nodes[v][0]) / 2, (nodes[u][1] + nodes[v][1]) / 2
+            d = off.distance(Point(mx, my))
+            new.append((v, w * (1 + (d / scale) ** 2), wid))
+        adj[u] = new
+    out, wids_all, info = [], set(), {}
+    for ln in off_lines:
+        A, B = Point(ln.coords[0]), Point(ln.coords[-1])
+        coords, wids = route(nodes, adj, A, B, k=20, snap_m=spec.get("snap_m", 300))
+        got = LineString(coords).simplify(1.0)
+        ratio = got.length / max(ln.length, 1)
+        worst = max(got.distance(ln.interpolate(t, normalized=True)) for t in [i / 100 for i in range(101)])
+        if not (spec.get("min_ratio", 0.85) <= ratio <= spec.get("max_ratio", 1.35)) or worst > spec.get("max_off_m", 400):
+            raise ValueError(f"snapped line doesn't match the official one (length ratio {ratio:.2f}, "
+                             f"farthest {worst:.0f} m from it)")
+        out.append(got); wids_all |= {w for w in wids if w != "gap"}
+        info.setdefault("ratios", []).append(round(ratio, 2)); info.setdefault("max_off_m", []).append(round(worst))
+    line = unary_union(out) if len(out) > 1 else out[0]
+    info.update({"source": spec["source"], "osm_ways": sorted(wids_all, key=str), "length_mi": round(line.length / MILE, 2)})
+    return line, P, info
+
+
 def band(line_m, P: Proj, half_width_m: float):
     poly = line_m.buffer(half_width_m, cap_style=1, join_style=1, quad_segs=8).simplify(2.0)
     return transform(P.inv, poly)
@@ -477,6 +529,15 @@ def main(only: list[str]) -> int:
                             raise ValueError(f"path {info['length_mi']} mi is much longer than the {info['straight_mi']} mi between its ends")
                         feats.append({"type": "Feature", "geometry": rnd(transform(P.inv, line_m)),
                                       "properties": {"role": "project", "quality": f.get("quality", "mapped"), "label": f.get("label", ""), **info}})
+                        if f.get("band_m", 0):
+                            feats.append({"type": "Feature", "geometry": rnd(band(line_m, P, f["band_m"])),
+                                          "properties": {"role": "band", "quality": f.get("quality", "mapped")}})
+                        notes.append(info)
+                    elif f["type"] == "snap":
+                        line_m, P, info = build_snap(f)
+                        feats.append({"type": "Feature", "geometry": rnd(transform(P.inv, line_m)),
+                                      "properties": {"role": "project", "quality": f.get("quality", "mapped"), "snapped": True,
+                                                     "label": f.get("label", ""), **info}})
                         if f.get("band_m", 0):
                             feats.append({"type": "Feature", "geometry": rnd(band(line_m, P, f["band_m"])),
                                           "properties": {"role": "band", "quality": f.get("quality", "mapped")}})

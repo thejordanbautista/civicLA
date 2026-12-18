@@ -221,6 +221,23 @@ def lrs_lines(county: str, route_s: str, begin: str, end: str, cache_dir: Path |
     return lines or None
 
 
+def lrs_point(county: str, route_s: str, pm: str, cache_dir: Path | None) -> list[float] | None:
+    """The exact spot of one postmile on Caltrans' linework (for bridges, culverts, pump stations …)."""
+    m = re.match(r"0*(\d+)", route_s or "")
+    p = pm_split(pm)
+    if not (m and p) or county not in LINE_COUNTIES:
+        return None
+    for sg in lrs_segments(county, int(m.group(1)), cache_dir):
+        if sg["a"] != "Right" or sg["p"] != p[0]:
+            continue
+        for path in sg["paths"]:
+            for (x1, y1, m1), (x2, y2, m2) in zip(path, path[1:]):
+                if min(m1, m2) <= p[1] <= max(m1, m2) and m1 != m2:
+                    t = (p[1] - m1) / (m2 - m1)
+                    return [round(x1 + (x2 - x1) * t, 6), round(y1 + (y2 - y1) * t, 6)]
+    return None
+
+
 # ---------------------------------------------------------------- import
 def run(path: Path, cache_dir: Path | None = None) -> list[dict]:
     now = datetime.now(timezone.utc).isoformat(timespec="seconds")
@@ -266,12 +283,17 @@ def run(path: Path, cache_dir: Path | None = None) -> list[dict]:
         if county in LINE_COUNTIES:
             rec["line"] = prev.get("line") if same_limits and prev.get("line") else pm_line(
                 county, route, rec["begin_pm"], rec["end_pm"], cache_dir)
-            if same_limits and prev.get("lines_lrs") is not None and prev.get("lrs_v") == 2:
-                rec["lines_lrs"], rec["lrs_v"] = prev["lines_lrs"], 2
+            if same_limits and prev.get("lines_lrs") is not None and prev.get("lrs_v") == 3:
+                rec["lines_lrs"], rec["lrs_v"] = prev["lines_lrs"], 3
+                if prev.get("point_lrs"):
+                    rec["point_lrs"] = prev["point_lrs"]
             else:
                 try:
                     rec["lines_lrs"] = lrs_lines(county, route, rec["begin_pm"], rec["end_pm"], cache_dir) or []
-                    rec["lrs_v"] = 2
+                    rec["lrs_v"] = 3
+                    b, e = pm_split(rec["begin_pm"]), pm_split(rec["end_pm"])
+                    if b and e and abs(e[1] - b[1]) <= 0.15:
+                        rec["point_lrs"] = lrs_point(county, route, rec["begin_pm"], cache_dir)
                 except Exception as exc:          # noqa: BLE001  (keep the postmile-dot line)
                     print(f"  caltrans-shopp: LRS {route} failed: {exc}")
         out[sid] = rec
