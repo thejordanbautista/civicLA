@@ -32,8 +32,17 @@
     ["Address", p.address ? p.address.replace(/, CA\s*\d*$/, "") : ""],
     ["Community plan area", p.plan_area],
     ["Case number", p.case],
+    ...milestoneRows(p.milestones),
   ].filter(([, v]) => v);
 
+  function milestoneRows(m) {
+    // Public Works' own milestone dates, in the order a project goes through them
+    if (!m) return [];
+    const L = [["design_plans_signed", "Design plans signed"], ["board_adopt", "Board adopted"], ["advertise", "Bids advertised"],
+               ["award", "Contract awarded"], ["actual_start", "Construction started"], ["projected_finish", "Expected finish"],
+               ["construction_end", "Construction ended"], ["actual_finish", "Finished"], ["board_accept", "Board accepted"]];
+    return L.filter(([k]) => m[k]).map(([k, label]) => [label, F.day(m[k] + "T12:00:00")]);
+  }
   const takePart = first ? `
     <aside class="takepart" aria-labelledby="tp">
       <h2 id="tp" class="eyebrow">Next chance to take part</h2>
@@ -150,7 +159,8 @@
       </details>
       <details class="fold">
         <summary><span class="fold-t">Project details</span><span class="fold-s">${esc(typeLabel)}</span></summary>
-        <div class="fold-b"><dl class="facts">${facts.map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl></div>
+        <div class="fold-b"><dl class="facts">${facts.map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl>
+          ${p.outreach ? `<h3 class="fold-h">Community outreach</h3><p>${esc(p.outreach)}</p>` : ""}</div>
       </details>
     </section>
 
