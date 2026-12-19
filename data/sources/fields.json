@@ -565,8 +565,9 @@
    },
    "freshness_signal": "new EventId / MatterId, or EventLastModifiedUtc / MatterLastModifiedUtc",
    "access": {
-    "github_actions": "403 for metro (2026-12-18 status.json), even with Accept: application/json; likely the runner's IP",
-    "browser": "ok, no key (tested 2026-12-17/18 for metro, octa, lacounty, lacdrp, sanbernardino)"
+    "github_actions": "403 for metro (2026-12-19 status.json), even with Accept: application/json; likely the runner's IP",
+    "browser": "ok, no key (tested 2026-12-17/18 for metro, octa, lacounty, lacdrp, sanbernardino)",
+    "review_task_shell": "blocked by the workspace proxy (host not on the allowed-domains list; 2026-12-17, 2026-12-19)"
    },
    "fields": [
     {
@@ -586,9 +587,10 @@
     "agenda_url"
    ],
    "known_gaps": [
-    "Runs from a browser (daily review task) until the job can reach it."
+    "Runs from a browser (daily review task) until the job can reach it.",
+    "2026-12-19: scheduled review run had no browser tools and the workspace proxy refuses webapi.legistar.com, so legistar-<client>.json was not refreshed. Fix: allow webapi.legistar.com in claude.ai Settings > Capabilities, or give the scheduled task a browser."
    ],
-   "checked": "2026-12-18"
+   "checked": "2026-12-19"
   },
   {
    "id": "ceqanet",
