@@ -38,10 +38,21 @@
   function milestoneRows(m) {
     // Public Works' own milestone dates, in the order a project goes through them
     if (!m) return [];
-    const L = [["design_plans_signed", "Design plans signed"], ["board_adopt", "Board adopted"], ["advertise", "Bids advertised"],
-               ["award", "Contract awarded"], ["actual_start", "Construction started"], ["projected_finish", "Expected finish"],
-               ["construction_end", "Construction ended"], ["actual_finish", "Finished"], ["board_accept", "Board accepted"]];
-    return L.filter(([k]) => m[k]).map(([k, label]) => [label, F.day(m[k] + "T12:00:00")]);
+    // [key, label once it has happened, label while it is still ahead]
+    const L = [["design_plans_signed", "Design plans signed", "Design plans due"], ["board_adopt", "Board adopted", "Board vote planned"],
+               ["advertise", "Bids advertised", "Bids to be advertised"], ["award", "Contract awarded", "Contract award planned"],
+               ["actual_start", "Construction started", "Construction starts"], ["projected_finish", "Expected finish", "Expected finish"],
+               ["construction_end", "Construction ended", "Construction ends"], ["actual_finish", "Finished", "Finished"],
+               ["board_accept", "Board accepted", "Board acceptance planned"]];
+    const today = new Date().toISOString().slice(0, 10);
+    const seen = new Set();
+    return L.filter(([k]) => m[k]).map(([k, done, ahead]) => {
+      const label = m[k] <= today ? done : ahead;
+      const when = new Date(m[k] + "T12:00:00").toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
+      return [label, when];
+    }).filter(([l, w]) => !seen.has(w + l.split(" ")[0]) && seen.add(w + l.split(" ")[0]))
+      // "Expected finish" and "Construction ends" on the same day say the same thing once
+      .filter((row, i, all) => !(row[0] === "Expected finish" && all.some(r => r[0] === "Construction ends" && r[1] === row[1])));
   }
   const takePart = first ? `
     <aside class="takepart" aria-labelledby="tp">
