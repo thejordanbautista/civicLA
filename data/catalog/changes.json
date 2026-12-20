@@ -1,11 +1,72 @@
 {
- "generated": "2026-12-19T17:45:28+00:00",
+ "generated": "2026-12-20T17:54:18+00:00",
  "counts": {
-  "new": 0,
+  "new": 4,
   "changed": 0,
-  "missing": 0,
+  "missing": 4,
   "back": 0
  },
  "sources_failing": {},
- "changes": []
+ "changes": [
+  {
+   "source": "metro-events",
+   "id": "2000204052164",
+   "kind": "new",
+   "fields": [],
+   "url": "https://www.eventbrite.com/e/farm-habit-farmers-market-la-brea-station-activation-tickets-2000204052164",
+   "title": "Farm Habit Farmers Market La Brea - Station Activation"
+  },
+  {
+   "source": "metro-events",
+   "id": "2006891439319",
+   "kind": "new",
+   "fields": [],
+   "url": "https://www.eventbrite.com/e/life-program-sign-up-event-at-christmas-giving-santa-comes-to-reseda-tickets-2006891439319",
+   "title": "LIFE Program Sign-Up Event at Christmas Giving Santa Comes to Reseda"
+  },
+  {
+   "source": "metro-events",
+   "id": "2001675245543",
+   "kind": "new",
+   "fields": [],
+   "url": "https://www.eventbrite.com/e/metro-art-and-architecture-tour-at-union-station-tickets-2001675245543",
+   "title": "Metro Art and Architecture Tour at Union Station"
+  },
+  {
+   "source": "metro-events",
+   "id": "1998388882944",
+   "kind": "new",
+   "fields": [],
+   "url": "https://www.eventbrite.com/e/crenshaw-coffee-station-activation-tickets-1998388882944",
+   "title": "Crenshaw Coffee - Station Activation"
+  },
+  {
+   "source": "metro-events",
+   "id": "2006891018059",
+   "kind": "missing",
+   "fields": [],
+   "url": "https://www.eventbrite.com/e/life-program-sign-up-event-at-annual-toy-giveaway-northeast-valley-health-tickets-2006891018059"
+  },
+  {
+   "source": "metro-events",
+   "id": "2001675300708",
+   "kind": "missing",
+   "fields": [],
+   "url": "https://www.eventbrite.com/e/metro-art-and-architecture-tour-at-union-station-en-espanol-tickets-2001675300708"
+  },
+  {
+   "source": "metro-events",
+   "id": "2005942639433",
+   "kind": "missing",
+   "fields": [],
+   "url": "https://www.eventbrite.com/e/gift-and-thrift-market-by-noho-x-muros-market-tickets-2005942639433"
+  },
+  {
+   "source": "metro-events",
+   "id": "2006890948852",
+   "kind": "missing",
+   "fields": [],
+   "url": "https://www.eventbrite.com/e/life-program-sign-up-event-at-2nd-annual-holiday-giveaway-tickets-2006890948852"
+  }
+ ]
 }
