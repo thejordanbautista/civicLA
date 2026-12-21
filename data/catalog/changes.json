@@ -1,72 +1,113 @@
 {
- "generated": "2026-12-20T17:54:18+00:00",
+ "generated": "2026-12-21T21:47:01+00:00",
  "counts": {
   "new": 4,
-  "changed": 0,
+  "changed": 4,
   "missing": 4,
   "back": 0
  },
  "sources_failing": {},
  "changes": [
   {
-   "source": "metro-events",
-   "id": "2000204052164",
-   "kind": "new",
-   "fields": [],
-   "url": "https://www.eventbrite.com/e/farm-habit-farmers-market-la-brea-station-activation-tickets-2000204052164",
-   "title": "Farm Habit Farmers Market La Brea - Station Activation"
+   "source": "metro-projects",
+   "id": "122660",
+   "kind": "changed",
+   "fields": [
+    "modified"
+   ],
+   "url": "https://www.metro.net/projects/broadway-bl-bus-priority-lanes/",
+   "title": "Broadway Bus Priority Lanes"
+  },
+  {
+   "source": "metro-projects",
+   "id": "216",
+   "kind": "changed",
+   "fields": [
+    "modified"
+   ],
+   "url": "https://www.metro.net/projects/westside/",
+   "title": "D Line Subway Extension"
+  },
+  {
+   "source": "metro-projects",
+   "id": "150",
+   "kind": "changed",
+   "fields": [
+    "modified"
+   ],
+   "url": "https://www.metro.net/projects/i105-expresslanes/",
+   "title": "I-105 ExpressLanes"
+  },
+  {
+   "source": "metro-projects",
+   "id": "131497",
+   "kind": "changed",
+   "fields": [
+    "modified",
+    "completion"
+   ],
+   "url": "https://www.metro.net/projects/public-safety-advisory-committee-psac/",
+   "title": "Public Safety Advisory Committee (PSAC)"
   },
   {
    "source": "metro-events",
-   "id": "2006891439319",
+   "id": "1998388883947",
    "kind": "new",
    "fields": [],
-   "url": "https://www.eventbrite.com/e/life-program-sign-up-event-at-christmas-giving-santa-comes-to-reseda-tickets-2006891439319",
-   "title": "LIFE Program Sign-Up Event at Christmas Giving Santa Comes to Reseda"
-  },
-  {
-   "source": "metro-events",
-   "id": "2001675245543",
-   "kind": "new",
-   "fields": [],
-   "url": "https://www.eventbrite.com/e/metro-art-and-architecture-tour-at-union-station-tickets-2001675245543",
-   "title": "Metro Art and Architecture Tour at Union Station"
-  },
-  {
-   "source": "metro-events",
-   "id": "1998388882944",
-   "kind": "new",
-   "fields": [],
-   "url": "https://www.eventbrite.com/e/crenshaw-coffee-station-activation-tickets-1998388882944",
+   "url": "https://www.eventbrite.com/e/crenshaw-coffee-station-activation-tickets-1998388883947",
    "title": "Crenshaw Coffee - Station Activation"
   },
   {
    "source": "metro-events",
-   "id": "2006891018059",
-   "kind": "missing",
+   "id": "1998391022343",
+   "kind": "new",
    "fields": [],
-   "url": "https://www.eventbrite.com/e/life-program-sign-up-event-at-annual-toy-giveaway-northeast-valley-health-tickets-2006891018059"
+   "url": "https://www.eventbrite.com/e/ellas-coffee-bar-station-activation-tickets-1998391022343",
+   "title": "Ella's Coffee Bar - Station Activation"
   },
   {
    "source": "metro-events",
-   "id": "2001675300708",
-   "kind": "missing",
+   "id": "2006891700099",
+   "kind": "new",
    "fields": [],
-   "url": "https://www.eventbrite.com/e/metro-art-and-architecture-tour-at-union-station-en-espanol-tickets-2001675300708"
+   "url": "https://www.eventbrite.com/e/life-program-sign-up-event-at-hollywood-adventist-church-unhoused-resource-tickets-2006891700099",
+   "title": "LIFE Program Sign-Up Event at Hollywood Adventist Church Unhoused Resource"
   },
   {
    "source": "metro-events",
-   "id": "2005942639433",
-   "kind": "missing",
+   "id": "2000526125494",
+   "kind": "new",
    "fields": [],
-   "url": "https://www.eventbrite.com/e/gift-and-thrift-market-by-noho-x-muros-market-tickets-2005942639433"
+   "url": "https://www.eventbrite.com/e/farm-habit-farmers-market-fairfax-station-activation-tickets-2000526125494",
+   "title": "Farm Habit Farmers Market Fairfax - Station Activation"
   },
   {
    "source": "metro-events",
-   "id": "2006890948852",
+   "id": "2000204052164",
    "kind": "missing",
    "fields": [],
-   "url": "https://www.eventbrite.com/e/life-program-sign-up-event-at-2nd-annual-holiday-giveaway-tickets-2006890948852"
+   "url": "https://www.eventbrite.com/e/farm-habit-farmers-market-la-brea-station-activation-tickets-2000204052164"
+  },
+  {
+   "source": "metro-events",
+   "id": "2006891439319",
+   "kind": "missing",
+   "fields": [],
+   "url": "https://www.eventbrite.com/e/life-program-sign-up-event-at-christmas-giving-santa-comes-to-reseda-tickets-2006891439319"
+  },
+  {
+   "source": "metro-events",
+   "id": "2001675245543",
+   "kind": "missing",
+   "fields": [],
+   "url": "https://www.eventbrite.com/e/metro-art-and-architecture-tour-at-union-station-tickets-2001675245543"
+  },
+  {
+   "source": "metro-events",
+   "id": "1998388882944",
+   "kind": "missing",
+   "fields": [],
+   "url": "https://www.eventbrite.com/e/crenshaw-coffee-station-activation-tickets-1998388882944"
   }
  ]
 }

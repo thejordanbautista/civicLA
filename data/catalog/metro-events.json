@@ -1,6 +1,6 @@
 {
  "source": "https://www.metro.net/wp-json/widget-for-eventbrite-api/v1/eb_events",
- "checked": "2026-12-20T17:50:52+00:00",
+ "checked": "2026-12-21T21:43:39+00:00",
  "events": {
   "2004832291352": {
    "id": "2004832291352",
@@ -20,63 +20,14 @@
     "end": "2026-12-23"
    }
   },
-  "2000204052164": {
-   "id": "2000204052164",
-   "title": "Farm Habit Farmers Market La Brea - Station Activation",
-   "url": "https://www.eventbrite.com/e/farm-habit-farmers-market-la-brea-station-activation-tickets-2000204052164",
-   "excerpt": "The Farm Habit Farmers Market brings locally grown produce, artisan goods, and handcrafted products to the La Brea Station every Sunday",
-   "start": "2026-12-20T10:00:00",
-   "end": "2026-12-20T12:00:00",
-   "first_seen": "2026-12-20T17:50:52+00:00",
-   "details": {}
-  },
-  "2006891439319": {
-   "id": "2006891439319",
-   "title": "LIFE Program Sign-Up Event at Christmas Giving Santa Comes to Reseda",
-   "url": "https://www.eventbrite.com/e/life-program-sign-up-event-at-christmas-giving-santa-comes-to-reseda-tickets-2006891439319",
-   "excerpt": "LIFE program participating as an exhibitor at Christmas Giving Santa Comes to Reseda to enroll low-income riders into the LIFE program.",
-   "start": "2026-12-20T10:00:00",
-   "end": "2026-12-20T14:00:00",
-   "first_seen": "2026-12-20T17:50:52+00:00",
-   "details": {
-    "online": false,
-    "venue": "7806 Reseda Blvd",
-    "address": "7806 Reseda Boulevard, Los Angeles, CA 91335, Los Angeles, CA",
-    "coords": [
-     -118.535996,
-     34.212176
-    ],
-    "description": "LIFE program participating as an exhibitor at Christmas Giving Santa Comes to Reseda to enroll low-income riders into the LIFE program.",
-    "start": "2026-12-20T10:00:00-08:00",
-    "end": "2026-12-20T14:00:00-08:00"
-   }
-  },
-  "2001675245543": {
-   "id": "2001675245543",
-   "title": "Metro Art and Architecture Tour at Union Station",
-   "url": "https://www.eventbrite.com/e/metro-art-and-architecture-tour-at-union-station-tickets-2001675245543",
-   "excerpt": "Explore the beauty of Los Angeles at Union Station, where history, art & architecture meet!",
-   "start": "2026-12-20T10:30:00",
-   "end": "2026-12-20T12:00:00",
-   "first_seen": "2026-12-20T17:50:52+00:00",
-   "details": {
-    "online": false,
-    "venue": "Los Angeles Union Station",
-    "address": "800 North Alameda Street, Los Angeles, CA 90012, Los Angeles, CA",
-    "coords": null,
-    "description": "Explore the beauty of Los Angeles at Union Station, where history, art & architecture meet!",
-    "start": "2026-12-20T10:30:00-08:00",
-    "end": "2026-12-20T12:00:00-08:00"
-   }
-  },
-  "1998388882944": {
-   "id": "1998388882944",
+  "1998388883947": {
+   "id": "1998388883947",
    "title": "Crenshaw Coffee - Station Activation",
-   "url": "https://www.eventbrite.com/e/crenshaw-coffee-station-activation-tickets-1998388882944",
+   "url": "https://www.eventbrite.com/e/crenshaw-coffee-station-activation-tickets-1998388883947",
    "excerpt": "Grab a cup of high-quality, craft coffee on the Wilshire/La Brea plaza that gives back to the community with Crenshaw Coffee.",
-   "start": "2026-12-21T07:00:00",
-   "end": "2026-12-21T11:00:00",
-   "first_seen": "2026-12-20T17:50:52+00:00",
+   "start": "2026-12-22T07:00:00",
+   "end": "2026-12-22T11:00:00",
+   "first_seen": "2026-12-21T21:43:39+00:00",
    "details": {
     "online": false,
     "venue": "Wilshire/La Brea D Line Station",
@@ -86,9 +37,61 @@
      34.062361
     ],
     "description": "Grab a cup of high-quality, craft coffee on the Wilshire/La Brea plaza that gives back to the community with Crenshaw Coffee.",
-    "start": "2026-12-21T07:00:00-08:00",
-    "end": "2026-12-21T11:00:00-08:00"
+    "start": "2026-12-22T07:00:00-08:00",
+    "end": "2026-12-22T11:00:00-08:00"
    }
+  },
+  "1998391022343": {
+   "id": "1998391022343",
+   "title": "Ella's Coffee Bar - Station Activation",
+   "url": "https://www.eventbrite.com/e/ellas-coffee-bar-station-activation-tickets-1998391022343",
+   "excerpt": "Ella’s Coffee Bar transforms the Wilshire/Fairfax Plaza by bringing fresh, handcrafted coffee with local flavor to our D Line riders.",
+   "start": "2026-12-22T08:00:00",
+   "end": "2026-12-22T15:00:00",
+   "first_seen": "2026-12-21T21:43:39+00:00",
+   "details": {
+    "online": false,
+    "venue": "El Monte Station",
+    "address": "3501 Santa Anita Avenue, El Monte, CA 91731, El Monte, CA",
+    "coords": [
+     -118.042278,
+     34.072023
+    ],
+    "description": "Ella’s Coffee Bar transforms the Wilshire/Fairfax Plaza by bringing fresh, handcrafted coffee with local flavor to our D Line riders.",
+    "start": "2026-12-22T08:00:00-08:00",
+    "end": "2026-12-22T15:00:00-08:00"
+   }
+  },
+  "2006891700099": {
+   "id": "2006891700099",
+   "title": "LIFE Program Sign-Up Event at Hollywood Adventist Church Unhoused Resource",
+   "url": "https://www.eventbrite.com/e/life-program-sign-up-event-at-hollywood-adventist-church-unhoused-resource-tickets-2006891700099",
+   "excerpt": "LIFE program participating as an exhibitor at Hollywood Church Unhoused Resource to enroll low-income riders into the LIFE program.",
+   "start": "2026-12-22T10:00:00",
+   "end": "2026-12-22T14:00:00",
+   "first_seen": "2026-12-21T21:43:39+00:00",
+   "details": {
+    "online": false,
+    "venue": "711 N Van Ness Ave",
+    "address": "711 North Van Ness Avenue, Los Angeles, CA 90038, Los Angeles, CA",
+    "coords": [
+     -118.315784,
+     34.0847
+    ],
+    "description": "LIFE program participating as an exhibitor at Hollywood Church Unhoused Resource to enroll low-income riders into the LIFE program.",
+    "start": "2026-12-22T10:00:00-08:00",
+    "end": "2026-12-22T14:00:00-08:00"
+   }
+  },
+  "2000526125494": {
+   "id": "2000526125494",
+   "title": "Farm Habit Farmers Market Fairfax - Station Activation",
+   "url": "https://www.eventbrite.com/e/farm-habit-farmers-market-fairfax-station-activation-tickets-2000526125494",
+   "excerpt": "The Farm Habit Farmers Market brings locally grown produce, artisan goods, and handcrafted products to the Fairfax Station every Tuesday",
+   "start": "2026-12-22T15:30:00",
+   "end": "2026-12-22T19:30:00",
+   "first_seen": "2026-12-21T21:43:39+00:00",
+   "details": {}
   }
  }
 }
