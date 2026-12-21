@@ -361,7 +361,8 @@
    "access": {
     "github_actions": "ok",
     "browser": "ok",
-    "review_task_webfetch": "blocked in scheduled runs (needs interactive approval; 2026-12-20)"
+    "review_task_webfetch": "blocked in scheduled runs (needs interactive approval; 2026-12-20)",
+    "review_task_shell": "blocked by the workspace proxy for www.metro.net and www.eventbrite.com (2026-12-21)"
    },
    "fields": [
     {
@@ -377,9 +378,9 @@
    ],
    "known_gaps": [
     "Mostly outreach events (sign-ups, tours); project meetings are usually on project pages or Metro news notices.",
-    "2026-12-20: review run could not confirm new/missing events (eventbrite.com unreachable from the scheduled session)."
+    "2026-12-20/21: review runs could not confirm new/missing events (metro.net and eventbrite.com unreachable from the scheduled session). 3 of 4 'new' on 2026-12-20 were already past that day; 'missing' are likely ended events."
    ],
-   "checked": "2026-12-20"
+   "checked": "2026-12-21"
   },
   {
    "id": "lacity-eir",
@@ -569,7 +570,7 @@
    "access": {
     "github_actions": "403 for metro (2026-12-20 status.json), even with Accept: application/json; likely the runner's IP",
     "browser": "ok, no key (tested 2026-12-17/18 for metro, octa, lacounty, lacdrp, sanbernardino)",
-    "review_task_shell": "blocked by the workspace proxy (host not on the allowed-domains list; 2026-12-17, 19, 20)",
+    "review_task_shell": "blocked by the workspace proxy (host not on the allowed-domains list; 2026-12-17, 19, 20, 21)",
     "review_task_webfetch": "blocked: each URL needs a permission approval nobody answers in a scheduled run (2026-12-20)"
    },
    "fields": [
@@ -591,9 +592,9 @@
    ],
    "known_gaps": [
     "Runs from a browser (daily review task) until the job can reach it.",
-    "2026-12-19/20: scheduled review runs had no browser tools; workspace proxy refuses webapi.legistar.com and WebFetch needs interactive approval, so legistar-<client>.json has never been written. Fix: allow webapi.legistar.com in claude.ai Settings > Capabilities, or make the scheduled task require the computer (built-in browser)."
+    "2026-12-19/20/21: scheduled review runs had no browser tools; workspace proxy refuses webapi.legistar.com and WebFetch needs interactive approval, so legistar-<client>.json has never been written. Fix: allow webapi.legistar.com in claude.ai Settings > Capabilities, or make the scheduled task require the computer (built-in browser)."
    ],
-   "checked": "2026-12-20"
+   "checked": "2026-12-21"
   },
   {
    "id": "ceqanet",
@@ -608,12 +609,13 @@
    ],
    "access": {
     "github_actions": "blocked (bot check)",
-    "browser": "blocked (Cloudflare 'Verify you are human'; a person's click did not clear it on 2026-12-17)"
+    "browser": "blocked (Cloudflare 'Verify you are human'; a person's click did not clear it on 2026-12-17)",
+    "review_task_shell": "blocked by the workspace proxy (2026-12-21); no browser in scheduled runs, so the bot check was not reached"
    },
    "known_gaps": [
     "Ask state.clearinghouse@lci.ca.gov for a feed or bulk export. Partial substitute: aqmd-ceqa-letters."
    ],
-   "checked": "2026-12-17"
+   "checked": "2026-12-21"
   },
   {
    "id": "aqmd-ceqa-letters",
