@@ -332,3 +332,12 @@
 {"at": "2026-12-21T21:47:01+00:00", "source": "metro-events", "id": "2006891439319", "kind": "missing", "fields": [], "url": "https://www.eventbrite.com/e/life-program-sign-up-event-at-christmas-giving-santa-comes-to-reseda-tickets-2006891439319"}
 {"at": "2026-12-21T21:47:01+00:00", "source": "metro-events", "id": "2001675245543", "kind": "missing", "fields": [], "url": "https://www.eventbrite.com/e/metro-art-and-architecture-tour-at-union-station-tickets-2001675245543"}
 {"at": "2026-12-21T21:47:01+00:00", "source": "metro-events", "id": "1998388882944", "kind": "missing", "fields": [], "url": "https://www.eventbrite.com/e/crenshaw-coffee-station-activation-tickets-1998388882944"}
+{"at": "2026-12-22T20:00:44+00:00", "source": "lacounty-pw", "id": "TDS0001656", "kind": "changed", "fields": ["start", "end", "milestones"], "url": null, "title": "Covina Islands - Arrow Hwy at Sunflower Av"}
+{"at": "2026-12-22T20:00:44+00:00", "source": "lacounty-pw", "id": "RDC0016312", "kind": "changed", "fields": ["costs"], "url": null, "title": "Puente Creek Bikeway"}
+{"at": "2026-12-22T20:00:44+00:00", "source": "lacounty-pw", "id": "SWQ0000010", "kind": "changed", "fields": ["start"], "url": null, "title": "Bassett High School Stormwater Capture"}
+{"at": "2026-12-22T20:00:44+00:00", "source": "lacounty-pw", "id": "WWD2900055", "kind": "changed", "fields": ["start"], "url": null, "title": "District 29 Creek Crossings Repairs"}
+{"at": "2026-12-22T20:00:44+00:00", "source": "lacounty-pw", "id": "WWD2900065", "kind": "changed", "fields": ["costs"], "url": null, "title": "Upper Encinal Tank Improvement"}
+{"at": "2026-12-22T20:00:44+00:00", "source": "lacounty-pw", "id": "TDS0001831", "kind": "changed", "fields": ["end", "milestones"], "url": null, "title": "On-Call Traffic Signal & Safety Construction Contract F, Fiscal Years 2023-27"}
+{"at": "2026-12-22T20:00:44+00:00", "source": "lacounty-pw", "id": "WRDM000062", "kind": "new", "fields": [], "url": null, "title": "Devil's Gate Southeast Entrance Improvements"}
+{"at": "2026-12-22T20:00:44+00:00", "source": "metro-events", "id": "1998386292195", "kind": "new", "fields": [], "url": "https://www.eventbrite.com/e/crenshaw-coffee-station-activation-tickets-1998386292195", "title": "Crenshaw Coffee - Station Activation"}
+{"at": "2026-12-22T20:00:44+00:00", "source": "metro-events", "id": "1998388883947", "kind": "missing", "fields": [], "url": "https://www.eventbrite.com/e/crenshaw-coffee-station-activation-tickets-1998388883947"}

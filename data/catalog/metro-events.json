@@ -1,6 +1,6 @@
 {
  "source": "https://www.metro.net/wp-json/widget-for-eventbrite-api/v1/eb_events",
- "checked": "2026-12-21T21:43:39+00:00",
+ "checked": "2026-12-22T19:57:29+00:00",
  "events": {
   "2004832291352": {
    "id": "2004832291352",
@@ -18,27 +18,6 @@
     "description": "Share Your Feedback. Help Shape Metro’s Future!",
     "start": "2026-12-03T18:00:00-08:00",
     "end": "2026-12-23"
-   }
-  },
-  "1998388883947": {
-   "id": "1998388883947",
-   "title": "Crenshaw Coffee - Station Activation",
-   "url": "https://www.eventbrite.com/e/crenshaw-coffee-station-activation-tickets-1998388883947",
-   "excerpt": "Grab a cup of high-quality, craft coffee on the Wilshire/La Brea plaza that gives back to the community with Crenshaw Coffee.",
-   "start": "2026-12-22T07:00:00",
-   "end": "2026-12-22T11:00:00",
-   "first_seen": "2026-12-21T21:43:39+00:00",
-   "details": {
-    "online": false,
-    "venue": "Wilshire/La Brea D Line Station",
-    "address": "5301 Wilshire Boulevard, Los Angeles, CA 90036, Los Angeles, CA",
-    "coords": [
-     -118.345167,
-     34.062361
-    ],
-    "description": "Grab a cup of high-quality, craft coffee on the Wilshire/La Brea plaza that gives back to the community with Crenshaw Coffee.",
-    "start": "2026-12-22T07:00:00-08:00",
-    "end": "2026-12-22T11:00:00-08:00"
    }
   },
   "1998391022343": {
@@ -92,6 +71,27 @@
    "end": "2026-12-22T19:30:00",
    "first_seen": "2026-12-21T21:43:39+00:00",
    "details": {}
+  },
+  "1998386292195": {
+   "id": "1998386292195",
+   "title": "Crenshaw Coffee - Station Activation",
+   "url": "https://www.eventbrite.com/e/crenshaw-coffee-station-activation-tickets-1998386292195",
+   "excerpt": "Grab a cup of high-quality, craft coffee on the Wilshire/La Brea plaza that gives back to the community with Crenshaw Coffee.",
+   "start": "2026-12-23T07:00:00",
+   "end": "2026-12-23T11:00:00",
+   "first_seen": "2026-12-22T19:57:29+00:00",
+   "details": {
+    "online": false,
+    "venue": "Wilshire/La Brea D Line Station",
+    "address": "5301 Wilshire Boulevard, Los Angeles, CA 90036, Los Angeles, CA",
+    "coords": [
+     -118.345167,
+     34.062361
+    ],
+    "description": "Grab a cup of high-quality, craft coffee on the Wilshire/La Brea plaza that gives back to the community with Crenshaw Coffee.",
+    "start": "2026-12-23T07:00:00-08:00",
+    "end": "2026-12-23T11:00:00-08:00"
+   }
   }
  }
 }
