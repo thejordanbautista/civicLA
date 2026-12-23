@@ -1,35 +1,13 @@
 {
- "generated": "2026-12-22T20:00:44+00:00",
+ "generated": "2026-12-23T19:42:19+00:00",
  "counts": {
-  "new": 2,
-  "changed": 6,
-  "missing": 1,
+  "new": 4,
+  "changed": 5,
+  "missing": 4,
   "back": 0
  },
  "sources_failing": {},
  "changes": [
-  {
-   "source": "lacounty-pw",
-   "id": "TDS0001656",
-   "kind": "changed",
-   "fields": [
-    "start",
-    "end",
-    "milestones"
-   ],
-   "url": null,
-   "title": "Covina Islands - Arrow Hwy at Sunflower Av"
-  },
-  {
-   "source": "lacounty-pw",
-   "id": "RDC0016312",
-   "kind": "changed",
-   "fields": [
-    "costs"
-   ],
-   "url": null,
-   "title": "Puente Creek Bikeway"
-  },
   {
    "source": "lacounty-pw",
    "id": "SWQ0000010",
@@ -42,6 +20,18 @@
   },
   {
    "source": "lacounty-pw",
+   "id": "TSM0010252",
+   "kind": "changed",
+   "fields": [
+    "start",
+    "end",
+    "milestones"
+   ],
+   "url": "http://www.cpengineeringinc.com",
+   "title": "Avalon Boulevard TSSP - 126th Street to Sepulveda Boulevard"
+  },
+  {
+   "source": "lacounty-pw",
    "id": "WWD2900055",
    "kind": "changed",
    "fields": [
@@ -51,48 +41,84 @@
    "title": "District 29 Creek Crossings Repairs"
   },
   {
-   "source": "lacounty-pw",
-   "id": "WWD2900065",
+   "source": "metro-projects",
+   "id": "134330",
    "kind": "changed",
    "fields": [
-    "costs"
+    "modified"
    ],
-   "url": null,
-   "title": "Upper Encinal Tank Improvement"
+   "url": "https://www.metro.net/projects/metro-net-olympicbl/",
+   "title": "Olympic Bl Bus Priority Lanes Transit Improvements"
   },
   {
-   "source": "lacounty-pw",
-   "id": "TDS0001831",
+   "source": "metro-projects",
+   "id": "131497",
    "kind": "changed",
    "fields": [
-    "end",
-    "milestones"
+    "modified"
    ],
-   "url": null,
-   "title": "On-Call Traffic Signal & Safety Construction Contract F, Fiscal Years 2023-27"
-  },
-  {
-   "source": "lacounty-pw",
-   "id": "WRDM000062",
-   "kind": "new",
-   "fields": [],
-   "url": null,
-   "title": "Devil's Gate Southeast Entrance Improvements"
+   "url": "https://www.metro.net/projects/public-safety-advisory-committee-psac/",
+   "title": "Public Safety Advisory Committee (PSAC)"
   },
   {
    "source": "metro-events",
-   "id": "1998386292195",
+   "id": "1998391023346",
    "kind": "new",
    "fields": [],
-   "url": "https://www.eventbrite.com/e/crenshaw-coffee-station-activation-tickets-1998386292195",
+   "url": "https://www.eventbrite.com/e/ellas-coffee-bar-station-activation-tickets-1998391023346",
+   "title": "Ella's Coffee Bar - Station Activation"
+  },
+  {
+   "source": "metro-events",
+   "id": "1998386293198",
+   "kind": "new",
+   "fields": [],
+   "url": "https://www.eventbrite.com/e/crenshaw-coffee-station-activation-tickets-1998386293198",
    "title": "Crenshaw Coffee - Station Activation"
   },
   {
    "source": "metro-events",
-   "id": "1998388883947",
+   "id": "1998391024349",
+   "kind": "new",
+   "fields": [],
+   "url": "https://www.eventbrite.com/e/ellas-coffee-bar-station-activation-tickets-1998391024349",
+   "title": "Ella's Coffee Bar - Station Activation"
+  },
+  {
+   "source": "metro-events",
+   "id": "1998386294201",
+   "kind": "new",
+   "fields": [],
+   "url": "https://www.eventbrite.com/e/crenshaw-coffee-station-activation-tickets-1998386294201",
+   "title": "Crenshaw Coffee - Station Activation"
+  },
+  {
+   "source": "metro-events",
+   "id": "1998391022343",
    "kind": "missing",
    "fields": [],
-   "url": "https://www.eventbrite.com/e/crenshaw-coffee-station-activation-tickets-1998388883947"
+   "url": "https://www.eventbrite.com/e/ellas-coffee-bar-station-activation-tickets-1998391022343"
+  },
+  {
+   "source": "metro-events",
+   "id": "2006891700099",
+   "kind": "missing",
+   "fields": [],
+   "url": "https://www.eventbrite.com/e/life-program-sign-up-event-at-hollywood-adventist-church-unhoused-resource-tickets-2006891700099"
+  },
+  {
+   "source": "metro-events",
+   "id": "2000526125494",
+   "kind": "missing",
+   "fields": [],
+   "url": "https://www.eventbrite.com/e/farm-habit-farmers-market-fairfax-station-activation-tickets-2000526125494"
+  },
+  {
+   "source": "metro-events",
+   "id": "1998386292195",
+   "kind": "missing",
+   "fields": [],
+   "url": "https://www.eventbrite.com/e/crenshaw-coffee-station-activation-tickets-1998386292195"
   }
  ]
 }
