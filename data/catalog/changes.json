@@ -1,13 +1,23 @@
 {
- "generated": "2026-12-23T19:42:19+00:00",
+ "generated": "2026-12-24T19:14:46+00:00",
  "counts": {
-  "new": 4,
-  "changed": 5,
-  "missing": 4,
+  "new": 5,
+  "changed": 4,
+  "missing": 3,
   "back": 0
  },
  "sources_failing": {},
  "changes": [
+  {
+   "source": "lacounty-pw",
+   "id": "RMD1405001",
+   "kind": "changed",
+   "fields": [
+    "status"
+   ],
+   "url": null,
+   "title": "Rowland Heights - Nearbank Dr et al"
+  },
   {
    "source": "lacounty-pw",
    "id": "SWQ0000010",
@@ -20,18 +30,6 @@
   },
   {
    "source": "lacounty-pw",
-   "id": "TSM0010252",
-   "kind": "changed",
-   "fields": [
-    "start",
-    "end",
-    "milestones"
-   ],
-   "url": "http://www.cpengineeringinc.com",
-   "title": "Avalon Boulevard TSSP - 126th Street to Sepulveda Boulevard"
-  },
-  {
-   "source": "lacounty-pw",
    "id": "WWD2900055",
    "kind": "changed",
    "fields": [
@@ -41,84 +39,75 @@
    "title": "District 29 Creek Crossings Repairs"
   },
   {
-   "source": "metro-projects",
-   "id": "134330",
-   "kind": "changed",
-   "fields": [
-    "modified"
-   ],
-   "url": "https://www.metro.net/projects/metro-net-olympicbl/",
-   "title": "Olympic Bl Bus Priority Lanes Transit Improvements"
+   "source": "lacounty-pw",
+   "id": "SWQ0000062",
+   "kind": "new",
+   "fields": [],
+   "url": null,
+   "title": "Ladera Park Stormwater Improvements Project (Post-Construction)"
+  },
+  {
+   "source": "lacounty-pw",
+   "id": "SWQ0000063",
+   "kind": "new",
+   "fields": [],
+   "url": null,
+   "title": "Roosevelt Park, Remodeling, Maintenance, and Repair"
   },
   {
    "source": "metro-projects",
-   "id": "131497",
+   "id": "216",
    "kind": "changed",
    "fields": [
     "modified"
    ],
-   "url": "https://www.metro.net/projects/public-safety-advisory-committee-psac/",
-   "title": "Public Safety Advisory Committee (PSAC)"
+   "url": "https://www.metro.net/projects/westside/",
+   "title": "D Line Subway Extension"
+  },
+  {
+   "source": "metro-events",
+   "id": "2002587794000",
+   "kind": "new",
+   "fields": [],
+   "url": "https://www.eventbrite.com/e/next-stop-descanso-tickets-2002587794000",
+   "title": "Next Stop - Descanso"
+  },
+  {
+   "source": "metro-events",
+   "id": "2002241383878",
+   "kind": "new",
+   "fields": [],
+   "url": "https://www.eventbrite.com/e/noho-market-station-activation-tickets-2002241383878",
+   "title": "NoHo Market - Station Activation"
+  },
+  {
+   "source": "metro-events",
+   "id": "2002241474148",
+   "kind": "new",
+   "fields": [],
+   "url": "https://www.eventbrite.com/e/noho-market-station-activation-tickets-2002241474148",
+   "title": "NoHo Market - Station Activation"
+  },
+  {
+   "source": "metro-events",
+   "id": "2004832291352",
+   "kind": "missing",
+   "fields": [],
+   "url": "https://www.eventbrite.com/e/metro-virtual-community-listening-session-tickets-2004832291352"
   },
   {
    "source": "metro-events",
    "id": "1998391023346",
-   "kind": "new",
+   "kind": "missing",
    "fields": [],
-   "url": "https://www.eventbrite.com/e/ellas-coffee-bar-station-activation-tickets-1998391023346",
-   "title": "Ella's Coffee Bar - Station Activation"
+   "url": "https://www.eventbrite.com/e/ellas-coffee-bar-station-activation-tickets-1998391023346"
   },
   {
    "source": "metro-events",
    "id": "1998386293198",
-   "kind": "new",
-   "fields": [],
-   "url": "https://www.eventbrite.com/e/crenshaw-coffee-station-activation-tickets-1998386293198",
-   "title": "Crenshaw Coffee - Station Activation"
-  },
-  {
-   "source": "metro-events",
-   "id": "1998391024349",
-   "kind": "new",
-   "fields": [],
-   "url": "https://www.eventbrite.com/e/ellas-coffee-bar-station-activation-tickets-1998391024349",
-   "title": "Ella's Coffee Bar - Station Activation"
-  },
-  {
-   "source": "metro-events",
-   "id": "1998386294201",
-   "kind": "new",
-   "fields": [],
-   "url": "https://www.eventbrite.com/e/crenshaw-coffee-station-activation-tickets-1998386294201",
-   "title": "Crenshaw Coffee - Station Activation"
-  },
-  {
-   "source": "metro-events",
-   "id": "1998391022343",
    "kind": "missing",
    "fields": [],
-   "url": "https://www.eventbrite.com/e/ellas-coffee-bar-station-activation-tickets-1998391022343"
-  },
-  {
-   "source": "metro-events",
-   "id": "2006891700099",
-   "kind": "missing",
-   "fields": [],
-   "url": "https://www.eventbrite.com/e/life-program-sign-up-event-at-hollywood-adventist-church-unhoused-resource-tickets-2006891700099"
-  },
-  {
-   "source": "metro-events",
-   "id": "2000526125494",
-   "kind": "missing",
-   "fields": [],
-   "url": "https://www.eventbrite.com/e/farm-habit-farmers-market-fairfax-station-activation-tickets-2000526125494"
-  },
-  {
-   "source": "metro-events",
-   "id": "1998386292195",
-   "kind": "missing",
-   "fields": [],
-   "url": "https://www.eventbrite.com/e/crenshaw-coffee-station-activation-tickets-1998386292195"
+   "url": "https://www.eventbrite.com/e/crenshaw-coffee-station-activation-tickets-1998386293198"
   }
  ]
 }

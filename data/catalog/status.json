@@ -1,14 +1,16 @@
 {
- "checked": "2026-12-23T19:38:22+00:00",
+ "checked": "2026-12-24T19:02:58+00:00",
  "sources": {
-  "metro-projects": "ok, 2 new/changed",
-  "lacounty-pw": "ok, 3 new/changed",
+  "metro-projects": "ok, 1 new/changed",
+  "lacounty-pw": "ok, 5 new/changed",
   "caltrans-shopp": "ok, 0 new/changed",
   "metrolink-score": "ok, 0 new/changed",
   "metro-gis": "ok, 0 new/changed",
   "metro-gtfs": "ok, 0 new/changed",
   "metro-events": "ok, 0 new/changed",
   "lacity-eir": "ok, 13 new/changed",
-  "legistar-metro": "failed: HTTP Error 403: Forbidden"
+  "lacity-hearings": "ok, 44 kept",
+  "lacity-council": "ok, 0 kept",
+  "legistar-site": "ok, 0 kept"
  }
 }

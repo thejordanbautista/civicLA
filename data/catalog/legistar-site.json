@@ -1,0 +1,10 @@
+{
+ "source": "Legistar Calendar.aspx",
+ "checked": "2026-12-24T19:14:45+00:00",
+ "status": {
+  "metro.legistar.com": "failed: HTTP Error 403: Forbidden",
+  "lacdrp.legistar.com": "failed: HTTP Error 403: Forbidden",
+  "culver-city.legistar.com": "failed: HTTP Error 403: Forbidden"
+ },
+ "meetings": {}
+}

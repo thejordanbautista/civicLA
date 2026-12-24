@@ -1,16 +1,28 @@
 {
- "projects": 572,
- "mapped": 551,
+ "projects": 604,
+ "mapped": 581,
  "by_agency": {
-  "LA County Public Works": 283,
+  "LA County Public Works": 285,
   "Caltrans District 7": 200,
+  "LA City Planning": 61,
   "LA Metro": 47,
-  "LA City Planning": 31,
   "Metrolink": 10,
   "LA Metro + Caltrans District 7": 1
  },
  "errors": [],
  "warnings": [
+  {
+   "id": "lahear-za-2026-3606",
+   "name": "Alcohol sales permit at 3751 W 6th St",
+   "agency": "LA City Planning",
+   "problem": "shape is approximate"
+  },
+  {
+   "id": "lahear-za-2022-7521",
+   "name": "Alcohol sales permit at 710 E Commercial St",
+   "agency": "LA City Planning",
+   "problem": "shape is approximate"
+  },
   {
    "id": "metro-avl",
    "name": "Antelope Valley Line Improvements",
@@ -84,9 +96,21 @@
    "problem": "shape is approximate"
   },
   {
+   "id": "lahear-dir-2021-1460",
+   "name": "Review of an existing permit at 9230 S Broadway",
+   "agency": "LA City Planning",
+   "problem": "shape is approximate"
+  },
+  {
    "id": "metro-sepulvedacorridor",
    "name": "Sepulveda Transit Corridor",
    "agency": "LA Metro",
+   "problem": "shape is approximate"
+  },
+  {
+   "id": "lahear-za-2021-4439",
+   "name": "Specific plan permit at 3593 N. Multiview Dr",
+   "agency": "LA City Planning",
    "problem": "shape is approximate"
   },
   {
@@ -115,8 +139,8 @@
   }
  ],
  "warning_counts": {
+  "shape is approximate": 9,
   "name: 'Place - Location' format": 5,
-  "shape is approximate": 5,
   "name: internal code in parentheses": 2,
   "very short summary": 2,
   "listed for 30 places": 1,
