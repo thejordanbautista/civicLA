@@ -40,3 +40,31 @@ def test_notice_values_are_read_by_shape():
         assert "zoom" not in n["project"]
         assert n["requested"].startswith("1. An Exemption")
         assert n["online_link"].endswith("88336324836")
+
+
+def test_board_of_supervisors_agenda_items():
+    import json
+    from importers.lacounty_bos import parse_agenda
+    a = parse_agenda(json.loads((Path(__file__).parent / "fixtures" / "bos-agenda-rows.json").read_text()))
+    assert a["time"] == "9:30 a.m."
+    items = {i["number"]: i for i in a["items"]}
+    assert items["24"]["pw_ids"] == ["RDC0016684"] and items["24"]["department"] == "Public Works"
+    assert items["42"]["section"] == "Public Hearing" and "PRJ2025-006185" in items["42"]["county_planning"]
+    assert items["9"]["title"].startswith("Recommendation to Terminate") and items["9"]["file"] == "26-7189"
+
+
+def test_caltrans_release_sessions():
+    from importers.caltrans_d7 import meetings_in, deadline_in
+    t = "The session will be held:\n Saturday, October 31, from 10 a.m. to 2 p.m.\n Wilmington Branch Library, 1300 N. Avalon Boulevard Wilmington, CA 90744"
+    s = meetings_in(t, "2026-10-22")
+    assert s[0]["date"] == "2026-10-31" and s[0]["start_time"] == "10 am" and s[0]["place"].startswith("Wilmington Branch Library")
+    assert meetings_in("virtual meetings at 6 p.m. Wednesday, April 16 on Zoom", "2025-04-01")[0]["online"]
+    assert meetings_in("Thursday, Jan. 14, 6-8 p.m. at the library", "2026-12-20")[0]["date"] == "2027-01-14"
+    assert deadline_in("The public has until June 9 to provide comment.", "2025-05-12") == "2025-06-09"
+
+
+def test_neighborhood_council_titles():
+    from importers.lacity_calendar import council_of, committee_of
+    t = "CANCELLED Historic Cultural North NC Board Meeting"
+    assert council_of(t) == "Historic Cultural North" and committee_of(t, "Historic Cultural North") == "Board"
+    assert council_of("Greater Wilshire Neighborhood Council Land Use Committee Agenda") == "Greater Wilshire"

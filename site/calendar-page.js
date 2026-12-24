@@ -18,13 +18,17 @@
     ...C.upcomingOf(events.filter(e => !(e.meeting_id && meetingIds.has(e.meeting_id))))
       .map(e => ({ type: "date", e, start: e.start, agency: agencyOf(e), speak: e.kind !== "public_meeting", project: true })),
     ...C.upcomingOf(meetings.map(m => ({ ...m, status: m.cancelled ? "cancelled" : "scheduled" })))
-      .map(m => ({ type: "meeting", m, start: m.start, agency: m.agency, items: onAgenda[m.id] || [],
-                   speak: /hearing|commission|zoning|planning and land use/i.test(m.body), project: !!(onAgenda[m.id] || []).length })),
+      .map(m => ({ type: "meeting", m, start: m.start, agency: m.agency, items: onAgenda[m.id] || [], nc: !!m.nc,
+                   speak: !!m.deadline || /hearing|commission|zoning|planning and land use/i.test(m.body), project: !!(onAgenda[m.id] || []).length })),
   ].sort((a, b) => a.start.localeCompare(b.start));
 
   // ---------- filters (kept in the URL so a filtered calendar can be shared) ----------
   const qs = new URLSearchParams(location.search);
-  const state = { kind: qs.get("show") || "all", agencies: new Set((qs.get("agency") || "").split("|").filter(Boolean)) };
+  const state = { kind: qs.get("show") || "all", agencies: new Set((qs.get("agency") || "").split("|").filter(Boolean)), q: qs.get("q") || "" };
+  const qbox = document.getElementById("q");
+  qbox.value = state.q;
+  let qt;
+  qbox.addEventListener("input", () => { clearTimeout(qt); qt = setTimeout(() => { state.q = qbox.value; render(); }, 150); });
   const agencies = [...new Set(entries.map(x => x.agency))].sort();
   const aList = document.getElementById("a-list");
   aList.innerHTML = agencies.map(a => `<label class="opt"><input type="checkbox" value="${esc(a)}" ${state.agencies.has(a) ? "checked" : ""}>
@@ -63,15 +67,16 @@
     const where = m.venue || (m.online ? "Online" : "");
     const topics = (m.topics || []).filter(Boolean);
     const shown = new Set();
-    return `<article class="cal-item meet ${m.cancelled ? "off" : ""}">
-      <div class="ci-time">${esc(F.hours(m))}</div>
+    return `<article class="cal-item meet ${m.deadline ? "due" : ""} ${m.nc ? "nc" : ""} ${m.cancelled ? "off" : ""}">
+      <div class="ci-time">${m.deadline ? "By end of day" : esc(F.hours(m))}</div>
       <div class="ci-body">
-        <span class="pc-kind">Agency meeting · ${esc(m.agency)}</span>
+        <span class="pc-kind">${esc(m.label || (m.nc ? "Neighborhood council" : "Agency meeting"))}${m.nc ? "" : " · " + esc(m.agency)}${m.cancelled ? " · Cancelled" : ""}</span>
         <span class="ci-title">${esc(m.body)}</span>
         ${where ? `<span class="muted">${esc(where)}${m.address && !where.includes(m.address.split(",")[0]) ? " · " + esc(m.address) : ""}</span>` : ""}
-        ${items.length ? `<div class="ci-agenda"><span class="muted small">On the agenda</span>${items.filter(i => !shown.has(i.project_id) && shown.add(i.project_id)).map(i => projLink(i.project_id)).join("")}</div>`
+        ${items.length ? `<div class="ci-agenda"><span class="muted small">${m.agency.startsWith("Caltrans") ? "About" : "On the agenda"}</span>${items.filter(i => !shown.has(i.project_id) && shown.add(i.project_id)).map(i => projLink(i.project_id)).join("")}</div>`
           : topics.length ? `<details class="ci-more"><summary>${m.items} agenda item${m.items === 1 ? "" : "s"}</summary><ul>${topics.map(t => `<li>${esc(t)}</li>`).join("")}</ul></details>` : ""}
-        <span class="ci-links">${link(m.agenda_url, "Agenda")}${link(m.detail_url, "Meeting details")}${link(m.comment_url, "Send a comment")}</span>
+        ${m.note ? `<span class="muted small">${esc(m.note)}</span>` : ""}
+        <span class="ci-links">${link(m.agenda_url, "Agenda")}${link(m.detail_url, m.agency.startsWith("Caltrans") ? "Announcement" : "Meeting details")}${link(m.comment_url, "Send a comment")}${m.place ? `<a href="./?place=${encodeURIComponent(m.place)}">Projects in ${esc(m.place)} →</a>` : ""}</span>
       </div></article>`;
   }
 
@@ -80,12 +85,24 @@
     const sm = document.querySelector("#dd-agency summary");
     sm.textContent = state.agencies.size ? `Agency (${state.agencies.size})` : "Agency";
     sm.classList.toggle("on", !!state.agencies.size);
-    const list = entries.filter(x => (state.kind === "all" || (state.kind === "speak" ? x.speak : x.project))
-      && (!state.agencies.size || state.agencies.has(x.agency)));
-    const q = new URLSearchParams();
-    if (state.kind !== "all") q.set("show", state.kind);
-    if (state.agencies.size) q.set("agency", [...state.agencies].join("|"));
-    history.replaceState(null, "", q.toString() ? "?" + q : location.pathname);
+    const q = state.q.trim().toLowerCase();
+    const hay = x => (x.type === "date"
+      ? [x.e.project_name, x.e.title, x.e.venue, x.e.address, x.agency, ...((byId[x.e.project_id]?.places || []).map(p => p.place))]
+      : [x.m.body, x.m.agency, x.m.venue, x.m.address, x.m.council, x.m.place, ...(x.m.topics || []), ...(x.m.routes || []),
+         ...x.items.map(i => i.project_name)]).filter(Boolean).join(" ").toLowerCase();
+    // Neighborhood council meetings number in the hundreds: they show when asked for, searched for,
+    // picked as an agency, or when a tracked project is on their agenda.
+    const wantNc = state.kind === "nc" || q || state.agencies.has("Neighborhood councils");
+    const list = entries.filter(x => (state.kind === "all" ? true : state.kind === "speak" ? x.speak : state.kind === "nc" ? x.nc : x.project)
+      && (!x.nc || wantNc || x.project)
+      && (!state.agencies.size || state.agencies.has(x.agency))
+      && (!q || q.split(/\s+/).every(w => hay(x).includes(w))));
+    const hiddenNc = wantNc ? 0 : entries.filter(x => x.nc && !x.project).length;
+    const u = new URLSearchParams();
+    if (state.kind !== "all") u.set("show", state.kind);
+    if (state.agencies.size) u.set("agency", [...state.agencies].join("|"));
+    if (q) u.set("q", state.q.trim());
+    history.replaceState(null, "", u.toString() ? "?" + u : location.pathname);
 
     const days = new Map();
     for (const x of list) {
@@ -96,7 +113,10 @@
     const nProj = new Set(list.flatMap(x => x.type === "date" ? [x.e.project_id] : x.items.map(i => i.project_id))).size;
     document.getElementById("summary").innerHTML = list.length
       ? `<b>${list.length}</b> upcoming date${list.length === 1 ? "" : "s"}${nProj ? `, <b>${nProj}</b> on tracked projects` : ""}`
-      : "No upcoming dates match. Try another filter.";
+      : "No upcoming dates match. Try another filter or search.";
+    if (hiddenNc) document.getElementById("summary").innerHTML += ` · <button type="button" class="linkish" id="show-nc">${hiddenNc} neighborhood council meetings</button> <span class="muted">(or search your neighborhood)</span>`;
+    const sn = document.getElementById("show-nc");
+    if (sn) sn.onclick = () => { state.kind = "nc"; render(); };
     document.getElementById("days").innerHTML = [...days].map(([k, xs]) => `
       <section class="cal-day">
         <h2 class="cal-date"><span class="nd"><span class="nd-m">${F.month(xs[0].start)}</span><span class="nd-d">${F.dom(xs[0].start)}</span></span>
@@ -107,14 +127,14 @@
     // The calendar file holds exactly what's on screen.
     const save = document.getElementById("save");
     const icsItems = list.flatMap(x => x.type === "date" ? [x.e] : [{
-      id: x.m.id, start: x.m.start, time_tbd: x.m.time_tbd, kind: "public_meeting", status: x.m.cancelled ? "cancelled" : "scheduled",
+      id: x.m.id, start: x.m.start, time_tbd: x.m.time_tbd, kind: x.m.deadline ? "comment_deadline" : "public_meeting", status: x.m.cancelled ? "cancelled" : "scheduled",
       title: `${x.m.agency}: ${x.m.body}`, venue: x.m.venue, address: x.m.address, agenda_url: x.m.agenda_url,
       comment_url: x.m.comment_url, source_url: x.m.detail_url || x.m.agenda_url,
       item_text: x.items.length ? "On the agenda: " + [...new Set(x.items.map(i => i.project_name))].join("; ") : "",
     }]);
     save.hidden = !icsItems.length;
     save.textContent = icsItems.length === 1 ? "Save this date to my calendar" : `Save ${icsItems.length} dates to my calendar`;
-    save.onclick = () => CivicCalendar.download(icsItems, "coplanla-calendar", e => e.project_name ? C.eventLabel(e) : "Meeting");
+    save.onclick = () => CivicCalendar.download(icsItems, "coplanla-calendar", e => e.project_name || e.kind === "comment_deadline" ? C.eventLabel(e) : "Meeting");
   }
   render();
 })();

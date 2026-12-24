@@ -21,6 +21,10 @@ LA = ZoneInfo("America/Los_Angeles")
 CASE_KEY = re.compile(r"\b([A-Z]{2,5})-(\d{4})-(\d{1,6})")
 STREET_ABBR = {"Boulevard": "Blvd", "Avenue": "Ave", "Street": "St", "Road": "Rd", "Drive": "Dr", "Place": "Pl",
                "Lane": "Ln", "Court": "Ct", "Parkway": "Pkwy", "Highway": "Hwy", "Terrace": "Ter", "Way": "Way"}
+HALL_VENUE = "Board Hearing Room 381B, Kenneth Hahn Hall of Administration"
+HALL_ADDRESS = "500 W Temple St, Los Angeles, CA 90012"
+HALL_COORDS = [-118.24533, 34.05694]
+BOS_COMMENT = "https://publiccomment.bos.lacounty.gov/"
 METRO_HQ = {"address": "One Gateway Plaza, Los Angeles, CA 90012", "coords": [-118.23463, 34.05616]}
 
 
@@ -282,8 +286,117 @@ def add_meetings(B, projects, events, features, places) -> list[dict]:
                                     if not re.match(r"(?i)(approve|receive and file|minutes|consent|roll call|public comment|ceo report|chair)", i.get("title") or "")][:6],
                          "projects": sorted(set(matched))})
 
+
+    # ---------------------------------------------------------------- LA County Board of Supervisors
+    bos = load("lacounty-bos.json")
+    for rec in (bos.get("meetings") or {}).values():
+        if rec["date"] < keep_from:
+            continue
+        start, tbd = local_iso(rec["date"], rec.get("time_listed"))
+        matched = []
+        mid = "bos-" + rec["date"]
+        for it in rec.get("items") or []:
+            hit = {"lacpw-" + i.lower() for i in it.get("pw_ids") or [] if "lacpw-" + i.lower() in link.byid} or link.by_text(it.get("title") or "")
+            for pid in hit:
+                matched.append(pid)
+                add_event(pid, {"id": f"{pid}-bos-{rec['date']}-{it['number']}", "kind": "hearing" if "Hearing" in (it.get("section") or "") else "public_meeting",
+                                "title": f"Board of Supervisors: agenda item {it['number']}", "start": start, "time_tbd": tbd,
+                                "venue": HALL_VENUE, "address": HALL_ADDRESS, "source_url": rec.get("agenda_url"),
+                                "agenda_url": rec.get("agenda_url"), "comment_url": BOS_COMMENT, "item_text": first_sentences(it.get("title") or "", 1, 260),
+                                "cancelled": rec.get("cancelled", False), "meeting_id": mid}, HALL_COORDS)
+        order = sorted(rec.get("items") or [], key=lambda i: (0 if "Hearing" in (i.get("section") or "") else 1 if (i.get("department") or "") in
+                       ("Public Works", "Regional Planning", "Transportation") else 2, int(i["number"])))
+        meetings.append({"id": mid, "agency": "LA County Board of Supervisors",
+                         "body": "Public hearing meeting" if rec.get("kind") == "public_hearing" else "Board meeting",
+                         "start": start, "time_tbd": tbd, "venue": HALL_VENUE, "address": HALL_ADDRESS, "coords": HALL_COORDS,
+                         "agenda_url": rec.get("agenda_url"), "detail_url": None if rec.get("agenda_url") else "https://bos.lacounty.gov/board-meeting-agendas/",
+                         "comment_url": BOS_COMMENT, "cancelled": rec.get("cancelled", False), "items": len(rec.get("items") or []),
+                         "note": None if rec.get("agenda_url") else "Agenda posts about a week before.",
+                         "topics": [first_sentences(i.get("title") or "", 1, 160) for i in order[:6]], "projects": sorted(set(matched))})
+
+    # ---------------------------------------------------------------- Caltrans District 7 (news releases)
+    d7 = load("caltrans-d7.json")
+    caltrans = [p for p in projects if p["agency"].startswith("Caltrans")]
+    for rel in (d7.get("releases") or {}).values():
+        pid = caltrans_match(rel, caltrans)
+        name = re.sub(r"^Caltrans\s+(?:to\s+)?(?:Hosts?|Hosting|Invites?[^,]*?to|Seeks?|Will Host|Announces?)\s+", "", rel["title"], flags=re.I)
+        for k, sx in enumerate(rel.get("sessions") or []):
+            if sx["date"] < keep_from:
+                continue
+            start, tbd = local_iso(sx["date"], sx.get("start_time"))
+            end = local_iso(sx["date"], sx["end_time"])[0] if sx.get("end_time") else None
+            venue = sx.get("place") or ("Online" if sx.get("online") else "See the announcement")
+            mid = f"d7-{B._slug(rel['id'])[:60]}-{k}"
+            if pid:
+                add_event(pid, {"id": f"{pid}-d7-{sx['date']}-{k}", "kind": "hearing" if re.search(r"hearing", rel["title"], re.I) else "public_meeting",
+                                "title": name[:120], "start": start, "end": end, "time_tbd": tbd, "venue": venue,
+                                "online_link": sx.get("online_link"), "source_url": rel["url"], "meeting_id": mid})
+            meetings.append({"id": mid, "agency": "Caltrans District 7", "body": name[:140], "start": start, "time_tbd": tbd, "end": end,
+                             "venue": venue, "online": sx.get("online", False), "agenda_url": None, "detail_url": rel["url"],
+                             "cancelled": False, "items": 0, "topics": [rel["summary"][:240]] if rel.get("summary") else [],
+                             "projects": [pid] if pid else [], "routes": rel.get("routes", [])})
+        if rel.get("comment_deadline") and rel["comment_deadline"] >= keep_from:
+            start = f"{rel['comment_deadline']}T23:59:00-08:00"
+            mid = f"d7-{B._slug(rel['id'])[:60]}-due"
+            if pid:
+                add_event(pid, {"id": f"{pid}-d7-due-{rel['comment_deadline']}", "kind": "comment_deadline", "title": "Comments due",
+                                "start": start, "source_url": rel["url"], "meeting_id": mid})
+            meetings.append({"id": mid, "agency": "Caltrans District 7", "label": "Comments due", "body": name[:140], "start": start,
+                             "deadline": True, "detail_url": rel["url"], "cancelled": False, "items": 0, "topics": [],
+                             "projects": [pid] if pid else [], "routes": rel.get("routes", [])})
+
+    # ---------------------------------------------------------------- Neighborhood councils and City boards (City calendar)
+    names = sorted({pl["properties"]["name"] for pl in places if pl.get("properties", {}).get("name")}, key=len, reverse=True)
+    cal = load("lacity-calendar.json")
+    for key, rec in (cal.get("meetings") or {}).items():
+        st = (rec.get("start") or "")[:19]
+        if not st or st[:10] < keep_from:
+            continue
+        start = datetime.fromisoformat(st).replace(tzinfo=LA).isoformat()
+        refs = rec.get("refs") or {}
+        mid = "cal-" + B._slug(str(key))
+        matched = []
+        if refs.get("cases") or refs.get("addresses"):
+            hit = link.find(refs.get("cases") or [], refs.get("addresses") or [])
+            for pid in hit:
+                matched.append(pid)
+                who = f"{rec['council']} Neighborhood Council" if rec.get("council") else rec["body"]
+                add_event(pid, {"id": f"{pid}-{mid}", "kind": "public_meeting", "title": f"{who}: {rec['body']}" if rec.get("council") else who,
+                                "start": start, "venue": refs.get("venue") or ("Online" if refs.get("online") else "See the agenda"),
+                                "source_url": rec.get("agenda_url"), "agenda_url": rec.get("agenda_url"),
+                                "item_text": "On this meeting's agenda.", "cancelled": rec.get("cancelled", False), "meeting_id": mid})
+        nc = rec["kind"] == "nc"
+        place = next((n for n in names if rec.get("council") and (rec["council"].lower() == n.lower() or rec["council"].lower().startswith(n.lower() + " "))), None)
+        meetings.append({"id": mid, "agency": "Neighborhood councils" if nc else "LA City boards",
+                         "body": (f"{rec['council']} NC · {rec['body']}" if rec.get("council") else rec["title"]) if nc else rec["body"],
+                         "council": rec.get("council"), "place": place, "start": start, "venue": refs.get("venue"),
+                         "online": refs.get("online", False), "agenda_url": rec.get("agenda_url"), "cancelled": rec.get("cancelled", False),
+                         "items": len(refs.get("cases") or []), "topics": [], "projects": sorted(set(matched)), "nc": nc})
+
     meetings.sort(key=lambda m: m["start"])
     return [m for m in meetings if m["start"][:10] >= keep_from]
+
+
+GENERIC = {"caltrans", "project", "projects", "public", "meeting", "meetings", "host", "hosts", "draft", "environmental", "document",
+           "community", "open", "house", "houses", "the", "and", "for", "on", "to", "of", "in", "a", "at", "with", "improvements",
+           "improvement", "state", "route", "interstate", "highway", "freeway", "los", "angeles", "county", "virtual", "seeks",
+           "input", "comment", "hearing", "workshop", "session", "information", "near", "repairs", "upgrades"}
+
+
+def caltrans_match(rel: dict, caltrans: list[dict]) -> str | None:
+    """A Caltrans project the release is about: same route, and at least two distinctive name words in common."""
+    words = {w for w in re.findall(r"[a-z0-9]+", (rel["title"] + " " + (rel.get("summary") or "")[:300]).lower()) if w not in GENERIC and len(w) > 2 and not w.isdigit()}
+    routes = set(rel.get("routes") or [])
+    best, score = None, 0
+    for p in caltrans:
+        fw = set((p.get("corridors") or {}).get("freeways") or []) | set(re.findall(r"\b(?:I|SR|US)-\d+", p["name"]))
+        if routes and not routes & fw:
+            continue
+        pw = {w for w in re.findall(r"[a-z0-9]+", (p["name"] + " " + (p.get("limits") or "")).lower()) if w not in GENERIC and len(w) > 2 and not w.isdigit()}
+        sc = len(words & pw)
+        if sc > score:
+            best, score = p["id"], sc
+    return best if score >= 2 else None
 
 
 def item_prose(t: str) -> str:

@@ -887,6 +887,94 @@
     "items[].title"
    ],
    "note": "Used because the Legistar Web API answers 403 for Metro from GitHub Actions."
+  },
+  {
+   "id": "lacounty-bos",
+   "agency": "LA County Board of Supervisors",
+   "status": "live",
+   "importer": "scripts/importers/lacounty_bos.py",
+   "catalog": "data/catalog/lacounty-bos.json",
+   "collection": "meetings",
+   "id_field": "date",
+   "public_page": "https://bos.lacounty.gov/board-meeting-agendas/",
+   "endpoints": [
+    {
+     "name": "agenda page (links each meeting's HTML agenda)",
+     "method": "GET HTML",
+     "url": "https://bos.lacounty.gov/board-meeting-agendas/"
+    },
+    {
+     "name": "yearly meeting calendar (read into data/sources/bos-calendar.json)",
+     "method": "PDF",
+     "url": "https://assets-us-01.kc-usercontent.com/0234f496-d2b7-00b6-17a4-b43e949b70a2/87efafc3-1db7-4518-864a-d7d658b5f58e/11274_EO_2027BoardMeetingCalendar-public_12162026.pdf"
+    }
+   ],
+   "fields": [
+    "date",
+    "kind",
+    "time",
+    "cancelled",
+    "items[].file",
+    "items[].title",
+    "items[].pw_ids",
+    "items[].county_planning"
+   ],
+   "freshness_signal": "new agenda link, or a new calendar file name"
+  },
+  {
+   "id": "caltrans-d7",
+   "agency": "Caltrans District 7",
+   "status": "live",
+   "importer": "scripts/importers/caltrans_d7.py",
+   "catalog": "data/catalog/caltrans-d7.json",
+   "collection": "releases",
+   "id_field": "url slug",
+   "public_page": "https://dot.ca.gov/caltrans-near-me/district-7/district-7-news",
+   "endpoints": [
+    {
+     "name": "news release list",
+     "method": "GET HTML",
+     "url": "https://dot.ca.gov/caltrans-near-me/district-7/district-7-news?page=<n>"
+    }
+   ],
+   "fields": [
+    "sessions[].date",
+    "sessions[].start_time",
+    "sessions[].place",
+    "comment_deadline",
+    "routes"
+   ],
+   "note": "Only releases announcing meetings, hearings or comment periods; closures are skipped."
+  },
+  {
+   "id": "lacity-calendar",
+   "agency": "LA neighborhood councils and City boards",
+   "status": "live",
+   "importer": "scripts/importers/lacity_calendar.py",
+   "catalog": "data/catalog/lacity-calendar.json",
+   "collection": "meetings",
+   "id_field": "externalid",
+   "public_page": "https://lacity.gov/government/calendar/neighborhood-council-meetings",
+   "endpoints": [
+    {
+     "name": "City calendar API",
+     "method": "GET JSON",
+     "url": "https://api.lacity.org/city_calendar?_format=json&display_id=rest_export&start=<date>&eventtype=ENS%20-%20Neighborhood%20Council&items_per_page=300"
+    },
+    {
+     "name": "agenda PDFs",
+     "method": "GET PDF",
+     "url": "https://ens.lacity.org/..."
+    }
+   ],
+   "fields": [
+    "title",
+    "start",
+    "agenda_url",
+    "council",
+    "refs.cases",
+    "refs.addresses"
+   ]
   }
  ]
 }

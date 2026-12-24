@@ -24,7 +24,7 @@
     <div class="pp-title">
       <div>
         <h1>Calendar</h1>
-        <p class="muted">Every upcoming hearing, comment deadline and agency meeting coplanla tracks. Times are Los Angeles time.</p>
+        <p class="muted">Every upcoming hearing, comment deadline and public meeting coplanla tracks, from LA City, LA County, Metro and Caltrans. Times are Los Angeles time.</p>
       </div>
       <button type="button" class="btn" id="save" hidden>Save to my calendar</button>
     </div>
@@ -33,7 +33,10 @@
         <button type="button" role="radio" aria-checked="true" data-k="all">Everything</button>
         <button type="button" role="radio" aria-checked="false" data-k="speak">Hearings and deadlines</button>
         <button type="button" role="radio" aria-checked="false" data-k="projects">On a tracked project</button>
+        <button type="button" role="radio" aria-checked="false" data-k="nc">Neighborhood councils</button>
       </div>
+      <label class="cal-search"><span class="sr-only">Search the calendar</span>
+        <input id="q" type="search" placeholder="Search a neighborhood, street or agency" autocomplete="off"></label>
       <details class="dd" id="dd-agency">
         <summary>Agency</summary>
         <div class="dd-panel" id="a-list"></div>
@@ -50,6 +53,7 @@
         <div><b>Public hearing</b><p>A decision-maker hears from the applicant and the public on one project, then decides or recommends. Anyone can speak, usually for one or two minutes.</p></div>
         <div><b>Comments due</b><p>The last day to send written comments on an environmental report or plan. Comments go into the official record and the agency has to respond to them.</p></div>
         <div><b>Agency meeting</b><p>A board, council or commission meeting with many items. Public comment is taken on agenda items; the agenda says how to join in person, online or by phone.</p></div>
+        <div><b>Neighborhood council</b><p>Elected volunteers for your neighborhood. Their land use committees often review projects before the City decides, and anyone who lives, works or owns property there can speak.</p></div>
       </div>
     </section>
   </main>

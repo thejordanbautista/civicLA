@@ -577,3 +577,9 @@ a.ci-title:hover { text-decoration: underline; }
   .cal-filters .seg { display: flex; flex-wrap: wrap; gap: 8px; border: 0; overflow: visible; }
   .cal-filters .seg button, .cal-filters .seg button + button { border: 1px solid var(--subtle); border-radius: var(--radius-pill); white-space: nowrap; }
 }
+.cal-search { flex: 1 1 260px; max-width: 420px; }
+.cal-search input { width: 100%; height: 48px; padding: 0 16px; border: 1px solid var(--subtle); border-radius: var(--radius-pill); font: inherit; font-size: 16px; background: var(--surface); color: var(--ink); }
+.cal-search input:focus { outline: 2px solid var(--sea); outline-offset: 1px; }
+.cal-item.nc { border-left-color: var(--sea); }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.how-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }

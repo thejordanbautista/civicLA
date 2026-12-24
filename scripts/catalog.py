@@ -16,7 +16,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
-from importers import caltrans_shopp, lacity_council, lacity_eir, lacity_hearings, lacounty_pw, legistar_site, metro_directory, metro_events, metro_gis, metro_gtfs, metrolink_score  # noqa: E402
+from importers import caltrans_d7, caltrans_shopp, lacity_calendar, lacity_council, lacity_eir, lacity_hearings, lacounty_bos, lacounty_pw, legistar_site, metro_directory, metro_events, metro_gis, metro_gtfs, metrolink_score  # noqa: E402
 
 CAT = ROOT / "data" / "catalog"
 
@@ -61,7 +61,8 @@ def main() -> int:
 
     # Meetings and hearings: City Planning, City Council and committees, Legistar agencies.
     # (The Legistar Web API answers 403 for Metro, so legistar_site reads the public calendar pages instead.)
-    for key, mod in (("lacity-hearings", lacity_hearings), ("lacity-council", lacity_council), ("legistar-site", legistar_site)):
+    for key, mod in (("lacity-hearings", lacity_hearings), ("lacity-council", lacity_council), ("legistar-site", legistar_site),
+                     ("lacounty-bos", lacounty_bos), ("caltrans-d7", caltrans_d7), ("lacity-calendar", lacity_calendar)):
         try:
             rows = mod.run(CAT / f"{key}.json")
             status[key] = f"ok, {len(rows)} kept"

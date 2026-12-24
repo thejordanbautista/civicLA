@@ -1,0 +1,240 @@
+{
+ "source": "LA County Board of Supervisors, 2026-27 Board Meeting Calendar (PDF, revised 12/16/2026)",
+ "url": "https://assets-us-01.kc-usercontent.com/0234f496-d2b7-00b6-17a4-b43e949b70a2/87efafc3-1db7-4518-864a-d7d658b5f58e/11274_EO_2027BoardMeetingCalendar-public_12162026.pdf",
+ "file": "11274_EO_2027BoardMeetingCalendar-public_12162026.pdf",
+ "read_on": "2026-12-24",
+ "how": "Each day cell's label read from the PDF's text positions (Regular Board Meeting 9:30 a.m., Public Hearing Meeting 9:30 a.m., Board Meeting Cancelled). All dates are Tuesdays.",
+ "time": "9:30 a.m.",
+ "venue": "Board Hearing Room 381B, Kenneth Hahn Hall of Administration",
+ "address": "500 W Temple St, Los Angeles, CA 90012",
+ "dates": [
+  {
+   "date": "2026-12-01",
+   "kind": "regular"
+  },
+  {
+   "date": "2026-12-08",
+   "kind": "regular"
+  },
+  {
+   "date": "2026-12-15",
+   "kind": "regular"
+  },
+  {
+   "date": "2026-12-22",
+   "kind": "cancelled"
+  },
+  {
+   "date": "2026-12-29",
+   "kind": "cancelled"
+  },
+  {
+   "date": "2027-01-05",
+   "kind": "cancelled"
+  },
+  {
+   "date": "2027-01-12",
+   "kind": "regular"
+  },
+  {
+   "date": "2027-01-19",
+   "kind": "cancelled"
+  },
+  {
+   "date": "2027-01-26",
+   "kind": "public_hearing"
+  },
+  {
+   "date": "2027-02-02",
+   "kind": "regular"
+  },
+  {
+   "date": "2027-02-09",
+   "kind": "regular"
+  },
+  {
+   "date": "2027-02-16",
+   "kind": "cancelled"
+  },
+  {
+   "date": "2027-02-23",
+   "kind": "public_hearing"
+  },
+  {
+   "date": "2027-03-02",
+   "kind": "regular"
+  },
+  {
+   "date": "2027-03-09",
+   "kind": "cancelled"
+  },
+  {
+   "date": "2027-03-16",
+   "kind": "regular"
+  },
+  {
+   "date": "2027-03-23",
+   "kind": "cancelled"
+  },
+  {
+   "date": "2027-03-30",
+   "kind": "cancelled"
+  },
+  {
+   "date": "2027-04-06",
+   "kind": "regular"
+  },
+  {
+   "date": "2027-04-13",
+   "kind": "regular"
+  },
+  {
+   "date": "2027-04-20",
+   "kind": "regular"
+  },
+  {
+   "date": "2027-04-27",
+   "kind": "cancelled"
+  },
+  {
+   "date": "2027-05-04",
+   "kind": "regular"
+  },
+  {
+   "date": "2027-05-11",
+   "kind": "regular"
+  },
+  {
+   "date": "2027-05-18",
+   "kind": "regular"
+  },
+  {
+   "date": "2027-05-25",
+   "kind": "public_hearing"
+  },
+  {
+   "date": "2027-06-01",
+   "kind": "cancelled"
+  },
+  {
+   "date": "2027-06-08",
+   "kind": "regular"
+  },
+  {
+   "date": "2027-06-15",
+   "kind": "regular"
+  },
+  {
+   "date": "2027-06-22",
+   "kind": "public_hearing"
+  },
+  {
+   "date": "2027-06-29",
+   "kind": "regular"
+  },
+  {
+   "date": "2027-07-06",
+   "kind": "cancelled"
+  },
+  {
+   "date": "2027-07-13",
+   "kind": "regular"
+  },
+  {
+   "date": "2027-07-20",
+   "kind": "regular"
+  },
+  {
+   "date": "2027-07-27",
+   "kind": "cancelled"
+  },
+  {
+   "date": "2027-08-03",
+   "kind": "cancelled"
+  },
+  {
+   "date": "2027-08-10",
+   "kind": "cancelled"
+  },
+  {
+   "date": "2027-08-17",
+   "kind": "regular"
+  },
+  {
+   "date": "2027-08-24",
+   "kind": "public_hearing"
+  },
+  {
+   "date": "2027-08-31",
+   "kind": "regular"
+  },
+  {
+   "date": "2027-09-07",
+   "kind": "cancelled"
+  },
+  {
+   "date": "2027-09-14",
+   "kind": "regular"
+  },
+  {
+   "date": "2027-09-21",
+   "kind": "regular"
+  },
+  {
+   "date": "2027-09-28",
+   "kind": "public_hearing"
+  },
+  {
+   "date": "2027-10-05",
+   "kind": "regular"
+  },
+  {
+   "date": "2027-10-12",
+   "kind": "cancelled"
+  },
+  {
+   "date": "2027-10-19",
+   "kind": "regular"
+  },
+  {
+   "date": "2027-10-26",
+   "kind": "public_hearing"
+  },
+  {
+   "date": "2027-11-02",
+   "kind": "regular"
+  },
+  {
+   "date": "2027-11-09",
+   "kind": "regular"
+  },
+  {
+   "date": "2027-11-16",
+   "kind": "regular"
+  },
+  {
+   "date": "2027-11-23",
+   "kind": "public_hearing"
+  },
+  {
+   "date": "2027-11-30",
+   "kind": "regular"
+  },
+  {
+   "date": "2027-12-07",
+   "kind": "regular"
+  },
+  {
+   "date": "2027-12-14",
+   "kind": "regular"
+  },
+  {
+   "date": "2027-12-21",
+   "kind": "cancelled"
+  },
+  {
+   "date": "2027-12-28",
+   "kind": "cancelled"
+  }
+ ]
+}
