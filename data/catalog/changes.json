@@ -1,254 +1,222 @@
 {
- "generated": "2026-12-24T23:12:37+00:00",
+ "generated": "2026-12-24T23:19:09+00:00",
  "counts": {
-  "new": 1,
-  "changed": 1,
-  "missing": 32,
+  "new": 0,
+  "changed": 21,
+  "missing": 0,
   "back": 0
  },
  "sources_failing": {},
  "changes": [
   {
-   "source": "metro-events",
-   "id": "2000204246746",
-   "kind": "new",
-   "fields": [],
-   "url": "https://www.eventbrite.com/e/farm-habit-farmers-market-la-brea-station-activation-tickets-2000204246746",
-   "title": "Farm Habit Farmers Market La Brea - Station Activation"
-  },
-  {
-   "source": "metro-events",
-   "id": "1998391024349",
-   "kind": "missing",
-   "fields": [],
-   "url": "https://www.eventbrite.com/e/ellas-coffee-bar-station-activation-tickets-1998391024349"
-  },
-  {
-   "source": "lacounty-bos",
-   "id": "2026-12-15",
+   "source": "lacity-calendar",
+   "id": "ens_202042",
    "kind": "changed",
    "fields": [
     "_all"
    ],
-   "url": "https://assets-us-01.kc-usercontent.com/0234f496-d2b7-00b6-17a4-b43e949b70a2/74c8dd71-3648-439d-aadf-90cf0a8509f4/121526_Agenda%20%282%29.html",
-   "title": null
+   "url": "https://ens.lacity.org/ensnc/unitedneighbor/ensncunitedneighbor798202042_12172026.pdf",
+   "title": "United Neighborhoods NC Mobility and Transportation Sub-Committee Meeting"
   },
   {
    "source": "lacity-calendar",
-   "id": "ens_202086",
-   "kind": "missing",
-   "fields": [],
-   "url": "https://ens.lacity.org/ensnc/n_hills_east_nc/ensncn_hills_east_nc3325202086_12172026.pdf"
+   "id": "ens_202047",
+   "kind": "changed",
+   "fields": [
+    "_all"
+   ],
+   "url": "https://ens.lacity.org/ensnc/southrobertson/ensncsouthrobertson809202047_12172026.pdf",
+   "title": "South Robertson NC General Board Meeting"
   },
   {
    "source": "lacity-calendar",
-   "id": "ens_202088",
-   "kind": "missing",
-   "fields": [],
-   "url": "https://ens.lacity.org/ensnc/northhillswest/ensncnorthhillswest834202088_12172026.pdf"
+   "id": "ens_202050",
+   "kind": "changed",
+   "fields": [
+    "_all"
+   ],
+   "url": "https://ens.lacity.org/ensnc/woodlandhillsnc/ensncwoodlandhillsnc776202050_12172026.pdf",
+   "title": "Woodland Hills-Warner Center NC Planning, Land Use, and Mobility Committee Meeting"
   },
   {
    "source": "lacity-calendar",
-   "id": "ens_202090",
-   "kind": "missing",
-   "fields": [],
-   "url": "https://ens.lacity.org/ensnc/arletanc/ensncarletanc823202090_12172026.pdf"
+   "id": "ens_202056",
+   "kind": "changed",
+   "fields": [
+    "_all"
+   ],
+   "url": "https://ens.lacity.org/ensnc/panoramacity/ensncpanoramacity3139202056_12172026.pdf",
+   "title": "Panorama City NC General Board Meeting"
   },
   {
    "source": "lacity-calendar",
-   "id": "ens_202091",
-   "kind": "missing",
-   "fields": [],
-   "url": "https://ens.lacity.org/ensnc/northridgeastnc/ensncnorthridgeastnc2413202091_12172026.pdf"
+   "id": "ens_202082",
+   "kind": "changed",
+   "fields": [
+    "_all"
+   ],
+   "url": "https://ens.lacity.org/ensnc/canndu/ensnccanndu835202082_12172026.pdf",
+   "title": "CANNDU NC Special Board Meeting"
   },
   {
    "source": "lacity-calendar",
-   "id": "ens_202092",
-   "kind": "missing",
-   "fields": [],
-   "url": "https://ens.lacity.org/ensnc/foothilltrails/ensncfoothilltrails836202092_12172026.pdf"
+   "id": "ens_202005",
+   "kind": "changed",
+   "fields": [
+    "_all"
+   ],
+   "url": "https://ens.lacity.org/ensnc/northridgesouth/ensncnorthridgesouth3134202005_12172026.pdf",
+   "title": "Northridge South NC Regular Board Meeting"
   },
   {
    "source": "lacity-calendar",
-   "id": "ens_202093",
-   "kind": "missing",
-   "fields": [],
-   "url": "https://ens.lacity.org/ensnc/granadahillsnor/ensncgranadahillsnor812202093_12172026.pdf"
+   "id": "ens_202046",
+   "kind": "changed",
+   "fields": [
+    "_all"
+   ],
+   "url": "https://ens.lacity.org/ensnc/atwatervillage/ensncatwatervillage1021202046_12172026.pdf",
+   "title": "Atwater Village NC Transportation Committee Meeting"
   },
   {
    "source": "lacity-calendar",
-   "id": "ens_202094",
-   "kind": "missing",
-   "fields": [],
-   "url": "https://ens.lacity.org/ensnc/granadahillssou/ensncgranadahillssou2763202094_12172026.pdf"
+   "id": "ens_202054",
+   "kind": "changed",
+   "fields": [
+    "_all"
+   ],
+   "url": "https://ens.lacity.org/ensnc/silverlakenc/ensncsilverlakenc833202054_12172026.pdf",
+   "title": "Silver Lake NC Transportation & Mobility Committee Meeting"
   },
   {
    "source": "lacity-calendar",
-   "id": "ens_202095",
-   "kind": "missing",
-   "fields": [],
-   "url": "https://ens.lacity.org/ensnc/northridgewest/ensncnorthridgewest2414202095_12172026.pdf"
+   "id": "ens_202084",
+   "kind": "changed",
+   "fields": [
+    "_all"
+   ],
+   "url": "https://ens.lacity.org/ensnc/panoramacity/ensncpanoramacity3139202084_12172026.pdf",
+   "title": "Panorama City NC Special Board Meeting"
   },
   {
    "source": "lacity-calendar",
-   "id": "ens_202096",
-   "kind": "missing",
-   "fields": [],
-   "url": "https://ens.lacity.org/ensnc/missionhillnc/ensncmissionhillnc2412202096_12172026.pdf"
+   "id": "ens_201996",
+   "kind": "changed",
+   "fields": [
+    "_all"
+   ],
+   "url": "https://ens.lacity.org/ensnc/congressswest/ensnccongressswest784201996_12212026.pdf",
+   "title": "Empowerment Congress Southwest Area NDC General Board Meeting"
   },
   {
    "source": "lacity-calendar",
-   "id": "ens_202097",
-   "kind": "missing",
-   "fields": [],
-   "url": "https://ens.lacity.org/ensnc/pacoimanc/ensncpacoimanc777202097_12172026.pdf"
+   "id": "ens_202114",
+   "kind": "changed",
+   "fields": [
+    "_all"
+   ],
+   "url": "https://ens.lacity.org/ensnc/easthollywood/ensnceasthollywood3137202114_12212026.pdf",
+   "title": "East Hollywood NC Governing Board Meeting"
   },
   {
    "source": "lacity-calendar",
-   "id": "ens_202098",
-   "kind": "missing",
-   "fields": [],
-   "url": "https://ens.lacity.org/ensnc/panoramacity/ensncpanoramacity3139202098_12172026.pdf"
+   "id": "ens_202106",
+   "kind": "changed",
+   "fields": [
+    "_all"
+   ],
+   "url": "https://ens.lacity.org/ensnc/downtownla/ensncdowntownla793202106_12222026.pdf",
+   "title": "Downtown LA NC Planning & Land Use Committee Meeting"
   },
   {
    "source": "lacity-calendar",
-   "id": "ens_202099",
-   "kind": "missing",
-   "fields": [],
-   "url": "https://ens.lacity.org/ensnc/sunvalleyarea/ensncsunvalleyarea797202099_12172026.pdf"
+   "id": "ens_202124",
+   "kind": "changed",
+   "fields": [
+    "_all"
+   ],
+   "url": "https://ens.lacity.org/ensnc/foothilltrails/ensncfoothilltrails836202124_12222026.pdf",
+   "title": "Foothill Trails District NC General Board Meeting"
   },
   {
    "source": "lacity-calendar",
-   "id": "ens_202100",
-   "kind": "missing",
-   "fields": [],
-   "url": "https://ens.lacity.org/ensnc/sylmarnc/ensncsylmarnc839202100_12172026.pdf"
+   "id": "ens_202140",
+   "kind": "changed",
+   "fields": [
+    "_all"
+   ],
+   "url": "https://ens.lacity.org/ensnc/nthwestwoodnc/ensncnthwestwoodnc3565202140_12232026.pdf",
+   "title": "North Westwood NC Special Planning, Housing, and Business Committee Meeting"
   },
   {
    "source": "lacity-calendar",
-   "id": "ens_202101",
-   "kind": "missing",
-   "fields": [],
-   "url": "https://ens.lacity.org/ensnc/vannuysnc/ensncvannuysnc808202101_12172026.pdf"
+   "id": "ens_202141",
+   "kind": "changed",
+   "fields": [
+    "_all"
+   ],
+   "url": "https://ens.lacity.org/ensnc/highlandpark/ensnchighlandpark801202141_12232026.pdf",
+   "title": "Historic Highland Park NC Special Land Use Committee Meeting"
   },
   {
    "source": "lacity-calendar",
-   "id": "ens_202143",
-   "kind": "missing",
-   "fields": [],
-   "url": "https://ens.lacity.org/ensnc/historiccultura/ensnchistoriccultura795202143_12222026.pdf"
+   "id": "ens_202138",
+   "kind": "changed",
+   "fields": [
+    "_all"
+   ],
+   "url": "https://ens.lacity.org/ensnc/elysianvalleyr/ensncelysianvalleyr807202138_12232026.pdf",
+   "title": "Elysian Valley Riverside NC Special Environment and Land Use Committee Meeting"
   },
   {
    "source": "lacity-calendar",
-   "id": "ens_202144",
-   "kind": "missing",
-   "fields": [],
-   "url": "https://ens.lacity.org/ensnc/downtownla/ensncdowntownla793202144_12222026.pdf"
+   "id": "ens_202169",
+   "kind": "changed",
+   "fields": [
+    "_all"
+   ],
+   "url": "https://ens.lacity.org/ensnc/centralhollywoo/ensnccentralhollywoo790202169_12282026.pdf",
+   "title": "Central Hollywood NC Board Meeting"
   },
   {
    "source": "lacity-calendar",
-   "id": "ens_202145",
-   "kind": "missing",
-   "fields": [],
-   "url": "https://ens.lacity.org/ensnc/tolucalakenc/ensnctolucalakenc813202145_12222026.pdf"
+   "id": "ens_202074",
+   "kind": "changed",
+   "fields": [
+    "_all"
+   ],
+   "url": "https://ens.lacity.org/bpw/agendas/bpwagendas86202074_12182026.pdf",
+   "title": "Board of Public Works Agenda"
   },
   {
    "source": "lacity-calendar",
-   "id": "ens_202147",
-   "kind": "missing",
-   "fields": [],
-   "url": "https://ens.lacity.org/ensnc/valleyglencc/ensncvalleyglencc811202147_12222026.pdf"
+   "id": "ens_202089",
+   "kind": "changed",
+   "fields": [
+    "_all"
+   ],
+   "url": "https://ens.lacity.org/bpw/agendas/bpwagendas86202089_12182026.pdf",
+   "title": "BOARD OF PUBLIC WORKS SPECIAL AGENDA"
   },
   {
    "source": "lacity-calendar",
-   "id": "ens_202148",
-   "kind": "missing",
-   "fields": [],
-   "url": "https://ens.lacity.org/ensnc/histcultnth/ensnchistcultnth3571202148_12222026.pdf"
+   "id": "ens_202075",
+   "kind": "changed",
+   "fields": [
+    "_all"
+   ],
+   "url": "https://ens.lacity.org/bpw/agendas/bpwagendas86202075_12212026.pdf",
+   "title": "Board of Public Works Official Notice"
   },
   {
    "source": "lacity-calendar",
-   "id": "ens_202149",
-   "kind": "missing",
-   "fields": [],
-   "url": "https://ens.lacity.org/ensnc/macarthurnc/ensncmacarthurnc841202149_12222026.pdf"
-  },
-  {
-   "source": "lacity-calendar",
-   "id": "ens_202150",
-   "kind": "missing",
-   "fields": [],
-   "url": "https://ens.lacity.org/ensnc/midtownnholly/ensncmidtownnholly816202150_12222026.pdf"
-  },
-  {
-   "source": "lacity-calendar",
-   "id": "ens_202151",
-   "kind": "missing",
-   "fields": [],
-   "url": "https://ens.lacity.org/ensnc/nrthhollywoodne/ensncnrthhollywoodne815202151_12222026.pdf"
-  },
-  {
-   "source": "lacity-calendar",
-   "id": "ens_202152",
-   "kind": "missing",
-   "fields": [],
-   "url": "https://ens.lacity.org/ensnc/nrthhollywoodne/ensncnrthhollywoodne815202152_12222026.pdf"
-  },
-  {
-   "source": "lacity-calendar",
-   "id": "ens_202153",
-   "kind": "missing",
-   "fields": [],
-   "url": "https://ens.lacity.org/ensnc/nhwestnc/ensncnhwestnc3192202153_12222026.pdf"
-  },
-  {
-   "source": "lacity-calendar",
-   "id": "ens_202154",
-   "kind": "missing",
-   "fields": [],
-   "url": "https://ens.lacity.org/ensnc/olympicpark/ensncolympicpark1023202154_12222026.pdf"
-  },
-  {
-   "source": "lacity-calendar",
-   "id": "ens_202156",
-   "kind": "missing",
-   "fields": [],
-   "url": "https://ens.lacity.org/ensnc/picounionnc/ensncpicounionnc842202156_12222026.pdf"
-  },
-  {
-   "source": "lacity-calendar",
-   "id": "ens_202157",
-   "kind": "missing",
-   "fields": [],
-   "url": "https://ens.lacity.org/ensnc/shermanoaksnc/ensncshermanoaksnc825202157_12222026.pdf"
-  },
-  {
-   "source": "lacity-calendar",
-   "id": "ens_202158",
-   "kind": "missing",
-   "fields": [],
-   "url": "https://ens.lacity.org/ensnc/studiocitync/ensncstudiocitync824202158_12222026.pdf"
-  },
-  {
-   "source": "lacity-calendar",
-   "id": "ens_202159",
-   "kind": "missing",
-   "fields": [],
-   "url": "https://ens.lacity.org/ensnc/valleyvillagenc/ensncvalleyvillagenc2409202159_12222026.pdf"
-  },
-  {
-   "source": "lacity-calendar",
-   "id": "ens_202160",
-   "kind": "missing",
-   "fields": [],
-   "url": "https://ens.lacity.org/ensnc/northwestlakenc/ensncnorthwestlakenc3217202160_12222026.pdf"
-  },
-  {
-   "source": "lacity-calendar",
-   "id": "ens_202161",
-   "kind": "missing",
-   "fields": [],
-   "url": "https://ens.lacity.org/ensnc/wilshirecenter/ensncwilshirecenter846202161_12222026.pdf"
+   "id": "ens_202115",
+   "kind": "changed",
+   "fields": [
+    "_all"
+   ],
+   "url": "https://ens.lacity.org/bpw/agendas/bpwagendas86202115_12222026.pdf",
+   "title": "Board of Public Works Special Agenda"
   }
  ]
 }

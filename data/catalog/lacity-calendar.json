@@ -1,6 +1,6 @@
 {
  "source": "https://api.lacity.org/city_calendar",
- "checked": "2026-12-24T23:12:37+00:00",
+ "checked": "2026-12-24T23:19:09+00:00",
  "notes": [],
  "meetings": {
   "ens_201324": {
@@ -50,7 +50,13 @@
    "council": "United Neighborhoods",
    "body": "Mobility and Transportation Sub-Committee",
    "refs": {
-    "error": "'str' object has no attribute 'finditer'"
+    "cases": [],
+    "addresses": [
+     "2301 West 24th Street"
+    ],
+    "online": true,
+    "venue": "2301 West 24th Street (corner Arlington), Los Angeles CA 90018",
+    "chars": 18026
    },
    "first_seen": "2026-12-24T23:05:29+00:00"
   },
@@ -65,7 +71,17 @@
    "council": "South Robertson",
    "body": "General Board",
    "refs": {
-    "error": "'str' object has no attribute 'finditer'"
+    "cases": [],
+    "addresses": [
+     "1762 S. La Cienega Blvd",
+     "1719 S Robertson Blvd",
+     "1641 Preuss Rd",
+     "5416 Wilshire Blvd",
+     "2955 S Robertson Blvd"
+    ],
+    "online": false,
+    "venue": "1762 S. La Cienega Blvd, Los Angeles, CA 90035",
+    "chars": 10198
    },
    "first_seen": "2026-12-24T23:05:29+00:00"
   },
@@ -80,7 +96,55 @@
    "council": "Woodland Hills-Warner Center",
    "body": "Planning, Land Use, and Mobility Committee",
    "refs": {
-    "error": "'str' object has no attribute 'finditer'"
+    "cases": [
+     "AA-2026-1091-PMEX",
+     "AA-2026-6098-PMUL-HCA",
+     "ADM-2023-8376-DB-SPP-VHCA-ED1",
+     "DIR-2006-2277-DRB-SPP-MSP",
+     "DIR-2025-5182-DI",
+     "DIR-2025-5262-SPPCC",
+     "DIR-2026-2755-SPPC",
+     "DIR-2026-2891-SPPC",
+     "DIR-2026-3898",
+     "DIR-2026-5971-SPPC",
+     "DIR-2026-6175-DI",
+     "ENV-2019-1743-EIR",
+     "ENV-2026-2892-EAF",
+     "ENV-2026-3899-EAF",
+     "ENV-2026-535-EAF",
+     "ZA-2025-5272-CUB",
+     "ZA-2026-5352-SPPC-ZV"
+    ],
+    "addresses": [
+     "84 21050 Burbank Blvd",
+     "19804 Ventura Blvd",
+     "29855 W Ventura Blvd",
+     "5700 N Canoga Avenue",
+     "4506 San Blas Avenue",
+     "4260 Natoma Avenue",
+     "6366 N Canoga Avenue",
+     "2026 23022 W Ventura Blvd",
+     "2310 Ventura Blvd",
+     "21881 West Ybarra Road",
+     "6415 Corbin Street",
+     "21329 Costanso Street",
+     "23115 Erwin Street",
+     "22031 Gilmore Street",
+     "23450 Hatteras Street",
+     "22848 Burbank Blvd",
+     "20601 Wells Drive",
+     "23540 Collins Street",
+     "20539 Oxnard Street",
+     "4961 Rigoletto Street",
+     "22660 Calvert Street",
+     "780-1146 5909 Variel Avenue",
+     "422-1450 23224 Burbank Blvd",
+     "4600 Santa Lucia Drive",
+     "23143 Dolorosa St"
+    ],
+    "online": false,
+    "venue": "21050 Burbank Blvd. Woodland Hills CA 91367",
+    "chars": 12418
    },
    "first_seen": "2026-12-24T23:05:29+00:00"
   },
@@ -107,7 +171,19 @@
    "council": "Panorama City",
    "body": "General Board",
    "refs": {
-    "error": "'str' object has no attribute 'finditer'"
+    "cases": [],
+    "addresses": [
+     "9300 Laurel Canyon Blvd",
+     "14410 Sylvan Street",
+     "8401 Arleta Avenue",
+     "500 West Temple Street",
+     "7555 Van Nuys Blvd",
+     "501 S. Brand Blvd",
+     "6150 Van Nuys Blvd"
+    ],
+    "online": true,
+    "venue": null,
+    "chars": 20868
    },
    "first_seen": "2026-12-24T23:05:30+00:00"
   },
@@ -122,7 +198,13 @@
    "council": "CANNDU",
    "body": "Special Board",
    "refs": {
-    "error": "'str' object has no attribute 'finditer'"
+    "cases": [],
+    "addresses": [
+     "7625 S Central Ave"
+    ],
+    "online": true,
+    "venue": "7625 S Central Ave, Los Angeles, CA 90001",
+    "chars": 7081
    },
    "first_seen": "2026-12-24T23:05:30+00:00"
   },
@@ -149,7 +231,14 @@
    "council": "Northridge South",
    "body": "Regular Board",
    "refs": {
-    "error": "'str' object has no attribute 'finditer'"
+    "cases": [],
+    "addresses": [
+     "200 N. Spring Street",
+     "17960 Chase St"
+    ],
+    "online": false,
+    "venue": "200 N. Spring Street Los Angeles, CA 90012",
+    "chars": 5650
    },
    "first_seen": "2026-12-24T23:05:31+00:00"
   },
@@ -164,7 +253,13 @@
    "council": "Atwater Village",
    "body": "Transportation Committee",
    "refs": {
-    "error": "'str' object has no attribute 'finditer'"
+    "cases": [],
+    "addresses": [
+     "3370 Glendale Blvd"
+    ],
+    "online": true,
+    "venue": null,
+    "chars": 7615
    },
    "first_seen": "2026-12-24T23:05:31+00:00"
   },
@@ -179,7 +274,15 @@
    "council": "Silver Lake",
    "body": "Transportation & Mobility Committee",
    "refs": {
-    "error": "'str' object has no attribute 'finditer'"
+    "cases": [],
+    "addresses": [
+     "2413-2499 North Silver Lake Blvd",
+     "1850 W. Silver Lake Drive",
+     "2366 Glendale Blvd"
+    ],
+    "online": true,
+    "venue": null,
+    "chars": 13703
    },
    "first_seen": "2026-12-24T23:05:32+00:00"
   },
@@ -230,7 +333,13 @@
    "council": "Panorama City",
    "body": "Special Board",
    "refs": {
-    "error": "'str' object has no attribute 'finditer'"
+    "cases": [],
+    "addresses": [
+     "13606 Roscoe Blvd"
+    ],
+    "online": true,
+    "venue": null,
+    "chars": 13418
    },
    "first_seen": "2026-12-24T23:05:32+00:00"
   },
@@ -281,7 +390,13 @@
    "council": "Empowerment Congress Southwest Area",
    "body": "General Board",
    "refs": {
-    "error": "'str' object has no attribute 'finditer'"
+    "cases": [],
+    "addresses": [
+     "8475 S. Vermont Ave"
+    ],
+    "online": false,
+    "venue": "8475 S. Vermont Ave, Los Angeles, CA 90044",
+    "chars": 7362
    },
    "first_seen": "2026-12-24T23:05:33+00:00"
   },
@@ -344,7 +459,15 @@
    "council": "East Hollywood",
    "body": "Governing Board",
    "refs": {
-    "error": "'str' object has no attribute 'finditer'"
+    "cases": [],
+    "addresses": [
+     "837 N Kingsley Drive",
+     "1160 N. Vermont Avenue",
+     "5111 W. Santa Monica Boulevard"
+    ],
+    "online": true,
+    "venue": null,
+    "chars": 12893
    },
    "first_seen": "2026-12-24T23:05:33+00:00"
   },
@@ -419,7 +542,13 @@
    "council": "Downtown LA",
    "body": "Planning & Land Use Committee",
    "refs": {
-    "error": "'str' object has no attribute 'finditer'"
+    "cases": [],
+    "addresses": [
+     "203 S Los Angeles St"
+    ],
+    "online": false,
+    "venue": "203 S Los Angeles St, Los Angeles, CA 90012",
+    "chars": 7737
    },
    "first_seen": "2026-12-24T23:05:34+00:00"
   },
@@ -482,7 +611,15 @@
    "council": "Foothill Trails District",
    "body": "General Board",
    "refs": {
-    "error": "'str' object has no attribute 'finditer'"
+    "cases": [
+     "CPC-2025-6478-NOPH"
+    ],
+    "addresses": [
+     "9747 Wheatland Ave"
+    ],
+    "online": true,
+    "venue": null,
+    "chars": 9650
    },
    "first_seen": "2026-12-24T23:05:34+00:00"
   },
@@ -509,7 +646,13 @@
    "council": "North Westwood",
    "body": "Special Planning, Housing, and Business Committee",
    "refs": {
-    "error": "'str' object has no attribute 'finditer'"
+    "cases": [],
+    "addresses": [
+     "200 N. Spring Street"
+    ],
+    "online": true,
+    "venue": "200 N. Spring Street Los Angeles, CA 90012",
+    "chars": 9570
    },
    "first_seen": "2026-12-24T23:05:35+00:00"
   },
@@ -524,7 +667,15 @@
    "council": "Historic Highland Park",
    "body": "Special Land Use Committee",
    "refs": {
-    "error": "'str' object has no attribute 'finditer'"
+    "cases": [
+     "CPC-2026-4767-CA"
+    ],
+    "addresses": [
+     "5921 North Figueroa Street"
+    ],
+    "online": true,
+    "venue": null,
+    "chars": 9618
    },
    "first_seen": "2026-12-24T23:05:35+00:00"
   },
@@ -575,7 +726,11 @@
    "council": "Elysian Valley Riverside",
    "body": "Special Environment and Land Use Committee",
    "refs": {
-    "error": "'str' object has no attribute 'finditer'"
+    "cases": [],
+    "addresses": [],
+    "online": true,
+    "venue": null,
+    "chars": 6443
    },
    "first_seen": "2026-12-24T23:05:36+00:00"
   },
@@ -626,7 +781,13 @@
    "council": "Central Hollywood",
    "body": "Board",
    "refs": {
-    "error": "'str' object has no attribute 'finditer'"
+    "cases": [],
+    "addresses": [
+     "6501 Fountain Ave"
+    ],
+    "online": true,
+    "venue": "6501 Fountain Ave Los Angeles, CA 90028",
+    "chars": 12436
    },
    "first_seen": "2026-12-24T23:05:36+00:00"
   },
@@ -725,7 +886,13 @@
    "council": null,
    "body": "Board of Public Works Agenda",
    "refs": {
-    "error": "'str' object has no attribute 'finditer'"
+    "cases": [],
+    "addresses": [
+     "200 North Spring Street"
+    ],
+    "online": true,
+    "venue": "350 City Hall 200 North Spring Street Los Angeles, California 90012",
+    "chars": 49547
    },
    "first_seen": "2026-12-24T23:05:40+00:00"
   },
@@ -740,7 +907,13 @@
    "council": null,
    "body": "BOARD OF PUBLIC WORKS SPECIAL AGENDA",
    "refs": {
-    "error": "'str' object has no attribute 'finditer'"
+    "cases": [],
+    "addresses": [
+     "200 North Spring Street"
+    ],
+    "online": true,
+    "venue": "350 City Hall 200 North Spring Street Los Angeles, California 90012",
+    "chars": 143244
    },
    "first_seen": "2026-12-24T23:05:41+00:00"
   },
@@ -755,7 +928,11 @@
    "council": null,
    "body": "Board of Public Works Official Notice",
    "refs": {
-    "error": "'str' object has no attribute 'finditer'"
+    "cases": [],
+    "addresses": [],
+    "online": false,
+    "venue": null,
+    "chars": 213
    },
    "first_seen": "2026-12-24T23:05:41+00:00"
   },
@@ -782,7 +959,14 @@
    "council": null,
    "body": "Board of Public Works Special Agenda",
    "refs": {
-    "error": "'str' object has no attribute 'finditer'"
+    "cases": [],
+    "addresses": [
+     "3341 W 43 Place",
+     "200 North Spring Street"
+    ],
+    "online": false,
+    "venue": "00 AM Vision Theatre 3341 W 43 Place Los Angeles, California 90008",
+    "chars": 4965
    },
    "first_seen": "2026-12-24T23:05:42+00:00"
   },
