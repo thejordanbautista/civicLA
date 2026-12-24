@@ -89,6 +89,9 @@ def pdf_text(url: str, pages: int = 4) -> str:
     return re.sub(r"\s+", " ", " ".join((pg.extract_text() or "") for pg in pdf.pages[:pages]))
 
 
+NOTICE_V = 2          # bump to re-read every notice
+
+
 def parse_notice(text: str) -> dict:
     """What a hearing notice adds: time, the proposed project, the requested actions, the plan area.
     The notices repeat a header in several languages, so each field is searched for, not read in order."""
@@ -98,12 +101,32 @@ def parse_notice(text: str) -> dict:
                   r"\W{0,12}(?:[A-Za-z]+\W+){0,6}?(\d{1,2}(?::\d{2})?\s*(?:a\.?\s?m\.?|p\.?\s?m\.?))", text, re.I)
     if m:
         out["time"] = m.group(1)
-    m = re.search(r"(?:PROPOSED PROJECT|PROJECT DESCRIPTION)\s*:?\s*(.{30,900}?)(?=\s*(?:REQUESTED ACTION|REQUESTED ENTITLEMENT|ACTIONS? REQUESTED|\bREQUEST\b|$))", text)
+    # The notices draw their labels ("Proposed Project", "Requested Actions") in a font whose text layer is
+    # scrambled, so labels can't be searched for. The values are plain text: read them by shape instead.
+    m = re.search(r"\d{1,2}:\d{2}\s*[ap]\.?\s?m\.?\s+([A-Z][^\n]{10,300}?\.)\s+\d{2,5}\s+[A-Z0-9]", text)
+    if m and not re.search(r"https?:|\(\s?\d{3}\)", m.group(1)):
+        out["short"] = m.group(1).strip()
+    segs = [x.strip() for x in re.split(r"[^\x20-\x7e]+|\s{3,}", text) if len(x.strip()) > 80]
+    best = ""
+    for seg in segs:
+        if re.search(r"will consider|[Pp]ursuant to|Accommodations", seg):
+            continue
+        body = seg
+        for z in re.finditer(r"\b9\d{4}\b\)?,?\s+", seg):     # drop the address the description is prefixed with
+            rest = seg[z.end():]
+            if re.match(r"[A-Z][a-z]+(?:\s+\S+){8}", rest):
+                body = rest
+        if re.search(r"https?:|zoom\.us", body):
+            continue
+        words = re.findall(r"[A-Za-z]+", body)
+        lower = sum(1 for w in words if w.islower())
+        if len(words) >= 15 and lower / len(words) > 0.5 and body.count(". ") + body.endswith(".") >= 1 and len(body) > len(best):
+            best = body
+    if best:
+        out["project"] = best.rstrip(" .") + "."
+    m = re.search(r"will consider:?\s*(.{20,2000}?)(?=\s{2,}|\s(?:[A-Z]{2,5}-\d{4}-|N/A\b)|$)", text, re.S)
     if m:
-        out["project"] = m.group(1).strip(" .:") + "."
-    m = re.search(r"(?:REQUESTED ACTIONS?|REQUESTED ENTITLEMENTS?|ACTIONS? REQUESTED)\s*\(?S?\)?\s*:?\s*(.{20,1500}?)(?=\s*(?:GENERAL INFORMATION|Puede obtener|ACCOMMODATIONS|EXHAUSTION|TESTIMONY|The decision-maker|FILE REVIEW|$))", text)
-    if m:
-        out["requested"] = m.group(1).strip()
+        out["requested"] = re.sub(r"\s+", " ", m.group(1)).strip()
     m = re.search(r"(?:Community Plan|Plan Area)\s*:?\s*([A-Z][A-Za-z .'/-]{3,60}?)(?=\s+(?:Staff|Council|Zone|Land Use|Applicant|Hearing|$))", text)
     if m:
         out["plan_area"] = m.group(1).strip()
@@ -186,11 +209,11 @@ def run(path: Path, budget_s: int = 8 * 60) -> list[dict]:
             "first_seen": prev.get("first_seen", now),
         }
         # the notice and the parcel lookup are slow: reuse yesterday's unless the notice changed
-        if prev.get("notice_url") == rec["notice_url"] and "notice" in prev:
+        if prev.get("notice_url") == rec["notice_url"] and (prev.get("notice") or {}).get("v") == NOTICE_V:
             rec["notice"] = prev["notice"]
         elif rec["notice_url"] and time.time() - t0 < budget_s:
             try:
-                rec["notice"] = parse_notice(pdf_text(rec["notice_url"]))
+                rec["notice"] = {**parse_notice(pdf_text(rec["notice_url"])), "v": NOTICE_V}
             except Exception as exc:        # noqa: BLE001
                 rec["notice"] = {}
                 rec["notice_error"] = str(exc)[:160]

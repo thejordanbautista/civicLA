@@ -181,7 +181,7 @@ def add_meetings(B, projects, events, features, places) -> list[dict]:
             pid = next(iter(hit))
         else:
             asks = rec.get("asks") or []
-            proj = n.get("project") and (n["project"].rstrip(" .") + ".")
+            proj = (n.get("project") and first_sentences(n["project"], 2, 480)) or n.get("short")
             summary = proj or (f"A request for {B_join(asks)} at {short_address(rec.get('address') or '')}."
                                            if asks else f"A planning case at {short_address(rec.get('address') or '')}.")
             if proj and len(asks) > 1:

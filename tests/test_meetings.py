@@ -28,3 +28,15 @@ def test_linker_matches_case_then_address_then_metro_name():
 def test_item_prose_and_short_address():
     assert bm.item_prose("CPC-2025-5555-ZC-HD. 4500 W Hollywood Boulevard. Zone change to permit 120 apartments.") == "Zone change to permit 120 apartments"
     assert bm.short_address("5901 West Sunset Boulevard, Los Angeles, CA 90028") == "5901 W Sunset Blvd"
+
+
+def test_notice_values_are_read_by_shape():
+    from importers.lacity_hearings import parse_notice
+    text = (Path(__file__).parent / "fixtures" / "lacity-notice-sample.txt").read_text()
+    for t in (text, " ".join(text.split(" "))):
+        n = parse_notice(t)
+        assert n["time"] == "9:30 a.m."
+        assert n["project"].startswith("The sale of full line of alcohol")
+        assert "zoom" not in n["project"]
+        assert n["requested"].startswith("1. An Exemption")
+        assert n["online_link"].endswith("88336324836")
