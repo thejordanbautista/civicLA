@@ -119,7 +119,7 @@ def run(path: Path, budget_s: int = 360) -> list[dict]:
                    "cancelled": bool(re.search(r"\bCANCEL", title, re.I)), "council": council,
                    "body": committee_of(title, council) if kind == "nc" else re.sub(r"\s*[-–].*$", "", title)}
             old = prev.get(key, {})
-            if old.get("agenda_url") == rec["agenda_url"] and "refs" in old:
+            if old.get("agenda_url") == rec["agenda_url"] and "refs" in old and "error" not in old["refs"]:
                 rec["refs"] = old["refs"]
             elif rec["agenda_url"] and not rec["cancelled"] and READ_AGENDA.search(title) and time.time() - t0 < budget_s:
                 try:
