@@ -35,7 +35,12 @@ def addr_key(a: str) -> str | None:
 
 
 def short_address(a: str) -> str:
-    a = re.split(r";|\(|\s+and\s+(?=\d)", a or "")[0].strip(" ,")
+    a = re.split(r";|\(", a or "")[0].strip(" ,")
+    # "8511, 8521 and 8527 Glenoaks Blvd" → "8511 Glenoaks Blvd"; "301 - 319 E Washington" → "301–319 E Washington"
+    a = re.sub(r"^(\d+)(?:\s*(?:,|and|&)\s*\d+(?:\s*1/2|½)?)+\s*(?:,|and|&)?\s+", r"\1 ", a)
+    a = re.sub(r"^(\d+)\s*[-–]\s*(\d+)\b", r"\1–\2", a)
+    a = re.sub(r"^(\d+(?:–\d+)?\s+[^,]+?),.*$", r"\1", a)
+    a = re.sub(r"\b([NSEW])\.", r"\1", a)
     a = re.sub(r",?\s*(Los Angeles|LA),?\s*(CA|California)?\s*\d{0,5}$", "", a, flags=re.I).strip(" ,")
     a = re.sub(r"\b(North|South|East|West)\s+(?=\S)", lambda m: m.group(1)[0] + " ", a)
     a = re.sub(r"\b(" + "|".join(STREET_ABBR) + r")\b\.?", lambda m: STREET_ABBR[m.group(1)], a)
