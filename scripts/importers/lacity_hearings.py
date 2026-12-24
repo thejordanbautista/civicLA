@@ -89,7 +89,7 @@ def pdf_text(url: str, pages: int = 4) -> str:
     return re.sub(r"\s+", " ", " ".join((pg.extract_text() or "") for pg in pdf.pages[:pages]))
 
 
-NOTICE_V = 2          # bump to re-read every notice
+NOTICE_V = 3          # bump to re-read every notice
 
 
 def parse_notice(text: str) -> dict:
@@ -109,14 +109,18 @@ def parse_notice(text: str) -> dict:
     segs = [x.strip() for x in re.split(r"[^\x20-\x7e]+|\s{3,}", text) if len(x.strip()) > 80]
     best = ""
     for seg in segs:
-        if re.search(r"will consider|[Pp]ursuant to|Accommodations", seg):
+        if re.search(r"will consider|[Pp]ursuant to|Accommodations|receiving this notice|interested parties|reasonable accommodation", seg):
             continue
         body = seg
         for z in re.finditer(r"\b9\d{4}\b\)?,?\s+", seg):     # drop the address the description is prefixed with
             rest = seg[z.end():]
             if re.match(r"[A-Z][a-z]+(?:\s+\S+){8}", rest):
                 body = rest
-        if re.search(r"https?:|zoom\.us", body):
+        # the hearing's own date and time often lead into the description: start after them
+        dt = list(re.finditer(r"\b\d{4}\s+\d{1,2}(?::\d{2})?\s*[ap]\.?\s?m\.?\s+", body))
+        if dt:
+            body = body[dt[-1].end():]
+        if re.search(r"https?:|zoom\.us", body) or re.match(r"(Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday)\b", body):
             continue
         words = re.findall(r"[A-Za-z]+", body)
         lower = sum(1 for w in words if w.islower())
