@@ -1,6 +1,6 @@
 {
  "source": "https://planning.lacity.gov/dcpapi2/meetings/api/all/{hearings,commissions}/<year>",
- "checked": "2026-12-24T19:06:40+00:00",
+ "checked": "2026-12-24T19:21:32+00:00",
  "cases": {
   "DIR-2026-3952-ADJ@2026-12-21": {
    "id": "DIR-2026-3952-ADJ@2026-12-21",
@@ -22,8 +22,11 @@
    "first_seen": "2026-12-24T19:06:40+00:00",
    "notice": {
     "time": "10:00 a.m.",
+    "project": "The after-the-fact request to raise the height of an existing 14 foot 10 inch building wall by two feet and extend the existing building wall by one foot at rear second floor balcony due to Department of Water and Power (DWP) requirements resulting in a building wall with a height of 16 feet 10 inches and length of 7 feet for en existing two-story mixed-use building with a building wall with a height of 16 feet 10 inches and length of 7 feet. No change to floor area or height of the existing mixed-use building. &HYNTSX.",
+    "requested": "1. An exemption from CEQA pursuant to CEQA Guidelines, Section 15301 (Class 1), and that there is no substantial evidence demonstrating that an exception to a categorical exemption pursuant to CEQA Guidelines, Section 15300.2, applies; and 2. Pursuant to LAMC Chapter 1 Section 12.28 and Chapter 1A Section 13B.5.2, an Adjustment to allow westerly side-yard setback of 10 inches in lieu of 4 feet, as otherwise required by LAMC Chapter 1 Section 12.14 C.2.",
     "online": true,
-    "online_link": "https://planning-lacity-org.zoom.us/j/83185847017"
+    "online_link": "https://planning-lacity-org.zoom.us/j/83185847017",
+    "v": 2
    },
    "parcel": {
     "type": "MultiPolygon",
@@ -82,8 +85,12 @@
    "first_seen": "2026-12-24T19:06:40+00:00",
    "notice": {
     "time": "9:30 a.m.",
+    "short": "The demolition of a pool, the remodel and 32 square foot addition to a single-family dwelling and the conversion of a recreation room into an Accessory dwelling unit.",
+    "project": "The demolition of a pool, the remodel and 32 square foot addition on the second floor to an existing two-story, 25 feet 10 inches in height, 2,104 square foot single family dwelling and the conversion of a detached recreation room into a 385 square foot Accessory Dwelling Unit (ADU) resulting in a lot developed with a two-story, 25 feet 10 inches in height, 2,136 square foot single-family dwelling with a detached accessory structure consisting of a two car garage and a 385 square foot ADU above the garage, providing two parking spaces on-site. &HYNTSX.",
+    "requested": "1. An exemption from CEQA pursuant to CEQA Guidelines, Sections 15301 (Class 1) and 15303 (Class 3), and that there is no substantial evidence demonstrating that an exception to a categorical exemption pursuant to CEQA Guidelines, Section 15300.2, applies; 2. Pursuant to LAMC Chapter 1A Section 13B.9.1, a Coastal Development Permit for the proposed project on a lot located within the Dual Permit Jurisdiction of the Coastal Zone; 3. Pursuant to LAMC Chapter 1A Section 13.B.4.2, a Project Compliance for a project located within the North Venice Subarea of the Venice Coastal Zone Specific Plan; and 4. Pursuant to California Government Code Sections 65590 and 65590.1 and the City of Los Angeles Interim Mello Act Administrative Procedures, a Mello Act Compliance Review for the construction of one new Residential Unit within the Coastal Zone.",
     "online": true,
-    "online_link": "https://planning-lacity-org.zoom.us/j/83185847017"
+    "online_link": "https://planning-lacity-org.zoom.us/j/83185847017",
+    "v": 2
    },
    "parcel": {
     "type": "MultiPolygon",
@@ -141,8 +148,10 @@
    "first_seen": "2026-12-24T19:06:40+00:00",
    "notice": {
     "time": "10:00 a.m.",
+    "requested": "1. An Exemption from California Environmental Quality Act (CEQA) pursuant to CEQA Guidelines, Section 15321 (Enforcement Actions by Regulatory Agencies), and that there is no substantial evidence demonstrating that an exception to a categorical exemption pursuant to CEQA Guidelines, Section 15300.2 applies. 2. Pursuant to Chapter 1A, Section 13B.6.2 of the Los Angeles Municipal Code and Condition No. 1 of Case No.",
     "online": true,
-    "online_link": "https://planning-lacity-org.zoom.us/j/86278628875"
+    "online_link": "https://planning-lacity-org.zoom.us/j/86278628875",
+    "v": 2
    },
    "point": [
     -118.278188,
@@ -170,8 +179,11 @@
    "first_seen": "2026-12-24T19:06:40+00:00",
    "notice": {
     "time": "10:00 a.m.",
+    "project": "3646 Long Beach Blvd, #103 Long Beach, CA 90807 Wednesday, December 16, 2026 10:00 a.m. A Conditional Use Permit for the sale of a full line of alcoholic beverages for on-site consumption and 24 hours of operation hours daily. 5WTOJHY.",
+    "requested": "1. The Zoning Administrator shall consider an exemption from the California Environmental Quality Act Guidelines Section 15301 (Class 1 - Existing Facilities) and that there is no substantial evidence demonstrating that an exception to a categorical exemption pursuant to CEQA Guidelines, Section 15300.2 applies. 2. Pursuant to Los Angeles Municipal Code Section 12.24 W.1, a Conditional Use Permit authorizing the sale and dispensing of a full line of alcoholic beverages for on-site consumption in conjunction with an existing hotel in the R1 Zone. 3. Pursuant to Los Angeles Municipal Code Section 12.24 W.27, a Conditional Use Permit for on-site consumption of a full line of alcoholic beverages to allow hours of operation 24 hours daily.",
     "online": true,
-    "online_link": "https://planning-lacity-org.zoom.us/j/81319996386"
+    "online_link": "https://planning-lacity-org.zoom.us/j/81319996386",
+    "v": 2
    },
    "parcel": {
     "type": "MultiPolygon",
@@ -334,7 +346,11 @@
    ],
    "cancelled": false,
    "first_seen": "2026-12-24T19:06:40+00:00",
-   "notice": {},
+   "notice": {
+    "short": "Variance to allow a skilled nursing facility, a nursing school, and accessory offices, in the RA Zone.",
+    "requested": "1. An Exemption from the California Environmental Quality Act (CEQA) pursuant to CEQA Guidelines Section 15301, Class 1 (Existing Facilities), and that there is no substantial evidence demonstrating that an exception to a categorical exemption pursuant to CEQA Guidelines, Section 15300.2 applies. 2. Pursuant to Los Angeles Municipal Code (LAMC) Chapter 1A Section 13B.5.3., a Variance from LAMC Chapter 1 Section 12.07 A to allow for a skilled nursing facility with up to 35 guest rooms (70 beds) and/or a nursing school (professional or scientific school), as well as accessory offices, located in the RA-1-RIO Zone, within an existing two-story building.",
+    "v": 2
+   },
    "parcel": {
     "type": "MultiPolygon",
     "coordinates": [
@@ -482,8 +498,11 @@
    "cancelled": false,
    "first_seen": "2026-12-24T19:06:40+00:00",
    "notice": {
+    "project": "The 3822 South Figueroa Project (Project) proposes a new seven-story, mixed-use building comprised of 209 dwelling units (including 16 units for Low-Income households, 22 units for Very Low-Income households, and four units for Extremely Low-Income households); and 2,705 square feet of ground level retail and restaurant uses. The Project would have a maximum building height of 86 feet, and a total floor area of 252,148 square feet on a 62,988 square-foot (1.4-acre) site. The Project (cont'd) 5WTUTXJI.",
+    "requested": "ENV-2024-6372-EIR 1. Pursuant to Public Resources Code (PRC) Sections 21082.1(c) and 21081.6, the information contained in the Environmental Impact Report (EIR) prepared for this project, which includes the Draft EIR No.",
     "online": true,
-    "online_link": "https://planning-lacity-org.zoom.us/j/84604206422"
+    "online_link": "https://planning-lacity-org.zoom.us/j/84604206422",
+    "v": 2
    },
    "parcel": {
     "type": "MultiPolygon",
@@ -564,7 +583,8 @@
    "cancelled": false,
    "first_seen": "2026-12-24T19:06:40+00:00",
    "notice": {
-    "time": "4:30 p.m."
+    "time": "4:30 p.m.",
+    "v": 2
    },
    "parcel": {
     "type": "MultiPolygon",
@@ -767,8 +787,11 @@
    "first_seen": "2026-12-24T19:06:40+00:00",
    "notice": {
     "time": "9:00 a.m.",
+    "short": "Continued sale of beer and wine for off-site consumption at a newly renovated 1,818 square foot convenience store with existing gas station, and a new car wash.",
+    "requested": "1. An exemption from California Environmental Quality Act (CEQA), Sections 15301, Class 1 (Existing Facilities) and 15303, Class 3 (New Construction or Conversion of Small Structures), and there is no substantial evidence demonstrating that an exception to a categorical exception pursuant to CEQA Guidelines, Section 15300.2 applies. 2. Pursuant to Los Angeles Municipal Code (LAMC) Section 12.24 W.1 and Chapter 1A, Section 13B.2.2, a Class 2 Conditional Use Permit to allow the continued sale of beer and wine for off-site consumption in conjunction with the renovation to an existing convenience store for a 1,818 square-foot convenience store. 3. Pursuant to LAMC Section 12.24 W.4 and Chapter 1A, Section 13B.2.2, a Class 2 Conditional Use to allow the following deviations from the Automobile use requirements otherwise required under LAMC 12.22 A.28(b): to allow continued 24-hour operation, daily for the existing gasoline station and 24-hour operation, daily for the proposed car wash. 4. Pursuant to LAMC Section 12.24 W.4 and Chapter 1A, Section 13B.2.2, a Class 2 Conditional Use to allow the following deviations from the Automobile use requirements otherwise required under LAMC 12.22 A.28(a): to allow less than the required 5-foot width of landscaping along street frontages and less than 50 percent transparency of window that are parallel to the street. 5. Pursuant to LAMC Section 11.5.7 C and Chapter 1A, Section 13B.4, a Granada Hills Specific Plan Project Permit Compliance Review to permit a new car wash and the renovation to an existing convenience store resulting in a new 1,818 square foot convenience store in conjunction with an existing gas station. 6. Pursuant to LAMC Section 12.37 I.3, a Waiver of Dedication to waive the required two-foot dedication along San Fernando Mission Boulevard and to waive the required five-foot dedication along Balboa Boulevard otherwise required under LAMC Section 12.37.",
     "online": true,
-    "online_link": "https://planning-lacity-org.zoom.us/j/81319996386"
+    "online_link": "https://planning-lacity-org.zoom.us/j/81319996386",
+    "v": 2
    },
    "parcel": {
     "type": "MultiPolygon",
@@ -860,7 +883,9 @@
    ],
    "cancelled": false,
    "first_seen": "2026-12-24T19:06:40+00:00",
-   "notice": {}
+   "notice": {
+    "v": 2
+   }
   },
   "ZA-2025-5992-CU1@2026-12-16": {
    "id": "ZA-2025-5992-CU1@2026-12-16",
@@ -882,8 +907,11 @@
    "first_seen": "2026-12-24T19:06:40+00:00",
    "notice": {
     "time": "9:30 a.m.",
+    "project": "The project consists of the legalization of additions measuring 495 square feet in area to an existing 4,440 square-foot single-family dwelling. The applicant requests a Class 1 Conditional Use Permit to allow an addition to a structure existing prior to August 1, 2010, in a Hillside Area. ,JSJWFQ.",
+    "requested": "1. An exemption from CEQA pursuant to CEQA Guidelines Article 19, Section 15301 Class 1 (Existing Facilities), and there is no substantial evidence demonstrating that an exception to a categorical exemption pursuant to CEQA Guidelines, Section 15300.2 applies; and, 2. Pursuant to Los Angeles Municipal Code Chapter 1, Section 12.24 X.28(a)(2) and Chapter 1A, Section 13B.2.1, a Class 1 Conditional Use Permit to allow the addition of 495 square feet of Residential Floor Area to a single-family dwelling existing prior to August 1, 2010, in a Hillside Area.",
     "online": true,
-    "online_link": "https://planning-lacity-org.zoom.us/j/81319996386"
+    "online_link": "https://planning-lacity-org.zoom.us/j/81319996386",
+    "v": 2
    },
    "parcel": {
     "type": "MultiPolygon",
@@ -968,8 +996,12 @@
    "first_seen": "2026-12-24T19:06:40+00:00",
    "notice": {
     "time": "10:00 a.m.",
+    "short": "For the sale of a full line of alcoholic beverages in conjunction with a proposed restaurant.",
+    "project": "The applicant is requesting a Class 2 Conditional Use Permit to allow the sale of a full line of alcoholic beverages for on-site consumption in conjunction with the operation of a 3,376 square-foot, 59-seat, full-service restaurant with limited live entertainment consisting of DJ performances. The proposed hours of operation are from 7:00 am to 2:00 am, daily. The applicant is also requesting relief from the hours of operation required by the Mini-Shopping Center and Commercial Corner Development Standards. &HYNTSX.",
+    "requested": "1. An exemption from CEQA pursuant to CEQA Guidelines Article 19, Section 15301, a Class 1 (Existing Facilities), and there is no substantial evidence demonstrating that an exception to a categorical exemption pursuant to CEQA Guidelines, Section 15300.2 applies; and 2. Pursuant to Los Angeles Municipal Code (LAMC) Section 12.24 W.1 of Chapter 1 and Section 13B.2.2. of Chapter 1A, a Class 2 Conditional Use Permit to allow the sale of a full line of alcoholic beverages for on-site consumption in conjunction with the operation of a full-service restaurant with limited live entertainment consisting of DJ performances in the C2-1 Zone. 3. Pursuant to LAMC Section 12.24 W.27 of Chapter 1 and Section 13B.2.2. of Chapter 1A, a Class 2 Conditional Use Permit to allow hours of operation from 7:00 am to 2:00 am, daily, in lieu of the hours of operation from 7:00 am to 11:00 pm required by the Mini-Shopping Center and Commercial Corner Development Standards.",
     "online": true,
-    "online_link": "https://planning-lacity-org.zoom.us/j/84306622374"
+    "online_link": "https://planning-lacity-org.zoom.us/j/84306622374",
+    "v": 2
    },
    "point": [
     -118.304177,
@@ -998,9 +1030,13 @@
    "first_seen": "2026-12-24T19:06:40+00:00",
    "notice": {
     "time": "10:30 a.m.",
+    "short": "Construction of a new two-story single-family dwelling with an attached one- car garage and outdoor deck.",
+    "project": "Construction of a new two-story 533 square-foot single-family dwelling with an attached one car garage on a vacant lot of approximately 1,184 square feet in the RE15-1-HCR zone. The project also proposes an outdoor deck, utility space, retaining walls, and 79 cubic yards of grading. The adjacent property to the north of the subject site contains one protected tree which may require pruning or trimming but will not be removed. Actions Requested Acciones solicitadas.",
+    "requested": "1. An Exemption from CEQA pursuant to CEQA Guidelines, Section 15303, Class 3 (New Construction or Conversion of Small Structures), and that there is no substantial evidence demonstrating that an exception to a categorical exemption pursuant to CEQA Guidelines Section 15300.2 applies. 2. Pursuant to City Charter Section 562 and Los Angeles Municipal Code (LAMC) Chapter 1A, Section 13B.5.3, a Zone Variance from Chapter 1, Section 12.07.01 C.4 to allow a minimum lot width of approximately 39 feet-11 inches in lieu of the required 80 foot minimum lot width and a total lot area of approximately 1,184 square feet in lieu of the required 15,000 square-foot minimum lot area otherwise required in the RE15-1-HCR Zone. 3. Pursuant to LAMC Chapter 1 Section 12.24 X.28 and Chapter 1A, Section 13B.2.1, a Class 1 Conditional Use Permit to allow for one off-street covered parking space in lieu of the required two off-street covered parking spaces otherwise required under LAMC 12.21 C.10(g)(1).",
     "plan_area": "Bel Air-Beverly Crest Assigned",
     "online": true,
-    "online_link": "https://planning-lacity-org.zoom.us/j/84306622374"
+    "online_link": "https://planning-lacity-org.zoom.us/j/84306622374",
+    "v": 2
    }
   },
   "ZA-2025-5447-ADJ@2026-12-15": {
@@ -1023,8 +1059,12 @@
    "first_seen": "2026-12-24T19:06:40+00:00",
    "notice": {
     "time": "9:00 a.m.",
+    "short": "Request for an Adjustment to legalize an unpermitted existing tennis/basketball court, chain link fence, and retaining wall in the RA-1 Zone.",
+    "project": "The proposed project is the legalization of an existing tennis/basketball court, chain link fence, and retaining wall that do not have building permits. The applicant requests an Adjustment to allow a zero-foot northerly side yard setback in lieu of the required 10 feet, a zero-foot rear yard setback in lieu of the required 25 feet, and fence height of 11 feet 9 inches in lieu of the required 10 feet to legalize an existing 1,832 square-foot tennis/basketball court (65 feet by 28 feet) that is enclosed with a 11-foot 9-inch high chain link fence surrounding the perimeter of the court and a 5-foot high retaining wall along the easterly side of the court in the RA-1 Zone. &HYNTSX.",
+    "requested": "1. An exemption from CEQA pursuant to CEQA Guidelines Section 15301, Class 3 (New Construction or Conversion of Small Structures), and there is no substantial evidence demonstrating that any exceptions contained in Section 15300.2 of the State CEQA Guidelines regarding location, cumulative impacts, significant effects or unusual circumstances, scenic highways, or hazardous waste sites, or historical resources applies; and 2. Pursuant to Los Angeles Municipal Code (LAMC) Chapter 1, Section 12.28 and Chapter 1A, Section 13B.5.2., an Adjustment to allow a zero-foot northerly side yard setback in lieu of the 10-foot northerly side yard setback required by LAMC Chapter 1, Section 12.07 C.2, and a zero-foot rear yard setback in lieu of the 25-foot rear yard setback required by LAMC Chapter 1, Section 12.07 C.3, 3. Pursuant to Los Angeles Municipal Code (LAMC) Chapter 1, Section 12.28 and Chapter 1A, Section 13B.5.2., an Adjustment to allow a fence height of 11 feet 9 inches in lieu of the 10 feet required by Standard No. 3 of ZAI 78-100 to legalize an existing 1,832 square-foot (65-foot by 28-foot) private tennis and basketball court enclosed with a chain link fence and retaining wall surrounding the perimeter of the court in the RA-1 Zone.",
     "online": true,
-    "online_link": "https://planning-lacity-org.zoom.us/j/84306622374"
+    "online_link": "https://planning-lacity-org.zoom.us/j/84306622374",
+    "v": 2
    },
    "parcel": {
     "type": "MultiPolygon",
@@ -1112,8 +1152,10 @@
    "cancelled": false,
    "first_seen": "2026-12-24T19:06:40+00:00",
    "notice": {
+    "project": "You are receiving this notice either because you live on or own property that is on a site where a project application has been filed with the Department of City Planning, are the Certified Neighborhood Council for the subject property, or because you requested to be added to the interested parties list, or you are otherwise legally required to receive this notice. You are invited to attend this hearing to learn more about the proposed project and offer feedback. If unable to attend, you may contact the planner to provide written comment, obtain additional information, and/or review the project file.",
     "plan_area": "Assigned",
-    "online": true
+    "online": true,
+    "v": 2
    },
    "parcel": {
     "type": "MultiPolygon",
@@ -1610,8 +1652,12 @@
    "first_seen": "2026-12-24T19:06:40+00:00",
    "notice": {
     "time": "9:30 a.m.",
+    "short": "For the construction, use, and maintenance of two (2) new pole signs for an existing car wash.",
+    "project": "The construction, use, and maintenance of two (2) new pole signs for an existing car was. Proposed hours of operation are 7:00 a.m. to 7:00 p.m., daily. No deviations from LAMC Section 12.22 A.28 are requested. ,JSJWFQ.",
+    "requested": "1. An Exemption from California Environmental Quality Act (CEQA) pursuant to CEQA Guidelines Section 15301, Class 1 and Section 15311, Class 11 and that there is no substantial evidence demonstrating that an exception to a categorical exemption pursuant to CEQA Guidelines, Section 15300.2 applies; 2. Pursuant to LAMC Section 13B.2.2, a Class 2 Conditional Use to permit the construction, use, and maintenance of two (2) pole signs.",
     "online": true,
-    "online_link": "https://planning-lacity-org.zoom.us/j/84306622374"
+    "online_link": "https://planning-lacity-org.zoom.us/j/84306622374",
+    "v": 2
    },
    "parcel": {
     "type": "MultiPolygon",
@@ -1688,8 +1734,11 @@
    "first_seen": "2026-12-24T19:06:40+00:00",
    "notice": {
     "time": "10:00 a.m.",
+    "project": "The proposed project is a Conditional Use Permit to allow the sale and dispensing of full line of alcoholic beverages for on-site consumption as an accessory use to an existing 58,952 square foot movie theater (AMC) with 10 auditoriums and 2,766 auditorium seats located within the existing Northridge Fashion Center Mall. Alcohol sales will occur at a 1200 square feet concession area within the main lobby. Patrons can purchase beverages at the concession area and may carry them and consume them throughout the theater and auditoriums. The venue will maintain existing operating hours of 7:30 am. to 1:00 am daily. Actions Requested Acciones solicitadas.",
+    "requested": "1. Based on the whole of the administrative record, the Project is exempt from CEQA pursuant to State CEQA Guidelines, Section 15301 (Class 1), and there is no substantial evidence demonstrating that an exemption to a categorical exemption pursuant to CEQA Guidelines, Section 15300.2 applies. 2. Pursuant to Los Angeles Municipal Code (LAMC) Section 12.24-W,1, of Chapter 1 and 13.B.2.2, a Conditional Use to allow the sale and dispensing of a full line of alcoholic beverages for on-site consumption at an existing 58,952 square foot move theater with 10 auditoriums.",
     "online": true,
-    "online_link": "https://planning-lacity-org.zoom.us/j/88421875149"
+    "online_link": "https://planning-lacity-org.zoom.us/j/88421875149",
+    "v": 2
    },
    "parcel": {
     "type": "MultiPolygon",
@@ -1926,8 +1975,12 @@
    "first_seen": "2026-12-24T19:06:40+00:00",
    "notice": {
     "time": "10:30 a.m.",
+    "short": "For the sale and dispensing of a full line of alcoholic beverages for on-site consumption in an existing adult cabaret with live entertainment.",
+    "project": "The applicant is requesting a Class 2 Conditional Use Permit to allow the sale and dispensing of a full line of alcoholic beverages for on-site consumption in conjunction with an existing 9,734 square-foot adult cabaret with 155 indoor seats that includes live entertainment in the [LF1-WH1-6][I1-N] Zone. The existing adult cabaret provides 101 automobile parking spaces on the rooftop of the existing building. The proposed hours of operation are from 11:00 am to 6:00 am, daily. No new construction is proposed to expand the existing building floor area, footprint, or height. &HYNTSX.",
+    "requested": "1. An exemption from CEQA pursuant to CEQA Guidelines Article 19, Section 15301, Class 1 (Existing Facilities), and there is no substantial evidence demonstrating that an exception to a categorical exemption pursuant to CEQA Guidelines, Section 15300.2 applies; and 2. Pursuant to Los Angeles Municipal Code (LAMC) Section 12.24 W.1 of Chapter 1 and Section 13B.2.2. of Chapter 1A, a Class 2 Conditional Use Permit for the sale and dispensing of a full line of alcoholic beverages for on-site consumption in an existing adult cabaret featuring live entertainment in the [LF1-WH1-6][I1-N] Zone.",
     "online": true,
-    "online_link": "https://planning-lacity-org.zoom.us/j/88421875149"
+    "online_link": "https://planning-lacity-org.zoom.us/j/88421875149",
+    "v": 2
    },
    "point": [
     -118.232712,
@@ -1956,7 +2009,8 @@
    "cancelled": false,
    "first_seen": "2026-12-24T19:06:40+00:00",
    "notice": {
-    "time": "8:30 a.m."
+    "time": "8:30 a.m.",
+    "v": 2
    },
    "parcel": {
     "type": "MultiPolygon",
@@ -2029,8 +2083,10 @@
    "first_seen": "2026-12-24T19:06:40+00:00",
    "notice": {
     "time": "9:00 a.m.",
+    "requested": "1. An Exemption from CEQA pursuant to CEQA Guidelines, Section 15303, Class 3 (New Construction or Conversion of Small Structures) and Section 15332, Class 32 (In-Fill Development Projects), and that there is no substantial evidence demonstrating that an exception to a categorical exemption pursuant to CEQA Guidelines Section 15300.2 applies. 2. Pursuant to Los Angeles Municipal Code (LAMC) Section 12.24 X.28(a)(7)(i) of Chapter 1, and LAMC 13B.2.1 of Chapter 1A, a Class 1 Conditional Use Permit to allow an addition to a Single-Family Dwelling on a Lot fronting on a Substandard Hillside Limited Street that does not provide an Adjacent Minimum Roadway Width of 20-feet otherwise required by LAMC Section 12.21 C.10(i)(2) of Chapter 1; and 3. Pursuant to LAMC Section 12.24 X.28(a)(7)(ii) of Chapter 1, and LAMC 13B.2.1 of Chapter 1A, a Class 1 Conditional Use Permit to allow an addition to a Single-Family Dwelling on a Lot fronting on a Substandard Hillside Limited Street that does not provide a minimum 20-foot wide Continuous Paved Roadway otherwise required by LAMC Section 12.21 C.10(i)(3) of Chapter 1.",
     "online": true,
-    "online_link": "https://planning-lacity-org.zoom.us/j/88421875149"
+    "online_link": "https://planning-lacity-org.zoom.us/j/88421875149",
+    "v": 2
    },
    "parcel": {
     "type": "MultiPolygon",
@@ -2106,9 +2162,12 @@
    "first_seen": "2026-12-24T19:06:40+00:00",
    "notice": {
     "time": "9:30 a.m.",
+    "project": "to be added to the interested parties list. You are invited to attend this hearing to learn more about the proposed project and offer feedback. If unable to attend, you may contact the planner to provide written GSQQIRX.",
+    "requested": "1. An Exemption from CEQA pursuant to CEQA Guidelines Section 15301 and 150303, Class 1 and 3 and that there is no substantial evidence demonstrating that an exception to a categorical exemption pursuant to CEQA Guidelines, Section 15300.2 applies; and 2. Pursuant to Los Angeles Municipal Code Sections 12.24-X.28 of Chapter 1, a Zoning Administrator's Determination to permit the construction, use, and maintenance for an addition to an existing single-family dwelling on a lot fronting on a Substandard Hillside Limited Street that is not improved to a width of at least 20 feet, as required by LAMC Section 12.21C.10(i)(2); and 3. Pursuant to Los Angeles Municipal Code Sections 12.24-X.28 of Chapter 1, a Zoning Administrator's Determination to permit the construction, use, and maintenance of an addition to an existing single-family dwelling that does not have a minimum 20-foot wide continuous paved roadway from the driveway apron to the boundary of the hillside area, as required by LAMC Section 12.21C.10(i)(3); and 4. Pursuant to LAMC Sections 11.5.7 C and 16.50, and Section 11 of the Mulholland Scenic Parkway Specific Plan (Ordinance No. 167,943), and based upon the recommendation of the Mulholland Design Review Board, approval to permit a partial demolition and addition to an existing single-family dwelling, and continued use, and maintenance of a single-family dwelling in the Mulholland Specific Plan area;",
     "plan_area": "Assigned",
     "online": true,
-    "online_link": "https://planning-lacity-org.zoom.us/j/88421875149"
+    "online_link": "https://planning-lacity-org.zoom.us/j/88421875149",
+    "v": 2
    },
    "parcel": {
     "type": "MultiPolygon",
@@ -2210,8 +2269,10 @@
    "first_seen": "2026-12-24T19:06:40+00:00",
    "notice": {
     "time": "10:00 a.m.",
+    "requested": "1. An Exemption from California Environmental Quality Act (CEQA) pursuant to CEQA Guidelines, Section 15321 (Enforcement Actions by Regulatory Agencies), and that there is no substantial evidence demonstrating that an exception to a categorical exemption pursuant to CEQA Guidelines, Section 15300.2 applies. 2. Pursuant to Chapter 1A, Section 13B.6.2 of the Los Angeles Municipal Code and Condition No. 1 of Case No.",
     "online": true,
-    "online_link": "https://planning-lacity-org.zoom.us/j/84765067706"
+    "online_link": "https://planning-lacity-org.zoom.us/j/84765067706",
+    "v": 2
    },
    "point": [
     -118.278188,
@@ -2239,8 +2300,12 @@
    "first_seen": "2026-12-24T19:06:40+00:00",
    "notice": {
     "time": "10:00 a.m.",
+    "short": "The demolition of an existing garage, the construction of an accessory structure, the demolition and new construction of the front porch, and the construction of a swimming pool.",
+    "project": "The project consists of the exterior remodel of an existing one-story, 1,062 square foot single-family dwelling consisting of the demolition and new construction of the front porch, the demolition of an existing one-car garage, the construction of a 40 square foot accessory structure, and the construction of a new swimming pool, resulting in a lot developed with a one-story, 1,062 square foot single-family dwelling, a 40 square foot accessory structure, and a swimming pool, providing zero parking spaces on-site. Actions Requested Acciones solicitadas.",
+    "requested": "1. An exemption from CEQA pursuant to CEQA Guidelines, Sections 15301 (Class 1) and 15303 (Class 3), and that there is no substantial evidence demonstrating that an exception to a categorical exemption pursuant to CEQA Guidelines, Section 15300.2, applies; and 2. Pursuant to the Los Angeles Municipal Code Chapter 1A Section 13B.9.1, a Coastal Development Permit for the proposed project on a lot located within the Single Permit Jurisdiction of the Coastal Zone.",
     "online": true,
-    "online_link": "https://planning-lacity-org.zoom.us/j/81724715781"
+    "online_link": "https://planning-lacity-org.zoom.us/j/81724715781",
+    "v": 2
    },
    "parcel": {
     "type": "MultiPolygon",
@@ -2299,8 +2364,12 @@
    "first_seen": "2026-12-24T19:06:40+00:00",
    "notice": {
     "time": "10:30 a.m.",
+    "short": "The demolition of an existing single-family dwelling and the construction of two new single-family dwellings on newly-subdivided lots.",
+    "project": "The project consists of the demolition of an existing one-story, 1,429 square foot single-family dwelling; the subdivision of a single lot to create two (2) separate lots (Parcel A and Parcel B); and the construction of a two-story, 3,213 square foot single-family dwelling with an attached two-car garage, a Roof Access Structure, and roof deck on each newly-subdivided lot, in conjunction with Parcel Map no. AA-2026-2434-PMUL, providing four parking spaces on-site. Actions Requested Acciones solicitadas.",
+    "requested": "1. An exemption from CEQA pursuant to CEQA Guidelines, Sections 15301 (Class 1), 15315 (Class 15) and 15332 (Class 32), and that there is no substantial evidence demonstrating that an exception to a categorical exemption pursuant to CEQA Guidelines, Section 15300.2, applies; 2. Pursuant to LAMC Chapter 1A Section 13B.9.1, a Coastal Development Permit for the proposed project on a lot located within the Single Permit Jurisdiction of the Coastal Zone; and 3. Pursuant to California Government Code Sections 65590 and 65590.1 and the City of Los Angeles Interim Mello Act Administrative Procedures, a Mello Act Compliance Review for the demolition of one Residential Unit and the construction of two new Residential Units within the Coastal Zone.",
     "online": true,
-    "online_link": "https://planning-lacity-org.zoom.us/j/81724715781"
+    "online_link": "https://planning-lacity-org.zoom.us/j/81724715781",
+    "v": 2
    },
    "parcel": {
     "type": "MultiPolygon",
@@ -2360,8 +2429,11 @@
    "first_seen": "2026-12-24T19:06:40+00:00",
    "notice": {
     "time": "11:00 a.m.",
+    "project": "The project consists of the construction of a four-story, 28,527 square foot mixed-use building comprised of 9,000 square feet of retail space and 30 residential units, providing 25 market-rate units and five (5) units set-aside for Very Low Income households, two parking levels, three roof decks, 11 colonnades (arcades), and 46 vehicle parking spaces and 101 bicycle parking spaces on-site. Actions Requested Acciones solicitadas.",
+    "requested": "1. An exemption from CEQA pursuant to CEQA Guidelines, Section 15332 (Class 32), and that there is no substantial evidence demonstrating that an exception to a categorical exemption pursuant to CEQA Guidelines, Section 15300.2, applies; 2. Pursuant to LAMC Chapter 1A Section 13B.9.1, a Coastal Development Permit for the proposed project on a lot located within the Dual Permit Jurisdiction of the Coastal Zone; 3. Pursuant to LAMC Chapter 1A 13B.4.2, a Project Compliance for a project located within the North Venice Subarea of the Venice Coastal Zone Specific Plan; and 4. Pursuant to California Government Code Sections 65590 and 65590.1 and the City of Los Angeles Interim Mello Act Administrative Procedures, a Mello Act Compliance Review for the construction of 30 new Residential Units within the Coastal Zone.",
     "online": true,
-    "online_link": "https://planning-lacity-org.zoom.us/j/81724715781"
+    "online_link": "https://planning-lacity-org.zoom.us/j/81724715781",
+    "v": 2
    },
    "parcel": {
     "type": "MultiPolygon",
@@ -2450,8 +2522,12 @@
    "first_seen": "2026-12-24T19:06:40+00:00",
    "notice": {
     "time": "9:30 a.m.",
+    "short": "Permitting of an Al Fresco outdoor dining patio to an existing restaurant.",
+    "project": "Options to Participate: By phone: When prompted, enter the Meeting ID: With a PC, MAC, iPad, iPhone, or Android, click on this URL: Enter Meeting ID: and Passcode: You will be auto-muted when entering the meeting. To comment on an agenda item, click the raise hand icon (Webinar) or press *9 (Phone) to.",
+    "requested": "1. An exemption from CEQA pursuant to CEQA Guidelines, Sections 15301 (Class 1) and 15303 (Class 3), and that there is no substantial evidence demonstrating that an exception to a categorical exemption pursuant to CEQA Guidelines, Section 15300.2, applies; and 2. Pursuant to LAMC Chapter 1A Section 13B.9.1, a Coastal Development Permit for the proposed project on a lot located within the Dual Permit Jurisdiction of the Coastal Zone.",
     "online": true,
-    "online_link": "https://planning-lacity-org.zoom.us/j/81724715781"
+    "online_link": "https://planning-lacity-org.zoom.us/j/81724715781",
+    "v": 2
    },
    "parcel": {
     "type": "MultiPolygon",
@@ -6212,8 +6288,11 @@
    "first_seen": "2026-12-24T19:06:40+00:00",
    "notice": {
     "time": "10:00 a.m.",
+    "project": "The proposed project is to allow for the re-establishment of a retail space occupying an existing 48,000 square foot commercial building, with the potential of up to a 28,430 square foot Recreation Facility or Gym. The existing commercial building and height will be maintained; no exterior alterations or additions are proposed; and no (0) protected trees or street trees will be removed. The project will provide 102 parking spaces. Actions Requested Acciones solicitadas.",
+    "requested": "1. An Exemption from the California Environmental Quality Act (\"CEQA\") pursuant to CEQA Guidelines, Section 15301, and that there is no substantial evidence demonstrating that an exception to a categorical exemption pursuant to CEQA Guidelines, Section 15300.2 applies. 2. Pursuant to Los Angeles Municipal Code (\"LAMC\") Chapter 1 Section 11.5.7.F and Chapter 1A Section 13B.4.5, a Specific Plan Exception to allow a retail tenant space that is 48,000 square feet in lieu of the maximum 5,000 square feet otherwise allowed by Section 2.2.1.B and Table D of the Exposition Corridor Transit Neighborhood Plan (\"Expo TNP\"). 3. Pursuant to LAMC Chapter 1 Section 11.5.7.F and Chapter 1A Section 13B.4.5, a Specific Plan Exception to allow a Retail use that would comprise up to 100 percent (48,000 square feet) of the existing building's total floor area in lieu of the 20 percent as otherwise limited by Section 2.2.1.B and Table D of the Expo TNP. 4. Pursuant to LAMC Chapter 1 Section 11.5.7.F and Chapter 1A Section 13B.4.5, a Specific Plan Exception to allow a Recreation Facility or Gym use that would comprise up to 60 percent (28,430 square feet) of the existing building's total floor area in lieu of the 10 percent as otherwise limited by Section 2.2.1.B and Table D of the Expo TNP.",
     "online": true,
-    "online_link": "https://planning-lacity-org.zoom.us/j/85825185185"
+    "online_link": "https://planning-lacity-org.zoom.us/j/85825185185",
+    "v": 2
    },
    "parcel": {
     "type": "MultiPolygon",
@@ -6337,8 +6416,11 @@
    "first_seen": "2026-12-24T19:06:40+00:00",
    "notice": {
     "time": "8:30 a.m.",
+    "project": "days in advance, to arrange for an appointment. *iles are not available for review the day of or day before the hearing. Agendas And Reports - 'ommission Agendas are accessible online at planning4la.org/hearings. Staff 6eports are available on-line seven 7 days prior to the 'ommission meeting and are hyperlinked to the case numbers on the agenda. Please note that Staff 6eports are not prepared for appeals related to >oning Administrator decisions. &e advised that the 'ommission may 6)'32SI()6 and alter its action taken on items listed on the meeting agenda at any time during this meeting or during the next regular meeting, in accordance with the 'ommission 6ules and 3perating Procedures and provided that the 'ommission retains Nurisdiction over the case. If a 'ommission meeting is cancelled or adNourned due to lack of Uuorum, all remaining agenda items shall be continued to the next regular meeting or beyond, as long as the continuance is within the legal time limits of the case or cases. Testimony And Correspondence - Your attendance is optional oral testimony can only be given at the 'ommission meeting and may be limited due to time constraints. Written testimony or evidentiary documentation may be submitted prior to, or at the meeting in accordance to the 'ommission.",
+    "requested": "1. An Exemption from the California Environmental Quality Act (CEQA) Guidelines pursuant to State CEQA Guidelines, Article 19, Section 15301 (Class 1), and that there is no substantial evidence demonstrating that an exception to a categorical exemption pursuant to CEQA Guidelines, Section 15300.2 applies; and 2. Pursuant to Los Angeles Municipal Code (LAMC) Chapter 1A Section 13B.4.1.C.1., a Plan Approval pursuant to Condition No. 37 in Case No.",
     "plan_area": "Assigned",
-    "online": true
+    "online": true,
+    "v": 2
    },
    "parcel": {
     "type": "MultiPolygon",
@@ -6463,8 +6545,11 @@
    "first_seen": "2026-12-24T19:06:40+00:00",
    "notice": {
     "time": "9:00 a.m.",
+    "project": "The proposed project involves the continued use of an existing primary church, Los Angeles Baptist Church, and the construction, use, and maintenance of a new one-story, 6,035 square-foot accessory building and residential structure. The new structure will consist of a 3,900 square-foot dining room, kitchen, and restroom facility, a 1,135 square-foot three-bedroom residential unit, and an attached 1,000 square-foot three-bedroom Accessory Dwelling Unit (ADU).The project will provide 154 automobile parking spaces, two long-term bicycle parking spaces and four short-term bicycle parking spaces. There are six existing on-site trees and 15 street trees, with no proposed of tree removal. &HYNTSX.",
+    "requested": "1. Based on the whole of the administrative record, the Project is exempt from the California Environmental Quality Act (CEQA) pursuant to CEQA Guidelines, Section 15303, Class 3, and there is no substantial evidence demonstrating that an exception to a categorical exemption pursuant to CEQA Guidelines, Section 15300.2 applies. 2. Pursuant to LAMC Section 12.24-W,9, a conditional use to permit the continued primary church use and the construction, use and maintenance of a new 6,035 square-foot single family dwelling with attached 1,000 square foot ADU in the R1-1-CUGU zone. 3. Pursuant to LAMC Section 12.24 and City Ordinance No.186481, to allow the construction, maintenance and use of a new addition of 1,000 square feet attached three-bedroom ADU in the R1-1-CUGU zone otherwise required by LAMC Section 12.22 A.33.",
     "online": true,
-    "online_link": "https://planning-lacity-org.zoom.us/j/83219784486"
+    "online_link": "https://planning-lacity-org.zoom.us/j/83219784486",
+    "v": 2
    },
    "parcel": {
     "type": "MultiPolygon",
@@ -6579,7 +6664,9 @@
    ],
    "cancelled": false,
    "first_seen": "2026-12-24T19:06:40+00:00",
-   "notice": {},
+   "notice": {
+    "v": 2
+   },
    "parcel": {
     "type": "MultiPolygon",
     "coordinates": [
@@ -6638,8 +6725,12 @@
    "first_seen": "2026-12-24T19:06:40+00:00",
    "notice": {
     "time": "9:30 a.m.",
+    "short": "The construction of a new single-family dwelling, with attached garage, detached guest house, pool and spa, and deck.",
+    "project": "The construction of a 6,350 square-foot single-family dwelling, an attached 819 square-foot garage, a 761 square-foot detached guesthouse, retaining walls, pool, spa, pool deck, and landscaping on an undeveloped 215,580 square-foot lot. The Residential Floor Area is 7,930 square-feet. The maximum height is 25 feet. The project is located in the Mulholland Specific Plan Outer Corridor and subject to the Baseline Hillside Ordinance. The project is downslope and not Visible from the Mulholland Drive right-of-way. The project proposes a haul route, 2,273 cubic yards (cy) of cut, 1,650 cy of fill, zero cy of import, and 625 cy of export grading. The project proposes the removal of 21 protected trees to be replaced at a 4:1 ratio per the Protected Tree Ordinance. The proposed Project includes partial street widening of Multiview Drive. The project dedicates a 2.38 acre conservation easement as a wildlife corridor. The project includes wildlife friendly fencing to allow the movement of wildlife species. &HYNTSX.",
+    "requested": "1. The Zoning Administrator shall consider, pursuant to CEQA Guidelines Section 15074(b), the whole of the administrative record, including the Mitigated Negative Declaration, No.",
     "online": true,
-    "online_link": "https://planning-lacity-org.zoom.us/j/83219784486"
+    "online_link": "https://planning-lacity-org.zoom.us/j/83219784486",
+    "v": 2
    },
    "point": [
     -118.362469,
@@ -6667,8 +6758,12 @@
    "first_seen": "2026-12-24T19:06:40+00:00",
    "notice": {
     "time": "9:00 a.m.",
+    "short": "For the construction of new stairs, hedges, trash enclosure, walls, fences, and pedestrian and vehicular gates in the front and northerly side yards.",
+    "project": "The applicant requests an Adjustment to allow the construction, use, and maintenance of a new 16-foot 1-inch in height freestanding stairway, new 12-foot in height privacy hedges, trash enclosure, and 8-foot in height wall within the side yard setback along the northerly property line in conjunction with an existing single-family dwelling. The applicant also requests an Adjustment to allow the construction, use, and maintenance of an 8-foot in height vehicular access gate, 8-foot in height fence, 8-foot in height wall, and two 8-foot in height pedestrian gates within the front yard setback along the property line in conjunction with an existing single-family dwelling. &HYNTSX.",
+    "requested": "1. An exemption from CEQA pursuant to CEQA Guidelines Article 19, Section 15303, Class 3 (New Construction or Conversion of Small Structures), and there is no substantial evidence demonstrating that an exception to a categorical exemption pursuant to CEQA Guidelines, Section 15300.2 applies; and 2. Pursuant to Los Angeles Municipal Code (LAMC) Section 12.28 A of Chapter 1 and Section 13B.5.2 of Chapter 1A, an Adjustment to allow a zero-foot front yard setback and zero-foot northerly side yard setback in lieu of a 5-foot prevailing front yard setback and 10-foot side yard setback required by LAMC Section 12.21 C.10(a) of Chapter 1. 3. Pursuant to LAMC Section 12.28 A of Chapter 1 and Section 13B.5.2 of Chapter 1A, an Adjustment to allow a new 8-foot high vehicular access gate, 8-foot high fence, 8-foot high wall, and two 8-foot high pedestrian gates within the front yard setback in lieu of a maximum height of 3 feet 6 inches allowed by LAMC Section 12.22 C.20(f) of Chapter 1. 4. Pursuant to LAMC Section 12.28 A of Chapter 1 and Section 13B.5.2 of Chapter 1A, an Adjustment to allow a new 16-foot 1-inch high freestanding stairway, 12-foot high privacy hedges, 8-foot high wall, and trash enclosure within the northerly side yard setback in lieu of a maximum height of 6 feet allowed by LAMC Section 12.22 C.20(f) of Chapter 1.",
     "online": true,
-    "online_link": "https://planning-lacity-org.zoom.us/j/88336324836"
+    "online_link": "https://planning-lacity-org.zoom.us/j/88336324836",
+    "v": 2
    },
    "parcel": {
     "type": "MultiPolygon",
@@ -6785,8 +6880,12 @@
    "first_seen": "2026-12-24T19:06:40+00:00",
    "notice": {
     "time": "9:30 a.m.",
+    "short": "Bar/Lounge with full line of alcohol, pool tables, games machines and DJ for live entertainment (no dancing).",
+    "project": "The sale of full line of alcohol in conjunction with the addition of 952 square feet to an existing 909 square foot interior space and 180 square feet to an existing 180 square foot outdoor patio, resulting in a 1,861 square foot Bar/Lounge and 360 square foot outdoor area with 72 indoor and 24 outdoor seats. The project proposes joining two units, G and H, with an existing two (2) pool tables relocated to the expanded space, and two (2) new game machines added and a DJ for live entertainment (with no dancing). Proposed hours of operation are from 10:00 a.m. to 2:00 a.m., daily, in the (Q)C2-1 zone. ,JSJWFQ.",
+    "requested": "1. An Exemption from the California Environmental Quality Act (CEQA) pursuant to CEQA Guidelines, Article 19, Section 15301, Class 1 (Existing Facilities), and that there is no substantial evidence demonstrating that an exception to a Categorical Exemption pursuant to CEQA Guidelines, Section 15300.2 applies. 2. Pursuant to Los Angeles Municipal Code (LAMC) Chapter 1 Section 12.24 W.1 and Chapter 1A Section 13B.2.2, a Class 2 Conditional Use Permit to allow the sale of a full line of alcoholic beverages for on-site consumption in conjunction with the operation of an existing bar & lounge in the (Q)C2-1 zone. 3. Pursuant to LAMC Chapter 1 Section 12.24 W.27 and Chapter 1A Section 13B.2.2, a Class 2 Conditional Use to allow deviations from Mini-Shopping Center/Commercial Corner Development provisions to allow proposed hours of operation from 10:00 a.m. to 2:00 a.m., daily in lieu of 7:00 a.m. to 11:00 p.m.",
     "online": true,
-    "online_link": "https://planning-lacity-org.zoom.us/j/88336324836"
+    "online_link": "https://planning-lacity-org.zoom.us/j/88336324836",
+    "v": 2
    },
    "parcel": {
     "type": "MultiPolygon",
