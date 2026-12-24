@@ -30,6 +30,7 @@ ROOT = Path(__file__).resolve().parents[2]
 SNAPSHOT = ROOT / "data" / "sources" / "bos-calendar.json"
 HALL = {"venue": "Board Hearing Room 381B, Kenneth Hahn Hall of Administration", "address": "500 W Temple St, Los Angeles, CA 90012"}
 PW_ID = re.compile(r"\b[A-Z]{3,4}\d{6,7}\b")
+PARSER_V = 2
 MONTHS = "January|February|March|April|May|June|July|August|September|October|November|December"
 
 
@@ -61,7 +62,8 @@ def calendar_file(page_html: str) -> str | None:
 
 def rows_of(agenda_html: str) -> list[str]:
     """The agenda HTML is a PDF turned into rows of <div class="agenda-row">: one text line each."""
-    rows = re.findall(r'<div class="agenda-row[^"]*"[^>]*>([\s\S]*?)</div>', agenda_html)
+    # a row can hold several cells (the item number, then its title), so split at row starts
+    rows = [re.sub(r'^[^>]*>', "", r, count=1) for r in agenda_html.split('<div class="agenda-row')[1:]]
     if not rows:     # fall back to plain lines if the markup changes
         rows = re.split(r"<br\s*/?>|</p>|</div>", agenda_html)
     clean = [re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", r))).strip() for r in rows]
@@ -161,7 +163,7 @@ def run(path: Path, budget_s: int = 240) -> list[dict]:
                                             "kind": "regular", **HALL, "cancelled": False, "items": []})
         old = prev.get(link["date"], {})
         try:
-            if old.get("agenda_url" if not link["supplemental"] else "supplemental_url") == link["url"] and old.get("items"):
+            if old.get("agenda_url" if not link["supplemental"] else "supplemental_url") == link["url"] and old.get("items") and old.get("v") == PARSER_V:
                 parsed = {"items": [i for i in old["items"] if bool(i.get("supplemental")) == link["supplemental"]],
                           "time": old.get("time_listed"), "cancelled": old.get("cancelled", False)}
             else:
@@ -175,7 +177,7 @@ def run(path: Path, budget_s: int = 240) -> list[dict]:
             rec["supplemental_url"] = link["url"]
             rec["items"] = [i for i in rec["items"] if not i.get("supplemental")] + parsed["items"]
         else:
-            rec.update({"agenda_url": link["url"], "source_url": link["url"], "from": "posted agenda",
+            rec.update({"v": PARSER_V, "agenda_url": link["url"], "source_url": link["url"], "from": "posted agenda",
                         "time_listed": parsed.get("time") or rec.get("time_listed"),
                         "cancelled": parsed.get("cancelled", False) or rec.get("cancelled", False)})
             if parsed.get("kind"):

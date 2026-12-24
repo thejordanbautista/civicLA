@@ -81,7 +81,7 @@ def agenda_refs(url: str) -> dict:
     text = re.sub(r"\s+", " ", " ".join((p.extract_text() or "") for p in pdf.pages[:12]))
     cases = sorted(set(CASE.findall(text)))
     addrs = []
-    for m in ADDR.finditer(text):
+    for m in re.finditer(ADDR, text):
         a = m.group(0).strip(" ,.")
         if a not in addrs and len(addrs) < 25:
             addrs.append(a)
@@ -109,6 +109,8 @@ def run(path: Path, budget_s: int = 360) -> list[dict]:
         for e in rows:
             title = clean_title(e.get("rawtitle") or e.get("title"))
             if kind == "board" and (not BOARDS.search(title) or SKIP_BOARDS.search(title)):
+                continue
+            if re.search(r"Candidate Filing|Election Day|Voting (?:Center|Location)|Polling", title, re.I):
                 continue
             key = e.get("externalid") or e.get("id")
             council = council_of(title) if kind == "nc" else None
