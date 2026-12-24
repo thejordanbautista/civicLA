@@ -15,7 +15,7 @@
   document.title = `${p.name} · coplanla`;
   const now = new Date();
   const evs = events.filter(e => e.project_id === p.id).sort((a, b) => a.start.localeCompare(b.start));
-  const upcoming = evs.filter(e => new Date(e.end || e.start) >= now);
+  const upcoming = C.upcomingOf(evs);
   const meet = upcoming.find(e => e.kind !== "comment_deadline");
   const due = upcoming.find(e => e.kind === "comment_deadline");
   const first = meet || due;
@@ -32,6 +32,7 @@
     ["Address", p.address ? p.address.replace(/, CA\s*\d*$/, "") : ""],
     ["Community plan area", p.plan_area],
     ["Case number", p.case],
+    ["Being asked for", (p.requests || []).length ? C.listNames(p.requests) : ""],
     ...milestoneRows(p.milestones),
   ].filter(([, v]) => v);
 
@@ -54,6 +55,10 @@
       // "Expected finish" and "Construction ends" on the same day say the same thing once
       .filter((row, i, all) => !(row[0] === "Expected finish" && all.some(r => r[0] === "Construction ends" && r[1] === row[1])));
   }
+  const tpLinks = !first ? [] : [
+    first.agenda_url && first.agenda_url !== first.source_url ? `<a href="${esc(first.agenda_url)}" target="_blank" rel="noopener">Agenda ↗</a>` : "",
+    first.online_link ? `<a href="${esc(first.online_link)}" target="_blank" rel="noopener">Join online ↗</a>` : "",
+    first.comment_url ? `<a href="${esc(first.comment_url)}" target="_blank" rel="noopener">Send a written comment ↗</a>` : ""].filter(Boolean);
   const takePart = first ? `
     <aside class="takepart" aria-labelledby="tp">
       <h2 id="tp" class="eyebrow">Next chance to take part</h2>
@@ -61,10 +66,13 @@
         <span class="nd"><span class="nd-m">${F.month(first.start)}</span><span class="nd-d">${F.dom(first.start)}</span></span>
         <span><span class="muted small">${F.weekday(first.start)} · ${C.inDays(first.start).toLowerCase()}</span><br>
           <b class="tp-what">${C.eventLabel(first)}</b><br>
-          ${first.kind !== "comment_deadline" ? `${F.time(first.start)}${first.end ? "–" + F.time(first.end) : ""}` : "Comment period closes"}</span>
+          ${first.kind !== "comment_deadline" ? F.hours(first) : "Comment period closes"}</span>
       </div>
+      ${first.item_text ? `<p class="tp-item"><span class="muted small">${esc(first.title)}</span><br>${esc(first.item_text)}</p>` : ""}
       ${first.venue ? `<p class="tp-where">${esc(first.venue)}${first.address ? `<br><span class="muted">${esc(first.address)}</span>` : ""}</p>` : ""}
-      <a class="btn" href="${esc(first.source_url)}" target="_blank" rel="noopener">Official ${first.kind === "comment_deadline" ? "notice" : "meeting notice"} ↗</a>
+      <a class="btn" href="${esc(first.source_url || first.agenda_url)}" target="_blank" rel="noopener">${first.kind === "comment_deadline" ? "Official notice" : first.kind === "hearing" ? "Hearing notice" : "Meeting notice"} ↗</a>
+      ${tpLinks.length ? `<p class="tp-links">${tpLinks.join("")}</p>` : ""}
+      ${first.time_tbd ? `<p class="muted small">The agency hasn't posted a start time yet. The notice will have it.</p>` : ""}
       ${due && due !== first ? `<div class="tp-due"><span><b>Comments due ${F.day(due.start)}</b><br><span class="muted small">${C.inDays(due.start)}</span></span>
         <a href="${esc(due.source_url)}" target="_blank" rel="noopener">How to comment ↗</a></div>` : ""}
       ${upcoming.length > 2 || (upcoming.length === 2 && !(due && due !== first)) ? `<a class="small-link" href="#dates">${upcoming.length - (due && due !== first ? 2 : 1)} more upcoming date${upcoming.length > 3 ? "s" : ""}</a>` : ""}
@@ -105,9 +113,11 @@
       text: `${e.title}: ${Object.entries(h.previous).map(([k, v]) => `${k === "start" ? "time" : k} changed (was ${k === "start" || k === "end" ? F.day(v) + " " + F.time(v) : v})`).join(", ")}`, src: h.source }))),
   ].filter(c => c.date).sort((a, b) => b.date.localeCompare(a.date));
   const dateRow = e => {
-    const past = new Date(e.end || e.start) < now;
-    return `<li class="${past ? "past" : ""}"><b>${F.day(e.start)}</b><span><b>${C.eventLabel(e)}</b>${e.status === "rescheduled" ? ` <span class="flag">Rescheduled</span>` : ""}<br>
-      <span class="muted">${e.kind === "comment_deadline" ? "Comment period closes" : esc([e.venue, e.kind !== "comment_deadline" ? F.time(e.start) : ""].filter(Boolean).join(" · "))}</span>
+    const past = !upcoming.includes(e) && e.status !== "cancelled";
+    const cancelled = e.status === "cancelled";
+    return `<li class="${past || cancelled ? "past" : ""}"><b>${F.day(e.start)}</b><span><a href="${esc(e.source_url || e.agenda_url || "")}" target="_blank" rel="noopener"><b>${esc(e.kind === "comment_deadline" ? C.eventLabel(e) : e.title || C.eventLabel(e))}</b></a>${e.status === "rescheduled" ? ` <span class="flag">Rescheduled</span>` : ""}${cancelled ? ` <span class="flag">Cancelled</span>` : ""}<br>
+      ${e.item_text ? `<span>${esc(e.item_text)}</span><br>` : ""}
+      <span class="muted">${e.kind === "comment_deadline" ? "Comment period closes" : esc([e.venue, F.hours(e)].filter(Boolean).join(" · "))}</span>
       ${past ? `<span class="muted small"> · past</span>` : ""}</span></li>`;
   };
 
@@ -205,17 +215,7 @@
 
   // Calendar file for upcoming dates (no account, nothing stored)
   const ics = document.getElementById("ics");
-  if (ics) ics.onclick = () => {
-    const stamp = d => new Date(d).toISOString().replace(/[-:]/g, "").replace(/\.\d{3}/, "");
-    const lines = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//coplanla//EN"];
-    upcoming.forEach(e => lines.push("BEGIN:VEVENT", `UID:${e.id}@coplanla`, `DTSTAMP:${stamp(new Date())}`, `DTSTART:${stamp(e.start)}`,
-      `DTEND:${stamp(e.end || new Date(Date.parse(e.start) + 36e5))}`, `SUMMARY:${C.eventLabel(e)}: ${p.name}`,
-      `LOCATION:${[e.venue, e.address].filter(Boolean).join(", ").replace(/,/g, "\\,")}`, `URL:${e.source_url}`, "END:VEVENT"));
-    lines.push("END:VCALENDAR");
-    const a = document.createElement("a");
-    a.href = URL.createObjectURL(new Blob([lines.join("\r\n")], { type: "text/calendar" }));
-    a.download = `${p.id}.ics`; a.click(); URL.revokeObjectURL(a.href);
-  };
+  if (ics) ics.onclick = () => CivicCalendar.download(upcoming, p.id, C.eventLabel);
 
   // ---------- map ----------
   const mapEl = document.getElementById("map");

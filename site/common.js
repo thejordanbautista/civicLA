@@ -339,9 +339,16 @@ window.Civic = (function () {
     dom: iso => new Date(iso).toLocaleDateString("en-US", { ...TZ, day: "numeric" }),
     weekday: iso => new Date(iso).toLocaleDateString("en-US", { ...TZ, weekday: "long" }),
   };
+  // An event's time of day: "10 am", "6–8 pm", or "Time not posted yet" when the agency hasn't published one.
+  fmt.hours = e => e.time_tbd ? "Time not posted yet" : fmt.time(e.start) + (e.end ? "–" + fmt.time(e.end) : "");
+  // "Tue, Jan 6 · 10 am"; a comment deadline is just its day.
+  fmt.when = e => e.kind === "comment_deadline" ? fmt.day(e.start) : `${fmt.day(e.start)} · ${fmt.hours(e)}`;
   const eventLabel = e => e.kind === "comment_deadline" ? "Comments due" : e.kind === "hearing" ? "Public hearing" : "Public meeting";
-  const inDays = iso => { const n = Math.ceil((new Date(iso) - new Date()) / 864e5); return n <= 0 ? "Today" : n === 1 ? "Tomorrow" : `In ${n} days`; };
+  const inDays = iso => typeof CivicCalendar !== "undefined" ? CivicCalendar.inDays(iso)
+    : (n => n <= 0 ? "Today" : n === 1 ? "Tomorrow" : `In ${n} days`)(Math.ceil((new Date(iso) - new Date()) / 864e5));
+  const upcomingOf = events => typeof CivicCalendar !== "undefined" ? CivicCalendar.upcoming(events)
+    : events.filter(e => e.status !== "cancelled" && new Date(e.end || e.start) >= new Date()).sort((a, b) => a.start.localeCompare(b.start));
   const listNames = list => list.length <= 2 ? list.join(" and ") : list.slice(0, -1).join(", ") + " and " + list.at(-1);
 
-  return { projectLayers, showProjects, fadeOthers, highlightProject, CLICKABLE, makeSearch, fmt, eventLabel, inDays, listNames, KIND, esc, norm, getJSON, placeIndex, phaseIcon, PHASES, hoverTip, reduceMotion, miles, circle, mask, bounds, tidy, fc, mapReady, keepPopupInView, frame };
+  return { projectLayers, showProjects, fadeOthers, highlightProject, CLICKABLE, makeSearch, fmt, eventLabel, inDays, upcomingOf, listNames, KIND, esc, norm, getJSON, placeIndex, phaseIcon, PHASES, hoverTip, reduceMotion, miles, circle, mask, bounds, tidy, fc, mapReady, keepPopupInView, frame };
 })();

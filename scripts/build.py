@@ -1019,6 +1019,8 @@ def main() -> None:
     add_caltrans(projects, events, features, places)
     add_metrolink(projects, events, features, places, shape_report, recipes)
     add_metro_events(projects, events, features)
+    import build_meetings
+    meetings = build_meetings.add_meetings(sys.modules[__name__], projects, events, features, places)
     for pr in projects:
         pr.setdefault("mapped", True)
     projects.sort(key=lambda pr: (not pr["mapped"], pr["name"].lower()))
@@ -1057,6 +1059,7 @@ def main() -> None:
             same.sort(key=lambda p: p["id"])
             for i, p in enumerate(same, 1):
                 p["name"] += f" ({i} of {len(same)})"
+    dump("meetings.json", meetings)
     dump("projects.json", projects)
     dump("events.json", events)
     dump("map.geojson", {"type": "FeatureCollection", "features": features})

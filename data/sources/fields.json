@@ -781,6 +781,112 @@
     "paths"
    ],
    "checked": "2026-12-18"
+  },
+  {
+   "id": "lacity-hearings",
+   "agency": "LA City Planning",
+   "status": "live",
+   "importer": "scripts/importers/lacity_hearings.py",
+   "catalog": "data/catalog/lacity-hearings.json",
+   "collection": "cases",
+   "id_field": "id",
+   "public_page": "https://planning.lacity.gov/about/commissions-boards-hearings",
+   "endpoints": [
+    {
+     "name": "case hearings",
+     "method": "GET JSON",
+     "url": "https://planning.lacity.gov/dcpapi2/meetings/api/all/hearings/<year>"
+    },
+    {
+     "name": "commission meetings",
+     "method": "GET JSON",
+     "url": "https://planning.lacity.gov/dcpapi2/meetings/api/all/commissions/<year>"
+    },
+    {
+     "name": "hearing notice / agenda",
+     "method": "GET PDF",
+     "url": "https://planning.lacity.gov/dcpapi2/meetings/document/<id>"
+    }
+   ],
+   "fields": [
+    "case",
+    "date",
+    "body",
+    "address",
+    "council_district",
+    "notice.time",
+    "notice.project",
+    "asks",
+    "parcel"
+   ],
+   "freshness_signal": "new case@date row, or a changed notice link"
+  },
+  {
+   "id": "lacity-council",
+   "agency": "LA City Council and committees",
+   "status": "live",
+   "importer": "scripts/importers/lacity_council.py",
+   "catalog": "data/catalog/lacity-council.json",
+   "collection": "meetings",
+   "id_field": "id",
+   "public_page": "https://lacity.primegov.com/public/portal",
+   "endpoints": [
+    {
+     "name": "upcoming meetings",
+     "method": "GET JSON",
+     "url": "https://lacity.primegov.com/api/v2/PublicPortal/ListUpcomingMeetings"
+    },
+    {
+     "name": "this year's meetings",
+     "method": "GET JSON",
+     "url": "https://lacity.primegov.com/api/v2/PublicPortal/ListArchivedMeetings?year=<year>"
+    },
+    {
+     "name": "HTML agenda",
+     "method": "GET HTML",
+     "url": "https://lacity.primegov.com/Portal/Meeting?meetingTemplateId=<templateId>"
+    }
+   ],
+   "fields": [
+    "body",
+    "start",
+    "cancelled",
+    "items[].council_file",
+    "items[].cases",
+    "items[].addresses"
+   ],
+   "freshness_signal": "new meeting id, or a new agenda templateId"
+  },
+  {
+   "id": "legistar-site",
+   "agency": "LA Metro, LA County Planning, Culver City (Legistar public calendars)",
+   "status": "live",
+   "importer": "scripts/importers/legistar_site.py",
+   "catalog": "data/catalog/legistar-site.json",
+   "collection": "meetings",
+   "id_field": "host:id",
+   "endpoints": [
+    {
+     "name": "calendar (this month / next month)",
+     "method": "GET + POST HTML form",
+     "url": "https://<client>.legistar.com/Calendar.aspx"
+    },
+    {
+     "name": "agenda items",
+     "method": "GET HTML",
+     "url": "https://<client>.legistar.com/MeetingDetail.aspx?ID=<id>"
+    }
+   ],
+   "fields": [
+    "body",
+    "date",
+    "time",
+    "location",
+    "cancelled",
+    "items[].file",
+    "items[].title"
+   ],
+   "note": "Used because the Legistar Web API answers 403 for Metro from GitHub Actions."
   }
  ]
 }

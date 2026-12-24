@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Calendar · coplanla</title>
+  <meta name="description" content="Public hearings, comment deadlines and agency meetings for projects in Los Angeles County, from official sources.">
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600..800&family=Public+Sans:ital,wght@0,400..800;1,400&display=swap" rel="stylesheet">
+  <link href="tokens.css" rel="stylesheet">
+  <link href="styles.css" rel="stylesheet">
+</head>
+<body class="pp cal">
+  <header class="top bar">
+    <a class="logo" href="./">coplan<span>la</span></a>
+    <nav class="mainnav" aria-label="Main">
+      <a href="projects.html">Projects</a>
+      <a href="calendar.html" aria-current="page">Calendar</a>
+      <a href="places.html">All places</a>
+    </nav>
+  </header>
+
+  <section class="pp-head cal-head">
+    <div class="pp-title">
+      <div>
+        <h1>Calendar</h1>
+        <p class="muted">Every upcoming hearing, comment deadline and agency meeting coplanla tracks. Times are Los Angeles time.</p>
+      </div>
+      <button type="button" class="btn" id="save" hidden>Save to my calendar</button>
+    </div>
+    <div class="cal-filters" role="group" aria-label="Show">
+      <div class="seg" id="kind" role="radiogroup" aria-label="Kind of date">
+        <button type="button" role="radio" aria-checked="true" data-k="all">Everything</button>
+        <button type="button" role="radio" aria-checked="false" data-k="speak">Hearings and deadlines</button>
+        <button type="button" role="radio" aria-checked="false" data-k="projects">On a tracked project</button>
+      </div>
+      <details class="dd" id="dd-agency">
+        <summary>Agency</summary>
+        <div class="dd-panel" id="a-list"></div>
+      </details>
+    </div>
+  </section>
+
+  <main class="cal-main" aria-live="polite">
+    <p id="summary" class="pp-summary"></p>
+    <div id="days"></div>
+    <section class="cal-how">
+      <h2>How these meetings work</h2>
+      <div class="how-grid">
+        <div><b>Public hearing</b><p>A decision-maker hears from the applicant and the public on one project, then decides or recommends. Anyone can speak, usually for one or two minutes.</p></div>
+        <div><b>Comments due</b><p>The last day to send written comments on an environmental report or plan. Comments go into the official record and the agency has to respond to them.</p></div>
+        <div><b>Agency meeting</b><p>A board, council or commission meeting with many items. Public comment is taken on agenda items; the agenda says how to join in person, online or by phone.</p></div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    Open source · <a href="https://github.com/thejordanbautista/civicLA">Code and data</a> ·
+    <a href="https://github.com/thejordanbautista/civicLA/issues/new">Report a correction</a>
+  </footer>
+
+  <script src="config.js"></script>
+  <script src="calendar.js"></script>
+  <script src="common.js"></script>
+  <script src="calendar-page.js"></script>
+</body>
+</html>

@@ -16,6 +16,7 @@
     <a class="logo" href="./">coplan<span>la</span></a>
     <nav class="mainnav" aria-label="Main">
       <a href="projects.html">Projects</a>
+      <a href="calendar.html">Calendar</a>
       <a href="places.html">All places</a>
     </nav>
   </header>
@@ -47,6 +48,8 @@
     <section class="upcoming">
       <h2>Upcoming</h2>
       <ol id="list"></ol>
+      <button class="linkish" id="calendar-download" type="button" hidden></button>
+      <a class="small-link" href="calendar.html">Full calendar, including every agency meeting →</a>
       <p class="fine">Checked daily against official agency pages. Every item links to its source.</p>
     </section>
 
@@ -69,6 +72,7 @@
 
   <script src="https://api.mapbox.com/mapbox-gl-js/v3.8.0/mapbox-gl.js"></script>
   <script src="config.js"></script>
+  <script src="calendar.js"></script>
   <script src="common.js"></script>
   <script src="app.js"></script>
 </body>

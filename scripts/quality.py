@@ -93,6 +93,18 @@ def main() -> int:
     ev = json.loads((SITE / "events.json").read_text())
     if not isinstance(ev if isinstance(ev, list) else ev.get("events"), list):
         rep["errors"].append({"id": "events.json", "name": "", "agency": "", "problem": "events.json is not a list"})
+    mt = json.loads((SITE / "meetings.json").read_text()) if (SITE / "meetings.json").exists() else []
+    if not isinstance(mt, list):
+        rep["errors"].append({"id": "meetings.json", "name": "", "agency": "", "problem": "meetings.json is not a list"})
+    ids = {p["id"] for p in projects}
+    evs = ev if isinstance(ev, list) else ev.get("events", [])
+    for e in evs:
+        if e.get("project_id") not in ids:
+            rep["errors"].append({"id": e.get("id", ""), "name": "", "agency": "", "problem": "date points to a project that isn't on the site"})
+        elif not str(e.get("start", ""))[:4].isdigit():
+            rep["errors"].append({"id": e.get("id", ""), "name": "", "agency": "", "problem": "date has no start"})
+    print(f"calendar: {len(evs)} project dates ({sum(1 for e in evs if e.get('time_tbd'))} without a posted time), "
+          f"{len(mt)} agency meetings, {sum(1 for m in mt if m.get('projects'))} with a tracked project on the agenda")
     (ROOT / "data" / "quality.json").write_text(json.dumps(rep, indent=1, ensure_ascii=False) + "\n")
     print(f"quality: {rep['projects']} projects, {rep['mapped']} on the map, "
           f"{len(rep['errors'])} errors, {len(rep['warnings'])} warnings")

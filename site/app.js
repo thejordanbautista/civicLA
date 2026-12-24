@@ -24,7 +24,7 @@
   const S = C.makeSearch(projects, P, corridorDefs);
   const resolveCorridor = S.resolveCorridor, classify = S.classify;
   const now = new Date();
-  const upcoming = events.filter(e => new Date(e.end || e.start) >= now);
+  const upcoming = C.upcomingOf(events);
 
   // ---------- state ----------
   const state = { places: [], near: null, notes: [], unknown: [], text: "", on: [] };
@@ -54,8 +54,8 @@
   const tz = { timeZone: "America/Los_Angeles" };
   const day = iso => new Date(iso).toLocaleDateString("en-US", { ...tz, weekday: "short", month: "short", day: "numeric" });
   const time = C.fmt.time;
-  const label = e => e.kind === "comment_deadline" ? "Comments due" : "Public meeting";
-  const when = e => e.kind === "comment_deadline" ? day(e.start) : `${day(e.start)} · ${time(e.start)}${e.end ? "–" + time(e.end) : ""}`;
+  const label = C.eventLabel;
+  const when = C.fmt.when;
   const names = list => list.length <= 2 ? list.join(" and ") : list.slice(0, -1).join(", ") + " and " + list.at(-1);
 
   // ---------- which projects match ----------
@@ -153,14 +153,12 @@
     for (const e of items) if (picked.length < 3 && !picked.includes(e)) picked.push(e);
     const el = document.getElementById("next");
     el.hidden = !picked.length;
-    const daysTo = iso => Math.ceil((new Date(iso) - now) / 864e5);
-    const inDays = n => n <= 0 ? "Today" : n === 1 ? "Tomorrow" : `In ${n} days`;
     el.innerHTML = `<h2 class="sr">Next dates</h2>` + picked.map(e => {
       const d = new Date(e.start);
       return `<a class="next-card" href="project.html?id=${encodeURIComponent(e.project_id)}">
         <span class="nd"><span class="nd-m">${d.toLocaleDateString("en-US", { ...tz, month: "short" })}</span><span class="nd-d">${d.toLocaleDateString("en-US", { ...tz, day: "numeric" })}</span></span>
         <span class="nc">
-          <span class="nc-when">${label(e)} · ${inDays(daysTo(e.start)).toLowerCase()}</span>
+          <span class="nc-when">${label(e)} · ${C.inDays(e.start).toLowerCase()}</span>
           <b class="nc-title">${esc(e.project_name)}</b>
         </span><span class="pc-go" aria-hidden="true">→</span></a>`;
     }).join("");
@@ -176,6 +174,12 @@
     }
     const items = upcoming.filter(e => ids.has(e.project_id));
     renderNext(items);
+    const cal = document.getElementById("calendar-download");
+    if (cal) {
+      cal.hidden = !items.length;
+      cal.textContent = items.length === 1 ? "Save this date to your calendar" : `Save these ${items.length} dates to your calendar`;
+      cal.onclick = () => CivicCalendar.download(items, "coplanla-dates", C.eventLabel);
+    }
     document.getElementById("list").innerHTML = items.map(e => `
       <li><a href="project.html?id=${encodeURIComponent(e.project_id)}">
         <b class="d">${day(e.start)}</b>

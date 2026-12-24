@@ -16,10 +16,10 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
-from importers import caltrans_shopp, lacity_eir, lacounty_pw, legistar, metro_directory, metro_events, metro_gis, metro_gtfs, metrolink_score  # noqa: E402
+from importers import caltrans_shopp, lacity_council, lacity_eir, lacity_hearings, lacounty_pw, legistar_site, metro_directory, metro_events, metro_gis, metro_gtfs, metrolink_score  # noqa: E402
 
 CAT = ROOT / "data" / "catalog"
-LEGISTAR_CLIENTS = {"metro": "LA Metro Board of Directors and committees"}
+
 
 
 def main() -> int:
@@ -59,15 +59,15 @@ def main() -> int:
         traceback.print_exc()
         status["lacity-eir"] = f"failed: {exc}"
 
-    for client, label in LEGISTAR_CLIENTS.items():
+    # Meetings and hearings: City Planning, City Council and committees, Legistar agencies.
+    # (The Legistar Web API answers 403 for Metro, so legistar_site reads the public calendar pages instead.)
+    for key, mod in (("lacity-hearings", lacity_hearings), ("lacity-council", lacity_council), ("legistar-site", legistar_site)):
         try:
-            events = legistar.upcoming(client)
-            (CAT / f"legistar-{client}.json").write_text(json.dumps(
-                {"label": label, "checked": now, "events": events}, indent=1, ensure_ascii=False) + "\n")
-            status[f"legistar-{client}"] = f"ok, {len(events)} upcoming"
+            rows = mod.run(CAT / f"{key}.json")
+            status[key] = f"ok, {len(rows)} kept"
         except Exception as exc:
             traceback.print_exc()
-            status[f"legistar-{client}"] = f"failed: {exc}"
+            status[key] = f"failed: {exc}"
 
     review_path.write_text(json.dumps(review[-2000:], indent=1, ensure_ascii=False) + "\n")
     (CAT / "status.json").write_text(json.dumps({"checked": now, "sources": status}, indent=1) + "\n")
