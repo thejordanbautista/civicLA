@@ -1,28 +1,7 @@
 {
  "source": "https://www.metro.net/wp-json/widget-for-eventbrite-api/v1/eb_events",
- "checked": "2026-12-24T22:59:22+00:00",
+ "checked": "2026-12-24T23:08:12+00:00",
  "events": {
-  "1998391024349": {
-   "id": "1998391024349",
-   "title": "Ella's Coffee Bar - Station Activation",
-   "url": "https://www.eventbrite.com/e/ellas-coffee-bar-station-activation-tickets-1998391024349",
-   "excerpt": "Ella’s Coffee Bar transforms the Wilshire/Fairfax Plaza by bringing fresh, handcrafted coffee with local flavor to our D Line riders.",
-   "start": "2026-12-24T08:00:00",
-   "end": "2026-12-24T15:00:00",
-   "first_seen": "2026-12-23T19:38:55+00:00",
-   "details": {
-    "online": false,
-    "venue": "El Monte Station",
-    "address": "3501 Santa Anita Avenue, El Monte, CA 91731, El Monte, CA",
-    "coords": [
-     -118.042278,
-     34.072023
-    ],
-    "description": "Ella’s Coffee Bar transforms the Wilshire/Fairfax Plaza by bringing fresh, handcrafted coffee with local flavor to our D Line riders.",
-    "start": "2026-12-24T08:00:00-08:00",
-    "end": "2026-12-24T15:00:00-08:00"
-   }
-  },
   "1998386294201": {
    "id": "1998386294201",
    "title": "Crenshaw Coffee - Station Activation",
@@ -72,6 +51,16 @@
    "start": "2026-12-26T12:00:00",
    "end": "2026-12-26T16:00:00",
    "first_seen": "2026-12-24T19:03:25+00:00",
+   "details": {}
+  },
+  "2000204246746": {
+   "id": "2000204246746",
+   "title": "Farm Habit Farmers Market La Brea - Station Activation",
+   "url": "https://www.eventbrite.com/e/farm-habit-farmers-market-la-brea-station-activation-tickets-2000204246746",
+   "excerpt": "The Farm Habit Farmers Market brings locally grown produce, artisan goods, and handcrafted products to the La Brea Station every Sunday",
+   "start": "2026-12-27T10:00:00",
+   "end": "2026-12-27T12:00:00",
+   "first_seen": "2026-12-24T23:08:12+00:00",
    "details": {}
   }
  }
