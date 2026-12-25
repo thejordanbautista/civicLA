@@ -1,42 +1,11 @@
 {
- "generated": "2026-12-25T17:50:41+00:00",
+ "generated": "2026-12-25T17:57:28+00:00",
  "counts": {
   "new": 0,
-  "changed": 3,
+  "changed": 0,
   "missing": 0,
   "back": 0
  },
  "sources_failing": {},
- "changes": [
-  {
-   "source": "lacounty-pw",
-   "id": "SWQ0000010",
-   "kind": "changed",
-   "fields": [
-    "start"
-   ],
-   "url": null,
-   "title": "Bassett High School Stormwater Capture"
-  },
-  {
-   "source": "lacounty-pw",
-   "id": "WWD2900055",
-   "kind": "changed",
-   "fields": [
-    "start"
-   ],
-   "url": null,
-   "title": "District 29 Creek Crossings Repairs"
-  },
-  {
-   "source": "lacounty-pw",
-   "id": "WWD2900065",
-   "kind": "changed",
-   "fields": [
-    "costs"
-   ],
-   "url": null,
-   "title": "Upper Encinal Tank Improvement"
-  }
- ]
+ "changes": []
 }
