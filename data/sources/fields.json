@@ -450,9 +450,10 @@
    ],
    "known_gaps": [
     "Site shows 31 of ~296 catalogued cases. Hearing calendar and non-EIR cases not yet read.",
-    "2026-12-21 job: status.json says 13 new/changed but changes.json has no lacity-eir entries; the diff isn't reaching changes.json."
+    "2026-12-21 job: status.json says 13 new/changed but changes.json has no lacity-eir entries; the diff isn't reaching changes.json.",
+    "2026-12-25 job: status.json says 'ok, 13 new/changed' but changes.json lists 0 changes (same mismatch as 12-22). Either the status count or the changes writer is wrong."
    ],
-   "checked": "2026-12-18"
+   "checked": "2026-12-25"
   },
   {
    "id": "metrolink-score",
@@ -582,8 +583,9 @@
    "access": {
     "github_actions": "403 for metro (2026-12-20 status.json), even with Accept: application/json; likely the runner's IP",
     "browser": "ok, no key (tested 2026-12-17/18 for metro, octa, lacounty, lacdrp, sanbernardino)",
-    "review_task_shell": "blocked by the workspace proxy (host not on the allowed-domains list; 2026-12-17, 19, 20, 21, 23, 24)",
-    "review_task_webfetch": "blocked: each URL needs a permission approval nobody answers in a scheduled run (2026-12-20)"
+    "review_task_shell": "blocked by the workspace proxy (host not on the allowed-domains list; 2026-12-17, 19, 20, 21, 23, 24, 25)",
+    "review_task_webfetch": "blocked: each URL needs a permission approval nobody answers in a scheduled run (2026-12-20)",
+    "review_task_browser": "no browser tools in the scheduled session (2026-12-25)"
    },
    "fields": [
     {
@@ -606,7 +608,7 @@
     "Runs from a browser (daily review task) until the job can reach it.",
     "2026-12-19/20/21/22/23/24: scheduled review runs had no browser tools; workspace proxy refuses webapi.legistar.com and WebFetch needs interactive approval, so legistar-<client>.json has never been written. Fix: allow webapi.legistar.com in claude.ai Settings > Capabilities, or make the scheduled task require the computer (built-in browser)."
    ],
-   "checked": "2026-12-24"
+   "checked": "2026-12-25"
   },
   {
    "id": "ceqanet",
@@ -927,13 +929,14 @@
     "items[].title"
    ],
    "note": "Uses the official Web API where the agency allows it without a token (LA County Planning, Culver City); falls back to the calendar page. Metro requires a token.",
-   "checked": "2026-12-24",
+   "checked": "2026-12-25",
    "access": {
     "github_actions": "403 for metro, lacdrp and culver-city .legistar.com (2026-12-24 job log)",
     "review_task_shell": "blocked by the workspace proxy (2026-12-24)"
    },
    "known_gaps": [
-    "2026-12-24 job: all 3 hosts returned 403, yet status.json says 'ok, 0 kept'. The status should report a failure. Same datacenter-IP block as the webapi.legistar.com importer."
+    "2026-12-24 job: all 3 hosts returned 403, yet status.json says 'ok, 0 kept'. The status should report a failure. Same datacenter-IP block as the webapi.legistar.com importer.",
+    "2026-12-25 job: still 'ok, 0 kept' after the Web API fallback for lacdrp / culver-city landed on main; check the job log for whether the Web API path also got 403."
    ]
   },
   {
