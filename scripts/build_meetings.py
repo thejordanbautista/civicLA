@@ -360,7 +360,7 @@ def add_meetings(B, projects, events, features, places) -> list[dict]:
                                 "meeting_id": "lg-" + B._slug(key)}, coords)
         meetings.append({"id": "lg-" + B._slug(key), "agency": rec["agency"], "body": rec["body"], "start": start, "time_tbd": tbd,
                          "venue": venue, "coords": coords, "address": rec.get("address"),
-                         "comment_url": "https://www.metro.net/about/board/" if rec["agency"] == "LA Metro" else None, "agenda_url": rec.get("agenda_url"), "detail_url": rec.get("detail_url"),
+                         "agenda_url": rec.get("agenda_url"), "detail_url": rec.get("detail_url"),
                          "ical_url": rec.get("ical_url"), "cancelled": rec.get("cancelled", False),
                          "items": len(rec.get("items") or []),
                          "topics": [first_sentences(i.get("title") or "", 1, 160) for i in (rec.get("items") or [])
