@@ -1,28 +1,7 @@
 {
  "source": "https://www.metro.net/wp-json/widget-for-eventbrite-api/v1/eb_events",
- "checked": "2026-12-25T17:52:48+00:00",
+ "checked": "2026-12-25T19:22:38+00:00",
  "events": {
-  "1998386294201": {
-   "id": "1998386294201",
-   "title": "Crenshaw Coffee - Station Activation",
-   "url": "https://www.eventbrite.com/e/crenshaw-coffee-station-activation-tickets-1998386294201",
-   "excerpt": "Grab a cup of high-quality, craft coffee on the Wilshire/La Brea plaza that gives back to the community with Crenshaw Coffee.",
-   "start": "2026-12-25T07:00:00",
-   "end": "2026-12-25T11:00:00",
-   "first_seen": "2026-12-23T19:38:55+00:00",
-   "details": {
-    "online": false,
-    "venue": "Wilshire/La Brea D Line Station",
-    "address": "5301 Wilshire Boulevard, Los Angeles, CA 90036, Los Angeles, CA",
-    "coords": [
-     -118.345167,
-     34.062361
-    ],
-    "description": "Grab a cup of high-quality, craft coffee on the Wilshire/La Brea plaza that gives back to the community with Crenshaw Coffee.",
-    "start": "2026-12-25T07:00:00-08:00",
-    "end": "2026-12-25T11:00:00-08:00"
-   }
-  },
   "2002587794000": {
    "id": "2002587794000",
    "title": "Next Stop - Descanso",
@@ -62,6 +41,27 @@
    "end": "2026-12-27T12:00:00",
    "first_seen": "2026-12-24T23:08:12+00:00",
    "details": {}
+  },
+  "1998388884950": {
+   "id": "1998388884950",
+   "title": "Crenshaw Coffee - Station Activation",
+   "url": "https://www.eventbrite.com/e/crenshaw-coffee-station-activation-tickets-1998388884950",
+   "excerpt": "Grab a cup of high-quality, craft coffee on the Wilshire/La Brea plaza that gives back to the community with Crenshaw Coffee.",
+   "start": "2026-12-28T07:00:00",
+   "end": "2026-12-28T11:00:00",
+   "first_seen": "2026-12-25T19:22:38+00:00",
+   "details": {
+    "online": false,
+    "venue": "Wilshire/La Brea D Line Station",
+    "address": "5301 Wilshire Boulevard, Los Angeles, CA 90036, Los Angeles, CA",
+    "coords": [
+     -118.345167,
+     34.062361
+    ],
+    "description": "Grab a cup of high-quality, craft coffee on the Wilshire/La Brea plaza that gives back to the community with Crenshaw Coffee.",
+    "start": "2026-12-28T07:00:00-08:00",
+    "end": "2026-12-28T11:00:00-08:00"
+   }
   }
  }
 }
