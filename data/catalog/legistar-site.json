@@ -1,6 +1,6 @@
 {
  "source": "Legistar Calendar.aspx",
- "checked": "2026-12-25T06:28:26+00:00",
+ "checked": "2026-12-25T17:43:42+00:00",
  "status": {
   "metro.legistar.com": "failed (api: HTTP Error 403: Forbidden; page: HTTP Error 403: Forbidden)",
   "lacdrp.legistar.com": "failed (api: HTTP Error 403: Forbidden; page: HTTP Error 403: Forbidden)",

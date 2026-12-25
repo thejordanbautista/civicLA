@@ -1,6 +1,433 @@
 {
  "source": "https://dot.ca.gov/caltrans-near-me/district-7/district-7-news",
- "checked": "2026-12-25T06:28:29+00:00",
+ "checked": "2026-12-25T17:43:59+00:00",
  "notes": [],
- "releases": {}
+ "releases": {},
+ "project_pages": {
+  "d7-games-route_network_improvement": {
+   "id": "d7-games-route_network_improvement",
+   "title": "Games Route Network Improvements",
+   "url": "https://dot.ca.gov/caltrans-near-me/district-7/district-7-projects/d7-games-route_network_improvement",
+   "routes": [],
+   "summary": "The Games Route Network (GRN) Improvements Project will deliver critical transportation infrastructure and technology enhancements along key freeway corridors supporting the 2028 Olympic and Paralympic Games.",
+   "sessions": [],
+   "comment_deadline": null
+  },
+  "d7-cmcp": {
+   "id": "d7-cmcp",
+   "title": "Comprehensive Multimodal Corridor Planning (CMCP) Project",
+   "url": "https://dot.ca.gov/caltrans-near-me/district-7/district-7-projects/d7-cmcp",
+   "routes": [
+    "I-10",
+    "I-110",
+    "I-405",
+    "I-5",
+    "SR-1",
+    "SR-101",
+    "SR-110",
+    "SR-2",
+    "SR-60",
+    "SR-91",
+    "US-101"
+   ],
+   "summary": "The goal of a Comprehensive Multimodal Corridor Plan is to develop a strategy and identify a list of transportation projects that will reduce congestion, reduce greenhouse gas emissions, and improve livability through operational improvements, technological advancements, and increased multi-modal options along a transportation corridor.",
+   "sessions": [],
+   "comment_deadline": null
+  },
+  "d7-sr2-ach-winter-storm-repairs": {
+   "id": "d7-sr2-ach-winter-storm-repairs",
+   "title": "State Route 2 – Angeles Crest Highway Winter Storm Repairs",
+   "url": "https://dot.ca.gov/caltrans-near-me/district-7/district-7-projects/d7-sr2-ach-winter-storm-repairs",
+   "routes": [
+    "SR-2"
+   ],
+   "summary": "Caltrans is initiating three emergency repair projects to address storm-related damage along SR-2. Planned repairs include the following activities at multiple locations along the corridor:",
+   "sessions": [],
+   "comment_deadline": null
+  },
+  "d7-sr2-multimodal-project": {
+   "id": "d7-sr2-multimodal-project",
+   "title": "State Route 2 Multimodal Project",
+   "url": "https://dot.ca.gov/caltrans-near-me/district-7/district-7-projects/d7-sr2-multimodal-project",
+   "routes": [
+    "I-405",
+    "SR-2",
+    "US-101"
+   ],
+   "summary": "Sign up for State Route 2 Multimodal Project notifications below. If you have already signed up and are receiving project emails, please do not sign up again.",
+   "sessions": [],
+   "comment_deadline": null
+  },
+  "d7-405-street-improvement-project-ea-35940": {
+   "id": "d7-405-street-improvement-project-ea-35940",
+   "title": "Interstate 405 from Wilmington Avenue to Main Street Improvements Project (EA 35940)",
+   "url": "https://dot.ca.gov/caltrans-near-me/district-7/district-7-projects/d7-405-street-improvement-project-ea-35940",
+   "routes": [
+    "I-405"
+   ],
+   "summary": "The project is located on Interstate 405 (I-405) from Wilmington Avenue (postmile [PM] 9.6) to Main Street (PM 12.6) in the City of Carson, Los Angeles County, California.",
+   "sessions": [],
+   "comment_deadline": null
+  },
+  "d7_san_gabriel_river_bridge_project": {
+   "id": "d7_san_gabriel_river_bridge_project",
+   "title": "San Gabriel River Bridge Rail Upgrade and Widening Project (EA32090)",
+   "url": "https://dot.ca.gov/caltrans-near-me/district-7/district-7-projects/d7_san_gabriel_river_bridge_project",
+   "routes": [
+    "SR-1"
+   ],
+   "summary": "The San Gabriel River Bridge (No. 53-0060) is a part of SR-1 in the City of Long Beach. SR-1 serves as the main north-south Regional Corridor connecting the City of Long Beach and the City of Seal Beach. The project proposes to upgrade the existing bridge railing and widen the bridge to current standards. Work will also include pavement rehabilitation, replacing bridge approach slabs, construction of retaining wall(s), construction of sidewalk to eliminate gaps, reconstructing access ramps leading to the San Gabriel River Bike Path, construction of sidewalk culvert, and Americans with Disabili",
+   "sessions": [],
+   "comment_deadline": null
+  },
+  "d7-vincent-thomas-bridge-bridge-deck-replacement": {
+   "id": "d7-vincent-thomas-bridge-bridge-deck-replacement",
+   "title": "Vincent Thomas Bridge Deck Replacement Project",
+   "url": "https://dot.ca.gov/caltrans-near-me/district-7/district-7-projects/d7-vincent-thomas-bridge-bridge-deck-replacement",
+   "routes": [
+    "SR-47"
+   ],
+   "summary": "Sign up for English or Spanish emails and text alerts to receive the latest project information and updates on the Vincent Thomas bridge closures here .",
+   "sessions": [],
+   "comment_deadline": null
+  },
+  "d7-sr91-sign-rehabilitation": {
+   "id": "d7-sr91-sign-rehabilitation",
+   "title": "State Route 91 Sign Rehabilitation Project",
+   "url": "https://dot.ca.gov/caltrans-near-me/district-7/district-7-projects/d7-sr91-sign-rehabilitation",
+   "routes": [
+    "SR-91"
+   ],
+   "summary": "Sign up to receive email updates about closures and traffic advisories for the State Route 91 (SR-91) Sign Rehabilitation Project below. If you have already signed up and are receiving project emails, please do not sign up again.",
+   "sessions": [],
+   "comment_deadline": null
+  },
+  "d7-pch-drainage-improvement-fish-passage": {
+   "id": "d7-pch-drainage-improvement-fish-passage",
+   "title": "Pacific Coast Highway (State Route 1) Drainage Improvement and Fish Passage",
+   "url": "https://dot.ca.gov/caltrans-near-me/district-7/district-7-projects/d7-pch-drainage-improvement-fish-passage",
+   "routes": [
+    "SR-1"
+   ],
+   "summary": "The Pacific Coast Highway (PCH/State Route 1/SR-1) Drainage Improvement and Fish Passage Project will replace the culvert at Solstice Canyon Creek with a bridge and rehabilitate or replace twelve culverts. The parameters of the project are from Temescal Canyon Road in Malibu to Tonga Street in Ventura County, 25.2 miles.",
+   "sessions": [],
+   "comment_deadline": null
+  },
+  "pch-palisades-fire-repairs": {
+   "id": "pch-palisades-fire-repairs",
+   "title": "Pacific Coast Highway /Route 1 Palisades Fire Emergency Repairs",
+   "url": "https://dot.ca.gov/caltrans-near-me/district-7/district-7-projects/pch-palisades-fire-repairs",
+   "routes": [
+    "SR-1"
+   ],
+   "summary": "The January 2025 wildfires were some of the most destructive in the Los Angeles area's history, and the state's highway system was one of many that was impacted. The Palisades Fire and subsequent winter storms damaged numerous state-owned assets on the iconic State Route 1/Pacific Coast Highway (PCH) between Santa Monica and Malibu. The damage also delayed or paused other projects on PCH between Will Rogers State Beach in Santa Monica to Point Dume State Beach in Malibu.",
+   "sessions": [],
+   "comment_deadline": null
+  },
+  "d7-pch-pavement-rehab-santa-monica-ventura-county-line": {
+   "id": "d7-pch-pavement-rehab-santa-monica-ventura-county-line",
+   "title": "Pacific Coast Highway Pavement Rehabilitation Projects - Santa Monica to Ventura County Line",
+   "url": "https://dot.ca.gov/caltrans-near-me/district-7/district-7-projects/d7-pch-pavement-rehab-santa-monica-ventura-county-line",
+   "routes": [
+    "SR-1"
+   ],
+   "summary": "The goal of these Capital Preventive Maintenance (CAPM) projects is to extend the service life of the pavement and improve ride quality for motorists on PCH from Santa Monica to the Los Angeles/Ventura County line.",
+   "sessions": [],
+   "comment_deadline": null
+  },
+  "sr-1-south-bay-pavement-rehabilitation": {
+   "id": "sr-1-south-bay-pavement-rehabilitation",
+   "title": "Pacific Coast Highway South Bay to Santa Monica Pavement Rehabilitation",
+   "url": "https://dot.ca.gov/caltrans-near-me/district-7/district-7-projects/sr-1-south-bay-pavement-rehabilitation",
+   "routes": [
+    "SR-1"
+   ],
+   "summary": "Caltrans is closing lanes in the Cities of Redondo Beach, Torrance, Hermosa Beach, Manhattan Beach, El Segundo, Los Angeles and Santa Monica to perform pavement rehabilitation, Americans with Disabilities Act (ADA) curb ramp upgrades, construct bus pads, sidewalks and bike lanes, upgrade gutter and drainage systems along with applying new striping for the lane lines. Residents and local businesses located nearby may experience noise and vibrations associated with construction activities. Construction will be performed throughout the night to minimize traffic impacts. Signs will be posted.",
+   "sessions": [],
+   "comment_deadline": null
+  },
+  "State-Route-1-Repayment-Rehabilitation": {
+   "id": "State-Route-1-Repayment-Rehabilitation",
+   "title": "Pacific Coast Highway LA County Line to Torrance Pavement Rehabilitation",
+   "url": "https://dot.ca.gov/caltrans-near-me/district-7/district-7-projects/State-Route-1-Repayment-Rehabilitation",
+   "routes": [
+    "SR-1"
+   ],
+   "summary": "Caltrans is closing lanes in the Cities of Redondo Beach, Long Beach, Torrance, Lomita, Signal Hill and Los Angeles, approximately 22 miles, to perform pavement rehabilitation, Americans with Disabilities Act (ADA) curb ramp upgrades, construct bus pads, sidewalks and bike lanes, upgrade gutter and drainage systems along with applying new striping for the lane lines. Residents and local businesses located nearby may experience noise and vibrations associated with construction activities. Construction will be performed throughout the night to minimize traffic impacts. Signs will be posted.",
+   "sessions": [],
+   "comment_deadline": null
+  },
+  "highway-1-improvements": {
+   "id": "highway-1-improvements",
+   "title": "Pacific Coast Highway Safety Projects",
+   "url": "https://dot.ca.gov/caltrans-near-me/district-7/district-7-projects/highway-1-improvements",
+   "routes": [
+    "I-10",
+    "SR-1"
+   ],
+   "summary": "To help reach the State of California’s goal of eliminating all traffic-related deaths and serious injuries by 2050, Caltrans is working with state and local partners to increase pedestrian, cyclist, and motorist safety on Pacific Coast Highway (PCH). This multi-faceted approach by state and local government agencies includes roadway improvements and design changes, increased enforcement, and safety education for the traveling public.",
+   "sessions": [],
+   "comment_deadline": null
+  },
+  "d7-palisades-fire-recovery-as-builts": {
+   "id": "d7-palisades-fire-recovery-as-builts",
+   "title": "Palisades Fire Recovery: As-Builts",
+   "url": "https://dot.ca.gov/caltrans-near-me/district-7/district-7-projects/d7-palisades-fire-recovery-as-builts",
+   "routes": [
+    "SR-1",
+    "SR-27"
+   ],
+   "summary": "The Palisades Fire started on January 7, 2025 and burned over 23,000 acres in the cities of Malibu, Los Angeles, and unincorporated communities in Los Angeles County. The fire caused widespread damage along State Route 1 (Pacific Coast Highway/PCH) and State Route 27 (Topanga Canyon Boulevard/SR-27), destroying 6,800 structures, damaging an additional 1,000 structures, downing utility power poles and powerlines, and prompted a full closure of the highways for months.",
+   "sessions": [],
+   "comment_deadline": null
+  },
+  "palisades-fire-repairs": {
+   "id": "palisades-fire-repairs",
+   "title": "Palisades Fire Emergency Repairs",
+   "url": "https://dot.ca.gov/caltrans-near-me/district-7/district-7-projects/palisades-fire-repairs",
+   "routes": [
+    "SR-1",
+    "SR-27"
+   ],
+   "summary": "Due to the Labor Day holiday, there will be no lane closures on State Route 1/Pacific Coast Highway or Topanga Canyon Boulevard/State Route 27 between 6 a.m. Friday, Sept. 4, through 11:59 p.m. Monday, Sept. 7. All lane closures below are starting Tuesday, Sept. 8.",
+   "sessions": [],
+   "comment_deadline": null
+  },
+  "d7-tramonto-castellammare-landslides": {
+   "id": "d7-tramonto-castellammare-landslides",
+   "title": "Tramonto-Castellammare area landslides",
+   "url": "https://dot.ca.gov/caltrans-near-me/district-7/district-7-projects/d7-tramonto-castellammare-landslides",
+   "routes": [
+    "SR-1"
+   ],
+   "summary": "Northbound State Route 1/Pacific Coast Highway (PCH) at Porto Marina Way, ¾-miles north of Sunset Boulevard, in the community of Castellammare (the city of Los Angeles).",
+   "sessions": [],
+   "comment_deadline": null
+  },
+  "d7-pch-palisades-to-malibu-speed-limit-reductions": {
+   "id": "d7-pch-palisades-to-malibu-speed-limit-reductions",
+   "title": "Pacific Coast Highway Speed Limit Reductions",
+   "url": "https://dot.ca.gov/caltrans-near-me/district-7/district-7-projects/d7-pch-palisades-to-malibu-speed-limit-reductions",
+   "routes": [
+    "SR-1"
+   ],
+   "summary": "Speed limits will be reduced on Pacific Coast Highway/State Route 1 (PCH) between Coastline Drive in the Pacific Palisades (City of Los Angeles) and the Ventura County Line in the City of Malibu.",
+   "sessions": [],
+   "comment_deadline": null
+  },
+  "sr-27-topanga-canyon-boulevard-pavement-project": {
+   "id": "sr-27-topanga-canyon-boulevard-pavement-project",
+   "title": "State Route 27 (Topanga Canyon Boulevard) Repaving Project",
+   "url": "https://dot.ca.gov/caltrans-near-me/district-7/district-7-projects/sr-27-topanga-canyon-boulevard-pavement-project",
+   "routes": [
+    "SR-1",
+    "SR-27"
+   ],
+   "summary": "This project repaves more than 18 miles of Topanga Canyon Boulevard/State Route 27 (SR-27) from Devonshire Street in Chatsworth to State Route 1/Pacific Coast Highway (PCH) in the unincorporated community of Topanga. It includes upgraded curb ramps and crosswalks to Americans with Disabilities Act (ADA) standards as well as enhancements to ADA elements that include 26 traffic signals, 235 repaired and replaced curb ramps and nearly 30 pedestrian push buttons as well as transit stop improvements and two bicycle drainage gates.",
+   "sessions": [],
+   "comment_deadline": null
+  },
+  "d7-405-repave-project": {
+   "id": "d7-405-repave-project",
+   "title": "Interstate 405 Sepulveda Pass Pavement Rehabilitation Project",
+   "url": "https://dot.ca.gov/caltrans-near-me/district-7/district-7-projects/d7-405-repave-project",
+   "routes": [
+    "I-405"
+   ],
+   "summary": "The project covers a 10.2-mile stretch of I-405 between the Los Angeles communities of Van Nuys and Westwood along the Sepulveda Pass. The project consists of replacing sections of two lanes in each direction from Victory Boulevard to Mulholland Drive. Sections of other lanes will be repaired to enhance safety and improve mobility along the primary corridor between West Los Angeles and the San Fernando Valley. The project also includes restoring/replacing two overhead sign structures, 98 sign panel replacements, upgrading 6,400 feet of Metal Beam Guardrail and upgrading 10 curb ramps.",
+   "sessions": [],
+   "comment_deadline": null
+  },
+  "d7-i5-burbank-pavement-rehab": {
+   "id": "d7-i5-burbank-pavement-rehab",
+   "title": "I-5 Burbank Pavement Rehabilitation Project",
+   "url": "https://dot.ca.gov/caltrans-near-me/district-7/district-7-projects/d7-i5-burbank-pavement-rehab",
+   "routes": [
+    "I-5",
+    "SR-134"
+   ],
+   "summary": "Sign up to receive email updates about closures and traffic advisories for the Interstate 5 Burbank Pavement Rehabilitation Project below. If you have already signed up and are receiving project emails, please do not sign up again.",
+   "sessions": [],
+   "comment_deadline": null
+  },
+  "d7-101-pavement-cahuenga-pass": {
+   "id": "d7-101-pavement-cahuenga-pass",
+   "title": "U.S. 101 Cahuenga Pass Pavement Rehabilitation Project",
+   "url": "https://dot.ca.gov/caltrans-near-me/district-7/district-7-projects/d7-101-pavement-cahuenga-pass",
+   "routes": [
+    "SR-170",
+    "US-101"
+   ],
+   "summary": "Sign up to receive email updates about closures and traffic advisories for the U.S. Highway 101 (U.S. 101) Cahuenga Pass Pavement Rehabilitation Project below. If you have already signed up and are receiving project emails, please do not sign up again.",
+   "sessions": [],
+   "comment_deadline": null
+  },
+  "d7-i5-sheldon-st-bridge-repair": {
+   "id": "d7-i5-sheldon-st-bridge-repair",
+   "title": "Interstate 5 Sheldon Street Overcrossing Bridge Repair",
+   "url": "https://dot.ca.gov/caltrans-near-me/district-7/district-7-projects/d7-i5-sheldon-st-bridge-repair",
+   "routes": [
+    "I-5"
+   ],
+   "summary": "Sign up to receive email updates about closures and traffic advisories for Interstate 5 Sheldon Street Overcrossing Bridge Repair Project. If you have already signed up and are receiving project emails, please do not sign up again.",
+   "sessions": [],
+   "comment_deadline": null
+  },
+  "d7-101-amestoy-avenue-pedestrian-overcrossing-and-louise-avenue-overcrossing": {
+   "id": "d7-101-amestoy-avenue-pedestrian-overcrossing-and-louise-avenue-overcrossing",
+   "title": "U.S. 101 Amestoy Avenue Pedestrian Overcrossing and Louise Avenue Overcrossing Improvements Project",
+   "url": "https://dot.ca.gov/caltrans-near-me/district-7/district-7-projects/d7-101-amestoy-avenue-pedestrian-overcrossing-and-louise-avenue-overcrossing",
+   "routes": [
+    "SR-101",
+    "US-101"
+   ],
+   "summary": "Located on U.S. Route 101 (U.S. 101) between Balboa Boulevard and White Oak Avenue in the Encino neighborhood of Los Angeles, the project proposes safety and accessibility improvements to Amestoy Ave Pedestrian Overcrossing (POC) at postmile (PM) 19.50 and Louise Ave Overcrossing (OC) at PM 19.74.",
+   "sessions": [],
+   "comment_deadline": null
+  },
+  "d7-101-annenberg-wildlife-crossing": {
+   "id": "d7-101-annenberg-wildlife-crossing",
+   "title": "US 101 Wallis Annenberg Wildlife Crossing at Liberty Canyon",
+   "url": "https://dot.ca.gov/caltrans-near-me/district-7/district-7-projects/d7-101-annenberg-wildlife-crossing",
+   "routes": [
+    "US-101"
+   ],
+   "summary": "The Wallis Annenberg Wildlife Crossing will be a vegetated bridge across US-101. It will be the largest wildlife crossing of its type in the nation.",
+   "sessions": [],
+   "comment_deadline": null
+  },
+  "d7-101-argyle-franklin-210-tujunga-wash-bridge-rehab": {
+   "id": "d7-101-argyle-franklin-210-tujunga-wash-bridge-rehab",
+   "title": "U.S. 101 Argyle-Franklin & Interstate 210 Big Tujunga Wash Bridge Rehabilitation Project",
+   "url": "https://dot.ca.gov/caltrans-near-me/district-7/district-7-projects/d7-101-argyle-franklin-210-tujunga-wash-bridge-rehab",
+   "routes": [
+    "I-210",
+    "US-101"
+   ],
+   "summary": "Sign up to receive email updates about closures and traffic advisories for the U.S. 101 and I-210 Bridge Rehabilitation Project. If you have already signed up and are receiving project emails, please do not sign up again.",
+   "sessions": [],
+   "comment_deadline": null
+  },
+  "d7-sr71-expressway-conversion": {
+   "id": "d7-sr71-expressway-conversion",
+   "title": "SR-71 Expressway to Freeway Conversion Project",
+   "url": "https://dot.ca.gov/caltrans-near-me/district-7/district-7-projects/d7-sr71-expressway-conversion",
+   "routes": [
+    "SR-71"
+   ],
+   "summary": "SR-71 is a major regional highway transportation facility traversing parts of Los Angles, San Bernardino, and Riverside County. It is a connecting link for major east-west corridors passing through the area and serves as an inland passageway for interregional travel between San Diego and the easter portion of the Los Angeles area. The addition of the HOV lane will ensure that people are moving in a multi-modal way and reduce emissions to tackle climate change. With $43 million in SB-1 funding, this addresses a backlog of repairs and upgrades, while ensuring a cleaner and more sustainable trave",
+   "sessions": [],
+   "comment_deadline": null
+  },
+  "d7-i605-605-enhancements": {
+   "id": "d7-i605-605-enhancements",
+   "title": "I-605 Freeway Enhancements Project",
+   "url": "https://dot.ca.gov/caltrans-near-me/district-7/district-7-projects/d7-i605-605-enhancements",
+   "routes": [
+    "I-10",
+    "I-210",
+    "I-605"
+   ],
+   "summary": "This project began construction in fall of 2023. It was allocated a total of $72.8 million ($66.7 million from IIJA, $4.6 million from SB1, $1.5 million from SHOPP). Construction is estimated to be $59 million.",
+   "sessions": [],
+   "comment_deadline": null
+  },
+  "d7-sr39-reopening": {
+   "id": "d7-sr39-reopening",
+   "title": "State Route 39 Emergency Highway Repairs",
+   "url": "https://dot.ca.gov/caltrans-near-me/district-7/district-7-projects/d7-sr39-reopening",
+   "routes": [
+    "I-210",
+    "SR-2",
+    "SR-39"
+   ],
+   "summary": "This project is located on State Route 39 (SR-39), from post mile (PM) 40.0 to 44.4; it is in the Angeles National Forest, near the City of Azusa, in Los Angeles County. Currently, this 4.4-mile segment of highway is closed to the general public but is accessible for emergency vehicles and maintenance crews.",
+   "sessions": [],
+   "comment_deadline": null
+  },
+  "d7-sr1multimodalimprovementsproject": {
+   "id": "d7-sr1multimodalimprovementsproject",
+   "title": "State Route 1 (SR-1/Lincoln Boulevard) Multimodal Improvements Project",
+   "url": "https://dot.ca.gov/caltrans-near-me/district-7/district-7-projects/d7-sr1multimodalimprovementsproject",
+   "routes": [
+    "SR-1"
+   ],
+   "summary": "The Final Environmental Document was approved January 12, 2026. State Route 1 (SR-1/Lincoln Boulevard) Multimodal Improvements FINAL EIR/EA (PDF)",
+   "sessions": [],
+   "comment_deadline": null
+  },
+  "d7-i405-sepulveda-expresslanes": {
+   "id": "d7-i405-sepulveda-expresslanes",
+   "title": "Metro I-405 Sepulveda Pass ExpressLanes",
+   "url": "https://dot.ca.gov/caltrans-near-me/district-7/district-7-projects/d7-i405-sepulveda-expresslanes",
+   "routes": [
+    "I-10",
+    "I-101",
+    "I-405",
+    "US-101"
+   ],
+   "summary": "The California Department of Transportation (Caltrans), in coordination with the Los Angeles County Metropolitan Transportation Authority (Metro), is initiating the preparation of an Environmental Impact Report/Environmental Impact Statement (EIR/EIS) for the I-405 Sepulveda Pass ExpressLanes in Los Angeles County, California. The purpose and objective of the proposed project is to optimize the utilization of freeway capacity while addressing impacts to the environment and surrounding communities, including historically disadvantaged communities, within the project area. The project proposes t",
+   "sessions": [],
+   "comment_deadline": null
+  },
+  "d7-sr23-storm-repair-project": {
+   "id": "d7-sr23-storm-repair-project",
+   "title": "State Route 23 Storm Repair Project",
+   "url": "https://dot.ca.gov/caltrans-near-me/district-7/district-7-projects/d7-sr23-storm-repair-project",
+   "routes": [
+    "SR-1",
+    "SR-23"
+   ],
+   "summary": "After a winter storm on Dec. 1, 2026, both directions of State Route (SR-23) between East Potrero Road and State Route 1/Pacific Coast Highway (PCH) were closed due to road damage and slides. By Dec.10, 2026 SR-23 was reopened to traffic, reconnecting Thousand Oaks to Malibu.",
+   "sessions": [],
+   "comment_deadline": null
+  },
+  "d7-ventura-overhead-bridge-replacement-project": {
+   "id": "d7-ventura-overhead-bridge-replacement-project",
+   "title": "Ventura Overhead Bridge Replacement Project",
+   "url": "https://dot.ca.gov/caltrans-near-me/district-7/district-7-projects/d7-ventura-overhead-bridge-replacement-project",
+   "routes": [
+    "SR-1",
+    "US-101"
+   ],
+   "summary": "The Ventura Overhead Bridge connects U.S. 101 to State Route 1 (Pacific Coast Highway/SR-1) at the State Beaches exit, just north of the city of Ventura.",
+   "sessions": [],
+   "comment_deadline": null
+  },
+  "d7-sr118-los-angeles-ave-pavement-rehab-project": {
+   "id": "d7-sr118-los-angeles-ave-pavement-rehab-project",
+   "title": "State Route 118 (Los Angeles Avenue) Pavement Rehabilitation Project",
+   "url": "https://dot.ca.gov/caltrans-near-me/district-7/district-7-projects/d7-sr118-los-angeles-ave-pavement-rehab-project",
+   "routes": [
+    "SR-118"
+   ],
+   "summary": "The SR-118 Pavement Rehabilitation Project will repave 2.8 miles of State Route 118 (Los Angeles Avenue) from Spring Road to Montair Drive in Moorpark and provide other upgrades.",
+   "sessions": [],
+   "comment_deadline": null
+  },
+  "d7-sr118-losangeles-ave-slope-repair-project": {
+   "id": "d7-sr118-losangeles-ave-slope-repair-project",
+   "title": "State Route 118 (Los Angeles Avenue) Slope Repair Project",
+   "url": "https://dot.ca.gov/caltrans-near-me/district-7/district-7-projects/d7-sr118-losangeles-ave-slope-repair-project",
+   "routes": [
+    "SR-118"
+   ],
+   "summary": "This project will repair slope damage, construct two retaining walls, and widen one bridge on a section of State Route 118 (Los Angeles Avenue/SR-118) that carries truck traffic and runs parallel to a train track. The project spans 1.4 miles from Sand Canyon Road in the unincorporated Ventura County area of Somis to just east of Balcom Canyon Road in the city of Moorpark.",
+   "sessions": [],
+   "comment_deadline": null
+  },
+  "d7-vineyard-avenue-sr232-pavement-project": {
+   "id": "d7-vineyard-avenue-sr232-pavement-project",
+   "title": "Vineyard Avenue (State Route 232) Pavement Project",
+   "url": "https://dot.ca.gov/caltrans-near-me/district-7/district-7-projects/d7-vineyard-avenue-sr232-pavement-project",
+   "routes": [
+    "SR-118",
+    "SR-232",
+    "US-101"
+   ],
+   "summary": "The Vineyard Avenue Pavement Project will replace more than 10 miles of pavement on State Route 232 (SR-232/Vineyard Avenue) from US 101 to State Route 118 (SR-118/Los Angeles Avenue) in Oxnard and the unincorporated Ventura County area of El Rio and provide other upgrades.",
+   "sessions": [],
+   "comment_deadline": null
+  }
+ }
 }
