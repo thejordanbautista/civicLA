@@ -401,9 +401,16 @@ def add_meetings(B, projects, events, features, places) -> list[dict]:
     d7 = load("caltrans-d7.json")
     caltrans = [p for p in projects if p["agency"].startswith("Caltrans")]
     pages = list((d7.get("project_pages") or {}).values())
-    for pg in pages:            # link Caltrans cards to their District 7 project page
+    claims: dict[str, list] = {}
+    for pg in pages:
         pid = caltrans_match(pg, caltrans)
-        if pid and pid in link.byid:
+        if pid:
+            claims.setdefault(pid, []).append(pg)
+    for pid, pgs in claims.items():   # link Caltrans cards to their District 7 project page; two pages claiming one card is too unsure
+        if len(pgs) != 1 or pid not in link.byid:
+            continue
+        pg = pgs[0]
+        if True:
             card = link.byid[pid]
             if not any(src.get("url") == pg["url"] for src in card.get("sources") or []):
                 card.setdefault("sources", []).append({"label": "Caltrans District 7 project page", "url": pg["url"],
@@ -488,8 +495,9 @@ def _toks(text: str) -> set[str]:
 
 def caltrans_match(rel: dict, caltrans: list[dict]) -> str | None:
     """A Caltrans project the release is about: same route, and at least two distinctive name words in common."""
-    words = _toks(rel["title"] + " " + (rel.get("summary") or "")[:300])
-    routes = set(rel.get("routes") or [])
+    words = _toks(rel["title"])                                  # the title only: page bodies mention many places
+    from importers.caltrans_d7 import routes_in
+    routes = set(routes_in(rel["title"])) or set(rel.get("routes") or [])
     best, score = None, 0
     for p in caltrans:
         fw = set((p.get("corridors") or {}).get("freeways") or []) | set(re.findall(r"\b(?:I|SR|US)-\d+", p["name"]))
@@ -500,7 +508,7 @@ def caltrans_match(rel: dict, caltrans: list[dict]) -> str | None:
         sc = len(shared) if shared - WORK else 0      # at least one place or name word, not only the kind of work
         if sc > score:
             best, score = p["id"], sc
-    return best if score >= 2 else None
+    return best if score >= 2 and routes else None
 
 
 def item_prose(t: str) -> str:
