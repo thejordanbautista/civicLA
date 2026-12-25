@@ -1,10 +1,10 @@
 {
- "projects": 604,
- "mapped": 581,
+ "projects": 599,
+ "mapped": 576,
  "by_agency": {
   "LA County Public Works": 285,
   "Caltrans District 7": 200,
-  "LA City Planning": 61,
+  "LA City Planning": 56,
   "LA Metro": 47,
   "Metrolink": 10,
   "LA Metro + Caltrans District 7": 1
@@ -14,12 +14,6 @@
   {
    "id": "lahear-za-2026-3606",
    "name": "Alcohol sales permit at 3751 W 6th St",
-   "agency": "LA City Planning",
-   "problem": "shape is approximate"
-  },
-  {
-   "id": "lahear-za-2022-7521",
-   "name": "Alcohol sales permit at 710 E Commercial St",
    "agency": "LA City Planning",
    "problem": "shape is approximate"
   },
@@ -139,7 +133,7 @@
   }
  ],
  "warning_counts": {
-  "shape is approximate": 9,
+  "shape is approximate": 8,
   "name: 'Place - Location' format": 5,
   "name: internal code in parentheses": 2,
   "very short summary": 2,

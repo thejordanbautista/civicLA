@@ -1,360 +1,8 @@
 {
  "source": "https://api.lacity.org/city_calendar",
- "checked": "2026-12-24T23:19:09+00:00",
+ "checked": "2026-12-25T06:14:27+00:00",
  "notes": [],
  "meetings": {
-  "ens_201324": {
-   "id": "ens_201324",
-   "kind": "nc",
-   "title": "CANCELLED North Hills West NC Regular Board Meeting",
-   "start": "2026-12-17T18:00:00-0800",
-   "agenda_url": "https://ens.lacity.org/ensnc/northhillswest/ensncnorthhillswest834201324_12172026.pdf",
-   "calendar_url": "https://calendar.lacity.org/node/511801",
-   "cancelled": true,
-   "council": "North Hills West",
-   "body": "Regular Board",
-   "first_seen": "2026-12-24T23:05:28+00:00"
-  },
-  "ens_201940": {
-   "id": "ens_201940",
-   "kind": "nc",
-   "title": "CANCELLED Chatsworth NC Selection Committee Meeting",
-   "start": "2026-12-17T18:30:00-0800",
-   "agenda_url": "https://ens.lacity.org/ensnc/chatsworthnc/ensncchatsworthnc838201940_12172026.pdf",
-   "calendar_url": "https://calendar.lacity.org/node/513321",
-   "cancelled": true,
-   "council": "Chatsworth",
-   "body": "Selection Committee",
-   "first_seen": "2026-12-24T23:05:28+00:00"
-  },
-  "ens_202037": {
-   "id": "ens_202037",
-   "kind": "nc",
-   "title": "Historic Highland Park NC Special Outreach Committee Meeting",
-   "start": "2026-12-17T18:30:00-0800",
-   "agenda_url": "https://ens.lacity.org/ensnc/highlandpark/ensnchighlandpark801202037_12172026.pdf",
-   "calendar_url": "https://calendar.lacity.org/node/513761",
-   "cancelled": false,
-   "council": "Historic Highland Park",
-   "body": "Special Outreach Committee",
-   "first_seen": "2026-12-24T23:05:28+00:00"
-  },
-  "ens_202042": {
-   "id": "ens_202042",
-   "kind": "nc",
-   "title": "United Neighborhoods NC Mobility and Transportation Sub-Committee Meeting",
-   "start": "2026-12-17T18:30:00-0800",
-   "agenda_url": "https://ens.lacity.org/ensnc/unitedneighbor/ensncunitedneighbor798202042_12172026.pdf",
-   "calendar_url": "https://calendar.lacity.org/node/513786",
-   "cancelled": false,
-   "council": "United Neighborhoods",
-   "body": "Mobility and Transportation Sub-Committee",
-   "refs": {
-    "cases": [],
-    "addresses": [
-     "2301 West 24th Street"
-    ],
-    "online": true,
-    "venue": "2301 West 24th Street (corner Arlington), Los Angeles CA 90018",
-    "chars": 18026
-   },
-   "first_seen": "2026-12-24T23:05:29+00:00"
-  },
-  "ens_202047": {
-   "id": "ens_202047",
-   "kind": "nc",
-   "title": "South Robertson NC General Board Meeting",
-   "start": "2026-12-17T18:30:00-0800",
-   "agenda_url": "https://ens.lacity.org/ensnc/southrobertson/ensncsouthrobertson809202047_12172026.pdf",
-   "calendar_url": "https://calendar.lacity.org/node/513806",
-   "cancelled": false,
-   "council": "South Robertson",
-   "body": "General Board",
-   "refs": {
-    "cases": [],
-    "addresses": [
-     "1762 S. La Cienega Blvd",
-     "1719 S Robertson Blvd",
-     "1641 Preuss Rd",
-     "5416 Wilshire Blvd",
-     "2955 S Robertson Blvd"
-    ],
-    "online": false,
-    "venue": "1762 S. La Cienega Blvd, Los Angeles, CA 90035",
-    "chars": 10198
-   },
-   "first_seen": "2026-12-24T23:05:29+00:00"
-  },
-  "ens_202050": {
-   "id": "ens_202050",
-   "kind": "nc",
-   "title": "Woodland Hills-Warner Center NC Planning, Land Use, and Mobility Committee Meeting",
-   "start": "2026-12-17T18:30:00-0800",
-   "agenda_url": "https://ens.lacity.org/ensnc/woodlandhillsnc/ensncwoodlandhillsnc776202050_12172026.pdf",
-   "calendar_url": "https://calendar.lacity.org/node/513821",
-   "cancelled": false,
-   "council": "Woodland Hills-Warner Center",
-   "body": "Planning, Land Use, and Mobility Committee",
-   "refs": {
-    "cases": [
-     "AA-2026-1091-PMEX",
-     "AA-2026-6098-PMUL-HCA",
-     "ADM-2023-8376-DB-SPP-VHCA-ED1",
-     "DIR-2006-2277-DRB-SPP-MSP",
-     "DIR-2025-5182-DI",
-     "DIR-2025-5262-SPPCC",
-     "DIR-2026-2755-SPPC",
-     "DIR-2026-2891-SPPC",
-     "DIR-2026-3898",
-     "DIR-2026-5971-SPPC",
-     "DIR-2026-6175-DI",
-     "ENV-2019-1743-EIR",
-     "ENV-2026-2892-EAF",
-     "ENV-2026-3899-EAF",
-     "ENV-2026-535-EAF",
-     "ZA-2025-5272-CUB",
-     "ZA-2026-5352-SPPC-ZV"
-    ],
-    "addresses": [
-     "84 21050 Burbank Blvd",
-     "19804 Ventura Blvd",
-     "29855 W Ventura Blvd",
-     "5700 N Canoga Avenue",
-     "4506 San Blas Avenue",
-     "4260 Natoma Avenue",
-     "6366 N Canoga Avenue",
-     "2026 23022 W Ventura Blvd",
-     "2310 Ventura Blvd",
-     "21881 West Ybarra Road",
-     "6415 Corbin Street",
-     "21329 Costanso Street",
-     "23115 Erwin Street",
-     "22031 Gilmore Street",
-     "23450 Hatteras Street",
-     "22848 Burbank Blvd",
-     "20601 Wells Drive",
-     "23540 Collins Street",
-     "20539 Oxnard Street",
-     "4961 Rigoletto Street",
-     "22660 Calvert Street",
-     "780-1146 5909 Variel Avenue",
-     "422-1450 23224 Burbank Blvd",
-     "4600 Santa Lucia Drive",
-     "23143 Dolorosa St"
-    ],
-    "online": false,
-    "venue": "21050 Burbank Blvd. Woodland Hills CA 91367",
-    "chars": 12418
-   },
-   "first_seen": "2026-12-24T23:05:29+00:00"
-  },
-  "ens_202055": {
-   "id": "ens_202055",
-   "kind": "nc",
-   "title": "Northwest San Pedro NC Environment and Sustainability Committee Meeting",
-   "start": "2026-12-17T18:30:00-0800",
-   "agenda_url": "https://ens.lacity.org/ensnc/nwsanpedronc/ensncnwsanpedronc773202055_12172026.pdf",
-   "calendar_url": "https://calendar.lacity.org/node/513841",
-   "cancelled": false,
-   "council": "Northwest San Pedro",
-   "body": "Environment and Sustainability Committee",
-   "first_seen": "2026-12-24T23:05:29+00:00"
-  },
-  "ens_202056": {
-   "id": "ens_202056",
-   "kind": "nc",
-   "title": "Panorama City NC General Board Meeting",
-   "start": "2026-12-17T18:30:00-0800",
-   "agenda_url": "https://ens.lacity.org/ensnc/panoramacity/ensncpanoramacity3139202056_12172026.pdf",
-   "calendar_url": "https://calendar.lacity.org/node/513846",
-   "cancelled": false,
-   "council": "Panorama City",
-   "body": "General Board",
-   "refs": {
-    "cases": [],
-    "addresses": [
-     "9300 Laurel Canyon Blvd",
-     "14410 Sylvan Street",
-     "8401 Arleta Avenue",
-     "500 West Temple Street",
-     "7555 Van Nuys Blvd",
-     "501 S. Brand Blvd",
-     "6150 Van Nuys Blvd"
-    ],
-    "online": true,
-    "venue": null,
-    "chars": 20868
-   },
-   "first_seen": "2026-12-24T23:05:30+00:00"
-  },
-  "ens_202082": {
-   "id": "ens_202082",
-   "kind": "nc",
-   "title": "CANNDU NC Special Board Meeting",
-   "start": "2026-12-17T18:30:00-0800",
-   "agenda_url": "https://ens.lacity.org/ensnc/canndu/ensnccanndu835202082_12172026.pdf",
-   "calendar_url": "https://calendar.lacity.org/node/513966",
-   "cancelled": false,
-   "council": "CANNDU",
-   "body": "Special Board",
-   "refs": {
-    "cases": [],
-    "addresses": [
-     "7625 S Central Ave"
-    ],
-    "online": true,
-    "venue": "7625 S Central Ave, Los Angeles, CA 90001",
-    "chars": 7081
-   },
-   "first_seen": "2026-12-24T23:05:30+00:00"
-  },
-  "ens_201981": {
-   "id": "ens_201981",
-   "kind": "nc",
-   "title": "Foothill Trails District NC Budget and Finance Committee Meeting",
-   "start": "2026-12-17T19:00:00-0800",
-   "agenda_url": "https://ens.lacity.org/ensnc/foothilltrails/ensncfoothilltrails836201981_12172026.pdf",
-   "calendar_url": "https://calendar.lacity.org/node/513521",
-   "cancelled": false,
-   "council": "Foothill Trails District",
-   "body": "Budget and Finance Committee",
-   "first_seen": "2026-12-24T23:05:30+00:00"
-  },
-  "ens_202005": {
-   "id": "ens_202005",
-   "kind": "nc",
-   "title": "Northridge South NC Regular Board Meeting",
-   "start": "2026-12-17T19:00:00-0800",
-   "agenda_url": "https://ens.lacity.org/ensnc/northridgesouth/ensncnorthridgesouth3134202005_12172026.pdf",
-   "calendar_url": "https://calendar.lacity.org/node/513631",
-   "cancelled": false,
-   "council": "Northridge South",
-   "body": "Regular Board",
-   "refs": {
-    "cases": [],
-    "addresses": [
-     "200 N. Spring Street",
-     "17960 Chase St"
-    ],
-    "online": false,
-    "venue": "200 N. Spring Street Los Angeles, CA 90012",
-    "chars": 5650
-   },
-   "first_seen": "2026-12-24T23:05:31+00:00"
-  },
-  "ens_202046": {
-   "id": "ens_202046",
-   "kind": "nc",
-   "title": "Atwater Village NC Transportation Committee Meeting",
-   "start": "2026-12-17T19:00:00-0800",
-   "agenda_url": "https://ens.lacity.org/ensnc/atwatervillage/ensncatwatervillage1021202046_12172026.pdf",
-   "calendar_url": "https://calendar.lacity.org/node/513811",
-   "cancelled": false,
-   "council": "Atwater Village",
-   "body": "Transportation Committee",
-   "refs": {
-    "cases": [],
-    "addresses": [
-     "3370 Glendale Blvd"
-    ],
-    "online": true,
-    "venue": null,
-    "chars": 7615
-   },
-   "first_seen": "2026-12-24T23:05:31+00:00"
-  },
-  "ens_202054": {
-   "id": "ens_202054",
-   "kind": "nc",
-   "title": "Silver Lake NC Transportation & Mobility Committee Meeting",
-   "start": "2026-12-17T19:00:00-0800",
-   "agenda_url": "https://ens.lacity.org/ensnc/silverlakenc/ensncsilverlakenc833202054_12172026.pdf",
-   "calendar_url": "https://calendar.lacity.org/node/513836",
-   "cancelled": false,
-   "council": "Silver Lake",
-   "body": "Transportation & Mobility Committee",
-   "refs": {
-    "cases": [],
-    "addresses": [
-     "2413-2499 North Silver Lake Blvd",
-     "1850 W. Silver Lake Drive",
-     "2366 Glendale Blvd"
-    ],
-    "online": true,
-    "venue": null,
-    "chars": 13703
-   },
-   "first_seen": "2026-12-24T23:05:32+00:00"
-  },
-  "ens_202059": {
-   "id": "ens_202059",
-   "kind": "nc",
-   "title": "CANCELLED Sunland-Tujunga NC Outreach Committee Meeting",
-   "start": "2026-12-17T19:00:00-0800",
-   "agenda_url": "https://ens.lacity.org/ensnc/sunlandtujunga/ensncsunlandtujunga840202059_12172026.pdf",
-   "calendar_url": "https://calendar.lacity.org/node/513861",
-   "cancelled": true,
-   "council": "Sunland-Tujunga",
-   "body": "Outreach Committee",
-   "first_seen": "2026-12-24T23:05:32+00:00"
-  },
-  "ens_202070": {
-   "id": "ens_202070",
-   "kind": "nc",
-   "title": "CANCELLED North Westwood NC Transportation, Environment and Public Space Committee Meeting",
-   "start": "2026-12-17T19:00:00-0800",
-   "agenda_url": "https://ens.lacity.org/ensnc/nthwestwoodnc/ensncnthwestwoodnc3565202070_12172026.pdf",
-   "calendar_url": "https://calendar.lacity.org/node/513906",
-   "cancelled": true,
-   "council": "North Westwood",
-   "body": "Transportation, Environment and Public Space Committee",
-   "first_seen": "2026-12-24T23:05:32+00:00"
-  },
-  "ens_202073": {
-   "id": "ens_202073",
-   "kind": "nc",
-   "title": "NoHo NC Special Public Safety and Emergency Preparedness Committee Meeting",
-   "start": "2026-12-17T19:00:00-0800",
-   "agenda_url": "https://ens.lacity.org/ensnc/midtownnholly/ensncmidtownnholly816202073_12172026.pdf",
-   "calendar_url": "https://calendar.lacity.org/node/513921",
-   "cancelled": false,
-   "council": "NoHo",
-   "body": "Special Public Safety and Emergency Preparedness Committee",
-   "first_seen": "2026-12-24T23:05:32+00:00"
-  },
-  "ens_202084": {
-   "id": "ens_202084",
-   "kind": "nc",
-   "title": "Panorama City NC Special Board Meeting",
-   "start": "2026-12-17T19:30:00-0800",
-   "agenda_url": "https://ens.lacity.org/ensnc/panoramacity/ensncpanoramacity3139202084_12172026.pdf",
-   "calendar_url": "https://calendar.lacity.org/node/513971",
-   "cancelled": false,
-   "council": "Panorama City",
-   "body": "Special Board",
-   "refs": {
-    "cases": [],
-    "addresses": [
-     "13606 Roscoe Blvd"
-    ],
-    "online": true,
-    "venue": null,
-    "chars": 13418
-   },
-   "first_seen": "2026-12-24T23:05:32+00:00"
-  },
-  "ens_202045": {
-   "id": "ens_202045",
-   "kind": "nc",
-   "title": "Los Feliz NC Business Committee Meeting",
-   "start": "2026-12-17T20:00:00-0800",
-   "agenda_url": "https://ens.lacity.org/ensnc/griffithparknc/ensncgriffithparknc803202045_12172026.pdf",
-   "calendar_url": "https://calendar.lacity.org/node/513801",
-   "cancelled": false,
-   "council": "Los Feliz",
-   "body": "Business Committee",
-   "first_seen": "2026-12-24T23:05:32+00:00"
-  },
   "ens_202112": {
    "id": "ens_202112",
    "kind": "nc",
@@ -483,18 +131,6 @@
    "body": "Special Outreach Committee",
    "first_seen": "2026-12-24T23:05:33+00:00"
   },
-  "ens_202111": {
-   "id": "ens_202111",
-   "kind": "nc",
-   "title": "West Hills NC Joint Board and Government Relations Committee Meeting",
-   "start": "2026-12-21T19:30:00-0800",
-   "agenda_url": "https://ens.lacity.org/ensnc/westhillsnc/ensncwesthillsnc770202111_12212026.pdf",
-   "calendar_url": "https://calendar.lacity.org/node/514096",
-   "cancelled": false,
-   "council": "West Hills",
-   "body": "Joint Board and Government Relations Committee",
-   "first_seen": "2026-12-24T23:05:33+00:00"
-  },
   "ens_202125": {
    "id": "ens_202125",
    "kind": "nc",
@@ -507,6 +143,18 @@
    "body": "Special Rules Committee",
    "first_seen": "2026-12-24T23:05:33+00:00"
   },
+  "ens_202111": {
+   "id": "ens_202111",
+   "kind": "nc",
+   "title": "West Hills NC Joint Board and Government Relations Committee Meeting",
+   "start": "2026-12-21T19:30:00-0800",
+   "agenda_url": "https://ens.lacity.org/ensnc/westhillsnc/ensncwesthillsnc770202111_12212026.pdf",
+   "calendar_url": "https://calendar.lacity.org/node/514096",
+   "cancelled": false,
+   "council": "West Hills",
+   "body": "Joint Board and Government Relations Committee",
+   "first_seen": "2026-12-24T23:05:33+00:00"
+  },
   "ens_202121": {
    "id": "ens_202121",
    "kind": "nc",
@@ -517,18 +165,6 @@
    "cancelled": false,
    "council": "Central Hollywood",
    "body": "Rules Committee",
-   "first_seen": "2026-12-24T23:05:33+00:00"
-  },
-  "ens_202085": {
-   "id": "ens_202085",
-   "kind": "nc",
-   "title": "CANCELLED West Hills NC Joint Board and Budget Committee Meeting",
-   "start": "2026-12-22T18:30:00-0800",
-   "agenda_url": "https://ens.lacity.org/ensnc/westhillsnc/ensncwesthillsnc770202085_12222026.pdf",
-   "calendar_url": "https://calendar.lacity.org/node/513976",
-   "cancelled": true,
-   "council": "West Hills",
-   "body": "Joint Board and Budget Committee",
    "first_seen": "2026-12-24T23:05:33+00:00"
   },
   "ens_202106": {
@@ -551,6 +187,18 @@
     "chars": 7737
    },
    "first_seen": "2026-12-24T23:05:34+00:00"
+  },
+  "ens_202085": {
+   "id": "ens_202085",
+   "kind": "nc",
+   "title": "CANCELLED West Hills NC Joint Board and Budget Committee Meeting",
+   "start": "2026-12-22T18:30:00-0800",
+   "agenda_url": "https://ens.lacity.org/ensnc/westhillsnc/ensncwesthillsnc770202085_12222026.pdf",
+   "calendar_url": "https://calendar.lacity.org/node/513976",
+   "cancelled": true,
+   "council": "West Hills",
+   "body": "Joint Board and Budget Committee",
+   "first_seen": "2026-12-24T23:05:33+00:00"
   },
   "ens_202120": {
    "id": "ens_202120",
@@ -679,18 +327,6 @@
    },
    "first_seen": "2026-12-24T23:05:35+00:00"
   },
-  "ens_202137": {
-   "id": "ens_202137",
-   "kind": "nc",
-   "title": "Downtown LA NC Special Budget & Finance Committee Meeting",
-   "start": "2026-12-23T18:00:00-0800",
-   "agenda_url": "https://ens.lacity.org/ensnc/downtownla/ensncdowntownla793202137_12232026.pdf",
-   "calendar_url": "https://calendar.lacity.org/node/514221",
-   "cancelled": false,
-   "council": "Downtown LA",
-   "body": "Special Budget & Finance Committee",
-   "first_seen": "2026-12-24T23:05:35+00:00"
-  },
   "ens_202168": {
    "id": "ens_202168",
    "kind": "nc",
@@ -703,16 +339,16 @@
    "body": "Special Budget & Finance Committee",
    "first_seen": "2026-12-24T23:05:35+00:00"
   },
-  "ens_202118": {
-   "id": "ens_202118",
+  "ens_202137": {
+   "id": "ens_202137",
    "kind": "nc",
-   "title": "Sherman Oaks NC Finance Committee Meeting",
-   "start": "2026-12-23T18:30:00-0800",
-   "agenda_url": "https://ens.lacity.org/ensnc/shermanoaksnc/ensncshermanoaksnc825202118_12232026.pdf",
-   "calendar_url": "https://calendar.lacity.org/node/514146",
+   "title": "Downtown LA NC Special Budget & Finance Committee Meeting",
+   "start": "2026-12-23T18:00:00-0800",
+   "agenda_url": "https://ens.lacity.org/ensnc/downtownla/ensncdowntownla793202137_12232026.pdf",
+   "calendar_url": "https://calendar.lacity.org/node/514221",
    "cancelled": false,
-   "council": "Sherman Oaks",
-   "body": "Finance Committee",
+   "council": "Downtown LA",
+   "body": "Special Budget & Finance Committee",
    "first_seen": "2026-12-24T23:05:35+00:00"
   },
   "ens_202138": {
@@ -733,6 +369,18 @@
     "chars": 6443
    },
    "first_seen": "2026-12-24T23:05:36+00:00"
+  },
+  "ens_202118": {
+   "id": "ens_202118",
+   "kind": "nc",
+   "title": "Sherman Oaks NC Finance Committee Meeting",
+   "start": "2026-12-23T18:30:00-0800",
+   "agenda_url": "https://ens.lacity.org/ensnc/shermanoaksnc/ensncshermanoaksnc825202118_12232026.pdf",
+   "calendar_url": "https://calendar.lacity.org/node/514146",
+   "cancelled": false,
+   "council": "Sherman Oaks",
+   "body": "Finance Committee",
+   "first_seen": "2026-12-24T23:05:35+00:00"
   },
   "ens_202134": {
    "id": "ens_202134",
@@ -826,54 +474,6 @@
    "council": "Eagle Rock",
    "body": "Executive Committee",
    "first_seen": "2026-12-24T23:05:36+00:00"
-  },
-  "ens_202008": {
-   "id": "ens_202008",
-   "kind": "board",
-   "title": "Recreation and Parks: December 17, 2026 Meeting Agenda",
-   "start": "2026-12-17T09:30:00-0800",
-   "agenda_url": "https://ens.lacity.org/rap/agenda/rapagenda311202008_12172026.pdf",
-   "calendar_url": "https://calendar.lacity.org/node/513646",
-   "cancelled": false,
-   "council": null,
-   "body": "Recreation and Parks: December 17, 2026 Meeting Agenda",
-   "first_seen": "2026-12-24T23:05:40+00:00"
-  },
-  "ens_201843": {
-   "id": "ens_201843",
-   "kind": "board",
-   "title": "Cancellation Notice for Board of Harbor Commissioners Regular Meeting Dec. 17, 2026",
-   "start": "2026-12-17T10:00:00-0800",
-   "agenda_url": "https://ens.lacity.org/portofla/agenda/portoflaagenda309201843_12172026.pdf",
-   "calendar_url": "https://calendar.lacity.org/node/512866",
-   "cancelled": true,
-   "council": null,
-   "body": "Cancellation Notice for Board of Harbor Commissioners Regular Meeting Dec. 17, 2026",
-   "first_seen": "2026-12-24T23:05:40+00:00"
-  },
-  "ens_201986": {
-   "id": "ens_201986",
-   "kind": "board",
-   "title": "Board of Airport Commissioners Regular Meeting Agenda",
-   "start": "2026-12-17T10:00:00-0800",
-   "agenda_url": "https://ens.lacity.org/lawa/bac_agendas/lawabac_agendas271201986_12172026.htm",
-   "calendar_url": "https://calendar.lacity.org/node/513546",
-   "cancelled": false,
-   "council": null,
-   "body": "Board of Airport Commissioners Regular Meeting Agenda",
-   "first_seen": "2026-12-24T23:05:40+00:00"
-  },
-  "ens_202010": {
-   "id": "ens_202010",
-   "kind": "board",
-   "title": "Recreation and Parks: December 17, 2026 Commission Task Force on Concessions Agenda",
-   "start": "2026-12-17T10:30:00-0800",
-   "agenda_url": "https://ens.lacity.org/rap/ctf_agendas/rapctf_agendas3241202010_12172026.pdf",
-   "calendar_url": "https://calendar.lacity.org/node/513651",
-   "cancelled": false,
-   "council": null,
-   "body": "Recreation and Parks: December 17, 2026 Commission Task Force on Concessions Agenda",
-   "first_seen": "2026-12-24T23:05:40+00:00"
   },
   "ens_202074": {
    "id": "ens_202074",

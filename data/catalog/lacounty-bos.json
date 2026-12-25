@@ -1,6 +1,6 @@
 {
  "source": "https://bos.lacounty.gov/board-meeting-agendas/",
- "checked": "2026-12-24T23:18:56+00:00",
+ "checked": "2026-12-25T06:14:17+00:00",
  "notes": [],
  "meetings": {
   "2026-12-15": {
@@ -1093,6 +1093,21 @@
    "source_url": "https://assets-us-01.kc-usercontent.com/0234f496-d2b7-00b6-17a4-b43e949b70a2/87efafc3-1db7-4518-864a-d7d658b5f58e/11274_EO_2027BoardMeetingCalendar-public_12162026.pdf",
    "from": "yearly calendar",
    "first_seen": "2026-12-24T23:05:22+00:00"
+  },
+  "2027-07-13": {
+   "id": "2027-07-13",
+   "date": "2027-07-13",
+   "body": "Board of Supervisors",
+   "kind": "regular",
+   "time_listed": "9:30 a.m.",
+   "venue": "Board Hearing Room 381B, Kenneth Hahn Hall of Administration",
+   "address": "500 W Temple St, Los Angeles, CA 90012",
+   "cancelled": false,
+   "agenda_url": null,
+   "items": [],
+   "source_url": "https://assets-us-01.kc-usercontent.com/0234f496-d2b7-00b6-17a4-b43e949b70a2/87efafc3-1db7-4518-864a-d7d658b5f58e/11274_EO_2027BoardMeetingCalendar-public_12162026.pdf",
+   "from": "yearly calendar",
+   "first_seen": "2026-12-25T06:14:17+00:00"
   }
  }
 }
