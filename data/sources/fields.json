@@ -867,6 +867,11 @@
    "id_field": "host:id",
    "endpoints": [
     {
+     "name": "Legistar Web API (events, event items)",
+     "method": "GET JSON",
+     "url": "https://webapi.legistar.com/v1/<client>/events , /events/<id>/eventitems"
+    },
+    {
      "name": "calendar (this month / next month)",
      "method": "GET + POST HTML form",
      "url": "https://<client>.legistar.com/Calendar.aspx"
@@ -886,7 +891,7 @@
     "items[].file",
     "items[].title"
    ],
-   "note": "Used because the Legistar Web API answers 403 for Metro from GitHub Actions."
+   "note": "Uses the official Web API where the agency allows it without a token (LA County Planning, Culver City); falls back to the calendar page. Metro requires a token."
   },
   {
    "id": "lacounty-bos",

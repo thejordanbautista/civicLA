@@ -21,11 +21,22 @@ LA = ZoneInfo("America/Los_Angeles")
 CASE_KEY = re.compile(r"\b([A-Z]{2,5})-(\d{4})-(\d{1,6})")
 STREET_ABBR = {"Boulevard": "Blvd", "Avenue": "Ave", "Street": "St", "Road": "Rd", "Drive": "Dr", "Place": "Pl",
                "Lane": "Ln", "Court": "Ct", "Parkway": "Pkwy", "Highway": "Hwy", "Terrace": "Ter", "Way": "Way"}
+PERMIT_WORDS = {"conditional use permit": "conditional use permit", "oak tree permit": "oak tree removal permit",
+                "parking permit": "parking permit", "tentative tract map": "subdivision (tract map)", "vesting tentative tract map": "subdivision (tract map)",
+                "tentative parcel map": "lot split (parcel map)", "zone change": "zone change", "general plan amendment": "general plan change",
+                "coastal development permit": "coastal development permit", "minor coastal development permit": "coastal development permit",
+                "variance": "variance", "housing permit": "housing permit", "site plan review": "site plan review",
+                "plan amendment": "plan change", "environmental assessment": "environmental review", "nonconforming review": "nonconforming use review"}
 HALL_VENUE = "Board Hearing Room 381B, Kenneth Hahn Hall of Administration"
 HALL_ADDRESS = "500 W Temple St, Los Angeles, CA 90012"
 HALL_COORDS = [-118.24533, 34.05694]
 BOS_COMMENT = "https://publiccomment.bos.lacounty.gov/"
 METRO_HQ = {"address": "One Gateway Plaza, Los Angeles, CA 90012", "coords": [-118.23463, 34.05616]}
+
+
+def county_key(n: str) -> str:
+    """'PRJ2025-006185-(1-5)' → 'PRJ2025-006185'; 'R2004-00923-(5)' → 'R2004-00923'; RPPL numbers as they are."""
+    return re.sub(r"-?\(.*$", "", (n or "").strip().upper())
 
 
 def case_keys(text: str) -> set[str]:
@@ -96,6 +107,8 @@ class Linker:
     def add(self, p):
         for k in case_keys(p.get("case") or ""):
             self.by_case.setdefault(k, p["id"])
+        for k in p.get("county_ids") or []:
+            self.by_case.setdefault(county_key(k), p["id"])
         k = addr_key(p.get("address") or "")
         if k:
             self.by_addr.setdefault(k, p["id"])
@@ -256,6 +269,54 @@ def add_meetings(B, projects, events, features, places) -> list[dict]:
                          "topics": [first_sentences(item_prose(i.get("text") or ""), 1, 160) for i in (rec.get("items") or [])[:6]],
                          "projects": sorted(set(matched))})
 
+    def county_card(c, it, rec):
+        key = county_key(c["project"])
+        pid = "lacohear-" + B._slug(key)
+        if pid in link.byid:
+            return pid
+        kinds = [PERMIT_WORDS.get(x["type"].lower(), x["type"].lower()) for x in c.get("permits") or []]
+        what = kinds[0] if kinds else "planning case"
+        where = short_address(c["address"]) if c.get("address") else (c.get("planning_area") or "unincorporated LA County")
+        name = f"{what[0].upper()}{what[1:]} at {where}" if c.get("address") else f"{what[0].upper()}{what[1:]}, {where}"
+        asks = [re.sub(r"^To ", "", a).rstrip(".") for a in c.get("asks") or []]
+        summary = ("Asks the County to " + ", and to ".join(a[0].lower() + a[1:] for a in asks[:2]) + "." if asks
+                   else f"A {what} case before LA County Planning.")
+        if len(summary) > 480:
+            summary = summary[:480].rsplit(" ", 1)[0] + "…"
+        url = rec.get("detail_url") or "https://planning.lacounty.gov/public-hearings-and-meetings/"
+        steps = [{"name": "Application filed", "status": "done"}, {"name": f"Public hearing ({rec['body']})", "status": "current"},
+                 {"name": "Decision", "status": "upcoming"}, {"name": "Appeal period", "status": "upcoming"}]
+        card = {"id": pid, "name": name, "agency": "LA County Planning", "decided_by": rec["body"], "topics": ["development"],
+                "phase": "Planning", "mode": None, "completion": None, "lead_agencies": ["LA County Planning"], "steps": steps,
+                "summary": summary, "summary_source": "From the LA County Planning hearing agenda", "official_url": url,
+                "sources": [{"label": "LA County Planning hearing agenda (Legistar)", "url": url, "used_for": "project number, address, permits, hearing date"}],
+                "timeline": [{"date": today, "change": "Added to coplanla when its hearing was scheduled", "source": url}],
+                "last_checked": None, "case": c["project"], "county_ids": [c["project"]] + [x["number"] for x in c.get("permits") or []],
+                "address": c.get("address"), "plan_area": c.get("planning_area"), "requests": kinds,
+                "corridors": B.metadata.extract(c.get("address") or ""), "scope": None}
+        loc = c.get("located") or {}
+        fc = None
+        if loc.get("parcel"):
+            fc = {"type": "FeatureCollection", "features": [{"type": "Feature", "geometry": B.tight_cluster(loc["parcel"]),
+                                                             "properties": {"role": "site", "quality": "mapped", "label": where}}]}
+            card["shape_note"] = "Outline: the LA County Assessor parcels at the address on the hearing agenda."
+        elif loc.get("point"):
+            x, y = loc["point"]
+            fc = {"type": "FeatureCollection", "features": [{"type": "Feature", "geometry": {"type": "Polygon", "coordinates": [B.geo_circle(x, y, 60)]},
+                                                             "properties": {"role": "site", "quality": "approximate", "label": where}}]}
+            card["shape_note"] = "Location: the street address on the hearing agenda (exact lot not shown)."
+        if fc:
+            placelist, pts, _ = B.match_places(places, fc, [])
+            card.update({"mapped": True, "places": placelist, "limits": f"Site: {c.get('address')}", "geometry_quality": fc["features"][0]["properties"]["quality"],
+                         "samples": [[round(x, 5), round(y, 5)] for x, y in pts[:40]]})
+            features.extend(B.map_features(pid, name, "Planning", fc))
+        else:
+            card.update({"mapped": False, "places": [], "samples": [], "scope": c.get("planning_area") or "Not on the map yet"})
+        projects.append(card)
+        link.byid[pid] = card
+        link.add(card)
+        return pid
+
     # ---------------------------------------------------------------- Legistar agencies
     lg = load("legistar-site.json")
     for key, rec in (lg.get("meetings") or {}).items():
@@ -267,7 +328,20 @@ def add_meetings(B, projects, events, features, places) -> list[dict]:
         coords = rec.get("coords") or (METRO_HQ["coords"] if "Gateway Plaza" in loc else None)
         venue = re.split(r"Watch online|Listen by phone|Hybrid", loc)[0].strip(" ,")
         matched = []
+        online_link = (re.search(r"https?://\S+", loc) or [None])[0]
+        if rec["agency"] == "LA County Planning":
+            inp = re.search(r"In-Person:\s*(.+?)(?:\s+Virtual|\s+Online|$)", loc)
+            venue = inp.group(1).strip(" ,") if inp else venue
         for it in rec.get("items") or []:
+            if it.get("case"):
+                cpid = county_card(it["case"], it, rec)
+                matched.append(cpid)
+                add_event(cpid, {"id": f"{cpid}-lg-{B._slug(key)}", "kind": "hearing", "title": f"{rec['body']} public hearing",
+                                 "start": start, "time_tbd": tbd, "venue": venue or "See the agenda", "online_link": online_link,
+                                 "source_url": rec.get("detail_url"), "agenda_url": rec.get("agenda_url"),
+                                 "cancelled": rec.get("cancelled", False), "meeting_id": "lg-" + B._slug(key),
+                                 "item_text": f"Agenda item {it.get('number')}" + (" (continued from an earlier hearing)" if it["case"].get("continued") else "")})
+                continue
             hit = link.by_text(it.get("title") or "") if rec["agency"] == "LA Metro" else link.find(
                 case_keys(it.get("title") or ""), re.findall(r"\b\d{2,5} [A-Z][A-Za-z ]+? (?:Street|Avenue|Boulevard|Road|Drive)", it.get("title") or ""))
             for pid in hit:
@@ -296,7 +370,9 @@ def add_meetings(B, projects, events, features, places) -> list[dict]:
         matched = []
         mid = "bos-" + rec["date"]
         for it in rec.get("items") or []:
-            hit = {"lacpw-" + i.lower() for i in it.get("pw_ids") or [] if "lacpw-" + i.lower() in link.byid} or link.by_text(it.get("title") or "")
+            hit = ({"lacpw-" + i.lower() for i in it.get("pw_ids") or [] if "lacpw-" + i.lower() in link.byid}
+                   or {link.by_case[county_key(n)] for n in it.get("county_planning") or [] if county_key(n) in link.by_case}
+                   or link.by_text(it.get("title") or ""))
             for pid in hit:
                 matched.append(pid)
                 add_event(pid, {"id": f"{pid}-bos-{rec['date']}-{it['number']}", "kind": "hearing" if "Hearing" in (it.get("section") or "") else "public_meeting",

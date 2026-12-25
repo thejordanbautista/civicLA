@@ -68,3 +68,14 @@ def test_neighborhood_council_titles():
     t = "CANCELLED Historic Cultural North NC Board Meeting"
     assert council_of(t) == "Historic Cultural North" and committee_of(t, "Historic Cultural North") == "Board"
     assert council_of("Greater Wilshire Neighborhood Council Land Use Committee Agenda") == "Greater Wilshire"
+
+
+def test_county_planning_case_from_agenda_item():
+    from importers.legistar_site import county_case
+    t = ("(Continued from 12/01/26)\nProject No. 96158-(2)\nPlanner: Susan Zermeno\nApplicant: Kim Marsh\n"
+         "14927 S. Atlantic Ave, East Rancho Dominguez\nMetro Planning Area\n\na. Conditional Use Permit No. 200800158\n"
+         "To authorize the continued operation of an existing adult day care center.\n\nb. Parking Permit No. RPPL2020002669\nTo provide 10 parking spaces.")
+    c = county_case(t)
+    assert c["project"] == "96158-(2)" and c["address"].startswith("14927 S. Atlantic") and c["planning_area"] == "Metro"
+    assert [p["number"] for p in c["permits"]] == ["200800158", "RPPL2020002669"] and c["continued"]
+    assert bm.county_key("PRJ2025-006185-(1-5)") == "PRJ2025-006185"
