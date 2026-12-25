@@ -32,9 +32,16 @@ def get(url: str) -> str:
         return r.read().decode("utf-8", "replace")
 
 
+CANCELLED: set[str] = set()
+
+
 def event_links(page: str) -> list[str]:
+    """Links to each upcoming meeting; the list marks cancelled meetings next to the link."""
     seen, out = set(), []
-    for href in re.findall(r'href="(/event/[^"#?]+/)"', page):
+    for m in re.finditer(r'href="(/event/[^"#?]+/)"[^>]*>([\s\S]{0,1500}?)</a>', page):
+        href = m.group(1)
+        if re.search(r"label-stale\">\s*Cancel|<del>", m.group(2)) or re.search(r"\bCancel", plain(m.group(2)), re.I):
+            CANCELLED.add(BASE + href)
         if href not in seen:
             seen.add(href)
             out.append(BASE + href)
@@ -67,7 +74,7 @@ def parse_event(page: str, url: str) -> dict | None:
                       "url": BASE + (rep.group(1) or rep.group(2))})
     return {"id": url.rstrip("/").rsplit("/", 1)[-1], "body": body, "date": start.date().isoformat(),
             "time": start.strftime("%-I:%M %p"), "location": re.sub(r"\s+", " ", html.unescape(loc.group(1))).strip() if loc else "",
-            "cancelled": bool(re.search(r"\bCancel", body + " " + (title.group(0) if title else ""), re.I)),
+            "cancelled": url in CANCELLED or bool(re.search(r"\bCancel", body + " " + (title.group(0) if title else ""), re.I)),
             "detail_url": url, "agenda_url": url if items else None, "items": items,
             "site": "boardagendas.metro.net", "agency": "LA Metro"}
 
