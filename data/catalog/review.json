@@ -15941,7 +15941,7 @@
  },
  {
   "source": "lacounty-pw",
-  "found": "2026-12-25T17:39:03+00:00",
+  "found": "2026-12-25T17:45:29+00:00",
   "change": "changed: start",
   "fields": [
    "start"
@@ -15952,7 +15952,7 @@
  },
  {
   "source": "lacounty-pw",
-  "found": "2026-12-25T17:39:03+00:00",
+  "found": "2026-12-25T17:45:29+00:00",
   "change": "changed: start",
   "fields": [
    "start"
@@ -15963,7 +15963,7 @@
  },
  {
   "source": "lacity-eir",
-  "found": "2026-12-25T17:39:03+00:00",
+  "found": "2026-12-25T17:45:29+00:00",
   "change": "stage Notice of Preparation → Draft EIR",
   "id": "ENV-2016-4064-EIR",
   "title": "Buena Vista Project",
@@ -15971,7 +15971,7 @@
  },
  {
   "source": "lacity-eir",
-  "found": "2026-12-25T17:39:03+00:00",
+  "found": "2026-12-25T17:45:29+00:00",
   "change": "stage Notice of Preparation → Final EIR",
   "id": "ENV-2017-506-EIR",
   "title": "8th, Grand and Hope Project",
@@ -15979,7 +15979,7 @@
  },
  {
   "source": "lacity-eir",
-  "found": "2026-12-25T17:39:03+00:00",
+  "found": "2026-12-25T17:45:29+00:00",
   "change": "stage Final EIR → Notice of Preparation",
   "id": "ENV-2006-9471-EIR",
   "title": "Palmer Lorenzo Project",
@@ -15987,7 +15987,7 @@
  },
  {
   "source": "lacity-eir",
-  "found": "2026-12-25T17:39:03+00:00",
+  "found": "2026-12-25T17:45:29+00:00",
   "change": "stage Draft EIR → Final EIR",
   "id": "ENV-2007-3038-EIR",
   "title": "6433 La Tuna Canyon Road (Formerly Verdugo Hills Golf Course) Project",
@@ -15995,7 +15995,7 @@
  },
  {
   "source": "lacity-eir",
-  "found": "2026-12-25T17:39:03+00:00",
+  "found": "2026-12-25T17:45:29+00:00",
   "change": "stage Notice of Preparation → Final EIR",
   "id": "ENV-2014-4031-EIR",
   "title": "Single-Family Residence in Studio City Project",
@@ -16003,7 +16003,7 @@
  },
  {
   "source": "lacity-eir",
-  "found": "2026-12-25T17:39:03+00:00",
+  "found": "2026-12-25T17:45:29+00:00",
   "change": "stage Notice of Preparation → Final EIR",
   "id": "ENV-2015-2356-EIR",
   "title": "Spring Street Hotel Project",
@@ -16011,7 +16011,7 @@
  },
  {
   "source": "lacity-eir",
-  "found": "2026-12-25T17:39:03+00:00",
+  "found": "2026-12-25T17:45:29+00:00",
   "change": "stage Notice of Preparation → Final EIR",
   "id": "ENV-2013-015-EIR",
   "title": "Harvard-Westlake Parking Improvement Plan",
@@ -16019,7 +16019,7 @@
  },
  {
   "source": "lacity-eir",
-  "found": "2026-12-25T17:39:03+00:00",
+  "found": "2026-12-25T17:45:29+00:00",
   "change": "stage Notice of Preparation → Final EIR",
   "id": "ENV-2014-4755-EIR",
   "title": "Jefferson & La Cienega Project",
@@ -16027,7 +16027,7 @@
  },
  {
   "source": "lacity-eir",
-  "found": "2026-12-25T17:39:03+00:00",
+  "found": "2026-12-25T17:45:29+00:00",
   "change": "stage Notice of Preparation → Draft EIR",
   "id": "ENV-2001-1196-EIR",
   "title": "Studio City Senior Living Center",
@@ -16035,7 +16035,7 @@
  },
  {
   "source": "lacity-eir",
-  "found": "2026-12-25T17:39:03+00:00",
+  "found": "2026-12-25T17:45:29+00:00",
   "change": "stage Final EIR → Draft EIR",
   "id": "ENV-2006-5623-EIR",
   "title": "Granada Hills-Knollwood and Sylmar Community Plan Updates",
@@ -16043,7 +16043,7 @@
  },
  {
   "source": "lacity-eir",
-  "found": "2026-12-25T17:39:03+00:00",
+  "found": "2026-12-25T17:45:29+00:00",
   "change": "stage Notice of Preparation → Final EIR",
   "id": "ENV-2012-1470-EIR",
   "title": "The Figueroa Streetscape Project",
@@ -16051,7 +16051,7 @@
  },
  {
   "source": "lacity-eir",
-  "found": "2026-12-25T17:39:03+00:00",
+  "found": "2026-12-25T17:45:29+00:00",
   "change": "stage Notice of Preparation → Final EIR",
   "id": "ENV-2009-1065-EIR",
   "title": "Green Hollow Square",
@@ -16059,7 +16059,7 @@
  },
  {
   "source": "lacity-eir",
-  "found": "2026-12-25T17:39:03+00:00",
+  "found": "2026-12-25T17:45:29+00:00",
   "change": "stage Notice of Preparation → Final EIR",
   "id": "ENV-2008-2610-EIR",
   "title": "Playa Manchester",
