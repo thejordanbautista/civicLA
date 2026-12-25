@@ -318,8 +318,11 @@ def add_meetings(B, projects, events, features, places) -> list[dict]:
         return pid
 
     # ---------------------------------------------------------------- Legistar agencies
-    lg = load("legistar-site.json")
-    for key, rec in (lg.get("meetings") or {}).items():
+    lg = dict((load("legistar-site.json").get("meetings") or {}))
+    mb = load("metro-board.json").get("meetings") or {}
+    if mb:      # Metro's own board site replaces its Legistar pages
+        lg = {k: v for k, v in lg.items() if not k.startswith("metro.legistar.com")} | mb
+    for key, rec in lg.items():
         if rec["date"] < keep_from:
             continue
         start, tbd = local_iso(rec["date"], rec.get("time"))
@@ -327,6 +330,9 @@ def add_meetings(B, projects, events, features, places) -> list[dict]:
         loc = rec.get("location") or ""
         coords = rec.get("coords") or (METRO_HQ["coords"] if "Gateway Plaza" in loc else None)
         venue = re.split(r"Watch online|Listen by phone|Hybrid", loc)[0].strip(" ,")
+        if "Gateway Plaza" in loc:
+            venue, coords = "Metro Board Room, 3rd floor", METRO_HQ["coords"]
+            rec.setdefault("address", METRO_HQ["address"])
         matched = []
         online_link = (re.search(r"https?://\S+", loc) or [None])[0]
         if rec["agency"] == "LA County Planning":
@@ -353,7 +359,8 @@ def add_meetings(B, projects, events, features, places) -> list[dict]:
                                 "cancelled": rec.get("cancelled", False), "item_text": first_sentences(it.get("title") or "", 1, 260),
                                 "meeting_id": "lg-" + B._slug(key)}, coords)
         meetings.append({"id": "lg-" + B._slug(key), "agency": rec["agency"], "body": rec["body"], "start": start, "time_tbd": tbd,
-                         "venue": venue, "coords": coords, "agenda_url": rec.get("agenda_url"), "detail_url": rec.get("detail_url"),
+                         "venue": venue, "coords": coords, "address": rec.get("address"),
+                         "comment_url": "https://www.metro.net/about/board/" if rec["agency"] == "LA Metro" else None, "agenda_url": rec.get("agenda_url"), "detail_url": rec.get("detail_url"),
                          "ical_url": rec.get("ical_url"), "cancelled": rec.get("cancelled", False),
                          "items": len(rec.get("items") or []),
                          "topics": [first_sentences(i.get("title") or "", 1, 160) for i in (rec.get("items") or [])

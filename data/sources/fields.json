@@ -980,6 +980,35 @@
     "refs.cases",
     "refs.addresses"
    ]
+  },
+  {
+   "id": "metro-board",
+   "agency": "LA Metro Board and committees",
+   "status": "live",
+   "importer": "scripts/importers/metro_board.py",
+   "catalog": "data/catalog/metro-board.json",
+   "collection": "meetings",
+   "id_field": "event slug",
+   "public_page": "https://boardagendas.metro.net/events/",
+   "endpoints": [
+    {
+     "name": "upcoming meetings",
+     "method": "GET HTML",
+     "url": "https://boardagendas.metro.net/events/?show=future"
+    },
+    {
+     "name": "meeting page (schema.org Event + agenda table)",
+     "method": "GET HTML",
+     "url": "https://boardagendas.metro.net/event/<slug>/"
+    }
+   ],
+   "fields": [
+    "body",
+    "start",
+    "location",
+    "items[].file",
+    "items[].title"
+   ]
   }
  ]
 }

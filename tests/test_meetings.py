@@ -79,3 +79,10 @@ def test_county_planning_case_from_agenda_item():
     assert c["project"] == "96158-(2)" and c["address"].startswith("14927 S. Atlantic") and c["planning_area"] == "Metro"
     assert [p["number"] for p in c["permits"]] == ["200800158", "RPPL2020002669"] and c["continued"]
     assert bm.county_key("PRJ2025-006185-(1-5)") == "PRJ2025-006185"
+
+
+def test_metro_board_event_page():
+    from importers.metro_board import parse_event
+    ev = parse_event((Path(__file__).parent / "fixtures" / "metro-board-event.html").read_text(), "https://boardagendas.metro.net/event/x/")
+    assert ev["date"] == "2026-12-03" and ev["time"] == "10:00 AM" and "Gateway Plaza" in ev["location"]
+    assert ev["items"][0]["file"] == "2026-0726" and ev["items"][0]["title"].startswith("CONSIDER")
