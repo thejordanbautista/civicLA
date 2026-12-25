@@ -513,3 +513,4 @@
 {"at": "2026-12-25T06:20:53+00:00", "source": "lacity-calendar", "id": "ens_201843", "kind": "missing", "fields": [], "url": "https://ens.lacity.org/portofla/agenda/portoflaagenda309201843_12172026.pdf"}
 {"at": "2026-12-25T06:20:53+00:00", "source": "lacity-calendar", "id": "ens_201986", "kind": "missing", "fields": [], "url": "https://ens.lacity.org/lawa/bac_agendas/lawabac_agendas271201986_12172026.htm"}
 {"at": "2026-12-25T06:20:53+00:00", "source": "lacity-calendar", "id": "ens_202010", "kind": "missing", "fields": [], "url": "https://ens.lacity.org/rap/ctf_agendas/rapctf_agendas3241202010_12172026.pdf"}
+{"at": "2026-12-25T06:28:47+00:00", "source": "metro-board", "id": "boardagendas.metro.net:special-board-meeting-2c83b02d6ee4", "kind": "changed", "fields": ["_all"], "url": null, "title": null}

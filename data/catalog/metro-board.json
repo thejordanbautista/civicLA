@@ -1,6 +1,6 @@
 {
  "source": "https://boardagendas.metro.net/events/",
- "checked": "2026-12-25T06:20:36+00:00",
+ "checked": "2026-12-25T06:28:34+00:00",
  "notes": [],
  "meetings": {
   "boardagendas.metro.net:special-board-meeting-2c83b02d6ee4": {
@@ -9,7 +9,7 @@
    "date": "2027-01-20",
    "time": "9:00 AM",
    "location": "One Gateway Plaza, Los Angeles, CA 90012, 3rd Floor, Metro Board Room",
-   "cancelled": false,
+   "cancelled": true,
    "detail_url": "https://boardagendas.metro.net/event/special-board-meeting-2c83b02d6ee4/",
    "agenda_url": null,
    "items": [],
