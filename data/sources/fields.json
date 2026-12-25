@@ -838,7 +838,15 @@
     "asks",
     "parcel"
    ],
-   "freshness_signal": "new case@date row, or a changed notice link"
+   "freshness_signal": "new case@date row, or a changed notice link",
+   "checked": "2026-12-24",
+   "access": {
+    "github_actions": "ok",
+    "review_task_shell": "blocked by the workspace proxy for planning.lacity.gov (2026-12-24)"
+   },
+   "known_gaps": [
+    "2026-12-24 review: 32 case hearings (12 upcoming), 44 kept. Not confirmed at the source (unreachable from the review run). CPC and South Valley APC on 2026-12-24 are marked cancelled."
+   ]
   },
   {
    "id": "lacity-council",
@@ -874,7 +882,15 @@
     "items[].cases",
     "items[].addresses"
    ],
-   "freshness_signal": "new meeting id, or a new agenda templateId"
+   "freshness_signal": "new meeting id, or a new agenda templateId",
+   "checked": "2026-12-24",
+   "access": {
+    "github_actions": "ok",
+    "review_task_shell": "blocked by the workspace proxy for cityclerk.lacity.org (2026-12-24)"
+   },
+   "known_gaps": [
+    "2026-12-24 job: 0 meetings kept, 0 upcoming, yet status.json says 'ok'. Likely a silent failure or the holiday recess; check the importer."
+   ]
   },
   {
    "id": "legistar-site",
@@ -910,7 +926,15 @@
     "items[].file",
     "items[].title"
    ],
-   "note": "Uses the official Web API where the agency allows it without a token (LA County Planning, Culver City); falls back to the calendar page. Metro requires a token."
+   "note": "Uses the official Web API where the agency allows it without a token (LA County Planning, Culver City); falls back to the calendar page. Metro requires a token.",
+   "checked": "2026-12-24",
+   "access": {
+    "github_actions": "403 for metro, lacdrp and culver-city .legistar.com (2026-12-24 job log)",
+    "review_task_shell": "blocked by the workspace proxy (2026-12-24)"
+   },
+   "known_gaps": [
+    "2026-12-24 job: all 3 hosts returned 403, yet status.json says 'ok, 0 kept'. The status should report a failure. Same datacenter-IP block as the webapi.legistar.com importer."
+   ]
   },
   {
    "id": "lacounty-bos",
@@ -943,7 +967,15 @@
     "items[].pw_ids",
     "items[].county_planning"
    ],
-   "freshness_signal": "new agenda link, or a new calendar file name"
+   "freshness_signal": "new agenda link, or a new calendar file name",
+   "checked": "2026-12-24",
+   "access": {
+    "github_actions": "ok",
+    "review_task_shell": "blocked by the workspace proxy for bos.lacounty.gov (2026-12-24)"
+   },
+   "known_gaps": [
+    "2026-12-24 job: 18 upcoming meetings, 1 agenda read, 52 items, 0 naming a Public Works project. Board meetings 2026-12-29 and 2027-01-05 are marked cancelled (holiday recess); not confirmed at the source."
+   ]
   },
   {
    "id": "caltrans-d7",
@@ -968,7 +1000,15 @@
     "comment_deadline",
     "routes"
    ],
-   "note": "Only releases announcing meetings, hearings or comment periods; closures are skipped."
+   "note": "Only releases announcing meetings, hearings or comment periods; closures are skipped.",
+   "checked": "2026-12-24",
+   "access": {
+    "github_actions": "ok",
+    "review_task_shell": "blocked by the workspace proxy for dot.ca.gov (2026-12-24)"
+   },
+   "known_gaps": [
+    "2026-12-24 job: 0 meeting releases in 120 days, 0 upcoming sessions, 0 open comment periods, yet status.json says 'ok'. Zero over 120 days is unlikely; check the importer."
+   ]
   },
   {
    "id": "lacity-calendar",
@@ -998,6 +1038,14 @@
     "council",
     "refs.cases",
     "refs.addresses"
+   ],
+   "checked": "2026-12-24",
+   "access": {
+    "github_actions": "ok",
+    "review_task_shell": "blocked by the workspace proxy for ens.lacity.org (2026-12-24)"
+   },
+   "known_gaps": [
+    "2026-12-24 review: the job's 21 'changed' items (all lacity-calendar, fields _all) are parser fixes, not source changes: refs held the error \"'str' object has no attribute 'finditer'\" until the retry fix (b17cd08) filled addresses and venues. Expect a one-time burst like this after importer fixes."
    ]
   },
   {
