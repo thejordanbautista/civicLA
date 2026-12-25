@@ -25,6 +25,9 @@
   const resolveCorridor = S.resolveCorridor, classify = S.classify;
   const now = new Date();
   const upcoming = C.upcomingOf(events);
+  // Agency meetings (neighborhood councils and others) load after the page; they only add to a place's view.
+  let ncMeetings = [];
+  C.getJSON("data/meetings.json").then(m => { ncMeetings = C.upcomingOf(m.filter(x => x.nc && x.place)); render(); }).catch(() => {});
 
   // ---------- state ----------
   const state = { places: [], near: null, notes: [], unknown: [], text: "", on: [] };
@@ -189,6 +192,18 @@
       </a></li>`).join("")
       || `<li class="empty">No upcoming meeting found in the sources checked${state.places.length || state.near ? " for this area" : ""}.</li>`;
 
+    const ncBox = document.getElementById("nc-box");
+    if (ncBox) {
+      const sel = selNames();
+      const mine = ncMeetings.filter(m => sel.has(m.place)).slice(0, 4);
+      ncBox.hidden = !state.places.length;
+      ncBox.innerHTML = !state.places.length ? "" : `<h3>Neighborhood council</h3>` + (mine.length
+        ? `<ul>${mine.map(m => `<li><a href="${esc(m.agenda_url || "calendar.html?show=nc")}" target="_blank" rel="noopener">
+            <b class="d">${day(m.start)}</b><span><b class="up-title">${esc(m.body)}</b><br>
+            <span class="muted">${esc(C.fmt.hours(m))}${m.venue ? " · " + esc(m.venue) : ""}</span></span><span class="arrow" aria-hidden="true">↗</span></a></li>`).join("")}</ul>`
+        : `<p class="muted">No neighborhood council meeting posted for ${esc(names([...sel]))} yet. Councils post agendas a few days ahead.</p>`)
+        + `<a class="small-link" href="calendar.html?q=${encodeURIComponent([...sel][0] || "")}">Every date for ${esc([...sel][0] || "this area")} →</a>`;
+    }
     renderProjects(ids);
     const s = document.getElementById("showing");
     const parts = [];
