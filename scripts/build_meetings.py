@@ -400,7 +400,16 @@ def add_meetings(B, projects, events, features, places) -> list[dict]:
     # ---------------------------------------------------------------- Caltrans District 7 (news releases)
     d7 = load("caltrans-d7.json")
     caltrans = [p for p in projects if p["agency"].startswith("Caltrans")]
-    for rel in (d7.get("releases") or {}).values():
+    pages = list((d7.get("project_pages") or {}).values())
+    for pg in pages:            # link Caltrans cards to their District 7 project page
+        pid = caltrans_match(pg, caltrans)
+        if pid and pid in link.byid:
+            card = link.byid[pid]
+            if not any(src.get("url") == pg["url"] for src in card.get("sources") or []):
+                card.setdefault("sources", []).append({"label": "Caltrans District 7 project page", "url": pg["url"],
+                                                       "used_for": "project updates, public meetings"})
+            card["project_page"] = pg["url"]
+    for rel in list((d7.get("releases") or {}).values()) + [pg for pg in pages if pg.get("sessions")]:
         pid = caltrans_match(rel, caltrans)
         name = re.sub(r"^Caltrans\s+(?:to\s+)?(?:Hosts?|Hosting|Invites?[^,]*?to|Seeks?|Will Host|Announces?)\s+", "", rel["title"], flags=re.I)
         for k, sx in enumerate(rel.get("sessions") or []):
@@ -463,20 +472,32 @@ def add_meetings(B, projects, events, features, places) -> list[dict]:
 GENERIC = {"caltrans", "project", "projects", "public", "meeting", "meetings", "host", "hosts", "draft", "environmental", "document",
            "community", "open", "house", "houses", "the", "and", "for", "on", "to", "of", "in", "a", "at", "with", "improvements",
            "improvement", "state", "route", "interstate", "highway", "freeway", "los", "angeles", "county", "virtual", "seeks",
-           "input", "comment", "hearing", "workshop", "session", "information", "near", "repairs", "upgrades"}
+           "input", "comment", "hearing", "workshop", "session", "information", "near", "repairs", "upgrades", "pacific", "coast",
+           "boulevard", "avenue", "street", "blvd", "ave", "winter", "emergency", "rail"}
+WORK = {"pavement", "bridge", "drainage", "sign", "repair", "upgrade", "safety", "seismic", "widening", "lane", "lanes", "slope", "fencing"}
+
+
+SYN = {"rehabilitation": "pavement", "rehab": "pavement", "repaving": "pavement", "repave": "pavement", "paving": "pavement",
+       "resurfacing": "pavement", "overcrossing": "bridge", "overhead": "bridge", "undercrossing": "bridge", "viaduct": "bridge",
+       "signs": "sign", "signage": "sign", "storm": "drainage", "culvert": "drainage", "culverts": "drainage"}
+
+
+def _toks(text: str) -> set[str]:
+    return {SYN.get(w, w) for w in re.findall(r"[a-z0-9]+", text.lower()) if w not in GENERIC and len(w) > 2 and not w.isdigit()}
 
 
 def caltrans_match(rel: dict, caltrans: list[dict]) -> str | None:
     """A Caltrans project the release is about: same route, and at least two distinctive name words in common."""
-    words = {w for w in re.findall(r"[a-z0-9]+", (rel["title"] + " " + (rel.get("summary") or "")[:300]).lower()) if w not in GENERIC and len(w) > 2 and not w.isdigit()}
+    words = _toks(rel["title"] + " " + (rel.get("summary") or "")[:300])
     routes = set(rel.get("routes") or [])
     best, score = None, 0
     for p in caltrans:
         fw = set((p.get("corridors") or {}).get("freeways") or []) | set(re.findall(r"\b(?:I|SR|US)-\d+", p["name"]))
         if routes and not routes & fw:
             continue
-        pw = {w for w in re.findall(r"[a-z0-9]+", (p["name"] + " " + (p.get("limits") or "")).lower()) if w not in GENERIC and len(w) > 2 and not w.isdigit()}
-        sc = len(words & pw)
+        pw = _toks(p["name"] + " " + (p.get("limits") or "") + " " + " ".join(x.get("place", "") for x in p.get("places") or []))
+        shared = words & pw
+        sc = len(shared) if shared - WORK else 0      # at least one place or name word, not only the kind of work
         if sc > score:
             best, score = p["id"], sc
     return best if score >= 2 else None

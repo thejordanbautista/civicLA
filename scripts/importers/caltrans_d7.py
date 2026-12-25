@@ -27,7 +27,7 @@ DAY = r"(?:Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday)"
 MEETING = re.compile(r"\b(public meeting|open house|public hearing|scoping|workshop|information(?:al)? session|drop-in|"
                      r"town hall|community meeting|listening session|webinar|virtual meeting|comment period|public comment)\b", re.I)
 SKIP = re.compile(r"\b(closures?|detours?|lane reductions?|snowflake|speed limits?|awards?|grants?|hiring|job fair)\b", re.I)
-TIME = r"\d{1,2}(?::\d{2})?\s*(?:a\.?\s?m\.?|p\.?\s?m\.?)"
+TIME = r"(?:\d{1,2}(?::\d{2})?\s*(?:a\.?\s?m\.?|p\.?\s?m\.?)|noon)"
 
 
 def get(url: str, timeout: int = 60) -> str:
@@ -72,6 +72,8 @@ def _iso(month: str, day: str, year: str | None, published: str) -> str:
 
 
 def _clock(t: str) -> str:
+    if t.strip().lower() == "noon":
+        return "12 pm"
     return re.sub(r"\s+", "", t.lower()).replace(".", "").replace("am", " am").replace("pm", " pm")
 
 
@@ -135,6 +137,32 @@ def routes_in(text: str) -> list[str]:
     return sorted(r)
 
 
+PROJECTS = BASE + "/caltrans-near-me/district-7/district-7-projects"
+
+
+def project_pages(index_html: str) -> list[dict]:
+    out, seen = [], set()
+    for href, label in re.findall(r'<a[^>]+href="((?:https://dot\.ca\.gov)?(?:/DOT)?/caltrans-near-me/district-7/district-7-projects/[^"#?]+)"[^>]*>([\s\S]*?)</a>', index_html):
+        url = href if href.startswith("http") else BASE + href
+        url = url.replace("/DOT/", "/")
+        if url.rstrip("/") == PROJECTS or url in seen:
+            continue
+        seen.add(url)
+        out.append({"url": url, "title": re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", "", label))).strip()})
+    return out
+
+
+def page_sessions(text: str, today: str) -> list[dict]:
+    """Upcoming sessions on a project page: dates near meeting words, in the future."""
+    out = []
+    for m in MEETING.finditer(text):
+        window = text[max(0, m.start() - 400): m.end() + 600]
+        for sx in meetings_in(window, today):
+            if today <= sx["date"] <= (date.fromisoformat(today) + timedelta(days=150)).isoformat() and sx not in out:
+                out.append(sx)
+    return out
+
+
 def run(path: Path, pages: int = 4, budget_s: int = 180) -> list[dict]:
     t0 = time.time()
     prev = json.loads(path.read_text()).get("releases", {}) if path.exists() else {}
@@ -178,11 +206,33 @@ def run(path: Path, pages: int = 4, budget_s: int = 180) -> list[dict]:
                              "project_url": next(iter(re.findall(r"https?://(?:engage\.dot\.ca\.gov|dot\.ca\.gov/caltrans-near-me/district-7/district-7-projects)[^\s\"<)]+", body)), None)}
         if items and items[-1]["published"] < since:
             break
+    # Project pages: some meetings are announced only there. Every page is kept (title, link, routes), so
+    # build.py can also link Caltrans projects to their District 7 page.
+    projects: dict[str, dict] = {}
+    today_s = date.today().isoformat()
+    try:
+        for pg in project_pages(get(PROJECTS)):
+            if time.time() - t0 > budget_s + 120:
+                break
+            try:
+                text = text_of(get(pg["url"]))
+            except Exception as exc:                           # noqa: BLE001
+                notes.append(f"{pg['url'].rsplit('/', 1)[-1]} failed: {exc}")
+                continue
+            body = text[:20000]
+            lede = next((p.strip() for p in body.split("\n") if len(p.strip()) > 140), "")
+            projects[pg["url"].rsplit("/", 1)[-1]] = {"id": pg["url"].rsplit("/", 1)[-1], "title": pg["title"], "url": pg["url"],
+                                                       "routes": routes_in(pg["title"] + " " + body[:3000]), "summary": lede[:600],
+                                                       "sessions": page_sessions(body, today_s), "comment_deadline": None}
+    except Exception as exc:                                   # noqa: BLE001
+        notes.append(f"project index failed: {exc}")
     now = datetime.now(timezone.utc).isoformat(timespec="seconds")
-    path.write_text(json.dumps({"source": LIST, "checked": now, "notes": notes, "releases": releases}, indent=1, ensure_ascii=False))
+    path.write_text(json.dumps({"source": LIST, "checked": now, "notes": notes, "releases": releases, "project_pages": projects},
+                               indent=1, ensure_ascii=False))
     today = date.today().isoformat()
     up = [s for r in releases.values() for s in r["sessions"] if s["date"] >= today]
     print(f"caltrans-d7: {len(releases)} meeting releases in the last 120 days, {len(up)} upcoming sessions, "
-          f"{sum(1 for r in releases.values() if r['comment_deadline'] and r['comment_deadline'] >= today)} open comment periods"
+          f"{sum(1 for r in releases.values() if r['comment_deadline'] and r['comment_deadline'] >= today)} open comment periods; "
+          f"{len(projects)} project pages, {sum(len(p['sessions']) for p in projects.values())} upcoming sessions on them"
           + (f"; {'; '.join(notes)}" if notes else ""))
     return list(releases.values())
