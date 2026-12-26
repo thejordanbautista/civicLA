@@ -451,9 +451,10 @@
    "known_gaps": [
     "Site shows 31 of ~296 catalogued cases. Hearing calendar and non-EIR cases not yet read.",
     "2026-12-21 job: status.json says 13 new/changed but changes.json has no lacity-eir entries; the diff isn't reaching changes.json.",
-    "2026-12-25 job: status.json says 'ok, 13 new/changed' but changes.json lists 0 changes (same mismatch as 12-22). Either the status count or the changes writer is wrong."
+    "2026-12-25 job: status.json says 'ok, 13 new/changed' but changes.json lists 0 changes (same mismatch as 12-22). Either the status count or the changes writer is wrong.",
+    "2026-12-26 review: status.json 'ok, 13 new/changed' while changes.json lists none; today's catalog diff for lacity-eir changes only the 'fetched' timestamps. The importer likely counts a refreshed fetched time as a change. Fix the count to ignore 'fetched'."
    ],
-   "checked": "2026-12-25"
+   "checked": "2026-12-26"
   },
   {
    "id": "metrolink-score",
@@ -583,9 +584,9 @@
    "access": {
     "github_actions": "403 for metro (2026-12-20 status.json), even with Accept: application/json; likely the runner's IP",
     "browser": "ok, no key (tested 2026-12-17/18 for metro, octa, lacounty, lacdrp, sanbernardino)",
-    "review_task_shell": "blocked by the workspace proxy (host not on the allowed-domains list; 2026-12-17, 19, 20, 21, 23, 24, 25)",
+    "review_task_shell": "blocked by the workspace proxy (host not on the allowed-domains list; 2026-12-17, 19, 20, 21, 23, 24, 25; not retried 2026-12-26 per access log)",
     "review_task_webfetch": "blocked: each URL needs a permission approval nobody answers in a scheduled run (2026-12-20)",
-    "review_task_browser": "no browser tools in the scheduled session (2026-12-25)"
+    "review_task_browser": "no browser tools in the scheduled session (2026-12-25, 2026-12-26)"
    },
    "fields": [
     {
@@ -608,7 +609,7 @@
     "Runs from a browser (daily review task) until the job can reach it.",
     "2026-12-19/20/21/22/23/24: scheduled review runs had no browser tools; workspace proxy refuses webapi.legistar.com and WebFetch needs interactive approval, so legistar-<client>.json has never been written. Fix: allow webapi.legistar.com in claude.ai Settings > Capabilities, or make the scheduled task require the computer (built-in browser)."
    ],
-   "checked": "2026-12-25"
+   "checked": "2026-12-26"
   },
   {
    "id": "ceqanet",
@@ -1042,13 +1043,14 @@
     "refs.cases",
     "refs.addresses"
    ],
-   "checked": "2026-12-24",
+   "checked": "2026-12-26",
    "access": {
     "github_actions": "ok",
     "review_task_shell": "blocked by the workspace proxy for ens.lacity.org (2026-12-24)"
    },
    "known_gaps": [
-    "2026-12-24 review: the job's 21 'changed' items (all lacity-calendar, fields _all) are parser fixes, not source changes: refs held the error \"'str' object has no attribute 'finditer'\" until the retry fix (b17cd08) filled addresses and venues. Expect a one-time burst like this after importer fixes."
+    "2026-12-24 review: the job's 21 'changed' items (all lacity-calendar, fields _all) are parser fixes, not source changes: refs held the error \"'str' object has no attribute 'finditer'\" until the retry fix (b17cd08) filled addresses and venues. Expect a one-time burst like this after importer fixes.",
+    "2026-12-26 review: the 2 'missing' items (ens_202074, ens_202089, Board of Public Works 12/18/2026) are past meetings that aged out of the calendar window, not removals. Checked against the catalog diff only (ens.lacity.org not reachable from the review run)."
    ]
   },
   {
