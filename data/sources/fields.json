@@ -860,7 +860,7 @@
   {
    "id": "legistar-site",
    "agency": "LA Metro, LA County Planning, Culver City (Legistar public calendars)",
-   "status": "live",
+   "status": "blocked",
    "importer": "scripts/importers/legistar_site.py",
    "catalog": "data/catalog/legistar-site.json",
    "collection": "meetings",
@@ -891,7 +891,7 @@
     "items[].file",
     "items[].title"
    ],
-   "note": "Uses the official Web API where the agency allows it without a token (LA County Planning, Culver City); falls back to the calendar page. Metro requires a token."
+   "note": "Uses the official Web API where the agency allows it without a token (LA County Planning, Culver City); falls back to the calendar page. Metro requires a token. Legistar answers 403 to the daily update (GitHub's servers) for all three; access needs to be requested from Granicus."
   },
   {
    "id": "lacounty-bos",

@@ -587,3 +587,12 @@ a.ci-title:hover { text-decoration: underline; }
 .nc-box h3 { font-size: 17px; margin: 0 0 8px; }
 .nc-box ul { list-style: none; margin: 0 0 10px; padding: 0; }
 .nc-box li a { display: grid; grid-template-columns: 90px minmax(0, 1fr) auto; gap: 12px; padding: 10px 0; color: inherit; text-decoration: none; border-bottom: 1px solid var(--line); }
+.built { color: var(--muted); }
+.about-main { max-width: 720px; padding: 24px clamp(16px, 4vw, 64px) 56px; }
+.about-main h1 { font-family: var(--font-display); font-size: clamp(36px, 6vw, 56px); line-height: 1.05; margin: 16px 0 12px; }
+.about-lede { font-size: 20px; color: var(--muted); margin: 0 0 32px; }
+.about-main section { padding: 24px 0; border-top: 1px solid var(--line); }
+.about-main h2 { font-size: 24px; margin: 0 0 10px; }
+.about-main li { margin: 8px 0; }
+.about-sources { columns: 2; column-gap: 32px; padding-left: 18px; }
+@media (max-width: 640px) { .about-sources { columns: 1; } }

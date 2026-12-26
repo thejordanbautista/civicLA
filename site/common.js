@@ -352,3 +352,15 @@ window.Civic = (function () {
 
   return { projectLayers, showProjects, fadeOthers, highlightProject, CLICKABLE, makeSearch, fmt, eventLabel, inDays, upcomingOf, listNames, KIND, esc, norm, getJSON, placeIndex, phaseIcon, PHASES, hoverTip, reduceMotion, miles, circle, mask, bounds, tidy, fc, mapReady, keepPopupInView, frame };
 })();
+
+// Footer: when the data was last checked against the sources (and a note if the daily update has stalled).
+(function () {
+  const el = document.querySelector("[data-built]");
+  if (!el || !window.Civic) return;
+  Civic.getJSON("data/meta.json").then(m => {
+    const t = new Date(m.built_at);
+    const when = t.toLocaleString("en-US", { timeZone: "America/Los_Angeles", month: "short", day: "numeric", hour: "numeric", minute: "2-digit" });
+    const stale = Date.now() - t > 2 * 864e5;
+    el.textContent = ` · Data checked ${when}` + (stale ? " (the daily update is late; check dates with the source)" : "");
+  }).catch(() => {});
+})();

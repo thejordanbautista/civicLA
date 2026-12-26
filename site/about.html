@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>About · coplanla</title>
+  <meta name="description" content="How coplanla works: public projects, hearings and meetings in Los Angeles County, gathered daily from official sources. No accounts, no tracking.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <meta property="og:title" content="About coplanla">
+  <meta property="og:description" content="Public projects, hearings and meetings in Los Angeles County, from official sources.">
+  <meta property="og:image" content="https://thejordanbautista.github.io/civicLA/og.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600..800&family=Public+Sans:ital,wght@0,400..800;1,400&display=swap" rel="stylesheet">
+  <link href="tokens.css" rel="stylesheet">
+  <link href="styles.css" rel="stylesheet">
+</head>
+<body class="pp about">
+  <header class="top bar">
+    <a class="logo" href="./">coplan<span>la</span></a>
+    <nav class="mainnav" aria-label="Main">
+      <a href="projects.html">Projects</a>
+      <a href="calendar.html">Calendar</a>
+      <a href="places.html">All places</a>
+    </nav>
+  </header>
+
+  <main class="about-main">
+    <h1>What coplanla is</h1>
+    <p class="about-lede">A free, open-source directory of public projects in Los Angeles County: what's planned, where, who decides, and when you can speak up.</p>
+
+    <section>
+      <h2>Where the information comes from</h2>
+      <p>Every day, coplanla reads the public pages and data that agencies publish: project lists, hearing notices, agendas and meeting calendars. Every project, date and line on the map links back to its official source. If something here and the source disagree, the source is right.</p>
+      <ul class="about-sources" id="sources"></ul>
+      <p class="muted small" id="built"></p>
+    </section>
+
+    <section>
+      <h2>How it's made</h2>
+      <ul>
+        <li><b>Facts only.</b> Projects are described with the agency's own facts: what, where, phase and who decides. coplanla doesn't take sides on any project.</li>
+        <li><b>Every place has a reason.</b> A project is listed for a neighborhood only when its official area or route touches it, never because a meeting is held there.</li>
+        <li><b>Lines and outlines say how exact they are.</b> Lines come from agency maps, Caltrans highway linework, transit schedules and county parcel records. Anything approximate is labeled that way.</li>
+        <li><b>No AI runs on this site.</b> Descriptions come from agency documents, put together by open code you can read.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Your privacy</h2>
+      <p>There are no accounts, no sign-ups and no tracking or analytics. Searches stay in your browser. The map is drawn by Mapbox, which loads map tiles from its servers, and fonts load from Google Fonts. Calendar files are made in your browser and sent nowhere.</p>
+    </section>
+
+    <section>
+      <h2>Something wrong or missing?</h2>
+      <p>Wrong date, wrong place, a project we missed? <a href="https://github.com/thejordanbautista/civicLA/issues/new">Report a correction</a> (a free GitHub account is needed), and include the link to the official source if you have it.</p>
+      <p>coplanla is open source. The <a href="https://github.com/thejordanbautista/civicLA">code and data</a> are public, and anyone can see how each page is built.</p>
+    </section>
+  </main>
+
+  <footer>
+    <a href="about.html">About and sources</a> ·
+    <a href="https://github.com/thejordanbautista/civicLA/issues/new">Report a correction</a> ·
+    <a href="https://github.com/thejordanbautista/civicLA">Open source</a>
+    <span class="built" data-built></span>
+  </footer>
+  <script src="calendar.js"></script>
+  <script src="common.js"></script>
+  <script>
+    Civic.getJSON("data/meta.json").then(m => {
+      const host = u => { try { return new URL(u).hostname.replace(/^www\./, ""); } catch { return ""; } };
+      const seen = new Set();
+      document.getElementById("sources").innerHTML = m.sources.filter(([a]) => !seen.has(a) && seen.add(a))
+        .map(([a, u]) => `<li>${u ? `<a href="${Civic.esc(u)}" target="_blank" rel="noopener">${Civic.esc(a)}</a> <span class="muted small">${Civic.esc(host(u))}</span>` : Civic.esc(a)}</li>`).join("");
+      document.getElementById("built").textContent = `Last checked ${new Date(m.built_at).toLocaleString("en-US", { timeZone: "America/Los_Angeles", dateStyle: "medium", timeStyle: "short" })} · ${m.projects} projects · ${m.dates + m.meetings} upcoming dates and meetings tracked.`;
+    }).catch(() => {});
+  </script>
+</body>
+</html>
