@@ -1,27 +1,26 @@
 {
- "generated": "2026-12-25T19:27:13+00:00",
+ "generated": "2026-12-26T18:16:10+00:00",
  "counts": {
-  "new": 1,
+  "new": 0,
   "changed": 0,
-  "missing": 1,
+  "missing": 2,
   "back": 0
  },
  "sources_failing": {},
  "changes": [
   {
-   "source": "metro-events",
-   "id": "1998388884950",
-   "kind": "new",
-   "fields": [],
-   "url": "https://www.eventbrite.com/e/crenshaw-coffee-station-activation-tickets-1998388884950",
-   "title": "Crenshaw Coffee - Station Activation"
-  },
-  {
-   "source": "metro-events",
-   "id": "1998386294201",
+   "source": "lacity-calendar",
+   "id": "ens_202074",
    "kind": "missing",
    "fields": [],
-   "url": "https://www.eventbrite.com/e/crenshaw-coffee-station-activation-tickets-1998386294201"
+   "url": "https://ens.lacity.org/bpw/agendas/bpwagendas86202074_12182026.pdf"
+  },
+  {
+   "source": "lacity-calendar",
+   "id": "ens_202089",
+   "kind": "missing",
+   "fields": [],
+   "url": "https://ens.lacity.org/bpw/agendas/bpwagendas86202089_12182026.pdf"
   }
  ]
 }

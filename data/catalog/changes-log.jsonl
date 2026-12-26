@@ -519,3 +519,5 @@
 {"at": "2026-12-25T17:50:41+00:00", "source": "lacounty-pw", "id": "WWD2900065", "kind": "changed", "fields": ["costs"], "url": null, "title": "Upper Encinal Tank Improvement"}
 {"at": "2026-12-25T19:27:13+00:00", "source": "metro-events", "id": "1998388884950", "kind": "new", "fields": [], "url": "https://www.eventbrite.com/e/crenshaw-coffee-station-activation-tickets-1998388884950", "title": "Crenshaw Coffee - Station Activation"}
 {"at": "2026-12-25T19:27:13+00:00", "source": "metro-events", "id": "1998386294201", "kind": "missing", "fields": [], "url": "https://www.eventbrite.com/e/crenshaw-coffee-station-activation-tickets-1998386294201"}
+{"at": "2026-12-26T18:16:10+00:00", "source": "lacity-calendar", "id": "ens_202074", "kind": "missing", "fields": [], "url": "https://ens.lacity.org/bpw/agendas/bpwagendas86202074_12182026.pdf"}
+{"at": "2026-12-26T18:16:10+00:00", "source": "lacity-calendar", "id": "ens_202089", "kind": "missing", "fields": [], "url": "https://ens.lacity.org/bpw/agendas/bpwagendas86202089_12182026.pdf"}

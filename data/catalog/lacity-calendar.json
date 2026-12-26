@@ -1,6 +1,6 @@
 {
  "source": "https://api.lacity.org/city_calendar",
- "checked": "2026-12-25T19:26:59+00:00",
+ "checked": "2026-12-26T18:15:55+00:00",
  "notes": [],
  "meetings": {
   "ens_202112": {
@@ -48,18 +48,6 @@
    },
    "first_seen": "2026-12-24T23:05:33+00:00"
   },
-  "ens_201802": {
-   "id": "ens_201802",
-   "kind": "nc",
-   "title": "CANCELLED Coastal San Pedro NC Board and Stakeholder Meeting",
-   "start": "2026-12-21T18:30:00-0800",
-   "agenda_url": "https://ens.lacity.org/ensnc/sanpedronc/ensncsanpedronc768201802_12212026.pdf",
-   "calendar_url": "https://calendar.lacity.org/node/512691",
-   "cancelled": true,
-   "council": "Coastal San Pedro",
-   "body": "Board and Stakeholder",
-   "first_seen": "2026-12-24T23:05:33+00:00"
-  },
   "ens_201908": {
    "id": "ens_201908",
    "kind": "nc",
@@ -70,6 +58,18 @@
    "cancelled": true,
    "council": "Chatsworth",
    "body": "Outreach Committee",
+   "first_seen": "2026-12-24T23:05:33+00:00"
+  },
+  "ens_202081": {
+   "id": "ens_202081",
+   "kind": "nc",
+   "title": "Sunland-Tujunga NC Special Board Selections Committee Meeting",
+   "start": "2026-12-21T18:30:00-0800",
+   "agenda_url": "https://ens.lacity.org/ensnc/sunlandtujunga/ensncsunlandtujunga840202081_12212026.pdf",
+   "calendar_url": "https://calendar.lacity.org/node/513961",
+   "cancelled": false,
+   "council": "Sunland-Tujunga",
+   "body": "Special Board Selections Committee",
    "first_seen": "2026-12-24T23:05:33+00:00"
   },
   "ens_202076": {
@@ -84,16 +84,16 @@
    "body": "Special Joint Board & Events Committee",
    "first_seen": "2026-12-24T23:05:33+00:00"
   },
-  "ens_202081": {
-   "id": "ens_202081",
+  "ens_201802": {
+   "id": "ens_201802",
    "kind": "nc",
-   "title": "Sunland-Tujunga NC Special Board Selections Committee Meeting",
+   "title": "CANCELLED Coastal San Pedro NC Board and Stakeholder Meeting",
    "start": "2026-12-21T18:30:00-0800",
-   "agenda_url": "https://ens.lacity.org/ensnc/sunlandtujunga/ensncsunlandtujunga840202081_12212026.pdf",
-   "calendar_url": "https://calendar.lacity.org/node/513961",
-   "cancelled": false,
-   "council": "Sunland-Tujunga",
-   "body": "Special Board Selections Committee",
+   "agenda_url": "https://ens.lacity.org/ensnc/sanpedronc/ensncsanpedronc768201802_12212026.pdf",
+   "calendar_url": "https://calendar.lacity.org/node/512691",
+   "cancelled": true,
+   "council": "Coastal San Pedro",
+   "body": "Board and Stakeholder",
    "first_seen": "2026-12-24T23:05:33+00:00"
   },
   "ens_202114": {
@@ -131,18 +131,6 @@
    "body": "Special Outreach Committee",
    "first_seen": "2026-12-24T23:05:33+00:00"
   },
-  "ens_202125": {
-   "id": "ens_202125",
-   "kind": "nc",
-   "title": "Historic Highland Park NC Special Rules Committee Meeting",
-   "start": "2026-12-21T19:30:00-0800",
-   "agenda_url": "https://ens.lacity.org/ensnc/highlandpark/ensnchighlandpark801202125_12212026.pdf",
-   "calendar_url": "https://calendar.lacity.org/node/514176",
-   "cancelled": false,
-   "council": "Historic Highland Park",
-   "body": "Special Rules Committee",
-   "first_seen": "2026-12-24T23:05:33+00:00"
-  },
   "ens_202111": {
    "id": "ens_202111",
    "kind": "nc",
@@ -153,6 +141,18 @@
    "cancelled": false,
    "council": "West Hills",
    "body": "Joint Board and Government Relations Committee",
+   "first_seen": "2026-12-24T23:05:33+00:00"
+  },
+  "ens_202125": {
+   "id": "ens_202125",
+   "kind": "nc",
+   "title": "Historic Highland Park NC Special Rules Committee Meeting",
+   "start": "2026-12-21T19:30:00-0800",
+   "agenda_url": "https://ens.lacity.org/ensnc/highlandpark/ensnchighlandpark801202125_12212026.pdf",
+   "calendar_url": "https://calendar.lacity.org/node/514176",
+   "cancelled": false,
+   "council": "Historic Highland Park",
+   "body": "Special Rules Committee",
    "first_seen": "2026-12-24T23:05:33+00:00"
   },
   "ens_202121": {
@@ -188,6 +188,18 @@
    },
    "first_seen": "2026-12-24T23:05:34+00:00"
   },
+  "ens_202136": {
+   "id": "ens_202136",
+   "kind": "nc",
+   "title": "CANCELLED Wilmington NC General Board and Stakeholder Meeting",
+   "start": "2026-12-22T18:30:00-0800",
+   "agenda_url": "https://ens.lacity.org/ensnc/wilmingtonnc/ensncwilmingtonnc767202136_12222026.pdf",
+   "calendar_url": "https://calendar.lacity.org/node/514211",
+   "cancelled": true,
+   "council": "Wilmington",
+   "body": "General Board and Stakeholder",
+   "first_seen": "2026-12-24T23:05:34+00:00"
+  },
   "ens_202085": {
    "id": "ens_202085",
    "kind": "nc",
@@ -212,18 +224,6 @@
    "body": "Green Committee",
    "first_seen": "2026-12-24T23:05:34+00:00"
   },
-  "ens_202136": {
-   "id": "ens_202136",
-   "kind": "nc",
-   "title": "CANCELLED Wilmington NC General Board and Stakeholder Meeting",
-   "start": "2026-12-22T18:30:00-0800",
-   "agenda_url": "https://ens.lacity.org/ensnc/wilmingtonnc/ensncwilmingtonnc767202136_12222026.pdf",
-   "calendar_url": "https://calendar.lacity.org/node/514211",
-   "cancelled": true,
-   "council": "Wilmington",
-   "body": "General Board and Stakeholder",
-   "first_seen": "2026-12-24T23:05:34+00:00"
-  },
   "ens_202116": {
    "id": "ens_202116",
    "kind": "nc",
@@ -234,6 +234,18 @@
    "cancelled": true,
    "council": "Tarzana",
    "body": "Board",
+   "first_seen": "2026-12-24T23:05:34+00:00"
+  },
+  "ens_202146": {
+   "id": "ens_202146",
+   "kind": "nc",
+   "title": "CANCELLED South Robertson NC Transportation Committee Meeting",
+   "start": "2026-12-22T19:00:00-0800",
+   "agenda_url": "https://ens.lacity.org/ensnc/southrobertson/ensncsouthrobertson809202146_12222026.pdf",
+   "calendar_url": "https://calendar.lacity.org/node/514291",
+   "cancelled": true,
+   "council": "South Robertson",
+   "body": "Transportation Committee",
    "first_seen": "2026-12-24T23:05:34+00:00"
   },
   "ens_202122": {
@@ -269,18 +281,6 @@
     "venue": null,
     "chars": 9650
    },
-   "first_seen": "2026-12-24T23:05:34+00:00"
-  },
-  "ens_202146": {
-   "id": "ens_202146",
-   "kind": "nc",
-   "title": "CANCELLED South Robertson NC Transportation Committee Meeting",
-   "start": "2026-12-22T19:00:00-0800",
-   "agenda_url": "https://ens.lacity.org/ensnc/southrobertson/ensncsouthrobertson809202146_12222026.pdf",
-   "calendar_url": "https://calendar.lacity.org/node/514291",
-   "cancelled": true,
-   "council": "South Robertson",
-   "body": "Transportation Committee",
    "first_seen": "2026-12-24T23:05:34+00:00"
   },
   "ens_202140": {
@@ -327,6 +327,18 @@
    },
    "first_seen": "2026-12-24T23:05:35+00:00"
   },
+  "ens_202137": {
+   "id": "ens_202137",
+   "kind": "nc",
+   "title": "Downtown LA NC Special Budget & Finance Committee Meeting",
+   "start": "2026-12-23T18:00:00-0800",
+   "agenda_url": "https://ens.lacity.org/ensnc/downtownla/ensncdowntownla793202137_12232026.pdf",
+   "calendar_url": "https://calendar.lacity.org/node/514221",
+   "cancelled": false,
+   "council": "Downtown LA",
+   "body": "Special Budget & Finance Committee",
+   "first_seen": "2026-12-24T23:05:35+00:00"
+  },
   "ens_202168": {
    "id": "ens_202168",
    "kind": "nc",
@@ -339,16 +351,16 @@
    "body": "Special Budget & Finance Committee",
    "first_seen": "2026-12-24T23:05:35+00:00"
   },
-  "ens_202137": {
-   "id": "ens_202137",
+  "ens_202118": {
+   "id": "ens_202118",
    "kind": "nc",
-   "title": "Downtown LA NC Special Budget & Finance Committee Meeting",
-   "start": "2026-12-23T18:00:00-0800",
-   "agenda_url": "https://ens.lacity.org/ensnc/downtownla/ensncdowntownla793202137_12232026.pdf",
-   "calendar_url": "https://calendar.lacity.org/node/514221",
+   "title": "Sherman Oaks NC Finance Committee Meeting",
+   "start": "2026-12-23T18:30:00-0800",
+   "agenda_url": "https://ens.lacity.org/ensnc/shermanoaksnc/ensncshermanoaksnc825202118_12232026.pdf",
+   "calendar_url": "https://calendar.lacity.org/node/514146",
    "cancelled": false,
-   "council": "Downtown LA",
-   "body": "Special Budget & Finance Committee",
+   "council": "Sherman Oaks",
+   "body": "Finance Committee",
    "first_seen": "2026-12-24T23:05:35+00:00"
   },
   "ens_202138": {
@@ -369,18 +381,6 @@
     "chars": 6443
    },
    "first_seen": "2026-12-24T23:05:36+00:00"
-  },
-  "ens_202118": {
-   "id": "ens_202118",
-   "kind": "nc",
-   "title": "Sherman Oaks NC Finance Committee Meeting",
-   "start": "2026-12-23T18:30:00-0800",
-   "agenda_url": "https://ens.lacity.org/ensnc/shermanoaksnc/ensncshermanoaksnc825202118_12232026.pdf",
-   "calendar_url": "https://calendar.lacity.org/node/514146",
-   "cancelled": false,
-   "council": "Sherman Oaks",
-   "body": "Finance Committee",
-   "first_seen": "2026-12-24T23:05:35+00:00"
   },
   "ens_202134": {
    "id": "ens_202134",
@@ -474,48 +474,6 @@
    "council": "Eagle Rock",
    "body": "Executive Committee",
    "first_seen": "2026-12-24T23:05:36+00:00"
-  },
-  "ens_202074": {
-   "id": "ens_202074",
-   "kind": "board",
-   "title": "Board of Public Works Agenda",
-   "start": "2026-12-18T10:00:00-0800",
-   "agenda_url": "https://ens.lacity.org/bpw/agendas/bpwagendas86202074_12182026.pdf",
-   "calendar_url": "https://calendar.lacity.org/node/513926",
-   "cancelled": false,
-   "council": null,
-   "body": "Board of Public Works Agenda",
-   "refs": {
-    "cases": [],
-    "addresses": [
-     "200 North Spring Street"
-    ],
-    "online": true,
-    "venue": "350 City Hall 200 North Spring Street Los Angeles, California 90012",
-    "chars": 49547
-   },
-   "first_seen": "2026-12-24T23:05:40+00:00"
-  },
-  "ens_202089": {
-   "id": "ens_202089",
-   "kind": "board",
-   "title": "BOARD OF PUBLIC WORKS SPECIAL AGENDA",
-   "start": "2026-12-18T10:15:00-0800",
-   "agenda_url": "https://ens.lacity.org/bpw/agendas/bpwagendas86202089_12182026.pdf",
-   "calendar_url": "https://calendar.lacity.org/node/513991",
-   "cancelled": false,
-   "council": null,
-   "body": "BOARD OF PUBLIC WORKS SPECIAL AGENDA",
-   "refs": {
-    "cases": [],
-    "addresses": [
-     "200 North Spring Street"
-    ],
-    "online": true,
-    "venue": "350 City Hall 200 North Spring Street Los Angeles, California 90012",
-    "chars": 143244
-   },
-   "first_seen": "2026-12-24T23:05:41+00:00"
   },
   "ens_202075": {
    "id": "ens_202075",
