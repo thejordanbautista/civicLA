@@ -1,26 +1,11 @@
 {
- "generated": "2026-12-26T18:16:10+00:00",
+ "generated": "2026-12-26T19:18:05+00:00",
  "counts": {
   "new": 0,
   "changed": 0,
-  "missing": 2,
+  "missing": 0,
   "back": 0
  },
  "sources_failing": {},
- "changes": [
-  {
-   "source": "lacity-calendar",
-   "id": "ens_202074",
-   "kind": "missing",
-   "fields": [],
-   "url": "https://ens.lacity.org/bpw/agendas/bpwagendas86202074_12182026.pdf"
-  },
-  {
-   "source": "lacity-calendar",
-   "id": "ens_202089",
-   "kind": "missing",
-   "fields": [],
-   "url": "https://ens.lacity.org/bpw/agendas/bpwagendas86202089_12182026.pdf"
-  }
- ]
+ "changes": []
 }
