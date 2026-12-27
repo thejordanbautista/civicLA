@@ -452,7 +452,8 @@
     "Site shows 31 of ~296 catalogued cases. Hearing calendar and non-EIR cases not yet read.",
     "2026-12-21 job: status.json says 13 new/changed but changes.json has no lacity-eir entries; the diff isn't reaching changes.json.",
     "2026-12-25 job: status.json says 'ok, 13 new/changed' but changes.json lists 0 changes (same mismatch as 12-22). Either the status count or the changes writer is wrong.",
-    "2026-12-26 review: status.json 'ok, 13 new/changed' while changes.json lists none; today's catalog diff for lacity-eir changes only the 'fetched' timestamps. The importer likely counts a refreshed fetched time as a change. Fix the count to ignore 'fetched'."
+    "2026-12-26 review: status.json 'ok, 13 new/changed' while changes.json lists none; today's catalog diff for lacity-eir changes only the 'fetched' timestamps. The importer likely counts a refreshed fetched time as a change. Fix the count to ignore 'fetched'.",
+    "Same 13 'stage' changes go to review.json on every run (52 on 2026-12-27 = 13 x 4 runs) while the stored stage never changes. Likely the EIR list has two rows per case with different stages: the first logs a change, the second overwrites it. Fix: merge rows per case before picking the stage. Not yet confirmed against the API (review run can't reach it)."
    ],
    "checked": "2026-12-26"
   },
