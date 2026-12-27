@@ -670,3 +670,4 @@ a.ci-title:hover { text-decoration: underline; }
   .cal-sumrow .btn { width: 100%; }
 }
 .mchip-map { font-size: 14px; color: var(--muted); }
+@media (max-width: 760px) { .cal-filters { scrollbar-width: none; } .cal-filters::-webkit-scrollbar { display: none; } }
