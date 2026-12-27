@@ -29,7 +29,7 @@
   const root = document.getElementById("groups");
   const pf = document.getElementById("pf");
   const placeButton = (p, showGroup) => `
-    <a class="place" href="./?place=${encodeURIComponent(p.name)}">
+    <a class="place" href="./?add=${encodeURIComponent(p.name)}">
       ${outline([shapeOf.get(p.name)].filter(Boolean), 56, 1.3)}
       <span class="pl-text"><span class="pl-name">${esc(p.name)}</span>
         ${showGroup ? `<small class="muted">${esc(groupOf.get(p.name).title)}</small>` : ""}
@@ -92,7 +92,7 @@
     document.getElementById("pick-names").innerHTML = picked.map((f, i) =>
       `<span class="chip">${esc(f.properties.name)}<button type="button" data-remove="${i}" aria-label="Remove ${esc(f.properties.name)}">×</button></span>`).join("");
     const go = document.getElementById("pick-go");
-    go.href = "./?place=" + encodeURIComponent(list.join(","));
+    go.href = "./?add=" + encodeURIComponent(list.join(","));
     go.textContent = `See projects in ${list.length > 1 ? "these " + list.length + " places" : list[0] || ""}`;
     document.querySelectorAll("#pick [data-mi]").forEach(a => {
       a.href = lastSpot ? `./?near=${lastSpot[1].toFixed(5)},${lastSpot[0].toFixed(5)},${a.dataset.mi}` : "#";

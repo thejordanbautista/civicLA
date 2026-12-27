@@ -159,7 +159,7 @@ window.Civic = (function () {
   }
   const reduceMotion = () => window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  // ---------- one search, shared by Home and Projects ----------
+  // ---------- one search, shared by Home, Projects and the Calendar ----------
   // Understands places, freeways, transit lines, streets/intersections, and plain keywords.
   const SPLIT = /\s*(?:,|;|&|\+|\band\b|\bat\b|\bplus\b)\s*/i;
   const KIND = { freeways: "Freeway", transit: "Transit line", streets: "Street" };
@@ -199,15 +199,126 @@ window.Civic = (function () {
       }
       return out;
     }
+    // Grouped suggestions: projects (by name, case number or agency), places, then freeways, lines and streets.
+    const projIdx = projects.map(p => ({ p, name: norm(p.name),
+      hay: norm([p.name, p.case, p.agency, ...(p.county_ids || [])].filter(Boolean).join(" ")) }));
     function suggestions(text) {
-      const places = P.suggest(text, 5).map(f => ({ name: f.properties.name,
-        kind: f.properties.kind === "city" ? "City" : f.properties.kind === "neighborhood" ? "Neighborhood · " + f.properties.parent : "Unincorporated" }));
-      const last = norm(text.split(SPLIT).pop() || "");
+      const t = norm(text);
+      if (t.length < 2) return [];
+      const words = t.split(" ");
+      const proj = projIdx.filter(x => words.every(w => x.hay.includes(w)))
+        .map(x => ({ x, r: x.name.startsWith(t) ? 0 : x.name.includes(t) ? 1 : words.every(w => x.name.includes(w)) ? 2 : 3 }))
+        .filter(o => o.r < 3 || t.length >= 4).sort((a, b) => a.r - b.r || a.x.p.name.length - b.x.p.name.length).slice(0, 4)
+        .map(o => ({ type: "project", id: o.x.p.id, name: o.x.p.name, kind: o.x.p.agency }));
+      const places = P.suggest(text, 4).map(f => ({ type: "place", name: f.properties.name,
+        kind: f.properties.kind === "city" ? "City" : f.properties.kind === "neighborhood" ? "Neighborhood · " + f.properties.parent : "Unincorporated area" }));
       const seen = new Set(), cs = [];
-      if (last.length >= 2) for (const [k, v] of corr) if (k.startsWith(last) && !seen.has(v.key) && cs.length < 4) {
-        seen.add(v.key); cs.push({ name: v.key, kind: KIND[v.kind] + (v.kind === "freeways" ? " · " + corridorDefs.freeways[v.key].name : "") });
+      for (const [k, v] of corr) if (k.startsWith(t) && !seen.has(v.key) && cs.length < 3) {
+        seen.add(v.key); cs.push({ type: "corridor", name: v.key, kind: KIND[v.kind] + (v.kind === "freeways" ? " · " + corridorDefs.freeways[v.key].name : "") });
       }
-      return [...places, ...cs].slice(0, 8);
+      return [{ group: "Places", items: places }, { group: "Freeways, lines and streets", items: cs }, { group: "Projects", items: proj }]
+        .filter(g => g.items.length);
+    }
+    // Exact name of a place or corridor, for Enter without picking from the list.
+    function exact(text) {
+      const pl = P.resolve(text, false);
+      if (pl) return { type: "place", name: pl.feature.properties.name };
+      const c = resolveCorridor(text);
+      return c ? { type: "corridor", name: c.key } : null;
+    }
+    // Wire an <input> + suggestion <ul>. handlers.pick(item) for a place, line or street;
+    // a project opens its page; handlers.text(words) when Enter is pressed on words that name no place.
+    function attach(input, sug, handlers) {
+      let flat = [], active = -1;
+      const paint = () => sug.querySelectorAll("[data-i]").forEach(b => b.classList.toggle("active", Number(b.dataset.i) === active));
+      const show = () => {
+        const groups = suggestions(input.value);
+        flat = groups.flatMap(g => g.items); active = -1;
+        sug.hidden = !flat.length; input.setAttribute("aria-expanded", String(!!flat.length));
+        let i = 0;
+        sug.innerHTML = groups.map(g => `<li class="sg-head" role="presentation">${esc(g.group)}</li>` + g.items.map(x =>
+          `<li role="option" id="sg${i}"><button type="button" data-i="${i++}">${esc(x.name)}<small>${esc(x.kind)}</small></button></li>`).join("")).join("");
+      };
+      const choose = x => {
+        sug.hidden = true;
+        if (x.type === "project") { location.href = "project.html?id=" + encodeURIComponent(x.id); return; }
+        input.value = ""; handlers.pick(x);
+      };
+      input.addEventListener("input", () => { show(); if (!input.value.trim() && handlers.text) handlers.text(""); });
+      input.addEventListener("focus", () => { if (input.value.trim()) show(); });
+      sug.addEventListener("click", e => { const b = e.target.closest("[data-i]"); if (b) choose(flat[Number(b.dataset.i)]); });
+      input.addEventListener("keydown", e => {
+        if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+          if (!flat.length) return;
+          e.preventDefault();
+          active = (active + (e.key === "ArrowDown" ? 1 : -1) + flat.length) % flat.length; paint();
+          input.setAttribute("aria-activedescendant", "sg" + active);
+        } else if (e.key === "Escape") sug.hidden = true;
+      });
+      const submit = e => {
+        e.preventDefault();
+        if (active >= 0 && flat[active]) return choose(flat[active]);
+        const t = input.value.trim();
+        if (!t) return;
+        const x = exact(t);
+        if (x) return choose(x);
+        sug.hidden = true;
+        if (handlers.text) handlers.text(t);
+      };
+      input.form && input.form.addEventListener("submit", submit);
+      document.addEventListener("click", e => { if (!e.target.closest("form")) sug.hidden = true; });
+    }
+    // ---------- your places: one list shared by every page (in the link, and in this browser only) ----------
+    const KEY = "coplanla.mine.v1";
+    function loadMine() {
+      const u = new URLSearchParams(location.search);
+      let names = [], on = [];
+      if (u.has("place") || u.has("on")) {
+        names = (u.get("place") || "").split(",").filter(Boolean); on = (u.get("on") || "").split(",").filter(Boolean);
+      } else {
+        try { const m = JSON.parse(localStorage.getItem(KEY) || "{}"); names = m.places || []; on = m.on || []; } catch (e) { /* storage off */ }
+      }
+      if (u.has("add")) names = [...new Set([...names, ...u.get("add").split(",").filter(Boolean)])];
+      const places = names.map(n => P.resolve(n, false)).filter(Boolean).map(r => r.feature);
+      const out = { places: [...new Set(places)], on: on.map(resolveCorridor).filter(Boolean) };
+      if (u.has("add")) { u.delete("add"); history.replaceState(null, "", u.toString() ? "?" + u : location.pathname); saveMine(out); }
+      return out;
+    }
+    function saveMine(sel) {
+      const m = { places: sel.places.map(f => f.properties.name), on: sel.on.map(c => c.key) };
+      try { localStorage.setItem(KEY, JSON.stringify(m)); } catch (e) { /* storage off */ }
+      const u = new URLSearchParams(location.search);
+      m.places.length ? u.set("place", m.places.join(",")) : u.delete("place");
+      m.on.length ? u.set("on", m.on.join(",")) : u.delete("on");
+      history.replaceState(null, "", u.toString() ? "?" + u : location.pathname);
+      keepLinks(sel);
+    }
+    // Links to the other pages carry the same places, so moving between pages keeps them.
+    function keepLinks(sel) {
+      const m = { places: sel.places.map(f => f.properties.name), on: sel.on.map(c => c.key) };
+      document.querySelectorAll("a[data-keep]").forEach(a => {
+        const base = a.getAttribute("href").split("?")[0], q = new URLSearchParams();
+        if (m.places.length) q.set("place", m.places.join(","));
+        if (m.on.length) q.set("on", m.on.join(","));
+        a.setAttribute("href", base + (q.toString() ? "?" + q : ""));
+      });
+    }
+    // Chips for the chosen places, lines and streets; "All of LA County" when there are none.
+    function chips(el, sel, onChange, opts = {}) {
+      const items = [...sel.places.map(f => ({ label: f.properties.name, rm: () => sel.places.splice(sel.places.indexOf(f), 1) })),
+                     ...sel.on.map(c => ({ label: c.key, rm: () => sel.on.splice(sel.on.indexOf(c), 1) }))];
+      el.innerHTML = (items.length
+        ? items.map((c, i) => `<span class="mchip">${esc(c.label)}<button type="button" data-rm="${i}" aria-label="Remove ${esc(c.label)}">×</button></span>`).join("")
+          + (items.length > 1 ? `<button type="button" class="linkish mchip-clear" data-clear>Clear</button>` : "")
+        : `<span class="mchip-all">${esc(opts.empty || "Showing all of LA County")}</span>`)
+        + `<button type="button" class="mchip-add" data-add>+ ${items.length ? "Add a place" : "Add your place"}</button>`
+        + `<a class="mchip-map" href="places.html">or pick on a map</a>`;
+      el.onclick = e => {
+        const r = e.target.closest("[data-rm]");
+        if (r) { items[Number(r.dataset.rm)].rm(); onChange(); }
+        if (e.target.closest("[data-clear]")) { sel.places.length = 0; sel.on.length = 0; onChange(); }
+        if (e.target.closest("[data-add]") && opts.input) { opts.input.focus(); opts.input.scrollIntoView({ block: "center", behavior: "smooth" }); }
+      };
     }
     // sel: { places:[features], on:[corridors], near, text }; streetsAll: intersection vs either
     function matches(p, sel, streetsAll = true) {
@@ -232,34 +343,7 @@ window.Civic = (function () {
       }
       return true;
     }
-    // Wire an <input> + suggestion <ul> to call onApply(text, allowPrefix).
-    function attach(input, sug, onApply) {
-      const show = () => {
-        const list = suggestions(input.value);
-        sug.hidden = !list.length; input.setAttribute("aria-expanded", String(!!list.length));
-        sug.innerHTML = list.map((x, i) => `<li role="option" id="sg${i}"><button type="button" data-name="${esc(x.name)}">
-          ${esc(x.name)}<small>${esc(x.kind)}</small></button></li>`).join("");
-      };
-      let timer;
-      input.addEventListener("input", () => {
-        show(); clearTimeout(timer);
-        timer = setTimeout(() => {
-          const r = classify(input.value.trim(), false);
-          if (!input.value.trim() || ((r.places.length || r.on.length) && !r.unknown.length)) onApply(input.value, false);
-        }, 450);
-      });
-      sug.addEventListener("click", e => {
-        const b = e.target.closest("button[data-name]");
-        if (!b) return;
-        const parts = input.value.split(/(\s*(?:,|;|&|\+|\band\b|\bat\b|\bor\b|\bplus\b)\s*)/i);
-        parts[parts.length - 1] = b.dataset.name;
-        input.value = parts.join(""); sug.hidden = true; onApply(input.value, true); input.focus();
-      });
-      input.form && input.form.addEventListener("submit", e => { e.preventDefault(); sug.hidden = true; onApply(input.value, true); });
-      input.addEventListener("keydown", e => { if (e.key === "Escape") sug.hidden = true; });
-      document.addEventListener("click", e => { if (!e.target.closest("form")) sug.hidden = true; });
-    }
-    return { resolveCorridor, classify, suggestions, matches, attach };
+    return { resolveCorridor, classify, suggestions, matches, attach, loadMine, saveMine, keepLinks, chips, exact };
   }
 
   // ---------- project map layers: same look on every page ----------

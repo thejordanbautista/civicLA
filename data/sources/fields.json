@@ -1009,6 +1009,28 @@
     "items[].file",
     "items[].title"
    ]
+  },
+  {
+   "id": "nc-boundaries",
+   "agency": "LA neighborhood council boundaries (EmpowerLA)",
+   "status": "live",
+   "importer": "scripts/importers/nc_boundaries.py",
+   "catalog": "data/catalog/nc-boundaries.json",
+   "collection": "features",
+   "id_field": "name",
+   "public_page": "https://neighborhoodempowerment.lacity.gov/data/",
+   "endpoints": [
+    {
+     "name": "Neighborhood Council Boundaries (2018)",
+     "method": "GET GeoJSON",
+     "url": "https://services5.arcgis.com/7nsPwEMP38bSkCjy/ArcGIS/rest/services/Neighborhood_Council_Boundaries_(2018)/FeatureServer/0/query"
+    }
+   ],
+   "fields": [
+    "name",
+    "geometry"
+   ],
+   "freshness_signal": "read weekly"
   }
  ]
 }

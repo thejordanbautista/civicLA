@@ -19,9 +19,10 @@
   <header class="top bar">
     <a class="logo" href="./">coplan<span>la</span></a>
     <nav class="mainnav" aria-label="Main">
-      <a href="projects.html" aria-current="page">Projects</a>
-      <a href="calendar.html">Calendar</a>
-      <a href="places.html">All places</a>
+      <a href="./" data-keep class="nav-home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v9h-5v-6h-6v6H4z"/></svg><span>Home</span></a>
+      <a href="calendar.html" data-keep class="nav-cal"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg><span>Calendar</span></a>
+      <a href="projects.html" aria-current="page" data-keep class="nav-proj"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5h14v4H5zM5 11h14v4H5zM5 17h9v2H5z"/></svg><span>Projects</span></a>
+      <a href="about.html" class="nav-about"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg><span>About</span></a>
     </nav>
   </header>
 
@@ -33,7 +34,7 @@
       </div>
       <form id="search" role="search" class="pp-search">
         <label for="q" class="sr">Search projects by place, freeway, transit line, street, or name</label>
-        <input id="q" type="search" placeholder="Search a place, freeway, line, or street" autocomplete="off"
+        <input id="q" type="search" placeholder="Neighborhood, street or project" autocomplete="off"
                role="combobox" aria-autocomplete="list" aria-controls="suggest" aria-expanded="false">
         <ul id="suggest" class="suggest" role="listbox" hidden></ul>
       </form>
@@ -41,10 +42,10 @@
 
     <div class="filters" id="filters">
       <details class="dd" id="dd-community">
-        <summary>Community</summary>
+        <summary>Places</summary>
         <div class="dd-panel">
-          <label for="cq" class="sr">Find a community</label>
-          <input id="cq" type="search" placeholder="Find a community" autocomplete="off">
+          <label for="cq" class="sr">Find a place</label>
+          <input id="cq" type="search" placeholder="Find a place" autocomplete="off">
           <div id="c-list" class="dd-list"></div>
         </div>
       </details>

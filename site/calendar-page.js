@@ -3,10 +3,13 @@
 // lists that project, so the same date isn't shown twice.
 (async function () {
   const C = window.Civic, esc = C.esc, F = C.fmt;
-  const [projects, events, meetings] = await Promise.all([
+  const [projects, events, meetings, placesFC, aliases, corridorDefs] = await Promise.all([
     C.getJSON("data/projects.json"), C.getJSON("data/events.json"),
     C.getJSON("data/meetings.json").catch(() => []),
+    C.getJSON("data/places.geojson"), C.getJSON("data/aliases.json"), C.getJSON("data/corridors.json"),
   ]);
+  const P = C.placeIndex(placesFC, aliases);
+  const S = C.makeSearch(projects, P, corridorDefs);
   const byId = Object.fromEntries(projects.map(p => [p.id, p]));
   const agencyOf = e => byId[e.project_id]?.agency || "Other";
 
@@ -24,11 +27,31 @@
 
   // ---------- filters (kept in the URL so a filtered calendar can be shared) ----------
   const qs = new URLSearchParams(location.search);
-  const state = { kind: qs.get("show") || "all", agencies: new Set((qs.get("agency") || "").split("|").filter(Boolean)), q: qs.get("q") || "" };
+  const state = { kind: qs.get("show") || "all", agencies: new Set((qs.get("agency") || "").split("|").filter(Boolean)), q: qs.get("q") || "",
+                  scope: qs.get("scope") === "all" ? "all" : "mine", ...S.loadMine() };
+  if (state.kind === "projects") state.kind = "all";
   const qbox = document.getElementById("q");
   qbox.value = state.q;
-  let qt;
-  qbox.addEventListener("input", () => { clearTimeout(qt); qt = setTimeout(() => { state.q = qbox.value; render(); }, 150); });
+  S.attach(qbox, document.getElementById("suggest"), {
+    pick: x => {
+      if (x.type === "place") { const f = P.byName(x.name); if (f && !state.places.includes(f)) state.places.push(f); }
+      else { const c = S.resolveCorridor(x.name); if (c && !state.on.some(o => o.key === c.key)) state.on.push(c); }
+      state.scope = "mine"; state.q = ""; S.saveMine(state); render();
+    },
+    text: t => { state.q = t; render(); },
+  });
+  document.getElementById("scope").addEventListener("click", e => {
+    const b = e.target.closest("[data-s]"); if (!b) return;
+    state.scope = b.dataset.s; render();
+  });
+  // Is an entry in the chosen places? By map area: the project's places, a council's boundary, or a project on the agenda.
+  const projIn = (pid, sel, on) => {
+    const p = byId[pid]; if (!p) return false;
+    if (sel.size && (p.places || []).some(x => sel.has(x.place))) return true;
+    return on.some(c => ((p.corridors || {})[c.kind] || []).includes(c.key));
+  };
+  const inPlaces = (x, sel, on) => x.type === "date" ? projIn(x.e.project_id, sel, on)
+    : (x.m.places || []).some(n => sel.has(n)) || x.items.some(i => projIn(i.project_id, sel, on));
   const agencies = [...new Set(entries.map(x => x.agency))].sort();
   const aList = document.getElementById("a-list");
   aList.innerHTML = agencies.map(a => `<label class="opt"><input type="checkbox" value="${esc(a)}" ${state.agencies.has(a) ? "checked" : ""}>
@@ -92,17 +115,30 @@
          ...x.items.map(i => i.project_name)]).filter(Boolean).join(" ").toLowerCase();
     // Neighborhood council meetings number in the hundreds: they show when asked for, searched for,
     // picked as an agency, or when a tracked project is on their agenda.
-    const wantNc = state.kind === "nc" || q || state.agencies.has("Neighborhood councils");
-    const list = entries.filter(x => (state.kind === "all" ? true : state.kind === "speak" ? x.speak : state.kind === "nc" ? x.nc : x.project)
+    const sel = new Set(state.places.map(f => f.properties.name));
+    const hasPlaces = sel.size || state.on.length;
+    const byPlace = hasPlaces && state.scope === "mine";
+    S.chips(document.getElementById("mine"), state, () => { S.saveMine(state); render(); }, { input: qbox });
+    const sc = document.getElementById("scope");
+    sc.hidden = !hasPlaces;
+    sc.querySelectorAll("[data-s]").forEach(b => b.setAttribute("aria-checked", String(b.dataset.s === state.scope)));
+    const wantNc = state.kind === "nc" || q || state.agencies.has("Neighborhood councils") || byPlace;
+    const list = entries.filter(x => (state.kind === "all" ? true : state.kind === "speak" ? x.speak : x.nc)
+      && (!byPlace || inPlaces(x, sel, state.on))
       && (!x.nc || wantNc || x.project)
       && (!state.agencies.size || state.agencies.has(x.agency))
       && (!q || q.split(/\s+/).every(w => hay(x).includes(w))));
     const hiddenNc = wantNc ? 0 : entries.filter(x => x.nc && !x.project).length;
+    void hiddenNc;
     const u = new URLSearchParams();
     if (state.kind !== "all") u.set("show", state.kind);
     if (state.agencies.size) u.set("agency", [...state.agencies].join("|"));
     if (q) u.set("q", state.q.trim());
+    if (hasPlaces) u.set("place", state.places.map(f => f.properties.name).join(","));
+    if (state.on.length) u.set("on", state.on.map(c => c.key).join(","));
+    if (hasPlaces && state.scope === "all") u.set("scope", "all");
     history.replaceState(null, "", u.toString() ? "?" + u : location.pathname);
+    S.keepLinks(state);
 
     const days = new Map();
     for (const x of list) {
@@ -111,10 +147,14 @@
       days.get(k).push(x);
     }
     const nProj = new Set(list.flatMap(x => x.type === "date" ? [x.e.project_id] : x.items.map(i => i.project_id))).size;
-    document.getElementById("summary").innerHTML = list.length
-      ? `<b>${list.length}</b> upcoming date${list.length === 1 ? "" : "s"}${nProj ? `, <b>${nProj}</b> on tracked projects` : ""}`
-      : "No upcoming dates match. Try another filter or search.";
-    if (hiddenNc) document.getElementById("summary").innerHTML += ` · <button type="button" class="linkish" id="show-nc">${hiddenNc} neighborhood council meetings</button> <span class="muted">(or search your neighborhood)</span>`;
+    const where = byPlace ? ` in ${esc(C.listNames([...sel, ...state.on.map(c => c.key)]))}` : hasPlaces ? " across LA County" : "";
+    document.getElementById("summary").innerHTML = (list.length
+      ? `<b>${list.length}</b> upcoming date${list.length === 1 ? "" : "s"}${where}${nProj ? `, <b>${nProj}</b> on tracked projects` : ""}.`
+      : `No upcoming dates${where} match.`)
+      + (byPlace ? `<br><span class="muted">Countywide meetings, like the Board of Supervisors and Metro Board, show under <button type="button" class="linkish" id="go-all">All of LA County</button>.</span>` : "");
+    const ga = document.getElementById("go-all");
+    if (ga) ga.onclick = () => { state.scope = "all"; render(); };
+    if (hiddenNc && !hasPlaces) document.getElementById("summary").innerHTML += ` · <button type="button" class="linkish" id="show-nc">${hiddenNc} neighborhood council meetings</button> <span class="muted">(add your neighborhood to see its council)</span>`;
     const sn = document.getElementById("show-nc");
     if (sn) sn.onclick = () => { state.kind = "nc"; render(); };
     document.getElementById("days").innerHTML = [...days].map(([k, xs]) => `

@@ -446,6 +446,7 @@ def add_meetings(B, projects, events, features, places) -> list[dict]:
 
     # ---------------------------------------------------------------- Neighborhood councils and City boards (City calendar)
     names = sorted({pl["properties"]["name"] for pl in places if pl.get("properties", {}).get("name")}, key=len, reverse=True)
+    nc_places = council_places(load("nc-boundaries.json").get("features") or [], places, B.geo)
     cal = load("lacity-calendar.json")
     for key, rec in (cal.get("meetings") or {}).items():
         st = (rec.get("start") or "")[:19]
@@ -465,10 +466,11 @@ def add_meetings(B, projects, events, features, places) -> list[dict]:
                                 "source_url": rec.get("agenda_url"), "agenda_url": rec.get("agenda_url"),
                                 "item_text": "On this meeting's agenda.", "cancelled": rec.get("cancelled", False), "meeting_id": mid})
         nc = rec["kind"] == "nc"
-        place = next((n for n in names if rec.get("council") and (rec["council"].lower() == n.lower() or rec["council"].lower().startswith(n.lower() + " "))), None)
+        covered = nc_places.get(nc_key(rec.get("council") or "")) or []
+        place = covered[0] if covered else next((n for n in names if rec.get("council") and (rec["council"].lower() == n.lower() or rec["council"].lower().startswith(n.lower() + " "))), None)
         meetings.append({"id": mid, "agency": "Neighborhood councils" if nc else "LA City boards",
                          "body": (f"{rec['council']} NC · {rec['body']}" if rec.get("council") else rec["title"]) if nc else rec["body"],
-                         "council": rec.get("council"), "place": place, "start": start, "venue": refs.get("venue"),
+                         "council": rec.get("council"), "place": place, "places": covered or ([place] if place else []), "start": start, "venue": refs.get("venue"),
                          "online": refs.get("online", False), "agenda_url": rec.get("agenda_url"), "cancelled": rec.get("cancelled", False),
                          "items": len(refs.get("cases") or []), "topics": [], "projects": sorted(set(matched)), "nc": nc})
 
@@ -509,6 +511,38 @@ def caltrans_match(rel: dict, caltrans: list[dict]) -> str | None:
         if sc > score:
             best, score = p["id"], sc
     return best if score >= 2 and routes else None
+
+
+def nc_key(name: str) -> str:
+    """'Downtown LA' and 'Downtown Los Angeles Neighborhood Council' → 'downtown los angeles'."""
+    n = re.sub(r"\b(neighborhood (development )?council|community council|nc|ndc)\b", "", (name or "").lower())
+    n = re.sub(r"\bla\b", "los angeles", n)
+    return re.sub(r"[^a-z0-9]+", " ", n).strip()
+
+
+def council_places(ncs: list[dict], places: list[dict], geo) -> dict[str, list[str]]:
+    """For each council (by nc_key), the places it covers: a place counts when at least a third of a 6x6 grid of
+    its own interior points falls inside the council's boundary. Largest share first."""
+    grids = []
+    for pl in places:
+        b = pl["properties"]["bbox"]
+        pts = [[b[0] + (b[2] - b[0]) * (i + .5) / 6, b[1] + (b[3] - b[1]) * (j + .5) / 6] for i in range(6) for j in range(6)]
+        pts = [pt for pt in pts if geo.contains(pl["geometry"], pt, b)]
+        if pts:
+            grids.append((pl["properties"]["name"], b, pts))
+    out = {}
+    for nc in ncs:
+        g = nc["geometry"]
+        nb = geo.bbox(g)
+        hits = []
+        for name, b, pts in grids:
+            if b[2] < nb[0] or b[0] > nb[2] or b[3] < nb[1] or b[1] > nb[3]:
+                continue
+            share = sum(1 for pt in pts if geo.contains(g, pt, nb)) / len(pts)
+            if share >= 1 / 3:
+                hits.append((share, name))
+        out[nc_key(nc["properties"]["name"])] = [n for _, n in sorted(hits, reverse=True) if n != "Los Angeles"]
+    return out
 
 
 def item_prose(t: str) -> str:
