@@ -429,7 +429,7 @@ window.Civic = (function () {
       <span><i class="sw site"></i>Project site</span>
       <span><i class="sw stop"></i>Station</span>
       <span><i class="sw pin"></i>Meeting place</span>
-      ${opts.places ? `<span><i class="sw mine"></i>Your places</span>` : ""}
+      ${opts.places ? `<span><i class="sw yours"></i>Your places</span>` : ""}
       <span class="legend-tip">Tap a line or shape to see the project</span>
     </div>`;
 

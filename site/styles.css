@@ -676,7 +676,7 @@ a.ci-title:hover { text-decoration: underline; }
 #legend .legend span { white-space: nowrap; }
 #legend .legend-tip { flex-basis: 100%; font-style: italic; }
 .sw.area { width: 16px; height: 12px; border-radius: 3px; border: 1.5px dashed var(--sea); background: #1b6b8812; box-sizing: border-box; }
-.sw.mine { width: 16px; height: 12px; border-radius: 3px; border: 1.5px solid #111; box-sizing: border-box; }
+.sw.yours { width: 16px; height: 12px; border-radius: 3px; border: 1.5px solid #111; box-sizing: border-box; }
 .sw.pin { background: #d13f3f; }
 .pp-legend .legend { left: 12px; right: 12px; bottom: 12px; flex-wrap: wrap; gap: 6px 14px; font-size: 13px; }
 .pp-legend .legend-tip { display: none; }
