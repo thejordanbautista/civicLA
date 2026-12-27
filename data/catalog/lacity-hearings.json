@@ -1,6 +1,6 @@
 {
  "source": "https://planning.lacity.gov/dcpapi2/meetings/api/all/{hearings,commissions}/<year>",
- "checked": "2026-12-26T19:16:34+00:00",
+ "checked": "2026-12-27T10:22:49+00:00",
  "cases": {
   "DIR-2026-3952-ADJ@2026-12-21": {
    "id": "DIR-2026-3952-ADJ@2026-12-21",
@@ -6215,7 +6215,7 @@
    "note": "Virtual Hearing",
    "time_listed": null,
    "notice_url": "https://planning.lacity.gov/dcpapi2/meetings/document/81904",
-   "agenda_url": "https://planning.lacity.gov/dcpapi2/meetings/document/81902",
+   "agenda_url": "https://planning.lacity.gov/dcpapi2/meetings/document/81938",
    "extra_docs_url": null,
    "asks": [
     "zoning adjustment"
@@ -6326,6 +6326,129 @@
    ],
    "located_by": "parcel"
   },
+  "ZA-2026-4161-CUB@2027-01-06": {
+   "id": "ZA-2026-4161-CUB@2027-01-06",
+   "case": "ZA-2026-4161-CUB",
+   "date": "2027-01-06",
+   "body": "Zoning Administrator",
+   "type": "Zoning Administrator (ZA)",
+   "address": "5050-5052 East York Boulevard",
+   "council_district": "14",
+   "note": "Public Hearing Notice",
+   "time_listed": null,
+   "notice_url": "https://planning.lacity.gov/dcpapi2/meetings/document/81939",
+   "agenda_url": "https://planning.lacity.gov/dcpapi2/meetings/document/81938",
+   "extra_docs_url": null,
+   "asks": [
+    "alcohol sales permit"
+   ],
+   "cancelled": false,
+   "first_seen": "2026-12-27T10:22:49+00:00",
+   "notice": {
+    "time": "9:30 a.m.",
+    "project": "Iminungkahing Proyekto The proposed project involves a Conditional Use Permit to allow the sale and dispensing of beer and wine only for on-site and off-site consumption within a 2,125 square-foot restaurant and taproom with 722 square-foot outdoor dining area. The restaurant and taproom includes 62 indoor seats and 45 outdoor seats with proposed hours of operation from 8:00 AM to 12:00 AM, daily, located in the [Q]C4-1XL Zone. Notice of Public Hearing Aviso de Audiencia P.",
+    "requested": "1. An Exemption from the California Environmental Quality Act (CEQA) pursuant to CEQA Guidelines Section 15301, Class 1 (Existing Facilities), and that there is no substantial evidence demonstrating that an exception to a categorical exemption pursuant to CEQA Guidelines, Section 15300.2 applies; 2. Pursuant to the Los Angeles Municipal Code (LAMC) Section 12.24 W.1 of Chapter 1, a Class 2 Conditional Use Permit to allow the sale and dispensing of beer and wine only for on-site and off-site consumption within a 2,125 square-foot restaurant and taproom with 722 square-foot outdoor dining area. The restaurant and taproom includes 62 indoor seats and 45 outdoor seats with proposed hours of operation from 8:00 AM to 12:00 AM, daily, located in the [Q]C4-1XL zone.",
+    "plan_area": "Northeast Los Angeles",
+    "online": true,
+    "online_link": "https://planning-lacity-org.zoom.us/j/83148351883",
+    "v": 3
+   },
+   "parcel": {
+    "type": "MultiPolygon",
+    "coordinates": [
+     [
+      [
+       [
+        -118.20515417928618,
+        34.12103443917974
+       ],
+       [
+        -118.20528256752382,
+        34.12105906196247
+       ],
+       [
+        -118.20537894941285,
+        34.120710962456
+       ],
+       [
+        -118.2052505616814,
+        34.120686339775865
+       ],
+       [
+        -118.20515417928618,
+        34.12103443917974
+       ]
+      ]
+     ]
+    ]
+   },
+   "point": [
+    -118.205244,
+    34.120905
+   ],
+   "located_by": "parcel"
+  },
+  "AA-2026-2764-PM-SL-HCA@2027-01-06": {
+   "id": "AA-2026-2764-PM-SL-HCA@2027-01-06",
+   "case": "AA-2026-2764-PM-SL-HCA",
+   "date": "2027-01-06",
+   "body": "Advisory Agency (AA/TT/VTT)",
+   "type": "Advisory Agency (AA/TT/VTT)",
+   "address": "1943 South Spaulding Avenue",
+   "council_district": "10",
+   "note": "Public Hearing Notice",
+   "time_listed": null,
+   "notice_url": "https://planning.lacity.gov/dcpapi2/meetings/document/81937",
+   "agenda_url": null,
+   "extra_docs_url": null,
+   "asks": [
+    "housing replacement review"
+   ],
+   "cancelled": false,
+   "first_seen": "2026-12-27T10:22:49+00:00",
+   "notice": {
+    "requested": "1) That, based on the whole of the administrative record, the project is exempt from CEQA pursuant to State CEQA Guidelines, Section 15315 (Class 15) and there is no substantial evidence demonstrating that an exemption to a categorical exemption pursuant to CEQA Guidelines, Section 15300.2 applies, and; 2) Pursuant to Los Angeles Municipal Code (LAMC) Sections 17.50 and 12.22 C.27 of Chapter 1, a Preliminary Parcel Map to permit the subdivision of single lot into two (2) small lots for the construction of two (2) small lot homes in the RD2-1 Zone.",
+    "v": 3
+   },
+   "parcel": {
+    "type": "MultiPolygon",
+    "coordinates": [
+     [
+      [
+       [
+        -118.36627859687603,
+        34.040739080084926
+       ],
+       [
+        -118.36675739362366,
+        34.04087639453905
+       ],
+       [
+        -118.36689377719247,
+        34.040799286943205
+       ],
+       [
+        -118.36662151038904,
+        34.04072119489181
+       ],
+       [
+        -118.36632158120823,
+        34.04063516235199
+       ],
+       [
+        -118.36627859687603,
+        34.040739080084926
+       ]
+      ]
+     ]
+    ]
+   },
+   "point": [
+    -118.366525,
+    34.040752
+   ],
+   "located_by": "parcel"
+  },
   "ZA-2026-886-CUB@2027-01-06": {
    "id": "ZA-2026-886-CUB@2027-01-06",
    "case": "ZA-2026-886-CUB",
@@ -6337,7 +6460,7 @@
    "note": "Virtual Hearing",
    "time_listed": null,
    "notice_url": "https://planning.lacity.gov/dcpapi2/meetings/document/81903",
-   "agenda_url": "https://planning.lacity.gov/dcpapi2/meetings/document/81902",
+   "agenda_url": "https://planning.lacity.gov/dcpapi2/meetings/document/81938",
    "extra_docs_url": null,
    "asks": [
     "alcohol sales permit"
@@ -6473,6 +6596,148 @@
    "point": [
     -118.425056,
     33.985393
+   ],
+   "located_by": "parcel"
+  },
+  "ZA-2026-4473-F@2027-01-05": {
+   "id": "ZA-2026-4473-F@2027-01-05",
+   "case": "ZA-2026-4473-F",
+   "date": "2027-01-05",
+   "body": "Zoning Administrator",
+   "type": "Zoning Administrator (ZA)",
+   "address": "1212 S. Westmoreland Avenue",
+   "council_district": "1",
+   "note": "Public Hearing Notice",
+   "time_listed": null,
+   "notice_url": "https://planning.lacity.gov/dcpapi2/meetings/document/81935",
+   "agenda_url": "https://planning.lacity.gov/dcpapi2/meetings/document/81933",
+   "extra_docs_url": null,
+   "asks": [
+    "fence height exception"
+   ],
+   "cancelled": false,
+   "first_seen": "2026-12-27T10:22:49+00:00",
+   "notice": {
+    "project": "Iminungkahing Proyekto The proposed project involves a Class 1 Conditional Use Permit (CU1) to exceed the 42-inch height limit and allow the construction of a 8-foot 6-inch tall safety railing for an ADA ramp in the front yard of an approved housing development in the R4-1XL Zone. The project site is currently under construction for a 38-unit 100% affordable housing development, approved under Case No. ADM-2023-3036-CLR. Notice of Public Hearing Aviso de Audiencia P.",
+    "requested": "1. An Exemption from the California Environmental Quality Act (CEQA) pursuant to CEQA Guidelines Section 15301, Class 1 (Existing Facilities), and that there is no substantial evidence demonstrating that an exception to a categorical exemption pursuant to CEQA Guidelines, Section 15300.2 applies; 2. Pursuant to the Los Angeles Municipal Code (LAMC) Sections 12.24 X.7 of Chapter 1, a Class 1 Conditional Use permit to exceed the 42-inch height limit and allow the construction of a 8-foot 6-inch tall safety railing for an ADA ramp in the front yard of an approved housing development in the R4-1XL Zone.",
+    "plan_area": "Wilshire",
+    "online": true,
+    "online_link": "https://planning-lacity-org.zoom.us/j/86278161105",
+    "v": 3
+   },
+   "parcel": {
+    "type": "MultiPolygon",
+    "coordinates": [
+     [
+      [
+       [
+        -118.28829743801406,
+        34.04877509684448
+       ],
+       [
+        -118.28829762999206,
+        34.048792490413916
+       ],
+       [
+        -118.28895211027331,
+        34.0487899918593
+       ],
+       [
+        -118.28895203586345,
+        34.048758886129306
+       ],
+       [
+        -118.28895168101499,
+        34.04862745627359
+       ],
+       [
+        -118.28829601350326,
+        34.04862993018452
+       ],
+       [
+        -118.28829621968256,
+        34.04865144552749
+       ],
+       [
+        -118.28829729173462,
+        34.048761385313945
+       ],
+       [
+        -118.28829743801406,
+        34.04877509684448
+       ]
+      ]
+     ]
+    ]
+   },
+   "point": [
+    -118.288515,
+    34.048729
+   ],
+   "located_by": "parcel"
+  },
+  "ZA-2026-4471-F@2027-01-05": {
+   "id": "ZA-2026-4471-F@2027-01-05",
+   "case": "ZA-2026-4471-F",
+   "date": "2027-01-05",
+   "body": "Zoning Administrator",
+   "type": "Zoning Administrator (ZA)",
+   "address": "1200 S. Westmoreland Avenue",
+   "council_district": "1",
+   "note": "Public Hearing Notice",
+   "time_listed": null,
+   "notice_url": "https://planning.lacity.gov/dcpapi2/meetings/document/81934",
+   "agenda_url": "https://planning.lacity.gov/dcpapi2/meetings/document/81933",
+   "extra_docs_url": null,
+   "asks": [
+    "fence height exception"
+   ],
+   "cancelled": false,
+   "first_seen": "2026-12-27T10:22:49+00:00",
+   "notice": {
+    "project": "Iminungkahing Proyekto The proposed project involves a Class 1 Conditional Use Permit (CU1) to exceed the 42-inch height limit and allow the construction of a 8-foot 6-inch tall safety railing for an ADA ramp in the front yard of an approved housing development in the R4-1XL Zone. The project site is currently under construction for a 38-unit 100% affordable housing development, approved under Case No. ADM-2023-3532-CLR. Case Information Informaci.",
+    "requested": "1. An Exemption from the California Environmental Quality Act (CEQA) pursuant to CEQA Guidelines Section 15301, Class 1 (Existing Facilities), and that there is no substantial evidence demonstrating that an exception to a categorical exemption pursuant to CEQA Guidelines, Section 15300.2 applies; 2. Pursuant to the Los Angeles Municipal Code (LAMC) Sections 12.24 X.7 of Chapter 1, a Class 1 Conditional Use permit to exceed the 42-inch height limit and allow the construction of a 8-foot 6-inch tall safety railing for an ADA ramp in the front yard of an approved housing development, located in the R4-1XL Zone.",
+    "plan_area": "Wilshire",
+    "online": true,
+    "online_link": "https://planning-lacity-org.zoom.us/j/86278161105",
+    "v": 3
+   },
+   "parcel": {
+    "type": "MultiPolygon",
+    "coordinates": [
+     [
+      [
+       [
+        -118.28829868936057,
+        34.04889874808338
+       ],
+       [
+        -118.28829910352096,
+        34.04894230086117
+       ],
+       [
+        -118.28895253079074,
+        34.04894043683152
+       ],
+       [
+        -118.28895211027331,
+        34.0487899918593
+       ],
+       [
+        -118.28829762999206,
+        34.048792490413916
+       ],
+       [
+        -118.28829868936057,
+        34.04889874808338
+       ]
+      ]
+     ]
+    ]
+   },
+   "point": [
+    -118.288516,
+    34.048877
    ],
    "located_by": "parcel"
   }
