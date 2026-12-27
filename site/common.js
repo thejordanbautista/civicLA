@@ -364,7 +364,7 @@ window.Civic = (function () {
   const LINES = ["project", "route_area"];
   const catDot = key => { const c = CATS.find(x => x.key === key); return c ? `<i class="catdot" style="background:${c.color}" title="${c.label}" aria-hidden="true"></i>` : ""; };
   function projectLayers(map, src) {
-    map.addLayer({ id: "p-area", type: "fill", source: src, filter: isLayer("area"), paint: { "fill-color": COLOR, "fill-opacity": 0.12 } });
+    map.addLayer({ id: "p-area", type: "fill", source: src, filter: isLayer("area"), paint: { "fill-color": COLOR, "fill-opacity": 0.05 } });
     map.addLayer({ id: "p-area-line", type: "line", source: src, filter: isLayer("area"), paint: { "line-color": COLOR, "line-width": 1.6, "line-dasharray": [3, 2] } });
     map.addLayer({ id: "p-band", type: "fill", source: src, filter: isLayer("band"), paint: { "fill-color": COLOR, "fill-opacity": W(0.14, 0.16, 0.12) } });
     // where a project runs, without an official route: a wide soft band in its colour
@@ -421,7 +421,7 @@ window.Civic = (function () {
     map.setPaintProperty("p-case", "line-opacity", o(0.95, 0.3));
     map.setPaintProperty("p-band", "fill-opacity", o(0.16, 0.04));
     map.setPaintProperty("p-site", "fill-opacity", o(0.28, 0.06));
-    map.setPaintProperty("p-area", "fill-opacity", o(0.12, 0.03));
+    map.setPaintProperty("p-area", "fill-opacity", o(0.05, 0.02));
     if (map.getLayer("p-route-area")) map.setPaintProperty("p-route-area", "line-opacity", o(0.3, 0.08));
     if (map.getLayer("p-stop")) map.setPaintProperty("p-stop", "circle-opacity", o(1, 0.3)), map.setPaintProperty("p-stop", "circle-stroke-opacity", o(1, 0.3));
     if (map.getLayer("venues")) map.setPaintProperty("venues", "icon-opacity", o(1, 0.3));
