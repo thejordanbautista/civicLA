@@ -156,7 +156,7 @@
     const places = p.mapped ? (p.places.length > 2 ? `${p.places.slice(0, 2).map(x => x.place).join(", ")} +${p.places.length - 2}` : p.places.map(x => x.place).join(", ")) : (p.scope || "");
     return `<a class="pcard" href="project.html?id=${encodeURIComponent(p.id)}" data-id="${esc(p.id)}">
       <span class="pc-body">
-        <span class="pc-kind">${C.phaseIcon(p.phase, 22)}<span>${esc(kind)}</span></span>
+        <span class="pc-kind">${C.phaseIcon(p.phase, 22)}${C.catDot(p.map_cat)}<span>${esc(kind)}</span></span>
         <b class="pc-title">${esc(p.name)}</b>
         ${places ? `<span class="pc-where">${esc(places)}</span>` : ""}
         ${n ? `<span class="pc-next ${n.kind === "comment_deadline" ? "open" : ""}">${C.fmt.day(n.start)} · ${C.eventLabel(n)}</span>` : ""}

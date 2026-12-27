@@ -223,6 +223,50 @@ def map_features(pid, name, phase, geom_fc):
     return out
 
 
+# A crisp line on the map only where the agency itself publishes the linework. Anything we drew ourselves
+# (from a project description, a planning sketch, or streets snapped to a sketch) is shown as a soft area instead.
+OFFICIAL_LINE = ("Line: Caltrans' official highway linework", "Line: Caltrans' own postmile points",
+                 "Line: LA Metro's own project map layer", "Line: the G Line's own route",
+                 "Outline: the project extent drawn by LA County Public Works")
+AREA_NOTE = ("Shown as an area: the agency hasn't published official linework for this project, so the band marks "
+             "where it runs rather than an exact route.")
+
+
+def map_category(p: dict) -> str:
+    """The colour family on the map: transit, highways, streets and roads, water, development."""
+    t = set(p.get("topics") or [])
+    if t & {"development", "planning"}:
+        return "development"
+    if "water" in t:
+        return "water"
+    mode = p.get("mode") or ""
+    if mode in ("Freeway", "Highway"):
+        return "highway"
+    if mode in ("Rail", "Bus", "Mixed-mode") or re.search(r"\b(Line|Rail|Transit|Metrolink|Station|Track|Siding|BRT|Busway)\b", p["name"]):
+        return "transit"
+    return "street"
+
+
+def finalize_map(features: list, projects: list) -> None:
+    byid = {p["id"]: p for p in projects}
+    for f in features:
+        pr = f["properties"]
+        p = byid.get(pr.get("project_id"))
+        if not p:
+            continue
+        pr["cat"] = map_category(p)
+        if pr.get("layer") == "project" and not (p.get("shape_note") or "").startswith(OFFICIAL_LINE):
+            pr["layer"] = "route_area"            # drawn as a soft band, never as a precise line
+            p["route_shown_as_area"] = True
+        elif pr.get("layer") == "site" and pr.get("quality") == "approximate":
+            pr["layer"] = "area"
+    for p in projects:
+        if p.get("route_shown_as_area"):
+            p["shape_note"] = AREA_NOTE + (" Based on: " + p["shape_note"].removeprefix("Line: ") if p.get("shape_note") else "")
+            p["geometry_quality"] = "approximate"
+        p["map_cat"] = map_category(p)
+
+
 SCOPE_LABEL = {"countywide": "Countywide", "route under study": "Route not decided yet",
                "several locations": "Several locations", "not mapped yet": "Not on the map yet"}
 
@@ -1070,6 +1114,7 @@ def main() -> None:
                        "dates": len(events), "meetings": len(meetings),
                        "sources": sorted({a: u for a, u in sorted((re.sub(r"\s*\(.*\)$", "", s.get("agency") or ""), s.get("public_page") or "")
                                                                   for s in srcs if s.get("agency") and s.get("status") == "live")}.items())})
+    finalize_map(features, projects)
     dump("projects.json", projects)
     dump("events.json", events)
     dump("map.geojson", {"type": "FeatureCollection", "features": features})

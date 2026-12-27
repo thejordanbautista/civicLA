@@ -61,7 +61,7 @@
     first.comment_url ? `<a href="${esc(first.comment_url)}" target="_blank" rel="noopener">Send a written comment ↗</a>` : ""].filter(Boolean);
   const takePart = first ? `
     <aside class="takepart" aria-labelledby="tp">
-      <h2 id="tp" class="eyebrow">Next chance to take part</h2>
+      <h2 id="tp" class="sr">Next chance to take part</h2>
       <div class="tp-date">
         <span class="nd"><span class="nd-m">${F.month(first.start)}</span><span class="nd-d">${F.dom(first.start)}</span></span>
         <span><span class="muted small">${F.weekday(first.start)} · ${C.inDays(first.start).toLowerCase()}</span><br>
@@ -85,10 +85,9 @@
       ${upcoming.length > 2 || (upcoming.length === 2 && !(due && due !== first)) ? `<a class="small-link" href="#dates">${upcoming.length - (due && due !== first ? 2 : 1)} more upcoming date${upcoming.length > 3 ? "s" : ""}</a>` : ""}
     </aside>` : `
     <aside class="takepart quiet" aria-labelledby="tp">
-      <h2 id="tp" class="eyebrow">Next chance to take part</h2>
-      <p>No upcoming meeting or comment period found in the sources checked.</p>
+      <h2 id="tp" class="sr">Next chance to take part</h2>
+      <p>No upcoming meetings or comment periods yet.</p>
       <a class="btn ghost" href="${esc(p.official_url)}" target="_blank" rel="noopener">Official project page ↗</a>
-      <p class="muted small">Sources are checked daily. New dates appear here as soon as they're posted.</p>
     </aside>`;
 
   // ---------- 4: where it is in the process ----------
@@ -109,7 +108,6 @@
           ${s.when ? `<span class="muted small">${esc(s.when)}</span>` : ""}
           ${s.note ? `<span class="step-note">${esc(s.note)}</span>` : ""}
         </li>`).join("")}</ol>
-      <p class="muted small">${p.steps ? `Steps from ${esc(p.lead_agencies?.[0] || p.agency)}'s documents.` : `Based on the phase ${esc(p.agency)} lists.`}</p>
     </div>` : `
     <div><h2>How it gets decided</h2><p class="muted">${esc(p.agency)} lists this as an ongoing ${esc((p.phase || "program").toLowerCase())}, without set steps.</p></div>`;
 
@@ -157,7 +155,7 @@
         <div class="pj-mapcol"><div class="pj-mapwrap"><div id="map" aria-label="Map of the project area and meeting locations"></div>
           ${p.mapped && (p.limits || "").startsWith("Site:") ? `<div class="legend" aria-hidden="true"><span><i class="sw site"></i>Project site</span><span><i class="sw pin"></i>Meeting</span></div>` : p.mapped ? `<div class="legend" aria-hidden="true"><span><i class="sw ${p.geometry_quality === "approximate" ? "dash" : "line"}"></i>Project${p.geometry_quality === "approximate" ? " (approximate)" : ""}</span><span><i class="sw band"></i>Corridor</span>${p.stop_label ? `<span><i class="sw stop"></i>${esc(p.stop_label)}</span>` : ""}<span><i class="sw pin"></i>Meeting</span></div>` : ""}
         </div>
-          ${p.mapped && p.limits ? `<p class="limits">${p.limits.startsWith("Site:") ? `<b>Site:</b> ${esc(p.limits.slice(5).trim())}` : `<b>Limits:</b> ${esc(p.limits)}`}${p.shape_note ? `<br><span class="muted">${esc(p.shape_note)}</span>` : p.geometry_quality === "mapped" ? `<br><span class="muted">Shape follows the actual ${/rail|track|subway|line|busway/i.test(p.limits) ? "tracks" : "road"} from OpenStreetMap between those limits.</span>` : ""}</p>` : ""}</div>
+          ${p.mapped && !p.limits && p.route_shown_as_area ? `<p class="limits muted">${esc(p.shape_note.split(" Based on:")[0])}</p>` : ""}${p.mapped && p.limits ? `<p class="limits">${p.limits.startsWith("Site:") ? `<b>Site:</b> ${esc(p.limits.slice(5).trim())}` : `<b>Limits:</b> ${esc(p.limits)}`}${p.shape_note ? `<br><span class="muted">${esc(p.shape_note)}</span>` : p.geometry_quality === "mapped" ? `<br><span class="muted">Shape follows the actual ${/rail|track|subway|line|busway/i.test(p.limits) ? "tracks" : "road"} from OpenStreetMap between those limits.</span>` : ""}</p>` : ""}</div>
 
         <div class="where-side">
           ${p.mapped ? `<p class="where-note"><b>Listed for ${p.places.length} place${p.places.length === 1 ? "" : "s"}</b></p>

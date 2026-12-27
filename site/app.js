@@ -130,7 +130,7 @@
       const where = p.mapped ? (p.places.length > 2 ? `${p.places.slice(0, 2).map(x => x.place).join(", ")} +${p.places.length - 2}` : p.places.map(x => x.place).join(", ")) : (p.scope || "");
       return `<li><a class="pcard" href="project.html?id=${encodeURIComponent(p.id)}">
         <span class="pc-body">
-          <span class="pc-kind">${C.phaseIcon(p.phase, 22)}<span>${esc([p.mode, p.phase].filter(Boolean).join(" · "))}</span></span>
+          <span class="pc-kind">${C.phaseIcon(p.phase, 22)}${C.catDot(p.map_cat)}<span>${esc([p.mode, p.phase].filter(Boolean).join(" · "))}</span></span>
           <b class="pc-title">${esc(p.name)}</b>
           ${where ? `<span class="pc-where">${esc(where)}</span>` : ""}
           ${n ? `<span class="pc-next ${n.kind === "comment_deadline" ? "open" : ""}">${day(n.start)} · ${label(n)}</span>` : ""}
@@ -266,7 +266,7 @@
     C.fadeOthers(map, active ? [...ids] : null);
     if (shapes.length && !(openPopup && openPopup.isOpen())) C.frame(map, shapes);
     else if (!shapes.length && state.on.length && !(openPopup && openPopup.isOpen())) {
-      const feats = geo.features.filter(f => f.properties.layer === "project" && ids.has(f.properties.project_id));
+      const feats = geo.features.filter(f => (f.properties.layer === "project" || f.properties.layer === "route_area") && ids.has(f.properties.project_id));
       if (feats.length) C.frame(map, feats, { maxZoom: 13 });
     }
   }
