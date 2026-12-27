@@ -671,3 +671,16 @@ a.ci-title:hover { text-decoration: underline; }
 }
 .mchip-map { font-size: 14px; color: var(--muted); }
 @media (max-width: 760px) { .cal-filters { scrollbar-width: none; } .cal-filters::-webkit-scrollbar { display: none; } }
+/* the home map's key sits under the map, so it never covers it */
+#legend .legend { position: static; flex-wrap: wrap; gap: 8px 16px; background: transparent; box-shadow: none; padding: 10px 2px 0; font-size: 13.5px; color: var(--muted); }
+#legend .legend span { white-space: nowrap; }
+#legend .legend-tip { flex-basis: 100%; font-style: italic; }
+.sw.area { width: 16px; height: 12px; border-radius: 3px; border: 1.5px dashed var(--sea); background: #1b6b8812; box-sizing: border-box; }
+.sw.mine { width: 16px; height: 12px; border-radius: 3px; border: 1.5px solid #111; box-sizing: border-box; }
+.sw.pin { background: #d13f3f; }
+.pp-legend .legend { left: 12px; right: 12px; bottom: 12px; flex-wrap: wrap; gap: 6px 14px; font-size: 13px; }
+.pp-legend .legend-tip { display: none; }
+.tp-how { font-size: 15px; margin: 4px 0 14px; color: var(--ink); }
+.tp-actions { display: grid; grid-template-columns: 1fr auto; gap: 8px; margin-top: 10px; }
+.takepart .btn.ghost { background: var(--surface); color: var(--ink); border: 1.5px solid var(--subtle); border-radius: var(--radius-md); font: inherit; font-weight: 600; font-size: 15px; padding: 11px 14px; cursor: pointer; }
+.takepart .btn.ghost:hover { border-color: var(--ink); }

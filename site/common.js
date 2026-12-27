@@ -367,6 +367,11 @@ window.Civic = (function () {
     map.addLayer({ id: "p-hit", type: "line", source: src, filter: isLayer("project"), paint: { "line-width": 24, "line-opacity": 0 } });
     map.addLayer({ id: "p-stop", type: "circle", source: src, filter: isLayer("stop"),
       paint: { "circle-radius": W(2.5, 4.5, 6.5), "circle-color": "#ffffff", "circle-stroke-color": SEA, "circle-stroke-width": W(1.5, 2.2, 3) } });
+    // Names along the lines of the projects being shown (set by fadeOthers / highlightProject), so lines aren't anonymous.
+    map.addLayer({ id: "p-label", type: "symbol", source: src, filter: ["==", ["get", "project_id"], "__none__"], minzoom: 10,
+      layout: { "symbol-placement": "line", "text-field": ["get", "name"], "text-size": 12.5, "text-font": ["DIN Pro Medium", "Arial Unicode MS Regular"],
+                "symbol-spacing": 420, "text-max-angle": 30, "text-padding": 4 },
+      paint: { "text-color": "#15171a", "text-halo-color": "#ffffff", "text-halo-width": 2 } });
     if (!map.hasImage("meeting-pin")) map.addImage("meeting-pin", pinImage(), { pixelRatio: 2 });
     map.addLayer({ id: "venues", type: "symbol", source: src, filter: isLayer("venue"),
       layout: { "icon-image": "meeting-pin", "icon-anchor": "bottom", "icon-allow-overlap": true,
@@ -405,11 +410,28 @@ window.Civic = (function () {
     map.setPaintProperty("p-area", "fill-opacity", o(0.07, 0.02));
     if (map.getLayer("p-stop")) map.setPaintProperty("p-stop", "circle-opacity", o(1, 0.3)), map.setPaintProperty("p-stop", "circle-stroke-opacity", o(1, 0.3));
     if (map.getLayer("venues")) map.setPaintProperty("venues", "icon-opacity", o(1, 0.3));
+    labelProjects(map, ids && ids.length <= 15 ? ids : null);
+  }
+  function labelProjects(map, ids) {
+    if (map.getLayer("p-label")) map.setFilter("p-label", ids && ids.length
+      ? ["all", isLayer("project"), ["in", ["get", "project_id"], ["literal", ids]]] : ["==", ["get", "project_id"], "__none__"]);
   }
   function highlightProject(map, id) {
     if (map.getLayer("p-hl")) map.setFilter("p-hl", ["all", isLayer("project"), ["==", ["get", "project_id"], id || "__none__"]]);
+    if (id) labelProjects(map, [id]);
   }
-  const CLICKABLE = ["p-hit", "p-site"];
+  // Areas first and lines last, so a tap on a line over an area opens the line's project.
+  const CLICKABLE = ["p-area", "p-band", "p-site", "p-hit"];
+  // The map key, shared by every map: what each mark means, and that tapping one opens it.
+  const legendHTML = (opts = {}) => `<div class="legend">
+      <span><i class="sw line"></i>Project route</span>
+      <span><i class="sw area"></i>Project area</span>
+      <span><i class="sw site"></i>Project site</span>
+      <span><i class="sw stop"></i>Station</span>
+      <span><i class="sw pin"></i>Meeting place</span>
+      ${opts.places ? `<span><i class="sw mine"></i>Your places</span>` : ""}
+      <span class="legend-tip">Tap a line or shape to see the project</span>
+    </div>`;
 
   // ---------- dates ----------
   const TZ = { timeZone: "America/Los_Angeles" };
@@ -434,7 +456,7 @@ window.Civic = (function () {
     : events.filter(e => e.status !== "cancelled" && new Date(e.end || e.start) >= new Date()).sort((a, b) => a.start.localeCompare(b.start));
   const listNames = list => list.length <= 2 ? list.join(" and ") : list.slice(0, -1).join(", ") + " and " + list.at(-1);
 
-  return { projectLayers, showProjects, fadeOthers, highlightProject, CLICKABLE, makeSearch, fmt, eventLabel, inDays, upcomingOf, listNames, KIND, esc, norm, getJSON, placeIndex, phaseIcon, PHASES, hoverTip, reduceMotion, miles, circle, mask, bounds, tidy, fc, mapReady, keepPopupInView, frame };
+  return { projectLayers, showProjects, fadeOthers, highlightProject, labelProjects, legendHTML, CLICKABLE, makeSearch, fmt, eventLabel, inDays, upcomingOf, listNames, KIND, esc, norm, getJSON, placeIndex, phaseIcon, PHASES, hoverTip, reduceMotion, miles, circle, mask, bounds, tidy, fc, mapReady, keepPopupInView, frame };
 })();
 
 // Footer: when the data was last checked against the sources (and a note if the daily update has stalled).

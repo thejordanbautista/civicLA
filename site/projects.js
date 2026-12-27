@@ -181,6 +181,7 @@
   let map = null, ready = false;
   if (C.mapReady(cfg)) try {
     mapboxgl.accessToken = cfg.mapboxToken;
+    document.getElementById("pp-legend").innerHTML = C.legendHTML();
     map = new mapboxgl.Map({ container: "map", style: "mapbox://styles/mapbox/light-v11", center: [-118.3, 34.05], zoom: 9, cooperativeGestures: true });
     map.addControl(new mapboxgl.NavigationControl({ showCompass: false }), "top-right");
     map.on("load", () => {

@@ -70,7 +70,14 @@
       </div>
       ${first.item_text ? `<p class="tp-item"><span class="muted small">${esc(first.title)}</span><br>${esc(first.item_text)}</p>` : ""}
       ${first.venue ? `<p class="tp-where">${esc(first.venue)}${first.address ? `<br><span class="muted">${esc(first.address)}</span>` : ""}</p>` : ""}
+      <p class="tp-how">${first.kind === "comment_deadline" ? "Send a written comment by the end of this day. Comments go into the official record."
+        : first.kind === "hearing" ? "The decision-maker hears from the public before deciding. The notice says how to speak or send a written comment."
+        : "A chance to learn about the project and share your input. The notice has the details."}</p>
       <a class="btn" href="${esc(first.source_url || first.agenda_url)}" target="_blank" rel="noopener">${first.kind === "comment_deadline" ? "Official notice" : first.kind === "hearing" ? "Hearing notice" : "Meeting notice"} ↗</a>
+      <div class="tp-actions">
+        <button type="button" class="btn ghost" id="tp-save">Save to my calendar</button>
+        <button type="button" class="btn ghost" id="tp-share">Share</button>
+      </div>
       ${tpLinks.length ? `<p class="tp-links">${tpLinks.join("")}</p>` : ""}
       ${first.time_tbd ? `<p class="muted small">The agency hasn't posted a start time yet. The notice will have it.</p>` : ""}
       ${due && due !== first ? `<div class="tp-due"><span><b>Comments due ${F.day(due.start)}</b><br><span class="muted small">${C.inDays(due.start)}</span></span>
@@ -216,6 +223,20 @@
   // Calendar file for upcoming dates (no account, nothing stored)
   const ics = document.getElementById("ics");
   if (ics) ics.onclick = () => CivicCalendar.download(upcoming, p.id, C.eventLabel);
+  const tpSave = document.getElementById("tp-save");
+  if (tpSave) {
+    tpSave.textContent = upcoming.length > 1 ? `Save all ${upcoming.length} dates` : "Save to my calendar";
+    tpSave.onclick = () => CivicCalendar.download(upcoming, p.id, C.eventLabel);
+  }
+  // Share: the phone's share sheet where there is one, otherwise copy the link.
+  const tpShare = document.getElementById("tp-share");
+  if (tpShare) tpShare.onclick = async () => {
+    const data = { title: p.name, text: `${p.name}: next chance to take part ${F.day(first.start)}`, url: location.href };
+    try {
+      if (navigator.share) await navigator.share(data);
+      else { await navigator.clipboard.writeText(location.href); tpShare.textContent = "Link copied"; setTimeout(() => tpShare.textContent = "Share", 2000); }
+    } catch (e) { /* closed the share sheet */ }
+  };
 
   // ---------- map ----------
   const mapEl = document.getElementById("map");

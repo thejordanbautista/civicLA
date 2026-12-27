@@ -271,6 +271,7 @@
     }
   }
 
+  document.getElementById("legend").innerHTML = C.legendHTML({ places: true });
   if (!C.mapReady(cfg)) {
     mapEl.innerHTML = window.mapboxgl
       ? '<div class="map-off">This browser can\'t show the map. The list below has everything.</div>'
@@ -309,7 +310,7 @@
         map.on("mousemove", l, e => {
           map.getCanvas().style.cursor = "pointer";
           const f = e.features[0].properties;
-          const html = l === "venues" ? `<b>${esc(f.title)}</b><span>Meeting location · click for details</span>`
+          const html = l === "venues" ? `<b>${esc(f.title)}</b><span>Meeting place · click for details</span>`
             : `<b>${esc(byId[f.project_id].name)}</b><span>Click for details</span>`;
           tip.show(html, e.point);
         });
