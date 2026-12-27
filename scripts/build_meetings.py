@@ -517,6 +517,7 @@ def nc_key(name: str) -> str:
     """'Downtown LA' and 'Downtown Los Angeles Neighborhood Council' → 'downtown los angeles'."""
     n = re.sub(r"\b(neighborhood (development )?council|community council|nc|ndc)\b", "", (name or "").lower())
     n = re.sub(r"\bla\b", "los angeles", n)
+    n = re.sub(r"\barea\s*$", "", n.strip())
     return re.sub(r"[^a-z0-9]+", " ", n).strip()
 
 
@@ -539,9 +540,12 @@ def council_places(ncs: list[dict], places: list[dict], geo) -> dict[str, list[s
             if b[2] < nb[0] or b[0] > nb[2] or b[3] < nb[1] or b[1] > nb[3]:
                 continue
             share = sum(1 for pt in pts if geo.contains(g, pt, nb)) / len(pts)
-            if share >= 1 / 3:
+            if share > 0:
                 hits.append((share, name))
-        out[nc_key(nc["properties"]["name"])] = [n for _, n in sorted(hits, reverse=True) if n != "Los Angeles"]
+        hits = [h for h in sorted(hits, reverse=True) if h[1] != "Los Angeles"]
+        # places mostly inside the council; for a council inside larger places (Central Hollywood), each it covers a tenth of
+        main = [n for sh, n in hits if sh >= 1 / 3] or [n for sh, n in hits if sh >= 0.1] or [n for _, n in hits[:1]]
+        out[nc_key(nc["properties"]["name"])] = main
     return out
 
 
