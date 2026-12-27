@@ -153,7 +153,14 @@
     <section class="pj-sec" aria-label="Where">
       <div class="where-grid">
         <div class="pj-mapcol"><div class="pj-mapwrap"><div id="map" aria-label="Map of the project area and meeting locations"></div>
-          ${p.mapped && (p.limits || "").startsWith("Site:") ? `<div class="legend" aria-hidden="true"><span><i class="sw site"></i>Project site</span><span><i class="sw pin"></i>Meeting</span></div>` : p.mapped ? `<div class="legend" aria-hidden="true"><span><i class="sw ${p.geometry_quality === "approximate" ? "dash" : "line"}"></i>Project${p.geometry_quality === "approximate" ? " (approximate)" : ""}</span><span><i class="sw band"></i>Corridor</span>${p.stop_label ? `<span><i class="sw stop"></i>${esc(p.stop_label)}</span>` : ""}<span><i class="sw pin"></i>Meeting</span></div>` : ""}
+          ${p.mapped ? (() => {
+            const col = (C.CATS.find(c => c.key === p.map_cat) || {}).color || "#1b6b88";
+            const site = (p.limits || "").startsWith("Site:");
+            const shape = p.route_shown_as_area ? [`soft`, "Where it runs (exact route not published)"]
+              : site ? ["site", "Project site"] : p.geometry_quality === "approximate" ? ["area", "Project area"] : ["line", "Official route"];
+            const sty = shape[0] === "line" ? `border-top-color:${col}` : shape[0] === "soft" ? `background:${col}55;box-shadow:0 0 4px ${col}66` : `background:${col}33;box-shadow:inset 0 0 0 2px ${col}`;
+            return `<div class="legend" aria-hidden="true"><span><i class="sw ${shape[0]}" style="${sty}"></i>${shape[1]}</span>${p.stop_label ? `<span><i class="sw stop" style="border-color:${col}"></i>${esc(p.stop_label)}</span>` : ""}<span><i class="sw pin"></i>Meeting</span></div>`;
+          })() : ""}
         </div>
           ${p.mapped && !p.limits && p.route_shown_as_area ? `<p class="limits muted">${esc(p.shape_note.split(" Based on:")[0])}</p>` : ""}${p.mapped && p.limits ? `<p class="limits">${p.limits.startsWith("Site:") ? `<b>Site:</b> ${esc(p.limits.slice(5).trim())}` : `<b>Limits:</b> ${esc(p.limits)}`}${p.shape_note ? `<br><span class="muted">${esc(p.shape_note)}</span>` : p.geometry_quality === "mapped" ? `<br><span class="muted">Shape follows the actual ${/rail|track|subway|line|busway/i.test(p.limits) ? "tracks" : "road"} from OpenStreetMap between those limits.</span>` : ""}</p>` : ""}</div>
 
