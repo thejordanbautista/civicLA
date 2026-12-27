@@ -1060,6 +1060,16 @@ def main() -> None:
             for i, p in enumerate(same, 1):
                 p["name"] += f" ({i} of {len(same)})"
     dump("meetings.json", meetings)
+    # meta.json: when the data was built and which official sources it comes from (the About page and footers read it)
+    try:
+        srcs = json.loads((DATA / "sources" / "fields.json").read_text())["sources"]
+    except Exception:
+        srcs = []
+    from datetime import datetime as _dt, timezone as _tz
+    dump("meta.json", {"built_at": _dt.now(_tz.utc).isoformat(timespec="seconds"), "projects": len(projects),
+                       "dates": len(events), "meetings": len(meetings),
+                       "sources": sorted({a: u for a, u in sorted((re.sub(r"\s*\(.*\)$", "", s.get("agency") or ""), s.get("public_page") or "")
+                                                                  for s in srcs if s.get("agency") and s.get("status") == "live")}.items())})
     dump("projects.json", projects)
     dump("events.json", events)
     dump("map.geojson", {"type": "FeatureCollection", "features": features})

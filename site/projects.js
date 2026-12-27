@@ -30,8 +30,7 @@
   const st = { sel: { places: [], on: [], near: null, text: "" }, types: new Set(), phases: new Set(), open: false, sort: "next", page: 1, streetsAll: true };
   function readURL() {
     const u = new URLSearchParams(location.search);
-    if (u.get("place")) st.sel.places = P.parse(u.get("place").split(",").join(" and "), true).found;
-    if (u.get("on")) st.sel.on = u.get("on").split(",").map(S.resolveCorridor).filter(Boolean);
+    Object.assign(st.sel, S.loadMine());
     if (u.get("q")) st.sel.text = u.get("q");
     (u.get("type") || "").split(",").filter(Boolean).forEach(t => st.types.add(t));
     (u.get("phase") || "").split(",").filter(Boolean).forEach(t => st.phases.add(t));
@@ -39,6 +38,7 @@
     st.sort = u.get("sort") || "next";
   }
   function writeURL() {
+    S.saveMine(st.sel);
     const u = new URLSearchParams();
     if (st.sel.places.length) u.set("place", st.sel.places.map(f => f.properties.name).join(","));
     if (st.sel.on.length) u.set("on", st.sel.on.map(c => c.key).join(","));
@@ -110,7 +110,7 @@
     }).join("");
 
     const sumC = document.querySelector("#dd-community summary"), sumT = document.querySelector("#dd-type summary"), sumP = document.querySelector("#dd-phase summary");
-    sumC.textContent = st.sel.places.length ? `Community · ${st.sel.places.length}` : "Community";
+    sumC.textContent = st.sel.places.length ? `Places · ${st.sel.places.length}` : "Places";
     sumT.textContent = st.types.size === 1 ? `Type · ${labelType([...st.types][0])}` : st.types.size ? `Type · ${st.types.size}` : "Type";
     sumP.textContent = st.phases.size === 1 ? `Phase · ${[...st.phases][0]}` : st.phases.size ? `Phase · ${st.phases.size}` : "Phase";
     [[sumC, st.sel.places.length], [sumT, st.types.size], [sumP, st.phases.size]].forEach(([el, on]) => el.classList.toggle("on", !!on));
@@ -122,15 +122,15 @@
   // ---------- chips + summary + cards ----------
   function renderChips() {
     const chips = [
-      ...st.sel.places.map((f, i) => ({ label: f.properties.name, rm: () => st.sel.places.splice(i, 1) })),
-      ...st.sel.on.map((c, i) => ({ label: c.key, rm: () => st.sel.on.splice(i, 1) })),
+      ...st.sel.places.map((f, i) => ({ label: f.properties.name, place: true, rm: () => st.sel.places.splice(i, 1) })),
+      ...st.sel.on.map((c, i) => ({ label: c.key, place: true, rm: () => st.sel.on.splice(i, 1) })),
       ...(st.sel.text ? [{ label: `“${st.sel.text}”`, rm: () => { st.sel.text = ""; } }] : []),
       ...[...st.types].map(t => ({ label: labelType(t), rm: () => st.types.delete(t) })),
       ...[...st.phases].map(p => ({ label: p, rm: () => st.phases.delete(p) })),
       ...(st.open ? [{ label: "Open for comment", rm: () => { st.open = false; } }] : []),
     ];
     const el = document.getElementById("chips");
-    el.innerHTML = chips.map((c, i) => `<span class="fchip">${esc(c.label)}<button type="button" data-chip="${i}" aria-label="Remove ${esc(c.label)}">×</button></span>`).join("")
+    el.innerHTML = chips.map((c, i) => `<span class="${c.place ? "mchip" : "fchip"}">${esc(c.label)}<button type="button" data-chip="${i}" aria-label="Remove ${esc(c.label)}">×</button></span>`).join("")
       + (chips.length > 1 ? `<button type="button" class="linkish" id="clearall">Clear all</button>` : "");
     el.onclick = e => {
       const b = e.target.closest("[data-chip]");
@@ -225,19 +225,15 @@
 
   // ---------- wiring ----------
   const q = document.getElementById("q");
-  function syncBox() {
-    q.value = [...st.sel.places.map(f => f.properties.name), ...st.sel.on.map(c => c.key), ...(st.sel.text ? [st.sel.text] : [])].join(" and ");
-  }
-  function applySearch(text, allowPrefix) {
-    const t = text.trim();
-    if (!t) st.sel = { places: [], on: [], near: null, text: "" };
-    else {
-      const r = S.classify(t, allowPrefix);
-      st.sel = (r.places.length || r.on.length) ? { places: r.places, on: r.on, near: null, text: "" } : { places: [], on: [], near: null, text: t };
-    }
-    update();
-  }
-  S.attach(q, document.getElementById("suggest"), applySearch);
+  function syncBox() { q.value = st.sel.text || ""; }
+  S.attach(q, document.getElementById("suggest"), {
+    pick: x => {
+      if (x.type === "place") { const f = P.byName(x.name); if (f && !st.sel.places.includes(f)) st.sel.places.push(f); }
+      else { const c = S.resolveCorridor(x.name); if (c && !st.sel.on.some(o => o.key === c.key)) st.sel.on.push(c); }
+      st.sel.text = ""; update();
+    },
+    text: t => { st.sel.text = t; update(); },
+  });
 
   function clearAll() {
     st.sel = { places: [], on: [], near: null, text: "" }; st.types.clear(); st.phases.clear(); st.open = false;
@@ -286,5 +282,5 @@
     if (map) setTimeout(() => { map.resize(); drawMap(results(), true); }, 50);
   });
 
-  readURL(); syncBox(); update();
+  readURL(); syncBox(); S.keepLinks(st.sel); update();
 })();

@@ -8,6 +8,10 @@
   <link href="https://api.mapbox.com/mapbox-gl-js/v3.8.0/mapbox-gl.css" rel="stylesheet">
   <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600..800&family=Public+Sans:ital,wght@0,400..800;1,400&display=swap" rel="stylesheet">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <meta property="og:site_name" content="coplanla">
+  <meta property="og:image" content="https://thejordanbautista.github.io/civicLA/og.png">
+  <meta name="twitter:card" content="summary_large_image">
   <link href="tokens.css" rel="stylesheet">
   <link href="styles.css" rel="stylesheet">
 </head>
@@ -15,9 +19,10 @@
   <header class="top bar">
     <a class="logo" href="./">coplan<span>la</span></a>
     <nav class="mainnav" aria-label="Main">
-      <a href="projects.html">Projects</a>
-      <a href="calendar.html">Calendar</a>
-      <a href="places.html">All places</a>
+      <a href="./" aria-current="page" data-keep class="nav-home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v9h-5v-6h-6v6H4z"/></svg><span>Home</span></a>
+      <a href="calendar.html" data-keep class="nav-cal"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg><span>Calendar</span></a>
+      <a href="projects.html" data-keep class="nav-proj"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5h14v4H5zM5 11h14v4H5zM5 17h9v2H5z"/></svg><span>Projects</span></a>
+      <a href="about.html" class="nav-about"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg><span>About</span></a>
     </nav>
   </header>
 
@@ -25,18 +30,19 @@
     <h1>See what's changing near you.</h1>
     <p>Public projects, meetings and comment periods in Los Angeles County, from official sources.</p>
     <form id="search" role="search">
-      <label for="q" class="sr">Search a place, freeway, transit line, street, or project</label>
-      <input id="q" type="search" placeholder="Search a place, freeway, line, or street" autocomplete="off"
+      <label for="q" class="sr">Search a place, street, freeway, transit line or project</label>
+      <input id="q" type="search" placeholder="Neighborhood, street or project" autocomplete="off"
              role="combobox" aria-autocomplete="list" aria-controls="suggest" aria-expanded="false">
       <ul id="suggest" class="suggest" role="listbox" hidden></ul>
     </form>
-    <p class="hint" id="hint">Search places, freeways, transit lines or streets, and combine them.</p>
+    <div class="mine" id="mine" aria-label="Your places"></div>
+    <p class="hint" id="examples" hidden></p>
     <p id="showing" class="showing" hidden></p>
   </section>
 
   <main>
     <section id="next" class="next" aria-label="Next dates" hidden></section>
-    <div class="mapwrap">
+    <div class="mapwrap" id="mapanchor">
       <div id="map" aria-label="Map of project areas and meeting locations"></div>
       <div class="legend" aria-hidden="true">
         <span><i class="sw line"></i>Project</span>
@@ -46,11 +52,11 @@
 
     <div class="home-lists">
     <section class="upcoming">
-      <h2>Upcoming</h2>
+      <h2 id="up-h">Upcoming</h2>
       <ol id="list"></ol>
       <button class="linkish" id="calendar-download" type="button" hidden></button>
       <div class="nc-box" id="nc-box" hidden></div>
-      <a class="small-link" href="calendar.html">Full calendar, including every agency meeting →</a>
+      <a class="small-link" id="cal-link" href="calendar.html" data-keep>Every upcoming date, including agency meetings →</a>
       <p class="fine">Checked daily against official agency pages. Every item links to its source.</p>
     </section>
 
@@ -67,8 +73,10 @@
   <dialog id="detail" aria-labelledby="detail-title"></dialog>
 
   <footer>
-    Open source · <a href="https://github.com/thejordanbautista/civicLA">Code and data</a> ·
-    <a href="https://github.com/thejordanbautista/civicLA/issues/new">Report a correction</a>
+    <a href="about.html">About and sources</a> ·
+    <a href="https://github.com/thejordanbautista/civicLA/issues/new">Report a correction</a> ·
+    <a href="https://github.com/thejordanbautista/civicLA">Open source</a>
+    <span class="built" data-built></span>
   </footer>
 
   <script src="https://api.mapbox.com/mapbox-gl-js/v3.8.0/mapbox-gl.js"></script>
