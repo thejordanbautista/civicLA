@@ -363,6 +363,10 @@ window.Civic = (function () {
   const isLayer = k => Array.isArray(k) ? ["in", ["get", "layer"], ["literal", k]] : ["==", ["get", "layer"], k];
   const LINES = ["project", "route_area"];
   const catDot = key => { const c = CATS.find(x => x.key === key); return c ? `<i class="catdot" style="background:${c.color}" title="${c.label}" aria-hidden="true"></i>` : ""; };
+  // Lines are drawn like the road or track they follow, highlighted in the project's colour:
+  //   road  = white casing, colour, thin white centre line (reads as "this freeway / this street")
+  //   rail  = white casing, colour, white dashes (reads as "these tracks")
+  const isStyle = k => ["all", isLayer("project"), ["==", ["get", "style"], k]];
   function projectLayers(map, src) {
     map.addLayer({ id: "p-area", type: "fill", source: src, filter: isLayer("area"), paint: { "fill-color": COLOR, "fill-opacity": 0.05 } });
     map.addLayer({ id: "p-area-line", type: "line", source: src, filter: isLayer("area"), paint: { "line-color": COLOR, "line-width": 1.6, "line-dasharray": [3, 2] } });
@@ -372,20 +376,30 @@ window.Civic = (function () {
       paint: { "line-color": COLOR, "line-width": W(7, 16, 48), "line-opacity": 0.26, "line-blur": W(1, 3, 8) } });
     map.addLayer({ id: "p-site", type: "fill", source: src, filter: isLayer("site"), paint: { "fill-color": COLOR, "fill-opacity": 0.28 } });
     map.addLayer({ id: "p-site-line", type: "line", source: src, filter: isLayer("site"), paint: { "line-color": COLOR, "line-width": 2 } });
+    // soft glow so a highlighted road stands out from the basemap's own roads
+    map.addLayer({ id: "p-glow", type: "line", source: src, filter: isLayer("project"), layout: { "line-cap": "round", "line-join": "round" },
+      paint: { "line-color": COLOR, "line-width": W(9, 16, 30), "line-opacity": 0.18, "line-blur": W(2, 4, 8) } });
     map.addLayer({ id: "p-case", type: "line", source: src, filter: isLayer("project"), layout: { "line-cap": "round", "line-join": "round" },
-      paint: { "line-color": "#ffffff", "line-width": W(4.5, 7.5, 13), "line-opacity": 0.95 } });
+      paint: { "line-color": "#ffffff", "line-width": W(5, 9, 17), "line-opacity": 0.95 } });
     map.addLayer({ id: "p-line", type: "line", source: src, filter: isLayer("project"), layout: { "line-cap": "round", "line-join": "round" },
-      paint: { "line-color": COLOR, "line-width": W(2.5, 4.5, 8) } });
+      paint: { "line-color": COLOR, "line-width": W(3.5, 6.5, 13) } });
+    map.addLayer({ id: "p-center", type: "line", source: src, filter: isStyle("road"), minzoom: 10, layout: { "line-cap": "round", "line-join": "round" },
+      paint: { "line-color": "#ffffff", "line-width": W(0.6, 1.4, 2.6), "line-opacity": 0.9 } });
+    map.addLayer({ id: "p-ties", type: "line", source: src, filter: isStyle("rail"), minzoom: 10,
+      paint: { "line-color": "#ffffff", "line-width": W(0.8, 2, 4), "line-dasharray": [1.2, 1.6] } });
     map.addLayer({ id: "p-hl", type: "line", source: src, filter: ["==", ["get", "project_id"], "__none__"], layout: { "line-cap": "round", "line-join": "round" },
-      paint: { "line-color": "#15171a", "line-width": W(4, 6.5, 11) } });
-    map.addLayer({ id: "p-hit", type: "line", source: src, filter: isLayer(LINES), paint: { "line-width": 24, "line-opacity": 0 } });
+      paint: { "line-color": "#15171a", "line-width": W(4, 7, 13), "line-opacity": 0.85 } });
+    map.addLayer({ id: "p-hit", type: "line", source: src, filter: isLayer(LINES), paint: { "line-width": 26, "line-opacity": 0 } });
     map.addLayer({ id: "p-stop", type: "circle", source: src, filter: isLayer("stop"),
       paint: { "circle-radius": W(2.5, 4.5, 6.5), "circle-color": "#ffffff", "circle-stroke-color": COLOR, "circle-stroke-width": W(1.5, 2.2, 3) } });
-    // Names along the lines of the projects being shown (set by fadeOthers / highlightProject), so lines aren't anonymous.
-    map.addLayer({ id: "p-label", type: "symbol", source: src, filter: ["==", ["get", "project_id"], "__none__"], minzoom: 10,
-      layout: { "symbol-placement": "line", "text-field": ["get", "name"], "text-size": 12.5, "text-font": ["DIN Pro Medium", "Arial Unicode MS Regular"],
-                "symbol-spacing": 420, "text-max-angle": 30, "text-padding": 4 },
-      paint: { "text-color": "#15171a", "text-halo-color": "#ffffff", "text-halo-width": 2 } });
+    const LABEL = { "symbol-placement": "line", "text-font": ["DIN Pro Medium", "Arial Unicode MS Regular"], "text-max-angle": 30, "text-padding": 6 };
+    const LPAINT = { "text-color": ["match", ["get", "cat"], ...CATS.flatMap(c => [c.key, c.color]), "#15171a"], "text-halo-color": "#ffffff", "text-halo-width": 2.2 };
+    // Every line names its project once you're zoomed in, so it's clear what each highlighted road is.
+    map.addLayer({ id: "p-name", type: "symbol", source: src, filter: isLayer(LINES), minzoom: 12.5,
+      layout: { ...LABEL, "text-field": ["get", "name"], "text-size": 12.5, "symbol-spacing": 500 }, paint: LPAINT });
+    // Names along the lines of the projects being shown (set by fadeOthers / highlightProject), from further out.
+    map.addLayer({ id: "p-label", type: "symbol", source: src, filter: ["==", ["get", "project_id"], "__none__"], minzoom: 10, maxzoom: 12.5,
+      layout: { ...LABEL, "text-field": ["get", "name"], "text-size": 12.5, "symbol-spacing": 420 }, paint: LPAINT });
     if (!map.hasImage("meeting-pin")) map.addImage("meeting-pin", pinImage(), { pixelRatio: 2 });
     map.addLayer({ id: "venues", type: "symbol", source: src, filter: isLayer("venue"),
       layout: { "icon-image": "meeting-pin", "icon-anchor": "bottom", "icon-allow-overlap": true,
@@ -404,12 +418,14 @@ window.Civic = (function () {
     g.beginPath(); g.arc(cx, cy, 6.5, 0, Math.PI * 2); g.fillStyle = "#fff"; g.fill();
     return g.getImageData(0, 0, w, h);
   }
-  const PROJECT_LAYERS = { "p-area": "area", "p-area-line": "area", "p-band": "band", "p-route-area": "route_area", "p-site": "site", "p-site-line": "site", "p-case": "project", "p-line": "project", "p-hit": LINES, "p-stop": "stop", "venues": "venue" };
+  const PROJECT_LAYERS = ["p-area", "p-area-line", "p-band", "p-route-area", "p-site", "p-site-line", "p-glow", "p-case", "p-line",
+    "p-center", "p-ties", "p-hit", "p-stop", "p-name", "venues"];
+  const BASE = new WeakMap();
   // Show only these projects (null = all).
   function showProjects(map, ids) {
-    for (const [lid, kind] of Object.entries(PROJECT_LAYERS)) {
-      if (!map.getLayer(lid)) continue;
-      map.setFilter(lid, ids ? ["all", isLayer(kind), ["in", ["get", "project_id"], ["literal", ids]]] : isLayer(kind));
+    if (!BASE.has(map)) BASE.set(map, Object.fromEntries(PROJECT_LAYERS.filter(l => map.getLayer(l)).map(l => [l, map.getFilter(l)])));
+    for (const [lid, base] of Object.entries(BASE.get(map))) {
+      map.setFilter(lid, ids ? ["all", base, ["in", ["get", "project_id"], ["literal", ids]]] : base);
     }
   }
   // Keep everything visible but fade what's outside the current results.
@@ -419,6 +435,10 @@ window.Civic = (function () {
     if (!map.getLayer("p-line")) return;
     map.setPaintProperty("p-line", "line-opacity", o(1, 0.3));
     map.setPaintProperty("p-case", "line-opacity", o(0.95, 0.3));
+    map.setPaintProperty("p-glow", "line-opacity", o(0.18, 0));
+    map.setPaintProperty("p-center", "line-opacity", o(0.9, 0.3));
+    map.setPaintProperty("p-ties", "line-opacity", o(1, 0.3));
+    map.setPaintProperty("p-name", "text-opacity", o(1, 0.35));
     map.setPaintProperty("p-band", "fill-opacity", o(0.16, 0.04));
     map.setPaintProperty("p-site", "fill-opacity", o(0.28, 0.06));
     map.setPaintProperty("p-area", "fill-opacity", o(0.05, 0.02));
@@ -437,17 +457,29 @@ window.Civic = (function () {
   }
   // Areas first and lines last, so a tap on a line over an area opens the line's project.
   const CLICKABLE = ["p-area", "p-band", "p-site", "p-hit"];
+  // Everything under a tap (with some slack for fingers): the meeting pin if there is one, else every project there.
+  function pickAt(map, point) {
+    const pad = matchMedia("(pointer: coarse)").matches ? 14 : 6;
+    const box = [[point.x - pad, point.y - pad], [point.x + pad, point.y + pad]];
+    const layers = [...CLICKABLE, "venues"].filter(l => map.getLayer(l));
+    const fs = map.queryRenderedFeatures(box, { layers });
+    const venue = fs.find(f => f.layer.id === "venues");
+    // lines before areas: a tap on a road inside a big area means the road
+    const rank = f => f.layer.id === "p-hit" ? 0 : f.layer.id === "p-site" ? 1 : 2;
+    const ids = [...new Set(fs.filter(f => f.layer.id !== "venues").sort((a, b) => rank(a) - rank(b)).map(f => f.properties.project_id))];
+    return { venue, ids, features: fs };
+  }
   // The map key, shared by every map: what each mark means, and that tapping one opens it.
   const legendHTML = (opts = {}) => `<div class="legend">
       <div class="lg-cats">${CATS.map(c => `<span><i class="sw dot" style="background:${c.color}"></i>${c.label}</span>`).join("")}</div>
       <div class="lg-shapes">
-        <span><i class="sw line"></i>Official route</span>
+        <span><i class="sw road"></i>Road or track the project is on</span>
         <span><i class="sw soft"></i>Where it runs (exact route not published)</span>
         <span><i class="sw site"></i>Site or area</span>
         <span><i class="sw pin"></i>Meeting place</span>
         ${opts.places ? `<span><i class="sw yours"></i>Your places</span>` : ""}
       </div>
-      <span class="legend-tip">Tap a line or shape to see the project</span>
+      <span class="legend-tip">Tap a highlighted road, line or shape to see its project</span>
     </div>`;
 
   // ---------- dates ----------
@@ -473,7 +505,7 @@ window.Civic = (function () {
     : events.filter(e => e.status !== "cancelled" && new Date(e.end || e.start) >= new Date()).sort((a, b) => a.start.localeCompare(b.start));
   const listNames = list => list.length <= 2 ? list.join(" and ") : list.slice(0, -1).join(", ") + " and " + list.at(-1);
 
-  return { CATS, catDot, projectLayers, showProjects, fadeOthers, highlightProject, labelProjects, legendHTML, CLICKABLE, makeSearch, fmt, eventLabel, inDays, upcomingOf, listNames, KIND, esc, norm, getJSON, placeIndex, phaseIcon, PHASES, hoverTip, reduceMotion, miles, circle, mask, bounds, tidy, fc, mapReady, keepPopupInView, frame };
+  return { CATS, catDot, pickAt, projectLayers, showProjects, fadeOthers, highlightProject, labelProjects, legendHTML, CLICKABLE, makeSearch, fmt, eventLabel, inDays, upcomingOf, listNames, KIND, esc, norm, getJSON, placeIndex, phaseIcon, PHASES, hoverTip, reduceMotion, miles, circle, mask, bounds, tidy, fc, mapReady, keepPopupInView, frame };
 })();
 
 // Footer: when the data was last checked against the sources (and a note if the daily update has stalled).

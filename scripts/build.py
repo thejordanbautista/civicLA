@@ -247,23 +247,66 @@ def map_category(p: dict) -> str:
     return "street"
 
 
+def _named_route(recipe: dict) -> tuple[str, str] | None:
+    """(road label, style) when a shape recipe follows one named freeway, street or existing track."""
+    feats = recipe.get("features") or []
+    if len(feats) != 1:
+        return None
+    m = feats[0].get("match") or {}
+    if m.get("ref"):
+        ref = m["ref"]
+        lab = re.sub(r"^I (\d+)$", r"I-\1", ref)
+        lab = re.sub(r"^(CA|US) (\d+)$", lambda x: ("SR-" if x[1] == "CA" else "US-") + x[2], lab)
+        return lab, "road"
+    if m.get("name") and set(m.get("highway") or []) <= {"trunk", "primary", "secondary", "tertiary", "unclassified", "residential"}:
+        name = m["name"].rstrip("$")
+        for a, b in (("Avenue", "Ave"), ("Boulevard", "Blvd"), ("Street", "St")):
+            name = re.sub(rf"\b{a}$", b, name)
+        return name, "road"
+    if m.get("railway") == ["rail"] and m.get("no_service"):
+        return "the existing tracks", "rail"
+    return None
+
+
+def _recipes() -> dict:
+    out = {}
+    for f in ("metro.json", "metrolink.json"):
+        path = ROOT / "data" / "shapes" / f
+        if path.exists():
+            out.update(json.loads(path.read_text()).get("projects", {}))
+    return out
+
+
 def finalize_map(features: list, projects: list) -> None:
     byid = {p["id"]: p for p in projects}
+    recipes = _recipes()
     for f in features:
         pr = f["properties"]
         p = byid.get(pr.get("project_id"))
         if not p:
             continue
-        pr["cat"] = map_category(p)
-        if pr.get("layer") == "project" and not (p.get("shape_note") or "").startswith(OFFICIAL_LINE):
-            pr["layer"] = "route_area"            # drawn as a soft band, never as a precise line
-            p["route_shown_as_area"] = True
+        pr["cat"] = cat = map_category(p)
+        if pr.get("layer") == "project":
+            named = _named_route(recipes.get(p["id"], {}))
+            if (p.get("shape_note") or "").startswith(OFFICIAL_LINE):
+                pr["style"] = "rail" if cat == "transit" and p.get("mode") != "Bus" else "road"
+            elif named:
+                # follows one named freeway, street or track exactly: show it as that road, highlighted and tappable
+                pr["road"], pr["style"] = named
+                p["named_route"] = named[0]
+            else:
+                pr["layer"] = "route_area"            # drawn as a soft band, never as a precise line
+                p["route_shown_as_area"] = True
         elif pr.get("layer") == "site" and pr.get("quality") == "approximate":
             pr["layer"] = "area"
     for p in projects:
         if p.get("route_shown_as_area"):
             p["shape_note"] = AREA_NOTE + (" Based on: " + p["shape_note"].removeprefix("Line: ") if p.get("shape_note") else "")
             p["geometry_quality"] = "approximate"
+        elif p.get("named_route"):
+            p["shape_note"] = (f"Highlights {p['named_route']} between the limits the agency names. The agency hasn't published "
+                               "its own map line, so the exact lanes or track may differ.")
+            p["geometry_quality"] = "mapped"
         p["map_cat"] = map_category(p)
 
 
