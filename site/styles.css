@@ -703,3 +703,6 @@ a.ci-title:hover { text-decoration: underline; }
 .mapchoose li + li { border-top: 1px solid var(--line, #e5e5e5); }
 .mapchoose a { display: flex; gap: 8px; align-items: center; padding: 10px 2px; font-weight: 600; color: inherit; text-decoration: none; min-height: 44px; }
 .mapchoose a small { display: block; font-weight: 400; color: var(--muted); }
+.legend.one { flex-direction: row; flex-wrap: wrap; gap: 6px 14px; align-items: center; }
+/* Projects page: key at the top of the map so the floating List button never covers it */
+.pp-legend .legend { top: 12px; bottom: auto; right: 56px; }

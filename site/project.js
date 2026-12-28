@@ -159,8 +159,10 @@
             const shape = p.route_shown_as_area ? [`soft`, "Where it runs (exact route not published)"]
               : site ? ["site", "Project site"] : p.geometry_quality === "approximate" ? ["area", "Project area"]
               : p.named_route ? ["road", p.named_route === "the existing tracks" ? "The tracks it's on" : `${p.named_route}, where the project is`] : ["road", "Project route"];
-            const sty = shape[0] === "road" ? `background:linear-gradient(#fff,#fff) center/100% 1.5px no-repeat, ${col}` : shape[0] === "soft" ? `background:${col}55;box-shadow:0 0 4px ${col}66` : `background:${col}33;box-shadow:inset 0 0 0 2px ${col}`;
-            return `<div class="legend" aria-hidden="true"><span><i class="sw ${shape[0]}" style="${sty}"></i>${shape[1]}</span>${p.stop_label ? `<span><i class="sw stop" style="border-color:${col}"></i>${esc(p.stop_label)}</span>` : ""}<span><i class="sw pin"></i>Meeting</span></div>`;
+            const mine = geo.features.filter(f => f.properties.project_id === p.id);
+            const rail = mine.some(f => f.properties.style === "rail");
+            const sty = shape[0] === "road" ? `background:${rail ? `repeating-linear-gradient(90deg,#fff 0 3px,transparent 3px 6px) center/100% 2px no-repeat` : `linear-gradient(#fff,#fff) center/100% 1.5px no-repeat`}, ${col}` : shape[0] === "soft" ? `background:${col}55;box-shadow:0 0 4px ${col}66` : `background:${col}33;box-shadow:inset 0 0 0 2px ${col}`;
+            return `<div class="legend one" aria-hidden="true"><span><i class="sw ${shape[0]}" style="${sty}"></i>${shape[1]}</span>${p.stop_label ? `<span><i class="sw stop" style="border-color:${col}"></i>${esc(p.stop_label)}</span>` : ""}${mine.some(f => f.properties.layer === "venue") ? `<span><i class="sw pin"></i>Meeting place</span>` : ""}</div>`;
           })() : ""}
         </div>
           ${p.mapped && !p.limits && p.route_shown_as_area ? `<p class="limits muted">${esc(p.shape_note.split(" Based on:")[0])}</p>` : ""}${p.mapped && p.limits ? `<p class="limits">${p.limits.startsWith("Site:") ? `<b>Site:</b> ${esc(p.limits.slice(5).trim())}` : `<b>Limits:</b> ${esc(p.limits)}`}${p.shape_note ? `<br><span class="muted">${esc(p.shape_note)}</span>` : p.geometry_quality === "mapped" ? `<br><span class="muted">Shape follows the actual ${/rail|track|subway|line|busway/i.test(p.limits) ? "tracks" : "road"} from OpenStreetMap between those limits.</span>` : ""}</p>` : ""}</div>

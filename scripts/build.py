@@ -305,7 +305,8 @@ def finalize_map(features: list, projects: list) -> None:
             p["geometry_quality"] = "approximate"
         elif p.get("named_route"):
             p["shape_note"] = (f"Highlights {p['named_route']} between the limits the agency names. The agency hasn't published "
-                               "its own map line, so the exact lanes or track may differ.")
+                               "its own map line, so " + ("which track is affected" if p["named_route"] == "the existing tracks"
+                                                         else "the exact lanes or side of the road") + " may differ.")
             p["geometry_quality"] = "mapped"
         p["map_cat"] = map_category(p)
 

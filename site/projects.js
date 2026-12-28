@@ -227,11 +227,12 @@
     if (!ready) return;
     const ids = list.map(p => p.id);
     C.showProjects(map, ids);
+    C.labelProjects(map, ids.length <= 15 ? ids : null);
     const shapes = C.tidy(st.sel.places);
     map.getSource("sel").setData(C.fc(shapes));
     map.getSource("mask").setData(C.fc(shapes.length ? [C.mask(shapes)] : []));
     if (!frameIt) return;
-    const feats = shapes.length ? shapes : geo.features.filter(g => ["project", "site", "area"].includes(g.properties.layer) && ids.includes(g.properties.project_id));
+    const feats = shapes.length ? shapes : geo.features.filter(g => ["project", "route_area", "site", "area"].includes(g.properties.layer) && ids.includes(g.properties.project_id));
     if (feats.length) C.frame(map, feats, { maxZoom: 13 });
   }
 
