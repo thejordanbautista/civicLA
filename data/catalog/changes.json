@@ -1,11 +1,34 @@
 {
- "generated": "2026-12-27T19:51:02+00:00",
+ "generated": "2026-12-28T05:08:52+00:00",
  "counts": {
-  "new": 0,
+  "new": 1,
   "changed": 0,
-  "missing": 0,
+  "missing": 2,
   "back": 0
  },
  "sources_failing": {},
- "changes": []
+ "changes": [
+  {
+   "source": "metro-events",
+   "id": "1998388926073",
+   "kind": "new",
+   "fields": [],
+   "url": "https://www.eventbrite.com/e/crenshaw-coffee-station-activation-tickets-1998388926073",
+   "title": "Crenshaw Coffee - Station Activation"
+  },
+  {
+   "source": "metro-events",
+   "id": "2000204246746",
+   "kind": "missing",
+   "fields": [],
+   "url": "https://www.eventbrite.com/e/farm-habit-farmers-market-la-brea-station-activation-tickets-2000204246746"
+  },
+  {
+   "source": "lacity-calendar",
+   "id": "ens_202071",
+   "kind": "missing",
+   "fields": [],
+   "url": "https://ens.lacity.org/ensnc/granadahillsnor/ensncgranadahillsnor812202071_12202026.pdf"
+  }
+ ]
 }

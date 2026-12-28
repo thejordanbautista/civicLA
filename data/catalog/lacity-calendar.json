@@ -1,20 +1,8 @@
 {
  "source": "https://api.lacity.org/city_calendar",
- "checked": "2026-12-27T19:50:45+00:00",
+ "checked": "2026-12-28T05:08:35+00:00",
  "notes": [],
  "meetings": {
-  "ens_202071": {
-   "id": "ens_202071",
-   "kind": "nc",
-   "title": "Granada Hills North NC Outreach Committee Meeting",
-   "start": "2026-12-20T10:00:00-0800",
-   "agenda_url": "https://ens.lacity.org/ensnc/granadahillsnor/ensncgranadahillsnor812202071_12202026.pdf",
-   "calendar_url": "https://calendar.lacity.org/node/513911",
-   "cancelled": false,
-   "council": "Granada Hills North",
-   "body": "Outreach Committee",
-   "first_seen": "2026-12-24T23:05:32+00:00"
-  },
   "ens_201996": {
    "id": "ens_201996",
    "kind": "nc",
@@ -119,18 +107,6 @@
    "body": "Special Outreach Committee",
    "first_seen": "2026-12-24T23:05:33+00:00"
   },
-  "ens_202111": {
-   "id": "ens_202111",
-   "kind": "nc",
-   "title": "West Hills NC Joint Board and Government Relations Committee Meeting",
-   "start": "2026-12-21T19:30:00-0800",
-   "agenda_url": "https://ens.lacity.org/ensnc/westhillsnc/ensncwesthillsnc770202111_12212026.pdf",
-   "calendar_url": "https://calendar.lacity.org/node/514096",
-   "cancelled": false,
-   "council": "West Hills",
-   "body": "Joint Board and Government Relations Committee",
-   "first_seen": "2026-12-24T23:05:33+00:00"
-  },
   "ens_202125": {
    "id": "ens_202125",
    "kind": "nc",
@@ -141,6 +117,18 @@
    "cancelled": false,
    "council": "Historic Highland Park",
    "body": "Special Rules Committee",
+   "first_seen": "2026-12-24T23:05:33+00:00"
+  },
+  "ens_202111": {
+   "id": "ens_202111",
+   "kind": "nc",
+   "title": "West Hills NC Joint Board and Government Relations Committee Meeting",
+   "start": "2026-12-21T19:30:00-0800",
+   "agenda_url": "https://ens.lacity.org/ensnc/westhillsnc/ensncwesthillsnc770202111_12212026.pdf",
+   "calendar_url": "https://calendar.lacity.org/node/514096",
+   "cancelled": false,
+   "council": "West Hills",
+   "body": "Joint Board and Government Relations Committee",
    "first_seen": "2026-12-24T23:05:33+00:00"
   },
   "ens_202121": {
@@ -212,18 +200,6 @@
    "body": "General Board and Stakeholder",
    "first_seen": "2026-12-24T23:05:34+00:00"
   },
-  "ens_202116": {
-   "id": "ens_202116",
-   "kind": "nc",
-   "title": "CANCELLED Tarzana NC Board Meeting",
-   "start": "2026-12-22T19:00:00-0800",
-   "agenda_url": "https://ens.lacity.org/ensnc/tarzananc/ensnctarzananc830202116_12222026.pdf",
-   "calendar_url": "https://calendar.lacity.org/node/514111",
-   "cancelled": true,
-   "council": "Tarzana",
-   "body": "Board",
-   "first_seen": "2026-12-24T23:05:34+00:00"
-  },
   "ens_202146": {
    "id": "ens_202146",
    "kind": "nc",
@@ -234,18 +210,6 @@
    "cancelled": true,
    "council": "South Robertson",
    "body": "Transportation Committee",
-   "first_seen": "2026-12-24T23:05:34+00:00"
-  },
-  "ens_202122": {
-   "id": "ens_202122",
-   "kind": "nc",
-   "title": "Central Hollywood NC Legislative Action Committee Meeting",
-   "start": "2026-12-22T19:00:00-0800",
-   "agenda_url": "https://ens.lacity.org/ensnc/centralhollywoo/ensnccentralhollywoo790202122_12222026.pdf",
-   "calendar_url": "https://calendar.lacity.org/node/514166",
-   "cancelled": false,
-   "council": "Central Hollywood",
-   "body": "Legislative Action Committee",
    "first_seen": "2026-12-24T23:05:34+00:00"
   },
   "ens_202124": {
@@ -269,6 +233,30 @@
     "venue": null,
     "chars": 9650
    },
+   "first_seen": "2026-12-24T23:05:34+00:00"
+  },
+  "ens_202116": {
+   "id": "ens_202116",
+   "kind": "nc",
+   "title": "CANCELLED Tarzana NC Board Meeting",
+   "start": "2026-12-22T19:00:00-0800",
+   "agenda_url": "https://ens.lacity.org/ensnc/tarzananc/ensnctarzananc830202116_12222026.pdf",
+   "calendar_url": "https://calendar.lacity.org/node/514111",
+   "cancelled": true,
+   "council": "Tarzana",
+   "body": "Board",
+   "first_seen": "2026-12-24T23:05:34+00:00"
+  },
+  "ens_202122": {
+   "id": "ens_202122",
+   "kind": "nc",
+   "title": "Central Hollywood NC Legislative Action Committee Meeting",
+   "start": "2026-12-22T19:00:00-0800",
+   "agenda_url": "https://ens.lacity.org/ensnc/centralhollywoo/ensnccentralhollywoo790202122_12222026.pdf",
+   "calendar_url": "https://calendar.lacity.org/node/514166",
+   "cancelled": false,
+   "council": "Central Hollywood",
+   "body": "Legislative Action Committee",
    "first_seen": "2026-12-24T23:05:34+00:00"
   },
   "ens_202140": {

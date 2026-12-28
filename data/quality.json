@@ -12,12 +12,6 @@
  "errors": [],
  "warnings": [
   {
-   "id": "metro-91-eastbound-safety-project",
-   "name": "91 Eastbound Safety Project",
-   "agency": "LA Metro",
-   "problem": "shape is approximate"
-  },
-  {
    "id": "lahear-za-2026-3606",
    "name": "Alcohol sales permit at 3751 W 6th St",
    "agency": "LA City Planning",
@@ -28,18 +22,6 @@
    "name": "Antelope Valley Line Improvements",
    "agency": "LA Metro",
    "problem": "listed for 30 places (over 25)"
-  },
-  {
-   "id": "metro-avl",
-   "name": "Antelope Valley Line Improvements",
-   "agency": "LA Metro",
-   "problem": "shape is approximate"
-  },
-  {
-   "id": "metrolink-balboa-double-track-extension",
-   "name": "Balboa Double Track Extension",
-   "agency": "Metrolink",
-   "problem": "shape is approximate"
   },
   {
    "id": "lacpw-rdc0015921",
@@ -60,63 +42,15 @@
    "problem": "name: 'Place - Location' format"
   },
   {
-   "id": "metro-brighton-to-roxford-double-track-regional-rail",
-   "name": "Brighton Av to Roxford Av Double-Track",
-   "agency": "LA Metro",
-   "problem": "shape is approximate"
-  },
-  {
-   "id": "metro-broadway-bl-bus-priority-lanes",
-   "name": "Broadway Bus Priority Lanes",
-   "agency": "LA Metro",
-   "problem": "shape is approximate"
-  },
-  {
-   "id": "metrolink-burbank-junction-speed-improvements",
-   "name": "Burbank Junction Speed Improvements",
-   "agency": "Metrolink",
-   "problem": "shape is approximate"
-  },
-  {
-   "id": "metrolink-canyon-siding-extension",
-   "name": "Canyon Siding Extension",
-   "agency": "Metrolink",
-   "problem": "shape is approximate"
-  },
-  {
    "id": "lacity-env-2021-2643-eir-cpc-2021-2642-sp",
    "name": "Cornfield Arroyo Seco Specific Plan (CASP) Update",
    "agency": "LA City Planning",
    "problem": "name: internal code in parentheses"
   },
   {
-   "id": "metro-east-sfv",
-   "name": "East San Fernando Valley Light Rail",
-   "agency": "LA Metro",
-   "problem": "shape is approximate"
-  },
-  {
    "id": "metro-eastside_phase2",
    "name": "Eastside Transit Corridor Phase 2",
    "agency": "LA Metro",
-   "problem": "shape is approximate"
-  },
-  {
-   "id": "metro-florence-av-bus-priority-lanes-project",
-   "name": "Florence Av Bus Priority Lanes",
-   "agency": "LA Metro",
-   "problem": "shape is approximate"
-  },
-  {
-   "id": "metro-i-10-extension",
-   "name": "I-10 ExpressLanes Extension",
-   "agency": "LA Metro",
-   "problem": "shape is approximate"
-  },
-  {
-   "id": "metro-i405-sepulveda-expresslanes",
-   "name": "I-405 Sepulveda Pass ExpressLanes",
-   "agency": "LA Metro + Caltrans District 7",
    "problem": "shape is approximate"
   },
   {
@@ -130,18 +64,6 @@
    "name": "I-405 traffic management systems near Eastside",
    "agency": "Caltrans District 7",
    "problem": "listed for 31 places (over 25)"
-  },
-  {
-   "id": "metro-i-405-wilmington",
-   "name": "I-405: Wilmington Avenue to Main Street Improvements",
-   "agency": "LA Metro",
-   "problem": "shape is approximate"
-  },
-  {
-   "id": "metro-i-605-corridor-improvement-project",
-   "name": "I-605 Corridor Multimodal Improvements Project",
-   "agency": "LA Metro",
-   "problem": "shape is approximate"
   },
   {
    "id": "metro-i-605-hot-spots-program",
@@ -162,18 +84,6 @@
    "problem": "shape is approximate"
   },
   {
-   "id": "metro-la-brea-av-bus-priority-lane-project",
-   "name": "La Brea Av Bus Priority Lanes",
-   "agency": "LA Metro",
-   "problem": "shape is approximate"
-  },
-  {
-   "id": "metro-lonehill-to-white-double-track",
-   "name": "Lone Hill Av to White Av Double-Track",
-   "agency": "LA Metro",
-   "problem": "shape is approximate"
-  },
-  {
    "id": "lacpw-tdsm000386",
    "name": "Mt Baldy Rd north of Shinn Rd - Southern Tunnel, Angeles National Forest",
    "agency": "LA County Public Works",
@@ -182,12 +92,6 @@
   {
    "id": "metro-noho-pasadena-corridor",
    "name": "North Hollywood to Pasadena Bus Rapid Transit",
-   "agency": "LA Metro",
-   "problem": "shape is approximate"
-  },
-  {
-   "id": "metro-metro-net-olympicbl",
-   "name": "Olympic Bl Bus Priority Lanes Transit Improvements",
    "agency": "LA Metro",
    "problem": "shape is approximate"
   },
@@ -210,27 +114,9 @@
    "problem": "shape is approximate"
   },
   {
-   "id": "metrolink-signal-respacing-burbank-l-a",
-   "name": "Signal Respacing (Burbank-L.A.)",
-   "agency": "Metrolink",
-   "problem": "shape is approximate"
-  },
-  {
    "id": "lahear-za-2021-4439",
    "name": "Specific plan permit at 3593 N Multiview Dr",
    "agency": "LA City Planning",
-   "problem": "shape is approximate"
-  },
-  {
-   "id": "metro-sr-91-central-avenue-to-acacia-court",
-   "name": "SR-91/Central Av to Acacia Ct Improvements",
-   "agency": "LA Metro",
-   "problem": "shape is approximate"
-  },
-  {
-   "id": "metro-14safety",
-   "name": "State Route 14 Safety and Access Study",
-   "agency": "LA Metro",
    "problem": "shape is approximate"
   },
   {
@@ -238,18 +124,6 @@
    "name": "Street repaving on Agua Dulce Canyon Road (Phase II) - Escondido Canyon Road to Castlehaven Road, Agua Dulce",
    "agency": "LA County Public Works",
    "problem": "name: 'Place - Location' format"
-  },
-  {
-   "id": "metro-sunset-bl-bus-priority-lanes-project",
-   "name": "Sunset Bl Bus Priority Lanes",
-   "agency": "LA Metro",
-   "problem": "shape is approximate"
-  },
-  {
-   "id": "metro-vermont-corridor",
-   "name": "Vermont Transit Corridor",
-   "agency": "LA Metro",
-   "problem": "shape is approximate"
   },
   {
    "id": "lacpw-tdsm000046",
@@ -271,7 +145,7 @@
   }
  ],
  "warning_counts": {
-  "shape is approximate": 31,
+  "shape is approximate": 10,
   "name: 'Place - Location' format": 5,
   "name: internal code in parentheses": 2,
   "very short summary": 2,
