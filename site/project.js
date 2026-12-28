@@ -61,7 +61,7 @@
     first.comment_url ? `<a href="${esc(first.comment_url)}" target="_blank" rel="noopener">Send a written comment ↗</a>` : ""].filter(Boolean);
   const takePart = first ? `
     <aside class="takepart" aria-labelledby="tp">
-      <h2 id="tp" class="eyebrow">Next chance to take part</h2>
+      <h2 id="tp" class="sr">Next chance to take part</h2>
       <div class="tp-date">
         <span class="nd"><span class="nd-m">${F.month(first.start)}</span><span class="nd-d">${F.dom(first.start)}</span></span>
         <span><span class="muted small">${F.weekday(first.start)} · ${C.inDays(first.start).toLowerCase()}</span><br>
@@ -70,7 +70,14 @@
       </div>
       ${first.item_text ? `<p class="tp-item"><span class="muted small">${esc(first.title)}</span><br>${esc(first.item_text)}</p>` : ""}
       ${first.venue ? `<p class="tp-where">${esc(first.venue)}${first.address ? `<br><span class="muted">${esc(first.address)}</span>` : ""}</p>` : ""}
+      <p class="tp-how">${first.kind === "comment_deadline" ? "Send a written comment by the end of this day. Comments go into the official record."
+        : first.kind === "hearing" ? "The decision-maker hears from the public before deciding. The notice says how to speak or send a written comment."
+        : "A chance to learn about the project and share your input. The notice has the details."}</p>
       <a class="btn" href="${esc(first.source_url || first.agenda_url)}" target="_blank" rel="noopener">${first.kind === "comment_deadline" ? "Official notice" : first.kind === "hearing" ? "Hearing notice" : "Meeting notice"} ↗</a>
+      <div class="tp-actions">
+        <button type="button" class="btn ghost" id="tp-save">Save to my calendar</button>
+        <button type="button" class="btn ghost" id="tp-share">Share</button>
+      </div>
       ${tpLinks.length ? `<p class="tp-links">${tpLinks.join("")}</p>` : ""}
       ${first.time_tbd ? `<p class="muted small">The agency hasn't posted a start time yet. The notice will have it.</p>` : ""}
       ${due && due !== first ? `<div class="tp-due"><span><b>Comments due ${F.day(due.start)}</b><br><span class="muted small">${C.inDays(due.start)}</span></span>
@@ -78,10 +85,9 @@
       ${upcoming.length > 2 || (upcoming.length === 2 && !(due && due !== first)) ? `<a class="small-link" href="#dates">${upcoming.length - (due && due !== first ? 2 : 1)} more upcoming date${upcoming.length > 3 ? "s" : ""}</a>` : ""}
     </aside>` : `
     <aside class="takepart quiet" aria-labelledby="tp">
-      <h2 id="tp" class="eyebrow">Next chance to take part</h2>
-      <p>No upcoming meeting or comment period found in the sources checked.</p>
+      <h2 id="tp" class="sr">Next chance to take part</h2>
+      <p>No upcoming meetings or comment periods yet.</p>
       <a class="btn ghost" href="${esc(p.official_url)}" target="_blank" rel="noopener">Official project page ↗</a>
-      <p class="muted small">Sources are checked daily. New dates appear here as soon as they're posted.</p>
     </aside>`;
 
   // ---------- 4: where it is in the process ----------
@@ -102,7 +108,6 @@
           ${s.when ? `<span class="muted small">${esc(s.when)}</span>` : ""}
           ${s.note ? `<span class="step-note">${esc(s.note)}</span>` : ""}
         </li>`).join("")}</ol>
-      <p class="muted small">${p.steps ? `Steps from ${esc(p.lead_agencies?.[0] || p.agency)}'s documents.` : `Based on the phase ${esc(p.agency)} lists.`}</p>
     </div>` : `
     <div><h2>How it gets decided</h2><p class="muted">${esc(p.agency)} lists this as an ongoing ${esc((p.phase || "program").toLowerCase())}, without set steps.</p></div>`;
 
@@ -148,9 +153,19 @@
     <section class="pj-sec" aria-label="Where">
       <div class="where-grid">
         <div class="pj-mapcol"><div class="pj-mapwrap"><div id="map" aria-label="Map of the project area and meeting locations"></div>
-          ${p.mapped && (p.limits || "").startsWith("Site:") ? `<div class="legend" aria-hidden="true"><span><i class="sw site"></i>Project site</span><span><i class="sw pin"></i>Meeting</span></div>` : p.mapped ? `<div class="legend" aria-hidden="true"><span><i class="sw ${p.geometry_quality === "approximate" ? "dash" : "line"}"></i>Project${p.geometry_quality === "approximate" ? " (approximate)" : ""}</span><span><i class="sw band"></i>Corridor</span>${p.stop_label ? `<span><i class="sw stop"></i>${esc(p.stop_label)}</span>` : ""}<span><i class="sw pin"></i>Meeting</span></div>` : ""}
+          ${p.mapped ? (() => {
+            const col = (C.CATS.find(c => c.key === p.map_cat) || {}).color || "#1b6b88";
+            const site = (p.limits || "").startsWith("Site:");
+            const shape = p.route_shown_as_area ? [`soft`, "Where it runs (exact route not published)"]
+              : site ? ["site", "Project site"] : p.geometry_quality === "approximate" ? ["area", "Project area"]
+              : p.named_route ? ["road", p.named_route === "the existing tracks" ? "The tracks it's on" : `${p.named_route}, where the project is`] : ["road", "Project route"];
+            const mine = geo.features.filter(f => f.properties.project_id === p.id);
+            const rail = mine.some(f => f.properties.style === "rail");
+            const sty = shape[0] === "road" ? `background:${rail ? `repeating-linear-gradient(90deg,#fff 0 3px,transparent 3px 6px) center/100% 2px no-repeat` : `linear-gradient(#fff,#fff) center/100% 1.5px no-repeat`}, ${col}` : shape[0] === "soft" ? `background:${col}55;box-shadow:0 0 4px ${col}66` : `background:${col}33;box-shadow:inset 0 0 0 2px ${col}`;
+            return `<div class="legend one" aria-hidden="true"><span><i class="sw ${shape[0]}" style="${sty}"></i>${shape[1]}</span>${p.stop_label ? `<span><i class="sw stop" style="border-color:${col}"></i>${esc(p.stop_label)}</span>` : ""}${mine.some(f => f.properties.layer === "venue") ? `<span><i class="sw pin"></i>Meeting place</span>` : ""}</div>`;
+          })() : ""}
         </div>
-          ${p.mapped && p.limits ? `<p class="limits">${p.limits.startsWith("Site:") ? `<b>Site:</b> ${esc(p.limits.slice(5).trim())}` : `<b>Limits:</b> ${esc(p.limits)}`}${p.shape_note ? `<br><span class="muted">${esc(p.shape_note)}</span>` : p.geometry_quality === "mapped" ? `<br><span class="muted">Shape follows the actual ${/rail|track|subway|line|busway/i.test(p.limits) ? "tracks" : "road"} from OpenStreetMap between those limits.</span>` : ""}</p>` : ""}</div>
+          ${p.mapped && !p.limits && p.route_shown_as_area ? `<p class="limits muted">${esc(p.shape_note.split(" Based on:")[0])}</p>` : ""}${p.mapped && p.limits ? `<p class="limits">${p.limits.startsWith("Site:") ? `<b>Site:</b> ${esc(p.limits.slice(5).trim())}` : `<b>Limits:</b> ${esc(p.limits)}`}${p.shape_note ? `<br><span class="muted">${esc(p.shape_note)}</span>` : p.geometry_quality === "mapped" ? `<br><span class="muted">Shape follows the actual ${/rail|track|subway|line|busway/i.test(p.limits) ? "tracks" : "road"} from OpenStreetMap between those limits.</span>` : ""}</p>` : ""}</div>
 
         <div class="where-side">
           ${p.mapped ? `<p class="where-note"><b>Listed for ${p.places.length} place${p.places.length === 1 ? "" : "s"}</b></p>
@@ -216,6 +231,20 @@
   // Calendar file for upcoming dates (no account, nothing stored)
   const ics = document.getElementById("ics");
   if (ics) ics.onclick = () => CivicCalendar.download(upcoming, p.id, C.eventLabel);
+  const tpSave = document.getElementById("tp-save");
+  if (tpSave) {
+    tpSave.textContent = upcoming.length > 1 ? `Save all ${upcoming.length} dates` : "Save to my calendar";
+    tpSave.onclick = () => CivicCalendar.download(upcoming, p.id, C.eventLabel);
+  }
+  // Share: the phone's share sheet where there is one, otherwise copy the link.
+  const tpShare = document.getElementById("tp-share");
+  if (tpShare) tpShare.onclick = async () => {
+    const data = { title: p.name, text: `${p.name}: next chance to take part ${F.day(first.start)}`, url: location.href };
+    try {
+      if (navigator.share) await navigator.share(data);
+      else { await navigator.clipboard.writeText(location.href); tpShare.textContent = "Link copied"; setTimeout(() => tpShare.textContent = "Share", 2000); }
+    } catch (e) { /* closed the share sheet */ }
+  };
 
   // ---------- map ----------
   const mapEl = document.getElementById("map");
@@ -229,6 +258,7 @@
     map.on("load", () => {
       map.addSource("p", { type: "geojson", data: C.fc(feats) });
       C.projectLayers(map, "p");
+      C.labelProjects(map, [p.id]);
       const tip = C.hoverTip(map.getContainer());
       map.on("mousemove", "venues", e => {
         const ev = evs.find(x => x.id === e.features[0].properties.event_id);

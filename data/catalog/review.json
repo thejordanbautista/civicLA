@@ -3,734 +3,6 @@
   "source": "caltrans-shopp",
   "found": "2026-12-17T23:28:24+00:00",
   "change": "new",
-  "id": "24594",
-  "title": "I-10 (San Bernardino)",
-  "link": "https://projectbook.dot.ca.gov/"
- },
- {
-  "source": "caltrans-shopp",
-  "found": "2026-12-17T23:28:24+00:00",
-  "change": "new",
-  "id": "25987",
-  "title": "SR-71 (Los Angeles)",
-  "link": "https://projectbook.dot.ca.gov/"
- },
- {
-  "source": "caltrans-shopp",
-  "found": "2026-12-17T23:28:24+00:00",
-  "change": "new",
-  "id": "24665",
-  "title": "I-15 (San Bernardino)",
-  "link": "https://projectbook.dot.ca.gov/"
- },
- {
-  "source": "caltrans-shopp",
-  "found": "2026-12-17T23:28:24+00:00",
-  "change": "new",
-  "id": "23162",
-  "title": "I-10 (San Bernardino)",
-  "link": "https://projectbook.dot.ca.gov/"
- },
- {
-  "source": "caltrans-shopp",
-  "found": "2026-12-17T23:28:24+00:00",
-  "change": "new",
-  "id": "23976",
-  "title": "I-10 (Los Angeles)",
-  "link": "https://projectbook.dot.ca.gov/"
- },
- {
-  "source": "caltrans-shopp",
-  "found": "2026-12-17T23:28:24+00:00",
-  "change": "new",
-  "id": "24451",
-  "title": "I-10 (Los Angeles)",
-  "link": "https://projectbook.dot.ca.gov/"
- },
- {
-  "source": "caltrans-shopp",
-  "found": "2026-12-17T23:28:24+00:00",
-  "change": "new",
-  "id": "26251",
-  "title": "I-10 (Los Angeles)",
-  "link": "https://projectbook.dot.ca.gov/"
- },
- {
-  "source": "caltrans-shopp",
-  "found": "2026-12-17T23:28:24+00:00",
-  "change": "new",
-  "id": "26008",
-  "title": "I-10 (Los Angeles)",
-  "link": "https://projectbook.dot.ca.gov/"
- },
- {
-  "source": "caltrans-shopp",
-  "found": "2026-12-17T23:28:24+00:00",
-  "change": "new",
-  "id": "26126",
-  "title": "SR-1 (Ventura)",
-  "link": "https://projectbook.dot.ca.gov/"
- },
- {
-  "source": "caltrans-shopp",
-  "found": "2026-12-17T23:28:24+00:00",
-  "change": "new",
-  "id": "25026",
-  "title": "I-10 (San Bernardino)",
-  "link": "https://projectbook.dot.ca.gov/"
- },
- {
-  "source": "caltrans-shopp",
-  "found": "2026-12-17T23:28:24+00:00",
-  "change": "new",
-  "id": "21636",
-  "title": "SR-38 (San Bernardino)",
-  "link": "https://projectbook.dot.ca.gov/"
- },
- {
-  "source": "caltrans-shopp",
-  "found": "2026-12-17T23:28:24+00:00",
-  "change": "new",
-  "id": "23975",
-  "title": "I-10 (Los Angeles)",
-  "link": "https://projectbook.dot.ca.gov/"
- },
- {
-  "source": "caltrans-shopp",
-  "found": "2026-12-17T23:28:24+00:00",
-  "change": "new",
-  "id": "26124",
-  "title": "SR-27 (Los Angeles)",
-  "link": "https://projectbook.dot.ca.gov/"
- },
- {
-  "source": "caltrans-shopp",
-  "found": "2026-12-17T23:28:24+00:00",
-  "change": "new",
-  "id": "21316",
-  "title": "SR-1 (Ventura)",
-  "link": "https://projectbook.dot.ca.gov/"
- },
- {
-  "source": "caltrans-shopp",
-  "found": "2026-12-17T23:28:24+00:00",
-  "change": "new",
-  "id": "24304",
-  "title": "SR-38 (San Bernardino)",
-  "link": "https://projectbook.dot.ca.gov/"
- },
- {
-  "source": "caltrans-shopp",
-  "found": "2026-12-17T23:28:24+00:00",
-  "change": "new",
-  "id": "24910",
-  "title": "SR-1 (Ventura)",
-  "link": "https://projectbook.dot.ca.gov/"
- },
- {
-  "source": "caltrans-shopp",
-  "found": "2026-12-17T23:28:24+00:00",
-  "change": "new",
-  "id": "25006",
-  "title": "SR-38 (San Bernardino)",
-  "link": "https://projectbook.dot.ca.gov/"
- },
- {
-  "source": "caltrans-shopp",
-  "found": "2026-12-17T23:28:24+00:00",
-  "change": "new",
-  "id": "22139",
-  "title": "I-110 (Los Angeles)",
-  "link": "https://projectbook.dot.ca.gov/"
- },
- {
-  "source": "caltrans-shopp",
-  "found": "2026-12-17T23:28:24+00:00",
-  "change": "new",
-  "id": "25969",
-  "title": "I-110 (Los Angeles)",
-  "link": "https://projectbook.dot.ca.gov/"
- },
- {
-  "source": "caltrans-shopp",
-  "found": "2026-12-17T23:28:24+00:00",
-  "change": "new",
-  "id": "25557",
-  "title": "US-95 (San Bernardino)",
-  "link": "https://projectbook.dot.ca.gov/"
- },
- {
-  "source": "caltrans-shopp",
-  "found": "2026-12-17T23:28:24+00:00",
-  "change": "new",
-  "id": "23489",
-  "title": "I-5 (Los Angeles)",
-  "link": "https://projectbook.dot.ca.gov/"
- },
- {
-  "source": "caltrans-shopp",
-  "found": "2026-12-17T23:28:24+00:00",
-  "change": "new",
-  "id": "23314",
-  "title": "SR-27 (Los Angeles)",
-  "link": "https://projectbook.dot.ca.gov/"
- },
- {
-  "source": "caltrans-shopp",
-  "found": "2026-12-17T23:28:24+00:00",
-  "change": "new",
-  "id": "25625",
-  "title": "I-110 (Los Angeles)",
-  "link": "https://projectbook.dot.ca.gov/"
- },
- {
-  "source": "caltrans-shopp",
-  "found": "2026-12-17T23:28:24+00:00",
-  "change": "new",
-  "id": "26103",
-  "title": "I-5 (Los Angeles)",
-  "link": "https://projectbook.dot.ca.gov/"
- },
- {
-  "source": "caltrans-shopp",
-  "found": "2026-12-17T23:28:24+00:00",
-  "change": "new",
-  "id": "23892",
-  "title": "SR-1 (Ventura)",
-  "link": "https://projectbook.dot.ca.gov/"
- },
- {
-  "source": "caltrans-shopp",
-  "found": "2026-12-17T23:28:24+00:00",
-  "change": "new",
-  "id": "17476",
-  "title": "SR-1 (Ventura)",
-  "link": "https://projectbook.dot.ca.gov/"
- },
- {
-  "source": "caltrans-shopp",
-  "found": "2026-12-17T23:28:24+00:00",
-  "change": "new",
-  "id": "21511",
-  "title": "SR-62 (San Bernardino)",
-  "link": "https://projectbook.dot.ca.gov/"
- },
- {
-  "source": "caltrans-shopp",
-  "found": "2026-12-17T23:28:24+00:00",
-  "change": "new",
-  "id": "18175",
-  "title": "I-110 (Los Angeles)",
-  "link": "https://projectbook.dot.ca.gov/"
- },
- {
-  "source": "caltrans-shopp",
-  "found": "2026-12-17T23:28:24+00:00",
-  "change": "new",
-  "id": "23311",
-  "title": "US-101 (Los Angeles)",
-  "link": "https://projectbook.dot.ca.gov/"
- },
- {
-  "source": "caltrans-shopp",
-  "found": "2026-12-17T23:28:24+00:00",
-  "change": "new",
-  "id": "25852",
-  "title": "SR-38 (San Bernardino)",
-  "link": "https://projectbook.dot.ca.gov/"
- },
- {
-  "source": "caltrans-shopp",
-  "found": "2026-12-17T23:28:24+00:00",
-  "change": "new",
-  "id": "18535",
-  "title": "US-101 (Los Angeles)",
-  "link": "https://projectbook.dot.ca.gov/"
- },
- {
-  "source": "caltrans-shopp",
-  "found": "2026-12-17T23:28:24+00:00",
-  "change": "new",
-  "id": "26250",
-  "title": "US-101 (Los Angeles)",
-  "link": "https://projectbook.dot.ca.gov/"
- },
- {
-  "source": "caltrans-shopp",
-  "found": "2026-12-17T23:28:24+00:00",
-  "change": "new",
-  "id": "26184",
-  "title": "SR-66 (San Bernardino)",
-  "link": "https://projectbook.dot.ca.gov/"
- },
- {
-  "source": "caltrans-shopp",
-  "found": "2026-12-17T23:28:24+00:00",
-  "change": "new",
-  "id": "24719",
-  "title": "SR-66 (San Bernardino)",
-  "link": "https://projectbook.dot.ca.gov/"
- },
- {
-  "source": "caltrans-shopp",
-  "found": "2026-12-17T23:28:24+00:00",
-  "change": "new",
-  "id": "22645",
-  "title": "SR-62 (San Bernardino)",
-  "link": "https://projectbook.dot.ca.gov/"
- },
- {
-  "source": "caltrans-shopp",
-  "found": "2026-12-17T23:28:24+00:00",
-  "change": "new",
-  "id": "25129",
-  "title": "SR-1 (Ventura)",
-  "link": "https://projectbook.dot.ca.gov/"
- },
- {
-  "source": "caltrans-shopp",
-  "found": "2026-12-17T23:28:24+00:00",
-  "change": "new",
-  "id": "18502",
-  "title": "SR-1 (Ventura)",
-  "link": "https://projectbook.dot.ca.gov/"
- },
- {
-  "source": "caltrans-shopp",
-  "found": "2026-12-17T23:28:24+00:00",
-  "change": "new",
-  "id": "25866",
-  "title": "SR-62 (San Bernardino)",
-  "link": "https://projectbook.dot.ca.gov/"
- },
- {
-  "source": "caltrans-shopp",
-  "found": "2026-12-17T23:28:24+00:00",
-  "change": "new",
-  "id": "23283",
-  "title": "SR-62 (San Bernardino)",
-  "link": "https://projectbook.dot.ca.gov/"
- },
- {
-  "source": "caltrans-shopp",
-  "found": "2026-12-17T23:28:24+00:00",
-  "change": "new",
-  "id": "20752",
-  "title": "SR-2 (Los Angeles)",
-  "link": "https://projectbook.dot.ca.gov/"
- },
- {
-  "source": "caltrans-shopp",
-  "found": "2026-12-17T23:28:24+00:00",
-  "change": "new",
-  "id": "22036",
-  "title": "I-210 (Los Angeles)",
-  "link": "https://projectbook.dot.ca.gov/"
- },
- {
-  "source": "caltrans-shopp",
-  "found": "2026-12-17T23:28:24+00:00",
-  "change": "new",
-  "id": "17470",
-  "title": "SR-2 (Los Angeles)",
-  "link": "https://projectbook.dot.ca.gov/"
- },
- {
-  "source": "caltrans-shopp",
-  "found": "2026-12-17T23:28:24+00:00",
-  "change": "new",
-  "id": "18525",
-  "title": "SR-2 (Los Angeles)",
-  "link": "https://projectbook.dot.ca.gov/"
- },
- {
-  "source": "caltrans-shopp",
-  "found": "2026-12-17T23:28:24+00:00",
-  "change": "new",
-  "id": "22633",
-  "title": "SR-66 (Los Angeles)",
-  "link": "https://projectbook.dot.ca.gov/"
- },
- {
-  "source": "caltrans-shopp",
-  "found": "2026-12-17T23:28:24+00:00",
-  "change": "new",
-  "id": "25541",
-  "title": "SR-62 (San Bernardino)",
-  "link": "https://projectbook.dot.ca.gov/"
- },
- {
-  "source": "caltrans-shopp",
-  "found": "2026-12-17T23:28:24+00:00",
-  "change": "new",
-  "id": "25444",
-  "title": "SR-62 (San Bernardino)",
-  "link": "https://projectbook.dot.ca.gov/"
- },
- {
-  "source": "caltrans-shopp",
-  "found": "2026-12-17T23:28:24+00:00",
-  "change": "new",
-  "id": "24352",
-  "title": "I-210 (San Bernardino)",
-  "link": "https://projectbook.dot.ca.gov/"
- },
- {
-  "source": "caltrans-shopp",
-  "found": "2026-12-17T23:28:24+00:00",
-  "change": "new",
-  "id": "26190",
-  "title": "I-210 (San Bernardino)",
-  "link": "https://projectbook.dot.ca.gov/"
- },
- {
-  "source": "caltrans-shopp",
-  "found": "2026-12-17T23:28:24+00:00",
-  "change": "new",
-  "id": "25661",
-  "title": "SR-38 (San Bernardino)",
-  "link": "https://projectbook.dot.ca.gov/"
- },
- {
-  "source": "caltrans-shopp",
-  "found": "2026-12-17T23:28:24+00:00",
-  "change": "new",
-  "id": "22001",
-  "title": "I-210 (Los Angeles)",
-  "link": "https://projectbook.dot.ca.gov/"
- },
- {
-  "source": "caltrans-shopp",
-  "found": "2026-12-17T23:28:24+00:00",
-  "change": "new",
-  "id": "25641",
-  "title": "I-210 (San Bernardino)",
-  "link": "https://projectbook.dot.ca.gov/"
- },
- {
-  "source": "caltrans-shopp",
-  "found": "2026-12-17T23:28:24+00:00",
-  "change": "new",
-  "id": "21927",
-  "title": "I-210 (San Bernardino)",
-  "link": "https://projectbook.dot.ca.gov/"
- },
- {
-  "source": "caltrans-shopp",
-  "found": "2026-12-17T23:28:24+00:00",
-  "change": "new",
-  "id": "24350",
-  "title": "I-210 (San Bernardino)",
-  "link": "https://projectbook.dot.ca.gov/"
- },
- {
-  "source": "caltrans-shopp",
-  "found": "2026-12-17T23:28:24+00:00",
-  "change": "new",
-  "id": "25373",
-  "title": "SR-62 (San Bernardino)",
-  "link": "https://projectbook.dot.ca.gov/"
- },
- {
-  "source": "caltrans-shopp",
-  "found": "2026-12-17T23:28:24+00:00",
-  "change": "new",
-  "id": "25539",
-  "title": "SR-62 (San Bernardino)",
-  "link": "https://projectbook.dot.ca.gov/"
- },
- {
-  "source": "caltrans-shopp",
-  "found": "2026-12-17T23:28:24+00:00",
-  "change": "new",
-  "id": "25610",
-  "title": "I-210 (San Bernardino)",
-  "link": "https://projectbook.dot.ca.gov/"
- },
- {
-  "source": "caltrans-shopp",
-  "found": "2026-12-17T23:28:24+00:00",
-  "change": "new",
-  "id": "25869",
-  "title": "SR-62 (San Bernardino)",
-  "link": "https://projectbook.dot.ca.gov/"
- },
- {
-  "source": "caltrans-shopp",
-  "found": "2026-12-17T23:28:24+00:00",
-  "change": "new",
-  "id": "24757",
-  "title": "I-210 (San Bernardino)",
-  "link": "https://projectbook.dot.ca.gov/"
- },
- {
-  "source": "caltrans-shopp",
-  "found": "2026-12-17T23:28:24+00:00",
-  "change": "new",
-  "id": "26166",
-  "title": "SR-62 (San Bernardino)",
-  "link": "https://projectbook.dot.ca.gov/"
- },
- {
-  "source": "caltrans-shopp",
-  "found": "2026-12-17T23:28:24+00:00",
-  "change": "new",
-  "id": "26239",
-  "title": "US-101 (Los Angeles)",
-  "link": "https://projectbook.dot.ca.gov/"
- },
- {
-  "source": "caltrans-shopp",
-  "found": "2026-12-17T23:28:24+00:00",
-  "change": "new",
-  "id": "25564",
-  "title": "I-15 (San Bernardino)",
-  "link": "https://projectbook.dot.ca.gov/"
- },
- {
-  "source": "caltrans-shopp",
-  "found": "2026-12-17T23:28:24+00:00",
-  "change": "new",
-  "id": "25569",
-  "title": "I-5 (Los Angeles)",
-  "link": "https://projectbook.dot.ca.gov/"
- },
- {
-  "source": "caltrans-shopp",
-  "found": "2026-12-17T23:28:24+00:00",
-  "change": "new",
-  "id": "20097",
-  "title": "SR-215 (San Bernardino)",
-  "link": "https://projectbook.dot.ca.gov/"
- },
- {
-  "source": "caltrans-shopp",
-  "found": "2026-12-17T23:28:24+00:00",
-  "change": "new",
-  "id": "21471",
-  "title": "I-210 (Los Angeles)",
-  "link": "https://projectbook.dot.ca.gov/"
- },
- {
-  "source": "caltrans-shopp",
-  "found": "2026-12-17T23:28:24+00:00",
-  "change": "new",
-  "id": "26006",
-  "title": "SR-2 (Los Angeles)",
-  "link": "https://projectbook.dot.ca.gov/"
- },
- {
-  "source": "caltrans-shopp",
-  "found": "2026-12-17T23:28:24+00:00",
-  "change": "new",
-  "id": "25304",
-  "title": "SR-134 (Los Angeles)",
-  "link": "https://projectbook.dot.ca.gov/"
- },
- {
-  "source": "caltrans-shopp",
-  "found": "2026-12-17T23:28:24+00:00",
-  "change": "new",
-  "id": "24735",
-  "title": "SR-18 (San Bernardino)",
-  "link": "https://projectbook.dot.ca.gov/"
- },
- {
-  "source": "caltrans-shopp",
-  "found": "2026-12-17T23:28:24+00:00",
-  "change": "new",
-  "id": "26022",
-  "title": "I-210 (Los Angeles)",
-  "link": "https://projectbook.dot.ca.gov/"
- },
- {
-  "source": "caltrans-shopp",
-  "found": "2026-12-17T23:28:24+00:00",
-  "change": "new",
-  "id": "25558",
-  "title": "I-210 (Los Angeles)",
-  "link": "https://projectbook.dot.ca.gov/"
- },
- {
-  "source": "caltrans-shopp",
-  "found": "2026-12-17T23:28:24+00:00",
-  "change": "new",
-  "id": "25022",
-  "title": "SR-27 (Los Angeles)",
-  "link": "https://projectbook.dot.ca.gov/"
- },
- {
-  "source": "caltrans-shopp",
-  "found": "2026-12-17T23:28:24+00:00",
-  "change": "new",
-  "id": "23991",
-  "title": "US-101 (Los Angeles)",
-  "link": "https://projectbook.dot.ca.gov/"
- },
- {
-  "source": "caltrans-shopp",
-  "found": "2026-12-17T23:28:24+00:00",
-  "change": "new",
-  "id": "20794",
-  "title": "I-210 (Los Angeles)",
-  "link": "https://projectbook.dot.ca.gov/"
- },
- {
-  "source": "caltrans-shopp",
-  "found": "2026-12-17T23:28:24+00:00",
-  "change": "new",
-  "id": "18539",
-  "title": "SR-134 (Los Angeles)",
-  "link": "https://projectbook.dot.ca.gov/"
- },
- {
-  "source": "caltrans-shopp",
-  "found": "2026-12-17T23:28:24+00:00",
-  "change": "new",
-  "id": "20784",
-  "title": "I-210 (Los Angeles)",
-  "link": "https://projectbook.dot.ca.gov/"
- },
- {
-  "source": "caltrans-shopp",
-  "found": "2026-12-17T23:28:24+00:00",
-  "change": "new",
-  "id": "24769",
-  "title": "US-101 (Ventura)",
-  "link": "https://projectbook.dot.ca.gov/"
- },
- {
-  "source": "caltrans-shopp",
-  "found": "2026-12-17T23:28:24+00:00",
-  "change": "new",
-  "id": "18055",
-  "title": "SR-170 (Los Angeles)",
-  "link": "https://projectbook.dot.ca.gov/"
- },
- {
-  "source": "caltrans-shopp",
-  "found": "2026-12-17T23:28:24+00:00",
-  "change": "new",
-  "id": "21177",
-  "title": "SR-170 (Los Angeles)",
-  "link": "https://projectbook.dot.ca.gov/"
- },
- {
-  "source": "caltrans-shopp",
-  "found": "2026-12-17T23:28:24+00:00",
-  "change": "new",
-  "id": "20103",
-  "title": "SR-134 (Los Angeles)",
-  "link": "https://projectbook.dot.ca.gov/"
- },
- {
-  "source": "caltrans-shopp",
-  "found": "2026-12-17T23:28:24+00:00",
-  "change": "new",
-  "id": "17047",
-  "title": "SR-134 (Los Angeles)",
-  "link": "https://projectbook.dot.ca.gov/"
- },
- {
-  "source": "caltrans-shopp",
-  "found": "2026-12-17T23:28:24+00:00",
-  "change": "new",
-  "id": "19268",
-  "title": "SR-2 (Los Angeles)",
-  "link": "https://projectbook.dot.ca.gov/"
- },
- {
-  "source": "caltrans-shopp",
-  "found": "2026-12-17T23:28:24+00:00",
-  "change": "new",
-  "id": "18905",
-  "title": "SR-134 (Los Angeles)",
-  "link": "https://projectbook.dot.ca.gov/"
- },
- {
-  "source": "caltrans-shopp",
-  "found": "2026-12-17T23:28:24+00:00",
-  "change": "new",
-  "id": "25239",
-  "title": "US-101 (Los Angeles)",
-  "link": "https://projectbook.dot.ca.gov/"
- },
- {
-  "source": "caltrans-shopp",
-  "found": "2026-12-17T23:28:24+00:00",
-  "change": "new",
-  "id": "22011",
-  "title": "US-101 (Los Angeles)",
-  "link": "https://projectbook.dot.ca.gov/"
- },
- {
-  "source": "caltrans-shopp",
-  "found": "2026-12-17T23:28:24+00:00",
-  "change": "new",
-  "id": "21150",
-  "title": "SR-39 (Los Angeles)",
-  "link": "https://projectbook.dot.ca.gov/"
- },
- {
-  "source": "caltrans-shopp",
-  "found": "2026-12-17T23:28:24+00:00",
-  "change": "new",
-  "id": "23957",
-  "title": "US-101 (Ventura)",
-  "link": "https://projectbook.dot.ca.gov/"
- },
- {
-  "source": "caltrans-shopp",
-  "found": "2026-12-17T23:28:24+00:00",
-  "change": "new",
-  "id": "22921",
-  "title": "US-101 (Los Angeles)",
-  "link": "https://projectbook.dot.ca.gov/"
- },
- {
-  "source": "caltrans-shopp",
-  "found": "2026-12-17T23:28:24+00:00",
-  "change": "new",
-  "id": "25994",
-  "title": "SR-330 (San Bernardino)",
-  "link": "https://projectbook.dot.ca.gov/"
- },
- {
-  "source": "caltrans-shopp",
-  "found": "2026-12-17T23:28:24+00:00",
-  "change": "new",
-  "id": "18048",
-  "title": "SR-34 (Ventura)",
-  "link": "https://projectbook.dot.ca.gov/"
- },
- {
-  "source": "caltrans-shopp",
-  "found": "2026-12-17T23:28:24+00:00",
-  "change": "new",
-  "id": "21445",
-  "title": "I-5 (Los Angeles)",
-  "link": "https://projectbook.dot.ca.gov/"
- },
- {
-  "source": "caltrans-shopp",
-  "found": "2026-12-17T23:28:24+00:00",
-  "change": "new",
-  "id": "24711",
-  "title": "SR-18 (San Bernardino)",
-  "link": "https://projectbook.dot.ca.gov/"
- },
- {
-  "source": "caltrans-shopp",
-  "found": "2026-12-17T23:28:24+00:00",
-  "change": "new",
-  "id": "25857",
-  "title": "SR-2 (Los Angeles)",
-  "link": "https://projectbook.dot.ca.gov/"
- },
- {
-  "source": "caltrans-shopp",
-  "found": "2026-12-17T23:28:24+00:00",
-  "change": "new",
   "id": "20077",
   "title": "SR-18 (San Bernardino)",
   "link": "https://projectbook.dot.ca.gov/"
@@ -16060,6 +15332,734 @@
  {
   "source": "lacity-eir",
   "found": "2026-12-27T18:30:25+00:00",
+  "change": "stage Notice of Preparation → Final EIR",
+  "id": "ENV-2008-2610-EIR",
+  "title": "Playa Manchester",
+  "link": "https://planning.lacity.gov/development-services/eir/playa-manchester"
+ },
+ {
+  "source": "lacity-eir",
+  "found": "2026-12-27T18:58:46+00:00",
+  "change": "stage Notice of Preparation → Draft EIR",
+  "id": "ENV-2016-4064-EIR",
+  "title": "Buena Vista Project",
+  "link": "https://planning.lacity.gov/development-services/eir/buena-vista-project-0"
+ },
+ {
+  "source": "lacity-eir",
+  "found": "2026-12-27T18:58:46+00:00",
+  "change": "stage Notice of Preparation → Final EIR",
+  "id": "ENV-2017-506-EIR",
+  "title": "8th, Grand and Hope Project",
+  "link": "https://planning.lacity.gov/development-services/eir/8th-grand-and-hope-project-1"
+ },
+ {
+  "source": "lacity-eir",
+  "found": "2026-12-27T18:58:46+00:00",
+  "change": "stage Final EIR → Notice of Preparation",
+  "id": "ENV-2006-9471-EIR",
+  "title": "Palmer Lorenzo Project",
+  "link": "https://planning.lacity.gov/development-services/eir/palmer-lorenzo-project"
+ },
+ {
+  "source": "lacity-eir",
+  "found": "2026-12-27T18:58:46+00:00",
+  "change": "stage Draft EIR → Final EIR",
+  "id": "ENV-2007-3038-EIR",
+  "title": "6433 La Tuna Canyon Road (Formerly Verdugo Hills Golf Course) Project",
+  "link": "https://planning.lacity.gov/development-services/eir/6433-la-tuna-canyon-road-formerly-verdugo-hills-golf-course-project-0"
+ },
+ {
+  "source": "lacity-eir",
+  "found": "2026-12-27T18:58:46+00:00",
+  "change": "stage Notice of Preparation → Final EIR",
+  "id": "ENV-2014-4031-EIR",
+  "title": "Single-Family Residence in Studio City Project",
+  "link": "https://planning.lacity.gov/development-services/eir/single-family-residence-studio-city-project"
+ },
+ {
+  "source": "lacity-eir",
+  "found": "2026-12-27T18:58:46+00:00",
+  "change": "stage Notice of Preparation → Final EIR",
+  "id": "ENV-2015-2356-EIR",
+  "title": "Spring Street Hotel Project",
+  "link": "https://planning.lacity.gov/development-services/eir/spring-street-hotel-project-0"
+ },
+ {
+  "source": "lacity-eir",
+  "found": "2026-12-27T18:58:46+00:00",
+  "change": "stage Notice of Preparation → Final EIR",
+  "id": "ENV-2013-015-EIR",
+  "title": "Harvard-Westlake Parking Improvement Plan",
+  "link": "https://planning.lacity.gov/development-services/eir/harvard-westlake-parking-improvement-plan"
+ },
+ {
+  "source": "lacity-eir",
+  "found": "2026-12-27T18:58:46+00:00",
+  "change": "stage Notice of Preparation → Final EIR",
+  "id": "ENV-2014-4755-EIR",
+  "title": "Jefferson & La Cienega Project",
+  "link": "https://planning.lacity.gov/development-services/eir/jefferson-la-cienega-project"
+ },
+ {
+  "source": "lacity-eir",
+  "found": "2026-12-27T18:58:46+00:00",
+  "change": "stage Notice of Preparation → Draft EIR",
+  "id": "ENV-2001-1196-EIR",
+  "title": "Studio City Senior Living Center",
+  "link": "https://planning.lacity.gov/development-services/eir/studio-city-senior-living-center"
+ },
+ {
+  "source": "lacity-eir",
+  "found": "2026-12-27T18:58:46+00:00",
+  "change": "stage Final EIR → Draft EIR",
+  "id": "ENV-2006-5623-EIR",
+  "title": "Granada Hills-Knollwood and Sylmar Community Plan Updates",
+  "link": "https://planning.lacity.gov/development-services/eir/granada-hills-knollwood-and-sylmar-community-plan-updates"
+ },
+ {
+  "source": "lacity-eir",
+  "found": "2026-12-27T18:58:46+00:00",
+  "change": "stage Notice of Preparation → Final EIR",
+  "id": "ENV-2012-1470-EIR",
+  "title": "The Figueroa Streetscape Project",
+  "link": "https://planning.lacity.gov/development-services/eir/figueroa-streetscape-project"
+ },
+ {
+  "source": "lacity-eir",
+  "found": "2026-12-27T18:58:46+00:00",
+  "change": "stage Notice of Preparation → Final EIR",
+  "id": "ENV-2009-1065-EIR",
+  "title": "Green Hollow Square",
+  "link": "https://planning.lacity.gov/development-services/eir/green-hollow-square"
+ },
+ {
+  "source": "lacity-eir",
+  "found": "2026-12-27T18:58:46+00:00",
+  "change": "stage Notice of Preparation → Final EIR",
+  "id": "ENV-2008-2610-EIR",
+  "title": "Playa Manchester",
+  "link": "https://planning.lacity.gov/development-services/eir/playa-manchester"
+ },
+ {
+  "source": "lacity-eir",
+  "found": "2026-12-27T19:06:26+00:00",
+  "change": "stage Notice of Preparation → Draft EIR",
+  "id": "ENV-2016-4064-EIR",
+  "title": "Buena Vista Project",
+  "link": "https://planning.lacity.gov/development-services/eir/buena-vista-project-0"
+ },
+ {
+  "source": "lacity-eir",
+  "found": "2026-12-27T19:06:26+00:00",
+  "change": "stage Notice of Preparation → Final EIR",
+  "id": "ENV-2017-506-EIR",
+  "title": "8th, Grand and Hope Project",
+  "link": "https://planning.lacity.gov/development-services/eir/8th-grand-and-hope-project-1"
+ },
+ {
+  "source": "lacity-eir",
+  "found": "2026-12-27T19:06:26+00:00",
+  "change": "stage Final EIR → Notice of Preparation",
+  "id": "ENV-2006-9471-EIR",
+  "title": "Palmer Lorenzo Project",
+  "link": "https://planning.lacity.gov/development-services/eir/palmer-lorenzo-project"
+ },
+ {
+  "source": "lacity-eir",
+  "found": "2026-12-27T19:06:26+00:00",
+  "change": "stage Draft EIR → Final EIR",
+  "id": "ENV-2007-3038-EIR",
+  "title": "6433 La Tuna Canyon Road (Formerly Verdugo Hills Golf Course) Project",
+  "link": "https://planning.lacity.gov/development-services/eir/6433-la-tuna-canyon-road-formerly-verdugo-hills-golf-course-project-0"
+ },
+ {
+  "source": "lacity-eir",
+  "found": "2026-12-27T19:06:26+00:00",
+  "change": "stage Notice of Preparation → Final EIR",
+  "id": "ENV-2014-4031-EIR",
+  "title": "Single-Family Residence in Studio City Project",
+  "link": "https://planning.lacity.gov/development-services/eir/single-family-residence-studio-city-project"
+ },
+ {
+  "source": "lacity-eir",
+  "found": "2026-12-27T19:06:26+00:00",
+  "change": "stage Notice of Preparation → Final EIR",
+  "id": "ENV-2015-2356-EIR",
+  "title": "Spring Street Hotel Project",
+  "link": "https://planning.lacity.gov/development-services/eir/spring-street-hotel-project-0"
+ },
+ {
+  "source": "lacity-eir",
+  "found": "2026-12-27T19:06:26+00:00",
+  "change": "stage Notice of Preparation → Final EIR",
+  "id": "ENV-2013-015-EIR",
+  "title": "Harvard-Westlake Parking Improvement Plan",
+  "link": "https://planning.lacity.gov/development-services/eir/harvard-westlake-parking-improvement-plan"
+ },
+ {
+  "source": "lacity-eir",
+  "found": "2026-12-27T19:06:26+00:00",
+  "change": "stage Notice of Preparation → Final EIR",
+  "id": "ENV-2014-4755-EIR",
+  "title": "Jefferson & La Cienega Project",
+  "link": "https://planning.lacity.gov/development-services/eir/jefferson-la-cienega-project"
+ },
+ {
+  "source": "lacity-eir",
+  "found": "2026-12-27T19:06:26+00:00",
+  "change": "stage Notice of Preparation → Draft EIR",
+  "id": "ENV-2001-1196-EIR",
+  "title": "Studio City Senior Living Center",
+  "link": "https://planning.lacity.gov/development-services/eir/studio-city-senior-living-center"
+ },
+ {
+  "source": "lacity-eir",
+  "found": "2026-12-27T19:06:26+00:00",
+  "change": "stage Final EIR → Draft EIR",
+  "id": "ENV-2006-5623-EIR",
+  "title": "Granada Hills-Knollwood and Sylmar Community Plan Updates",
+  "link": "https://planning.lacity.gov/development-services/eir/granada-hills-knollwood-and-sylmar-community-plan-updates"
+ },
+ {
+  "source": "lacity-eir",
+  "found": "2026-12-27T19:06:26+00:00",
+  "change": "stage Notice of Preparation → Final EIR",
+  "id": "ENV-2012-1470-EIR",
+  "title": "The Figueroa Streetscape Project",
+  "link": "https://planning.lacity.gov/development-services/eir/figueroa-streetscape-project"
+ },
+ {
+  "source": "lacity-eir",
+  "found": "2026-12-27T19:06:26+00:00",
+  "change": "stage Notice of Preparation → Final EIR",
+  "id": "ENV-2009-1065-EIR",
+  "title": "Green Hollow Square",
+  "link": "https://planning.lacity.gov/development-services/eir/green-hollow-square"
+ },
+ {
+  "source": "lacity-eir",
+  "found": "2026-12-27T19:06:26+00:00",
+  "change": "stage Notice of Preparation → Final EIR",
+  "id": "ENV-2008-2610-EIR",
+  "title": "Playa Manchester",
+  "link": "https://planning.lacity.gov/development-services/eir/playa-manchester"
+ },
+ {
+  "source": "lacity-eir",
+  "found": "2026-12-27T19:32:50+00:00",
+  "change": "stage Notice of Preparation → Draft EIR",
+  "id": "ENV-2016-4064-EIR",
+  "title": "Buena Vista Project",
+  "link": "https://planning.lacity.gov/development-services/eir/buena-vista-project-0"
+ },
+ {
+  "source": "lacity-eir",
+  "found": "2026-12-27T19:32:50+00:00",
+  "change": "stage Notice of Preparation → Final EIR",
+  "id": "ENV-2017-506-EIR",
+  "title": "8th, Grand and Hope Project",
+  "link": "https://planning.lacity.gov/development-services/eir/8th-grand-and-hope-project-1"
+ },
+ {
+  "source": "lacity-eir",
+  "found": "2026-12-27T19:32:50+00:00",
+  "change": "stage Final EIR → Notice of Preparation",
+  "id": "ENV-2006-9471-EIR",
+  "title": "Palmer Lorenzo Project",
+  "link": "https://planning.lacity.gov/development-services/eir/palmer-lorenzo-project"
+ },
+ {
+  "source": "lacity-eir",
+  "found": "2026-12-27T19:32:50+00:00",
+  "change": "stage Draft EIR → Final EIR",
+  "id": "ENV-2007-3038-EIR",
+  "title": "6433 La Tuna Canyon Road (Formerly Verdugo Hills Golf Course) Project",
+  "link": "https://planning.lacity.gov/development-services/eir/6433-la-tuna-canyon-road-formerly-verdugo-hills-golf-course-project-0"
+ },
+ {
+  "source": "lacity-eir",
+  "found": "2026-12-27T19:32:50+00:00",
+  "change": "stage Notice of Preparation → Final EIR",
+  "id": "ENV-2014-4031-EIR",
+  "title": "Single-Family Residence in Studio City Project",
+  "link": "https://planning.lacity.gov/development-services/eir/single-family-residence-studio-city-project"
+ },
+ {
+  "source": "lacity-eir",
+  "found": "2026-12-27T19:32:50+00:00",
+  "change": "stage Notice of Preparation → Final EIR",
+  "id": "ENV-2015-2356-EIR",
+  "title": "Spring Street Hotel Project",
+  "link": "https://planning.lacity.gov/development-services/eir/spring-street-hotel-project-0"
+ },
+ {
+  "source": "lacity-eir",
+  "found": "2026-12-27T19:32:50+00:00",
+  "change": "stage Notice of Preparation → Final EIR",
+  "id": "ENV-2013-015-EIR",
+  "title": "Harvard-Westlake Parking Improvement Plan",
+  "link": "https://planning.lacity.gov/development-services/eir/harvard-westlake-parking-improvement-plan"
+ },
+ {
+  "source": "lacity-eir",
+  "found": "2026-12-27T19:32:50+00:00",
+  "change": "stage Notice of Preparation → Final EIR",
+  "id": "ENV-2014-4755-EIR",
+  "title": "Jefferson & La Cienega Project",
+  "link": "https://planning.lacity.gov/development-services/eir/jefferson-la-cienega-project"
+ },
+ {
+  "source": "lacity-eir",
+  "found": "2026-12-27T19:32:50+00:00",
+  "change": "stage Notice of Preparation → Draft EIR",
+  "id": "ENV-2001-1196-EIR",
+  "title": "Studio City Senior Living Center",
+  "link": "https://planning.lacity.gov/development-services/eir/studio-city-senior-living-center"
+ },
+ {
+  "source": "lacity-eir",
+  "found": "2026-12-27T19:32:50+00:00",
+  "change": "stage Final EIR → Draft EIR",
+  "id": "ENV-2006-5623-EIR",
+  "title": "Granada Hills-Knollwood and Sylmar Community Plan Updates",
+  "link": "https://planning.lacity.gov/development-services/eir/granada-hills-knollwood-and-sylmar-community-plan-updates"
+ },
+ {
+  "source": "lacity-eir",
+  "found": "2026-12-27T19:32:50+00:00",
+  "change": "stage Notice of Preparation → Final EIR",
+  "id": "ENV-2012-1470-EIR",
+  "title": "The Figueroa Streetscape Project",
+  "link": "https://planning.lacity.gov/development-services/eir/figueroa-streetscape-project"
+ },
+ {
+  "source": "lacity-eir",
+  "found": "2026-12-27T19:32:50+00:00",
+  "change": "stage Notice of Preparation → Final EIR",
+  "id": "ENV-2009-1065-EIR",
+  "title": "Green Hollow Square",
+  "link": "https://planning.lacity.gov/development-services/eir/green-hollow-square"
+ },
+ {
+  "source": "lacity-eir",
+  "found": "2026-12-27T19:32:50+00:00",
+  "change": "stage Notice of Preparation → Final EIR",
+  "id": "ENV-2008-2610-EIR",
+  "title": "Playa Manchester",
+  "link": "https://planning.lacity.gov/development-services/eir/playa-manchester"
+ },
+ {
+  "source": "lacity-eir",
+  "found": "2026-12-27T19:45:56+00:00",
+  "change": "stage Notice of Preparation → Draft EIR",
+  "id": "ENV-2016-4064-EIR",
+  "title": "Buena Vista Project",
+  "link": "https://planning.lacity.gov/development-services/eir/buena-vista-project-0"
+ },
+ {
+  "source": "lacity-eir",
+  "found": "2026-12-27T19:45:56+00:00",
+  "change": "stage Notice of Preparation → Final EIR",
+  "id": "ENV-2017-506-EIR",
+  "title": "8th, Grand and Hope Project",
+  "link": "https://planning.lacity.gov/development-services/eir/8th-grand-and-hope-project-1"
+ },
+ {
+  "source": "lacity-eir",
+  "found": "2026-12-27T19:45:56+00:00",
+  "change": "stage Final EIR → Notice of Preparation",
+  "id": "ENV-2006-9471-EIR",
+  "title": "Palmer Lorenzo Project",
+  "link": "https://planning.lacity.gov/development-services/eir/palmer-lorenzo-project"
+ },
+ {
+  "source": "lacity-eir",
+  "found": "2026-12-27T19:45:56+00:00",
+  "change": "stage Draft EIR → Final EIR",
+  "id": "ENV-2007-3038-EIR",
+  "title": "6433 La Tuna Canyon Road (Formerly Verdugo Hills Golf Course) Project",
+  "link": "https://planning.lacity.gov/development-services/eir/6433-la-tuna-canyon-road-formerly-verdugo-hills-golf-course-project-0"
+ },
+ {
+  "source": "lacity-eir",
+  "found": "2026-12-27T19:45:56+00:00",
+  "change": "stage Notice of Preparation → Final EIR",
+  "id": "ENV-2014-4031-EIR",
+  "title": "Single-Family Residence in Studio City Project",
+  "link": "https://planning.lacity.gov/development-services/eir/single-family-residence-studio-city-project"
+ },
+ {
+  "source": "lacity-eir",
+  "found": "2026-12-27T19:45:56+00:00",
+  "change": "stage Notice of Preparation → Final EIR",
+  "id": "ENV-2015-2356-EIR",
+  "title": "Spring Street Hotel Project",
+  "link": "https://planning.lacity.gov/development-services/eir/spring-street-hotel-project-0"
+ },
+ {
+  "source": "lacity-eir",
+  "found": "2026-12-27T19:45:56+00:00",
+  "change": "stage Notice of Preparation → Final EIR",
+  "id": "ENV-2013-015-EIR",
+  "title": "Harvard-Westlake Parking Improvement Plan",
+  "link": "https://planning.lacity.gov/development-services/eir/harvard-westlake-parking-improvement-plan"
+ },
+ {
+  "source": "lacity-eir",
+  "found": "2026-12-27T19:45:56+00:00",
+  "change": "stage Notice of Preparation → Final EIR",
+  "id": "ENV-2014-4755-EIR",
+  "title": "Jefferson & La Cienega Project",
+  "link": "https://planning.lacity.gov/development-services/eir/jefferson-la-cienega-project"
+ },
+ {
+  "source": "lacity-eir",
+  "found": "2026-12-27T19:45:56+00:00",
+  "change": "stage Notice of Preparation → Draft EIR",
+  "id": "ENV-2001-1196-EIR",
+  "title": "Studio City Senior Living Center",
+  "link": "https://planning.lacity.gov/development-services/eir/studio-city-senior-living-center"
+ },
+ {
+  "source": "lacity-eir",
+  "found": "2026-12-27T19:45:56+00:00",
+  "change": "stage Final EIR → Draft EIR",
+  "id": "ENV-2006-5623-EIR",
+  "title": "Granada Hills-Knollwood and Sylmar Community Plan Updates",
+  "link": "https://planning.lacity.gov/development-services/eir/granada-hills-knollwood-and-sylmar-community-plan-updates"
+ },
+ {
+  "source": "lacity-eir",
+  "found": "2026-12-27T19:45:56+00:00",
+  "change": "stage Notice of Preparation → Final EIR",
+  "id": "ENV-2012-1470-EIR",
+  "title": "The Figueroa Streetscape Project",
+  "link": "https://planning.lacity.gov/development-services/eir/figueroa-streetscape-project"
+ },
+ {
+  "source": "lacity-eir",
+  "found": "2026-12-27T19:45:56+00:00",
+  "change": "stage Notice of Preparation → Final EIR",
+  "id": "ENV-2009-1065-EIR",
+  "title": "Green Hollow Square",
+  "link": "https://planning.lacity.gov/development-services/eir/green-hollow-square"
+ },
+ {
+  "source": "lacity-eir",
+  "found": "2026-12-27T19:45:56+00:00",
+  "change": "stage Notice of Preparation → Final EIR",
+  "id": "ENV-2008-2610-EIR",
+  "title": "Playa Manchester",
+  "link": "https://planning.lacity.gov/development-services/eir/playa-manchester"
+ },
+ {
+  "source": "lacity-eir",
+  "found": "2026-12-28T05:03:25+00:00",
+  "change": "stage Notice of Preparation → Draft EIR",
+  "id": "ENV-2016-4064-EIR",
+  "title": "Buena Vista Project",
+  "link": "https://planning.lacity.gov/development-services/eir/buena-vista-project-0"
+ },
+ {
+  "source": "lacity-eir",
+  "found": "2026-12-28T05:03:25+00:00",
+  "change": "stage Notice of Preparation → Final EIR",
+  "id": "ENV-2017-506-EIR",
+  "title": "8th, Grand and Hope Project",
+  "link": "https://planning.lacity.gov/development-services/eir/8th-grand-and-hope-project-1"
+ },
+ {
+  "source": "lacity-eir",
+  "found": "2026-12-28T05:03:25+00:00",
+  "change": "stage Final EIR → Notice of Preparation",
+  "id": "ENV-2006-9471-EIR",
+  "title": "Palmer Lorenzo Project",
+  "link": "https://planning.lacity.gov/development-services/eir/palmer-lorenzo-project"
+ },
+ {
+  "source": "lacity-eir",
+  "found": "2026-12-28T05:03:25+00:00",
+  "change": "stage Draft EIR → Final EIR",
+  "id": "ENV-2007-3038-EIR",
+  "title": "6433 La Tuna Canyon Road (Formerly Verdugo Hills Golf Course) Project",
+  "link": "https://planning.lacity.gov/development-services/eir/6433-la-tuna-canyon-road-formerly-verdugo-hills-golf-course-project-0"
+ },
+ {
+  "source": "lacity-eir",
+  "found": "2026-12-28T05:03:25+00:00",
+  "change": "stage Notice of Preparation → Final EIR",
+  "id": "ENV-2014-4031-EIR",
+  "title": "Single-Family Residence in Studio City Project",
+  "link": "https://planning.lacity.gov/development-services/eir/single-family-residence-studio-city-project"
+ },
+ {
+  "source": "lacity-eir",
+  "found": "2026-12-28T05:03:25+00:00",
+  "change": "stage Notice of Preparation → Final EIR",
+  "id": "ENV-2015-2356-EIR",
+  "title": "Spring Street Hotel Project",
+  "link": "https://planning.lacity.gov/development-services/eir/spring-street-hotel-project-0"
+ },
+ {
+  "source": "lacity-eir",
+  "found": "2026-12-28T05:03:25+00:00",
+  "change": "stage Notice of Preparation → Final EIR",
+  "id": "ENV-2013-015-EIR",
+  "title": "Harvard-Westlake Parking Improvement Plan",
+  "link": "https://planning.lacity.gov/development-services/eir/harvard-westlake-parking-improvement-plan"
+ },
+ {
+  "source": "lacity-eir",
+  "found": "2026-12-28T05:03:25+00:00",
+  "change": "stage Notice of Preparation → Final EIR",
+  "id": "ENV-2014-4755-EIR",
+  "title": "Jefferson & La Cienega Project",
+  "link": "https://planning.lacity.gov/development-services/eir/jefferson-la-cienega-project"
+ },
+ {
+  "source": "lacity-eir",
+  "found": "2026-12-28T05:03:25+00:00",
+  "change": "stage Notice of Preparation → Draft EIR",
+  "id": "ENV-2001-1196-EIR",
+  "title": "Studio City Senior Living Center",
+  "link": "https://planning.lacity.gov/development-services/eir/studio-city-senior-living-center"
+ },
+ {
+  "source": "lacity-eir",
+  "found": "2026-12-28T05:03:25+00:00",
+  "change": "stage Final EIR → Draft EIR",
+  "id": "ENV-2006-5623-EIR",
+  "title": "Granada Hills-Knollwood and Sylmar Community Plan Updates",
+  "link": "https://planning.lacity.gov/development-services/eir/granada-hills-knollwood-and-sylmar-community-plan-updates"
+ },
+ {
+  "source": "lacity-eir",
+  "found": "2026-12-28T05:03:25+00:00",
+  "change": "stage Notice of Preparation → Final EIR",
+  "id": "ENV-2012-1470-EIR",
+  "title": "The Figueroa Streetscape Project",
+  "link": "https://planning.lacity.gov/development-services/eir/figueroa-streetscape-project"
+ },
+ {
+  "source": "lacity-eir",
+  "found": "2026-12-28T05:03:25+00:00",
+  "change": "stage Notice of Preparation → Final EIR",
+  "id": "ENV-2009-1065-EIR",
+  "title": "Green Hollow Square",
+  "link": "https://planning.lacity.gov/development-services/eir/green-hollow-square"
+ },
+ {
+  "source": "lacity-eir",
+  "found": "2026-12-28T05:03:25+00:00",
+  "change": "stage Notice of Preparation → Final EIR",
+  "id": "ENV-2008-2610-EIR",
+  "title": "Playa Manchester",
+  "link": "https://planning.lacity.gov/development-services/eir/playa-manchester"
+ },
+ {
+  "source": "lacity-eir",
+  "found": "2026-12-28T05:13:10+00:00",
+  "change": "stage Notice of Preparation → Draft EIR",
+  "id": "ENV-2016-4064-EIR",
+  "title": "Buena Vista Project",
+  "link": "https://planning.lacity.gov/development-services/eir/buena-vista-project-0"
+ },
+ {
+  "source": "lacity-eir",
+  "found": "2026-12-28T05:13:10+00:00",
+  "change": "stage Notice of Preparation → Final EIR",
+  "id": "ENV-2017-506-EIR",
+  "title": "8th, Grand and Hope Project",
+  "link": "https://planning.lacity.gov/development-services/eir/8th-grand-and-hope-project-1"
+ },
+ {
+  "source": "lacity-eir",
+  "found": "2026-12-28T05:13:10+00:00",
+  "change": "stage Final EIR → Notice of Preparation",
+  "id": "ENV-2006-9471-EIR",
+  "title": "Palmer Lorenzo Project",
+  "link": "https://planning.lacity.gov/development-services/eir/palmer-lorenzo-project"
+ },
+ {
+  "source": "lacity-eir",
+  "found": "2026-12-28T05:13:10+00:00",
+  "change": "stage Draft EIR → Final EIR",
+  "id": "ENV-2007-3038-EIR",
+  "title": "6433 La Tuna Canyon Road (Formerly Verdugo Hills Golf Course) Project",
+  "link": "https://planning.lacity.gov/development-services/eir/6433-la-tuna-canyon-road-formerly-verdugo-hills-golf-course-project-0"
+ },
+ {
+  "source": "lacity-eir",
+  "found": "2026-12-28T05:13:10+00:00",
+  "change": "stage Notice of Preparation → Final EIR",
+  "id": "ENV-2014-4031-EIR",
+  "title": "Single-Family Residence in Studio City Project",
+  "link": "https://planning.lacity.gov/development-services/eir/single-family-residence-studio-city-project"
+ },
+ {
+  "source": "lacity-eir",
+  "found": "2026-12-28T05:13:10+00:00",
+  "change": "stage Notice of Preparation → Final EIR",
+  "id": "ENV-2015-2356-EIR",
+  "title": "Spring Street Hotel Project",
+  "link": "https://planning.lacity.gov/development-services/eir/spring-street-hotel-project-0"
+ },
+ {
+  "source": "lacity-eir",
+  "found": "2026-12-28T05:13:10+00:00",
+  "change": "stage Notice of Preparation → Final EIR",
+  "id": "ENV-2013-015-EIR",
+  "title": "Harvard-Westlake Parking Improvement Plan",
+  "link": "https://planning.lacity.gov/development-services/eir/harvard-westlake-parking-improvement-plan"
+ },
+ {
+  "source": "lacity-eir",
+  "found": "2026-12-28T05:13:10+00:00",
+  "change": "stage Notice of Preparation → Final EIR",
+  "id": "ENV-2014-4755-EIR",
+  "title": "Jefferson & La Cienega Project",
+  "link": "https://planning.lacity.gov/development-services/eir/jefferson-la-cienega-project"
+ },
+ {
+  "source": "lacity-eir",
+  "found": "2026-12-28T05:13:10+00:00",
+  "change": "stage Notice of Preparation → Draft EIR",
+  "id": "ENV-2001-1196-EIR",
+  "title": "Studio City Senior Living Center",
+  "link": "https://planning.lacity.gov/development-services/eir/studio-city-senior-living-center"
+ },
+ {
+  "source": "lacity-eir",
+  "found": "2026-12-28T05:13:10+00:00",
+  "change": "stage Final EIR → Draft EIR",
+  "id": "ENV-2006-5623-EIR",
+  "title": "Granada Hills-Knollwood and Sylmar Community Plan Updates",
+  "link": "https://planning.lacity.gov/development-services/eir/granada-hills-knollwood-and-sylmar-community-plan-updates"
+ },
+ {
+  "source": "lacity-eir",
+  "found": "2026-12-28T05:13:10+00:00",
+  "change": "stage Notice of Preparation → Final EIR",
+  "id": "ENV-2012-1470-EIR",
+  "title": "The Figueroa Streetscape Project",
+  "link": "https://planning.lacity.gov/development-services/eir/figueroa-streetscape-project"
+ },
+ {
+  "source": "lacity-eir",
+  "found": "2026-12-28T05:13:10+00:00",
+  "change": "stage Notice of Preparation → Final EIR",
+  "id": "ENV-2009-1065-EIR",
+  "title": "Green Hollow Square",
+  "link": "https://planning.lacity.gov/development-services/eir/green-hollow-square"
+ },
+ {
+  "source": "lacity-eir",
+  "found": "2026-12-28T05:13:10+00:00",
+  "change": "stage Notice of Preparation → Final EIR",
+  "id": "ENV-2008-2610-EIR",
+  "title": "Playa Manchester",
+  "link": "https://planning.lacity.gov/development-services/eir/playa-manchester"
+ },
+ {
+  "source": "lacity-eir",
+  "found": "2026-12-28T05:20:29+00:00",
+  "change": "stage Notice of Preparation → Draft EIR",
+  "id": "ENV-2016-4064-EIR",
+  "title": "Buena Vista Project",
+  "link": "https://planning.lacity.gov/development-services/eir/buena-vista-project-0"
+ },
+ {
+  "source": "lacity-eir",
+  "found": "2026-12-28T05:20:29+00:00",
+  "change": "stage Notice of Preparation → Final EIR",
+  "id": "ENV-2017-506-EIR",
+  "title": "8th, Grand and Hope Project",
+  "link": "https://planning.lacity.gov/development-services/eir/8th-grand-and-hope-project-1"
+ },
+ {
+  "source": "lacity-eir",
+  "found": "2026-12-28T05:20:29+00:00",
+  "change": "stage Final EIR → Notice of Preparation",
+  "id": "ENV-2006-9471-EIR",
+  "title": "Palmer Lorenzo Project",
+  "link": "https://planning.lacity.gov/development-services/eir/palmer-lorenzo-project"
+ },
+ {
+  "source": "lacity-eir",
+  "found": "2026-12-28T05:20:29+00:00",
+  "change": "stage Draft EIR → Final EIR",
+  "id": "ENV-2007-3038-EIR",
+  "title": "6433 La Tuna Canyon Road (Formerly Verdugo Hills Golf Course) Project",
+  "link": "https://planning.lacity.gov/development-services/eir/6433-la-tuna-canyon-road-formerly-verdugo-hills-golf-course-project-0"
+ },
+ {
+  "source": "lacity-eir",
+  "found": "2026-12-28T05:20:29+00:00",
+  "change": "stage Notice of Preparation → Final EIR",
+  "id": "ENV-2014-4031-EIR",
+  "title": "Single-Family Residence in Studio City Project",
+  "link": "https://planning.lacity.gov/development-services/eir/single-family-residence-studio-city-project"
+ },
+ {
+  "source": "lacity-eir",
+  "found": "2026-12-28T05:20:29+00:00",
+  "change": "stage Notice of Preparation → Final EIR",
+  "id": "ENV-2015-2356-EIR",
+  "title": "Spring Street Hotel Project",
+  "link": "https://planning.lacity.gov/development-services/eir/spring-street-hotel-project-0"
+ },
+ {
+  "source": "lacity-eir",
+  "found": "2026-12-28T05:20:29+00:00",
+  "change": "stage Notice of Preparation → Final EIR",
+  "id": "ENV-2013-015-EIR",
+  "title": "Harvard-Westlake Parking Improvement Plan",
+  "link": "https://planning.lacity.gov/development-services/eir/harvard-westlake-parking-improvement-plan"
+ },
+ {
+  "source": "lacity-eir",
+  "found": "2026-12-28T05:20:29+00:00",
+  "change": "stage Notice of Preparation → Final EIR",
+  "id": "ENV-2014-4755-EIR",
+  "title": "Jefferson & La Cienega Project",
+  "link": "https://planning.lacity.gov/development-services/eir/jefferson-la-cienega-project"
+ },
+ {
+  "source": "lacity-eir",
+  "found": "2026-12-28T05:20:29+00:00",
+  "change": "stage Notice of Preparation → Draft EIR",
+  "id": "ENV-2001-1196-EIR",
+  "title": "Studio City Senior Living Center",
+  "link": "https://planning.lacity.gov/development-services/eir/studio-city-senior-living-center"
+ },
+ {
+  "source": "lacity-eir",
+  "found": "2026-12-28T05:20:29+00:00",
+  "change": "stage Final EIR → Draft EIR",
+  "id": "ENV-2006-5623-EIR",
+  "title": "Granada Hills-Knollwood and Sylmar Community Plan Updates",
+  "link": "https://planning.lacity.gov/development-services/eir/granada-hills-knollwood-and-sylmar-community-plan-updates"
+ },
+ {
+  "source": "lacity-eir",
+  "found": "2026-12-28T05:20:29+00:00",
+  "change": "stage Notice of Preparation → Final EIR",
+  "id": "ENV-2012-1470-EIR",
+  "title": "The Figueroa Streetscape Project",
+  "link": "https://planning.lacity.gov/development-services/eir/figueroa-streetscape-project"
+ },
+ {
+  "source": "lacity-eir",
+  "found": "2026-12-28T05:20:29+00:00",
+  "change": "stage Notice of Preparation → Final EIR",
+  "id": "ENV-2009-1065-EIR",
+  "title": "Green Hollow Square",
+  "link": "https://planning.lacity.gov/development-services/eir/green-hollow-square"
+ },
+ {
+  "source": "lacity-eir",
+  "found": "2026-12-28T05:20:29+00:00",
   "change": "stage Notice of Preparation → Final EIR",
   "id": "ENV-2008-2610-EIR",
   "title": "Playa Manchester",

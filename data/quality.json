@@ -72,6 +72,12 @@
    "problem": "shape is approximate"
   },
   {
+   "id": "metro-k-line-extension-to-torrance",
+   "name": "K Line Extension to Torrance",
+   "agency": "LA Metro",
+   "problem": "shape is approximate"
+  },
+  {
    "id": "metro-kline-northern-extension",
    "name": "K Line Northern Extension",
    "agency": "LA Metro",
@@ -82,6 +88,12 @@
    "name": "Mt Baldy Rd north of Shinn Rd - Southern Tunnel, Angeles National Forest",
    "agency": "LA County Public Works",
    "problem": "name: 'Place - Location' format"
+  },
+  {
+   "id": "metro-noho-pasadena-corridor",
+   "name": "North Hollywood to Pasadena Bus Rapid Transit",
+   "agency": "LA Metro",
+   "problem": "shape is approximate"
   },
   {
    "id": "lacity-env-2021-10633-eir",
@@ -133,7 +145,7 @@
   }
  ],
  "warning_counts": {
-  "shape is approximate": 8,
+  "shape is approximate": 10,
   "name: 'Place - Location' format": 5,
   "name: internal code in parentheses": 2,
   "very short summary": 2,

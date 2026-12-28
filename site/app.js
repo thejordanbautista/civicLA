@@ -105,11 +105,15 @@
   }
 
   // Short version for map popups, so the map barely has to move.
+  function choosePopup(ps) {
+    return `<div class="card-body"><h3>${ps.length} projects here</h3><ul class="mapchoose">${ps.slice(0, 8).map(p =>
+      `<li><a href="project.html?id=${encodeURIComponent(p.id)}"><span>${esc(p.name)}<small>${esc([p.named_route, p.phase].filter(Boolean).join(" · "))}</small></span></a></li>`).join("")}</ul></div>`;
+  }
   function projectPopup(p) {
     const next = upcoming.find(e => e.project_id === p.id);
     const why = whyHere(p);
     return `<div class="card-body">
-      <div class="phase-row">${C.phaseIcon(p.phase, 28)}<span>${esc(p.phase || "Phase not listed")}</span></div>
+      <div class="phase-row">${C.phaseIcon(p.phase, 28)}<span>${esc([p.named_route, p.phase || "Phase not listed"].filter(Boolean).join(" · "))}</span></div>
       <h3>${esc(p.name)}</h3>
       ${why ? `<p class="muted">${esc(why)}</p>` : `<p class="muted">Decision by ${esc(p.decided_by)}</p>`}
       <p class="next">${next ? `<span class="muted">Next: ${label(next)}</span><br><b>${when(next)}</b>`
@@ -266,11 +270,12 @@
     C.fadeOthers(map, active ? [...ids] : null);
     if (shapes.length && !(openPopup && openPopup.isOpen())) C.frame(map, shapes);
     else if (!shapes.length && state.on.length && !(openPopup && openPopup.isOpen())) {
-      const feats = geo.features.filter(f => f.properties.layer === "project" && ids.has(f.properties.project_id));
+      const feats = geo.features.filter(f => (f.properties.layer === "project" || f.properties.layer === "route_area") && ids.has(f.properties.project_id));
       if (feats.length) C.frame(map, feats, { maxZoom: 13 });
     }
   }
 
+  document.getElementById("legend").innerHTML = C.legendHTML({ places: true });
   if (!C.mapReady(cfg)) {
     mapEl.innerHTML = window.mapboxgl
       ? '<div class="map-off">This browser can\'t show the map. The list below has everything.</div>'
@@ -287,35 +292,40 @@
       map.addLayer({ id: "mask", type: "fill", source: "mask", paint: { "fill-color": "#1b1d21", "fill-opacity": 0.1 } });
       map.addLayer({ id: "sel-line", type: "line", source: "sel", paint: { "line-color": "#111111", "line-width": 1.5 } });
       C.projectLayers(map, "civic");
-      C.CLICKABLE.forEach(l => map.on("click", l, e => {
-        show(new mapboxgl.Popup({ maxWidth: "340px" }).setLngLat(e.lngLat)
-          .setHTML(projectPopup(byId[e.features[0].properties.project_id])));
-      }));
-      map.on("click", "venues", e => {
-        const ev = events.find(x => x.id === e.features[0].properties.event_id);
-        show(new mapboxgl.Popup({ maxWidth: "300px" }).setLngLat(e.features[0].geometry.coordinates).setHTML(
-          `<div class="card-body"><span class="tag">Meeting location</span><h3>${esc(ev.title)}</h3>
-           <p><b>${when(ev)}</b><br>${esc(ev.venue)}<br>${esc(ev.address || "")}</p>
-           <p class="muted">For: ${esc(ev.project_name)}. A meeting location doesn't mean the project is here.</p>
-           <a class="go" href="${esc(ev.source_url)}" target="_blank" rel="noopener">Official notice →</a></div>`));
+      const tip = C.hoverTip(map.getContainer());
+      map.on("click", e => {
+        const hit = C.pickAt(map, e.point);
+        tip.hide();
+        if (hit.venue) {
+          const ev = events.find(x => x.id === hit.venue.properties.event_id);
+          return show(new mapboxgl.Popup({ maxWidth: "300px" }).setLngLat(hit.venue.geometry.coordinates).setHTML(
+            `<div class="card-body"><span class="tag">Meeting location</span><h3>${esc(ev.title)}</h3>
+             <p><b>${when(ev)}</b><br>${esc(ev.venue)}<br>${esc(ev.address || "")}</p>
+             <p class="muted">For: ${esc(ev.project_name)}. A meeting location doesn't mean the project is here.</p>
+             <a class="go" href="${esc(ev.source_url)}" target="_blank" rel="noopener">Official notice →</a></div>`));
+        }
+        const ps = hit.ids.map(id => byId[id]).filter(Boolean);
+        if (!ps.length) return;
+        show(new mapboxgl.Popup({ maxWidth: "340px" }).setLngLat(e.lngLat).setHTML(ps.length === 1 ? projectPopup(ps[0]) : choosePopup(ps)));
+        C.highlightProject(map, ps.length === 1 ? ps[0].id : null);
       });
       function show(popup) {
         if (openPopup) openPopup.remove();
         openPopup = popup.addTo(map);
+        popup.on("close", () => { if (openPopup === popup) C.highlightProject(map, null); });
         C.keepPopupInView(map, openPopup);
       }
-      const tip = C.hoverTip(map.getContainer());
-      [...C.CLICKABLE, "venues"].forEach(l => {
-        map.on("mousemove", l, e => {
-          map.getCanvas().style.cursor = "pointer";
-          const f = e.features[0].properties;
-          const html = l === "venues" ? `<b>${esc(f.title)}</b><span>Meeting location · click for details</span>`
-            : `<b>${esc(byId[f.project_id].name)}</b><span>Click for details</span>`;
-          tip.show(html, e.point);
-        });
-        map.on("mouseleave", l, () => { map.getCanvas().style.cursor = ""; tip.hide(); });
-        map.on("click", l, () => tip.hide());
+      map.on("mousemove", e => {
+        if (matchMedia("(pointer: coarse)").matches) return;
+        const hit = C.pickAt(map, e.point);
+        const ps = hit.ids.map(id => byId[id]).filter(Boolean);
+        map.getCanvas().style.cursor = hit.venue || ps.length ? "pointer" : "";
+        if (hit.venue) return tip.show(`<b>${esc(hit.venue.properties.title)}</b><span>Meeting place · click for details</span>`, e.point);
+        if (!ps.length) { tip.hide(); if (!openPopup || !openPopup.isOpen()) C.highlightProject(map, null); return; }
+        if (!openPopup || !openPopup.isOpen()) C.highlightProject(map, ps[0].id);
+        tip.show(`<b>${esc(ps[0].name)}</b><span>${ps[0].named_route ? esc(ps[0].named_route) + " · " : ""}${ps.length > 1 ? `+${ps.length - 1} more here · ` : ""}click for details</span>`, e.point);
       });
+      map.getCanvas().addEventListener("mouseleave", () => tip.hide());
       render();
     });
     map.on("error", e => console.warn("map:", e && e.error));

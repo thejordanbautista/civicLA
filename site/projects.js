@@ -181,6 +181,7 @@
   let map = null, ready = false;
   if (C.mapReady(cfg)) try {
     mapboxgl.accessToken = cfg.mapboxToken;
+    document.getElementById("pp-legend").innerHTML = C.legendHTML();
     map = new mapboxgl.Map({ container: "map", style: "mapbox://styles/mapbox/light-v11", center: [-118.3, 34.05], zoom: 9, cooperativeGestures: true });
     map.addControl(new mapboxgl.NavigationControl({ showCompass: false }), "top-right");
     map.on("load", () => {
@@ -191,15 +192,26 @@
       map.addLayer({ id: "sel-line", type: "line", source: "sel", paint: { "line-color": "#111", "line-width": 1.5 } });
       C.projectLayers(map, "civic");
       const tip = C.hoverTip(map.getContainer());
-      C.CLICKABLE.forEach(l => map.on("mousemove", l, e => {
-        map.getCanvas().style.cursor = "pointer";
-        const p = projects.find(x => x.id === e.features[0].properties.project_id);
-        tip.show(`<b>${esc(p.name)}</b><span>Click to open</span>`, e.point);
-        highlight(p.id);
-      }));
-      C.CLICKABLE.forEach(l => {
-        map.on("mouseleave", l, () => { map.getCanvas().style.cursor = ""; tip.hide(); highlight(null); });
-        map.on("click", l, e => { location.href = "project.html?id=" + encodeURIComponent(e.features[0].properties.project_id); });
+      map.on("mousemove", e => {
+        if (matchMedia("(pointer: coarse)").matches) return;
+        const ps = C.pickAt(map, e.point).ids.map(id => projects.find(x => x.id === id)).filter(Boolean);
+        map.getCanvas().style.cursor = ps.length ? "pointer" : "";
+        if (!ps.length) { tip.hide(); highlight(null); return; }
+        tip.show(`<b>${esc(ps[0].name)}</b><span>${ps[0].named_route ? esc(ps[0].named_route) + " · " : ""}${ps.length > 1 ? `+${ps.length - 1} more here · ` : ""}click to open</span>`, e.point);
+        highlight(ps[0].id);
+      });
+      map.getCanvas().addEventListener("mouseleave", () => { tip.hide(); highlight(null); });
+      let pop = null;
+      map.on("click", e => {
+        const ps = C.pickAt(map, e.point).ids.map(id => projects.find(x => x.id === id)).filter(Boolean);
+        tip.hide();
+        if (!ps.length) return;
+        if (ps.length === 1) { location.href = "project.html?id=" + encodeURIComponent(ps[0].id); return; }
+        if (pop) pop.remove();
+        pop = new mapboxgl.Popup({ maxWidth: "340px" }).setLngLat(e.lngLat).setHTML(
+          `<div class="card-body"><h3>${ps.length} projects here</h3><ul class="mapchoose">${ps.slice(0, 8).map(p =>
+            `<li><a href="project.html?id=${encodeURIComponent(p.id)}"><span>${esc(p.name)}<small>${esc([p.named_route, p.phase].filter(Boolean).join(" · "))}</small></span></a></li>`).join("")}</ul></div>`).addTo(map);
+        C.keepPopupInView(map, pop);
       });
       ready = true; drawMap(results(), true);
     });
@@ -215,11 +227,12 @@
     if (!ready) return;
     const ids = list.map(p => p.id);
     C.showProjects(map, ids);
+    C.labelProjects(map, ids.length <= 15 ? ids : null);
     const shapes = C.tidy(st.sel.places);
     map.getSource("sel").setData(C.fc(shapes));
     map.getSource("mask").setData(C.fc(shapes.length ? [C.mask(shapes)] : []));
     if (!frameIt) return;
-    const feats = shapes.length ? shapes : geo.features.filter(g => ["project", "site", "area"].includes(g.properties.layer) && ids.includes(g.properties.project_id));
+    const feats = shapes.length ? shapes : geo.features.filter(g => ["project", "route_area", "site", "area"].includes(g.properties.layer) && ids.includes(g.properties.project_id));
     if (feats.length) C.frame(map, feats, { maxZoom: 13 });
   }
 
