@@ -1,8 +1,8 @@
 {
- "checked": "2026-12-28T05:20:29+00:00",
+ "checked": "2026-12-28T23:25:33+00:00",
  "sources": {
-  "metro-projects": "ok, 0 new/changed",
-  "lacounty-pw": "ok, 0 new/changed",
+  "metro-projects": "ok, 2 new/changed",
+  "lacounty-pw": "ok, 2 new/changed",
   "caltrans-shopp": "ok, 0 new/changed",
   "metrolink-score": "ok, 0 new/changed",
   "metro-gis": "ok, 0 new/changed",
@@ -14,7 +14,7 @@
   "legistar-site": "ok, 0 kept",
   "lacounty-bos": "ok, 31 kept",
   "caltrans-d7": "ok, 0 kept",
-  "lacity-calendar": "ok, 36 kept",
+  "lacity-calendar": "ok, 39 kept",
   "metro-board": "ok, 39 kept",
   "nc-boundaries": "ok, 99 kept"
  }

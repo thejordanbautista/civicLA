@@ -1,6 +1,6 @@
 {
  "source": "https://api.lacity.org/city_calendar",
- "checked": "2026-12-28T05:24:59+00:00",
+ "checked": "2026-12-28T23:30:49+00:00",
  "notes": [],
  "meetings": {
   "ens_201996": {
@@ -200,16 +200,28 @@
    "body": "General Board and Stakeholder",
    "first_seen": "2026-12-24T23:05:34+00:00"
   },
-  "ens_202146": {
-   "id": "ens_202146",
+  "ens_202116": {
+   "id": "ens_202116",
    "kind": "nc",
-   "title": "CANCELLED South Robertson NC Transportation Committee Meeting",
+   "title": "CANCELLED Tarzana NC Board Meeting",
    "start": "2026-12-22T19:00:00-0800",
-   "agenda_url": "https://ens.lacity.org/ensnc/southrobertson/ensncsouthrobertson809202146_12222026.pdf",
-   "calendar_url": "https://calendar.lacity.org/node/514291",
+   "agenda_url": "https://ens.lacity.org/ensnc/tarzananc/ensnctarzananc830202116_12222026.pdf",
+   "calendar_url": "https://calendar.lacity.org/node/514111",
    "cancelled": true,
-   "council": "South Robertson",
-   "body": "Transportation Committee",
+   "council": "Tarzana",
+   "body": "Board",
+   "first_seen": "2026-12-24T23:05:34+00:00"
+  },
+  "ens_202122": {
+   "id": "ens_202122",
+   "kind": "nc",
+   "title": "Central Hollywood NC Legislative Action Committee Meeting",
+   "start": "2026-12-22T19:00:00-0800",
+   "agenda_url": "https://ens.lacity.org/ensnc/centralhollywoo/ensnccentralhollywoo790202122_12222026.pdf",
+   "calendar_url": "https://calendar.lacity.org/node/514166",
+   "cancelled": false,
+   "council": "Central Hollywood",
+   "body": "Legislative Action Committee",
    "first_seen": "2026-12-24T23:05:34+00:00"
   },
   "ens_202124": {
@@ -235,28 +247,16 @@
    },
    "first_seen": "2026-12-24T23:05:34+00:00"
   },
-  "ens_202116": {
-   "id": "ens_202116",
+  "ens_202146": {
+   "id": "ens_202146",
    "kind": "nc",
-   "title": "CANCELLED Tarzana NC Board Meeting",
+   "title": "CANCELLED South Robertson NC Transportation Committee Meeting",
    "start": "2026-12-22T19:00:00-0800",
-   "agenda_url": "https://ens.lacity.org/ensnc/tarzananc/ensnctarzananc830202116_12222026.pdf",
-   "calendar_url": "https://calendar.lacity.org/node/514111",
+   "agenda_url": "https://ens.lacity.org/ensnc/southrobertson/ensncsouthrobertson809202146_12222026.pdf",
+   "calendar_url": "https://calendar.lacity.org/node/514291",
    "cancelled": true,
-   "council": "Tarzana",
-   "body": "Board",
-   "first_seen": "2026-12-24T23:05:34+00:00"
-  },
-  "ens_202122": {
-   "id": "ens_202122",
-   "kind": "nc",
-   "title": "Central Hollywood NC Legislative Action Committee Meeting",
-   "start": "2026-12-22T19:00:00-0800",
-   "agenda_url": "https://ens.lacity.org/ensnc/centralhollywoo/ensnccentralhollywoo790202122_12222026.pdf",
-   "calendar_url": "https://calendar.lacity.org/node/514166",
-   "cancelled": false,
-   "council": "Central Hollywood",
-   "body": "Legislative Action Committee",
+   "council": "South Robertson",
+   "body": "Transportation Committee",
    "first_seen": "2026-12-24T23:05:34+00:00"
   },
   "ens_202140": {
@@ -303,18 +303,6 @@
    },
    "first_seen": "2026-12-24T23:05:35+00:00"
   },
-  "ens_202137": {
-   "id": "ens_202137",
-   "kind": "nc",
-   "title": "Downtown LA NC Special Budget & Finance Committee Meeting",
-   "start": "2026-12-23T18:00:00-0800",
-   "agenda_url": "https://ens.lacity.org/ensnc/downtownla/ensncdowntownla793202137_12232026.pdf",
-   "calendar_url": "https://calendar.lacity.org/node/514221",
-   "cancelled": false,
-   "council": "Downtown LA",
-   "body": "Special Budget & Finance Committee",
-   "first_seen": "2026-12-24T23:05:35+00:00"
-  },
   "ens_202168": {
    "id": "ens_202168",
    "kind": "nc",
@@ -323,6 +311,18 @@
    "agenda_url": "https://ens.lacity.org/ensnc/downtownla/ensncdowntownla793202168_12232026.pdf",
    "calendar_url": "https://calendar.lacity.org/node/514366",
    "cancelled": true,
+   "council": "Downtown LA",
+   "body": "Special Budget & Finance Committee",
+   "first_seen": "2026-12-24T23:05:35+00:00"
+  },
+  "ens_202137": {
+   "id": "ens_202137",
+   "kind": "nc",
+   "title": "Downtown LA NC Special Budget & Finance Committee Meeting",
+   "start": "2026-12-23T18:00:00-0800",
+   "agenda_url": "https://ens.lacity.org/ensnc/downtownla/ensncdowntownla793202137_12232026.pdf",
+   "calendar_url": "https://calendar.lacity.org/node/514221",
+   "cancelled": false,
    "council": "Downtown LA",
    "body": "Special Budget & Finance Committee",
    "first_seen": "2026-12-24T23:05:35+00:00"
@@ -427,18 +427,6 @@
    "body": "Homelessness Committee",
    "first_seen": "2026-12-24T23:05:36+00:00"
   },
-  "ens_202107": {
-   "id": "ens_202107",
-   "kind": "nc",
-   "title": "CANCELLED Palms NC Special Unhoused and Public Safety Committee Meeting",
-   "start": "2026-12-28T19:00:00-0800",
-   "agenda_url": "https://ens.lacity.org/ensnc/palmsnc/ensncpalmsnc2410202107_12282026.pdf",
-   "calendar_url": "https://calendar.lacity.org/node/514071",
-   "cancelled": true,
-   "council": "Palms",
-   "body": "Special Unhoused and Public Safety Committee",
-   "first_seen": "2026-12-24T23:05:36+00:00"
-  },
   "ens_202139": {
    "id": "ens_202139",
    "kind": "nc",
@@ -449,6 +437,18 @@
    "cancelled": false,
    "council": "Eagle Rock",
    "body": "Executive Committee",
+   "first_seen": "2026-12-24T23:05:36+00:00"
+  },
+  "ens_202107": {
+   "id": "ens_202107",
+   "kind": "nc",
+   "title": "CANCELLED Palms NC Special Unhoused and Public Safety Committee Meeting",
+   "start": "2026-12-28T19:00:00-0800",
+   "agenda_url": "https://ens.lacity.org/ensnc/palmsnc/ensncpalmsnc2410202107_12282026.pdf",
+   "calendar_url": "https://calendar.lacity.org/node/514071",
+   "cancelled": true,
+   "council": "Palms",
+   "body": "Special Unhoused and Public Safety Committee",
    "first_seen": "2026-12-24T23:05:36+00:00"
   },
   "ens_202174": {
@@ -474,6 +474,53 @@
     "chars": 9583
    },
    "first_seen": "2026-12-27T10:24:48+00:00"
+  },
+  "ens_202176": {
+   "id": "ens_202176",
+   "kind": "nc",
+   "title": "Valley Village NC Special Board of Directors Meeting",
+   "start": "2026-12-29T19:00:00-0800",
+   "agenda_url": "https://ens.lacity.org/ensnc/valleyvillagenc/ensncvalleyvillagenc2409202176_12292026.pdf",
+   "calendar_url": "https://calendar.lacity.org/node/514411",
+   "cancelled": false,
+   "council": "Valley Village",
+   "body": "Special Board of Directors",
+   "first_seen": "2026-12-28T23:30:45+00:00"
+  },
+  "ens_202175": {
+   "id": "ens_202175",
+   "kind": "nc",
+   "title": "Venice NC Ocean Front Walk Committee Meeting",
+   "start": "2027-01-04T18:00:00-0800",
+   "agenda_url": "https://ens.lacity.org/ensnc/venice/ensncvenice3141202175_01042027.pdf",
+   "calendar_url": "https://calendar.lacity.org/node/514406",
+   "cancelled": false,
+   "council": "Venice",
+   "body": "Ocean Front Walk Committee",
+   "first_seen": "2026-12-28T23:30:45+00:00"
+  },
+  "ens_202178": {
+   "id": "ens_202178",
+   "kind": "nc",
+   "title": "Granada Hills North NC General Board Meeting",
+   "start": "2027-01-05T18:30:00-0800",
+   "agenda_url": "https://ens.lacity.org/ensnc/granadahillsnor/ensncgranadahillsnor812202178_01052027.pdf",
+   "calendar_url": "https://calendar.lacity.org/node/514421",
+   "cancelled": false,
+   "council": "Granada Hills North",
+   "body": "General Board",
+   "refs": {
+    "cases": [],
+    "addresses": [
+     "16911 SF Mission Blvd",
+     "11767 Shoshone Avenue",
+     "17200 Van Gogh St"
+    ],
+    "online": false,
+    "venue": "16911 SF Mission Blvd PMB 137 Granada Hills, CA 91344",
+    "chars": 8063
+   },
+   "first_seen": "2026-12-28T23:30:46+00:00"
   },
   "ens_202075": {
    "id": "ens_202075",

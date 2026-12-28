@@ -1,11 +1,91 @@
 {
- "generated": "2026-12-28T05:25:14+00:00",
+ "generated": "2026-12-28T23:30:52+00:00",
  "counts": {
-  "new": 0,
-  "changed": 0,
-  "missing": 0,
+  "new": 4,
+  "changed": 4,
+  "missing": 1,
   "back": 0
  },
  "sources_failing": {},
- "changes": []
+ "changes": [
+  {
+   "source": "lacounty-pw",
+   "id": "SWQ0000010",
+   "kind": "changed",
+   "fields": [
+    "start"
+   ],
+   "url": null,
+   "title": "Bassett High School Stormwater Capture"
+  },
+  {
+   "source": "lacounty-pw",
+   "id": "WWD2900055",
+   "kind": "changed",
+   "fields": [
+    "start"
+   ],
+   "url": null,
+   "title": "District 29 Creek Crossings Repairs"
+  },
+  {
+   "source": "metro-projects",
+   "id": "216",
+   "kind": "changed",
+   "fields": [
+    "modified"
+   ],
+   "url": "https://www.metro.net/projects/westside/",
+   "title": "D Line Subway Extension"
+  },
+  {
+   "source": "metro-projects",
+   "id": "1388",
+   "kind": "changed",
+   "fields": [
+    "modified"
+   ],
+   "url": "https://www.metro.net/projects/noho-pasadena-corridor/",
+   "title": "North Hollywood to Pasadena Bus Rapid Transit"
+  },
+  {
+   "source": "metro-events",
+   "id": "1998391026355",
+   "kind": "new",
+   "fields": [],
+   "url": "https://www.eventbrite.com/e/ellas-coffee-bar-station-activation-tickets-1998391026355",
+   "title": "Ella's Coffee Bar - Station Activation"
+  },
+  {
+   "source": "metro-events",
+   "id": "1998388884950",
+   "kind": "missing",
+   "fields": [],
+   "url": "https://www.eventbrite.com/e/crenshaw-coffee-station-activation-tickets-1998388884950"
+  },
+  {
+   "source": "lacity-calendar",
+   "id": "ens_202176",
+   "kind": "new",
+   "fields": [],
+   "url": "https://ens.lacity.org/ensnc/valleyvillagenc/ensncvalleyvillagenc2409202176_12292026.pdf",
+   "title": "Valley Village NC Special Board of Directors Meeting"
+  },
+  {
+   "source": "lacity-calendar",
+   "id": "ens_202175",
+   "kind": "new",
+   "fields": [],
+   "url": "https://ens.lacity.org/ensnc/venice/ensncvenice3141202175_01042027.pdf",
+   "title": "Venice NC Ocean Front Walk Committee Meeting"
+  },
+  {
+   "source": "lacity-calendar",
+   "id": "ens_202178",
+   "kind": "new",
+   "fields": [],
+   "url": "https://ens.lacity.org/ensnc/granadahillsnor/ensncgranadahillsnor812202178_01052027.pdf",
+   "title": "Granada Hills North NC General Board Meeting"
+  }
+ ]
 }
