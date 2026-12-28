@@ -706,3 +706,6 @@ a.ci-title:hover { text-decoration: underline; }
 .legend.one { flex-direction: row; flex-wrap: wrap; gap: 6px 14px; align-items: center; }
 /* Projects page: key at the top of the map so the floating List button never covers it */
 .pp-legend .legend { top: 12px; bottom: auto; right: 56px; }
+/* Home project cards: same roomy padding as the Projects page (an old list rule was squeezing them) */
+.projects li a.pcard { padding: 20px 22px; justify-content: flex-start; }
+@media (max-width: 760px) { .projects li a.pcard { padding: 18px 18px; } }

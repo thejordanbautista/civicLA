@@ -107,7 +107,7 @@
   // Short version for map popups, so the map barely has to move.
   function choosePopup(ps) {
     return `<div class="card-body"><h3>${ps.length} projects here</h3><ul class="mapchoose">${ps.slice(0, 8).map(p =>
-      `<li><a href="project.html?id=${encodeURIComponent(p.id)}">${C.catDot(p.map_cat)}<span>${esc(p.name)}<small>${esc([p.named_route, p.phase].filter(Boolean).join(" · "))}</small></span></a></li>`).join("")}</ul></div>`;
+      `<li><a href="project.html?id=${encodeURIComponent(p.id)}"><span>${esc(p.name)}<small>${esc([p.named_route, p.phase].filter(Boolean).join(" · "))}</small></span></a></li>`).join("")}</ul></div>`;
   }
   function projectPopup(p) {
     const next = upcoming.find(e => e.project_id === p.id);
@@ -134,7 +134,7 @@
       const where = p.mapped ? (p.places.length > 2 ? `${p.places.slice(0, 2).map(x => x.place).join(", ")} +${p.places.length - 2}` : p.places.map(x => x.place).join(", ")) : (p.scope || "");
       return `<li><a class="pcard" href="project.html?id=${encodeURIComponent(p.id)}">
         <span class="pc-body">
-          <span class="pc-kind">${C.phaseIcon(p.phase, 22)}${C.catDot(p.map_cat)}<span>${esc([p.mode, p.phase].filter(Boolean).join(" · "))}</span></span>
+          <span class="pc-kind">${C.phaseIcon(p.phase, 22)}<span>${esc([p.mode, p.phase].filter(Boolean).join(" · "))}</span></span>
           <b class="pc-title">${esc(p.name)}</b>
           ${where ? `<span class="pc-where">${esc(where)}</span>` : ""}
           ${n ? `<span class="pc-next ${n.kind === "comment_deadline" ? "open" : ""}">${day(n.start)} · ${label(n)}</span>` : ""}
