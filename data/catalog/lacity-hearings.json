@@ -1,6 +1,6 @@
 {
  "source": "https://planning.lacity.gov/dcpapi2/meetings/api/all/{hearings,commissions}/<year>",
- "checked": "2026-12-28T23:29:25+00:00",
+ "checked": "2026-12-29T20:54:59+00:00",
  "cases": {
   "DIR-2026-3952-ADJ@2026-12-21": {
    "id": "DIR-2026-3952-ADJ@2026-12-21",
@@ -1714,6 +1714,143 @@
    ],
    "located_by": "parcel"
   },
+  "ZA-2026-856-CU2@2027-01-28": {
+   "id": "ZA-2026-856-CU2@2027-01-28",
+   "case": "ZA-2026-856-CU2",
+   "date": "2027-01-28",
+   "body": "Zoning Administrator",
+   "type": "Zoning Administrator (ZA)",
+   "address": "19011 West Parthenia Street",
+   "council_district": "12",
+   "note": "Virtual Hearing",
+   "time_listed": null,
+   "notice_url": "https://planning.lacity.gov/dcpapi2/meetings/document/81949",
+   "agenda_url": "https://planning.lacity.gov/dcpapi2/meetings/document/81941",
+   "extra_docs_url": null,
+   "asks": [
+    "conditional use permit"
+   ],
+   "cancelled": false,
+   "first_seen": "2026-12-29T20:54:59+00:00",
+   "notice": {
+    "time": "9:00 a.m.",
+    "requested": "1. An Exemption from the California Environmental Quality Act (CEQA) pursuant to CEQA Guidelines, Section 15301, Class 1 (Existing Facilities), and there is no substantial evidence demonstrating that an exception to a categorical exemption pursuant to CEQA Guidelines, Section 15300.2 applies and, 2. Pursuant to Los Angeles Municipal Code (LAMC) Section 12.24 W.4 and Chapter 1A Section 13B.2.2, a Class 2 Conditional Use Permit to allow an auto body collision repair use in the M2-1VL zone within 500 feet of a residential zone or sensitive use, with no spray painting or spray booth proposed.",
+    "online": true,
+    "online_link": "https://planning-lacity-org.zoom.us/j/89565939343",
+    "v": 3
+   },
+   "parcel": {
+    "type": "MultiPolygon",
+    "coordinates": [
+     [
+      [
+       [
+        -118.54705380734269,
+        34.230075902736594
+       ],
+       [
+        -118.54737954825312,
+        34.23007574880473
+       ],
+       [
+        -118.54737830994267,
+        34.22835286859598
+       ],
+       [
+        -118.5473782919274,
+        34.228350120765555
+       ],
+       [
+        -118.54732870072424,
+        34.228350152713034
+       ],
+       [
+        -118.54732910641334,
+        34.2289106974292
+       ],
+       [
+        -118.5473292069258,
+        34.22904809256996
+       ],
+       [
+        -118.54705461669045,
+        34.229048235001606
+       ],
+       [
+        -118.54705380734269,
+        34.230075902736594
+       ]
+      ]
+     ]
+    ]
+   },
+   "point": [
+    -118.547254,
+    34.229143
+   ],
+   "located_by": "parcel"
+  },
+  "ZA-2026-15-CU2@2027-01-27": {
+   "id": "ZA-2026-15-CU2@2027-01-27",
+   "case": "ZA-2026-15-CU2",
+   "date": "2027-01-27",
+   "body": "Zoning Administrator",
+   "type": "Zoning Administrator (ZA)",
+   "address": "10514 North Kewen Avenue",
+   "council_district": "7",
+   "note": "Virtual Hearing",
+   "time_listed": null,
+   "notice_url": "https://planning.lacity.gov/dcpapi2/meetings/document/81950",
+   "agenda_url": "https://planning.lacity.gov/dcpapi2/meetings/document/81940",
+   "extra_docs_url": null,
+   "asks": [
+    "conditional use permit"
+   ],
+   "cancelled": false,
+   "first_seen": "2026-12-29T20:54:59+00:00",
+   "notice": {
+    "time": "9:00 a.m.",
+    "short": "For the conversion of an existing single-family residence to a daycare center with a maximum of 34 children.",
+    "project": "The proposed project includes a request for a Class 2 Conditional Use Permit for the conversion of an existing single-family dwelling to a daycare center for a maximum of 34 children that includes infants, toddlers, preschool age, and school-age up to 13 years old in the R1-1-O-CUGU Zone. The proposed daycare includes a 2,202 square-foot daycare center, 1,358 square-foot outdoor play area, 404 square-foot detached classroom, and 5 on-site parking spaces. The proposed hours of operation are from 7:00 am to 5:30 pm, Monday through Friday. No new construction to expand the building height, footprint, or floor area is proposed, only interior improvements to accommodate the proposed daycare. Actions Requested Acciones solicitadas.",
+    "online": true,
+    "online_link": "https://planning-lacity-org.zoom.us/j/85772681176",
+    "v": 3
+   },
+   "parcel": {
+    "type": "MultiPolygon",
+    "coordinates": [
+     [
+      [
+       [
+        -118.42532025709042,
+        34.26128596483318
+       ],
+       [
+        -118.42545125320186,
+        34.26140984679092
+       ],
+       [
+        -118.42578692057843,
+        34.261165038341005
+       ],
+       [
+        -118.42565589125789,
+        34.26104115686235
+       ],
+       [
+        -118.42532025709042,
+        34.26128596483318
+       ]
+      ]
+     ]
+    ]
+   },
+   "point": [
+    -118.425507,
+    34.261238
+   ],
+   "located_by": "parcel"
+  },
   "DIR-2021-1460-RV-PA2@2027-01-26": {
    "id": "DIR-2021-1460-RV-PA2@2027-01-26",
    "case": "DIR-2021-1460-RV-PA2",
@@ -1745,6 +1882,430 @@
     33.952515
    ],
    "located_by": "address"
+  },
+  "ZA-2025-2164-CU1-DRB-SPPC-MSP@2027-01-21": {
+   "id": "ZA-2025-2164-CU1-DRB-SPPC-MSP@2027-01-21",
+   "case": "ZA-2025-2164-CU1-DRB-SPPC-MSP",
+   "date": "2027-01-21",
+   "body": "Zoning Administrator",
+   "type": "Zoning Administrator (ZA)",
+   "address": "9566 Hidden Valley Road",
+   "council_district": "5",
+   "note": "Virtual Hearing",
+   "time_listed": null,
+   "notice_url": "https://planning.lacity.gov/dcpapi2/meetings/document/81945",
+   "agenda_url": "https://planning.lacity.gov/dcpapi2/meetings/document/81942",
+   "extra_docs_url": null,
+   "asks": [
+    "conditional use permit",
+    "specific plan compliance",
+    "Mulholland Scenic Parkway review",
+    "design review"
+   ],
+   "cancelled": false,
+   "first_seen": "2026-12-29T20:54:59+00:00",
+   "notice": {
+    "time": "10:00 a.m.",
+    "project": "s agenda will be provided no later than 72 hours before the meeting at planning4la.org/hearings. Please note that virtual meeting instructions will be provided on the meeting agenda. Project Address Sitio de Proyecto.",
+    "requested": "1. An Exemption from CEQA pursuant to CEQA Guidelines Section 15303, Class 1 and 3 and that there is no substantial evidence demonstrating that an exception to a categorical exemption pursuant to CEQA Guidelines, Section 15300.2 applies; and 2. Pursuant to Los Angeles Municipal Code Section 12.24-X.7, a Conditional Use (Class 1) to approve the construction, use, and maintenance of a maximum 8 feet in height retaining wall within the required front and side yard setbacks, prohibited by LAMC Section 12.21 C.1(g); and 3. Pursuant to Los Angeles Municipal Code Section 12.24-X.26, a Conditional Use (Class 1) to approve the construction of more than 2 retaining walls on a site located in the boundary of the hillside area, prohibited by LAMC Section 12.21 C.8(a); and 4. Pursuant to LAMC Sections 11.5.7 C and 16.50, and Section 11 of the Mulholland Scenic Parkway Specific Plan (Ordinance No. 167,943), and based upon the recommendation of the Mulholland Design Review Board, approval to permit the major demolition to an existing single-family dwelling, and a major remodel and addition, to allow the continued use, and maintenance for a single-family dwelling in the Mulholland Specific Plan area.",
+    "plan_area": "Assigned",
+    "online": true,
+    "online_link": "https://planning-lacity-org.zoom.us/j/85836863111",
+    "v": 3
+   },
+   "parcel": {
+    "type": "MultiPolygon",
+    "coordinates": [
+     [
+      [
+       [
+        -118.40378868982484,
+        34.12134162152751
+       ],
+       [
+        -118.4038117300969,
+        34.12137811896765
+       ],
+       [
+        -118.40393141707565,
+        34.121326415911966
+       ],
+       [
+        -118.40396250521924,
+        34.121315746845895
+       ],
+       [
+        -118.40399475799286,
+        34.121309417530185
+       ],
+       [
+        -118.40402757262324,
+        34.12130754625363
+       ],
+       [
+        -118.40405422907868,
+        34.121309185994676
+       ],
+       [
+        -118.40408066189713,
+        34.12131300194493
+       ],
+       [
+        -118.40407209181832,
+        34.121269378644264
+       ],
+       [
+        -118.40395450030252,
+        34.12063332086843
+       ],
+       [
+        -118.40376047119224,
+        34.12070497469987
+       ],
+       [
+        -118.40369833424552,
+        34.12072790731648
+       ],
+       [
+        -118.40378709183207,
+        34.12133912628619
+       ],
+       [
+        -118.40378868982484,
+        34.12134162152751
+       ]
+      ]
+     ]
+    ]
+   },
+   "point": [
+    -118.403908,
+    34.121187
+   ],
+   "located_by": "parcel"
+  },
+  "ZA-2026-1069-CUB@2027-01-21": {
+   "id": "ZA-2026-1069-CUB@2027-01-21",
+   "case": "ZA-2026-1069-CUB",
+   "date": "2027-01-21",
+   "body": "Zoning Administrator",
+   "type": "Zoning Administrator (ZA)",
+   "address": "5111 East Alhambra Avenue",
+   "council_district": "14",
+   "note": "Virtual Hearing",
+   "time_listed": null,
+   "notice_url": "https://planning.lacity.gov/dcpapi2/meetings/document/81946",
+   "agenda_url": "https://planning.lacity.gov/dcpapi2/meetings/document/81942",
+   "extra_docs_url": null,
+   "asks": [
+    "alcohol sales permit"
+   ],
+   "cancelled": false,
+   "first_seen": "2026-12-29T20:54:59+00:00",
+   "notice": {
+    "time": "10:30 a.m.",
+    "short": "Sale of full-line of alcoholic beverages for off-site consumption in conjunction with an existing market.",
+    "requested": "1. An Exemption from the California Environmental Quality Act (CEQA) pursuant to CEQA Guidelines, Article 19, Section 15301, Class 1 (Existing Facilities), and that there is no substantial evidence demonstrating that an exception to a Categorical Exemption pursuant to CEQA Guidelines, Section 15300.2 applies. 2. Pursuant to Los Angeles Municipal Code Section (LAMC) Chapter 1, Section 12.24 W.1 and Chapter 1A, Section 13B.2.2, a Class 2 Conditional Use Permit to allow the sale of a full line of alcoholic beverages for off-site consumption in conjunction with an existing 1,000 square foot market with proposed hours of operation from 7:00 a.m. to 11:00 p.m., daily, in the [Q]C2-1XL Zone.",
+    "online": true,
+    "online_link": "https://planning-lacity-org.zoom.us/j/85836863111",
+    "v": 3
+   },
+   "parcel": {
+    "type": "MultiPolygon",
+    "coordinates": [
+     [
+      [
+       [
+        -118.17467560754534,
+        34.07185242710554
+       ],
+       [
+        -118.17473948281427,
+        34.07190622040064
+       ],
+       [
+        -118.17490768918464,
+        34.07204787683109
+       ],
+       [
+        -118.17496639807109,
+        34.07199956673281
+       ],
+       [
+        -118.17473964220731,
+        34.07180864339757
+       ],
+       [
+        -118.1747343164287,
+        34.071804117120465
+       ],
+       [
+        -118.17467560754534,
+        34.07185242710554
+       ]
+      ]
+     ]
+    ]
+   },
+   "point": [
+    -118.174777,
+    34.071896
+   ],
+   "located_by": "parcel"
+  },
+  "ZA-2026-2043-CUB@2027-01-21": {
+   "id": "ZA-2026-2043-CUB@2027-01-21",
+   "case": "ZA-2026-2043-CUB",
+   "date": "2027-01-21",
+   "body": "Zoning Administrator",
+   "type": "Zoning Administrator (ZA)",
+   "address": "13606 West Roscoe Boulevard",
+   "council_district": "6",
+   "note": "Virtual Hearing",
+   "time_listed": null,
+   "notice_url": "https://planning.lacity.gov/dcpapi2/meetings/document/81948",
+   "agenda_url": "https://planning.lacity.gov/dcpapi2/meetings/document/81942",
+   "extra_docs_url": null,
+   "asks": [
+    "alcohol sales permit"
+   ],
+   "cancelled": false,
+   "first_seen": "2026-12-29T20:54:59+00:00",
+   "notice": {
+    "time": "9:00 a.m.",
+    "short": "Request for a Class 2 Conditional Use Permit for the off-site sale of beer and wine in conjunction with an existing convenience store.",
+    "online": true,
+    "online_link": "https://planning-lacity-org.zoom.us/j/85836863111",
+    "v": 3
+   },
+   "parcel": {
+    "type": "MultiPolygon",
+    "coordinates": [
+     [
+      [
+       [
+        -118.42898216474016,
+        34.221529731649426
+       ],
+       [
+        -118.42941223954737,
+        34.22152979999712
+       ],
+       [
+        -118.42941209532738,
+        34.22132808430846
+       ],
+       [
+        -118.4294119903692,
+        34.22110827358296
+       ],
+       [
+        -118.42892240673714,
+        34.221108168883816
+       ],
+       [
+        -118.42891579086992,
+        34.22110819233454
+       ],
+       [
+        -118.42891592756597,
+        34.221327996073626
+       ],
+       [
+        -118.42891602001444,
+        34.22147478836517
+       ],
+       [
+        -118.42891798805384,
+        34.22148517755896
+       ],
+       [
+        -118.42892171120815,
+        34.221495074358884
+       ],
+       [
+        -118.42892707882754,
+        34.22150418463818
+       ],
+       [
+        -118.42893393138968,
+        34.221512237645
+       ],
+       [
+        -118.42894206524068,
+        34.22151899404897
+       ],
+       [
+        -118.42895123864753,
+        34.22152425305396
+       ],
+       [
+        -118.42896117898226,
+        34.2215278583656
+       ],
+       [
+        -118.4289715908243,
+        34.221529702836264
+       ],
+       [
+        -118.42898216474016,
+        34.221529731649426
+       ]
+      ]
+     ]
+    ]
+   },
+   "point": [
+    -118.429023,
+    34.22142
+   ],
+   "located_by": "parcel"
+  },
+  "ZA-2026-3966-CUB@2027-01-21": {
+   "id": "ZA-2026-3966-CUB@2027-01-21",
+   "case": "ZA-2026-3966-CUB",
+   "date": "2027-01-21",
+   "body": "Zoning Administrator",
+   "type": "Zoning Administrator (ZA)",
+   "address": "3807 West Wilshire Boulevard, Unit #3",
+   "council_district": "10",
+   "note": "Virtual Hearing",
+   "time_listed": null,
+   "notice_url": "https://planning.lacity.gov/dcpapi2/meetings/document/81947",
+   "agenda_url": "https://planning.lacity.gov/dcpapi2/meetings/document/81942",
+   "extra_docs_url": null,
+   "asks": [
+    "alcohol sales permit"
+   ],
+   "cancelled": false,
+   "first_seen": "2026-12-29T20:54:59+00:00",
+   "notice": {
+    "time": "9:30 a.m.",
+    "short": "For the sale and dispensing of beer and wine in conjunction with a proposed restaurant.",
+    "project": "The applicant is requesting a Class 2 Conditional Use Permit to allow the sale and dispensing of beer and wine for on-site consumption in conjunction with the operation of a 5,012 square-foot, 108-seat restaurant in the C4-2 Zone. The proposed hours of operation are from 11:00 am to 12:00 am, Sundays through Thursdays, and from 11:00 am to 2:00 am, Fridays through Saturdays. &HYNTSX.",
+    "requested": "1. An exemption from CEQA pursuant to CEQA Guidelines Article 19, Section 15301, a Class 1 (Existing Facilities), and there is no substantial evidence demonstrating that an exception to a categorical exemption pursuant to CEQA Guidelines, Section 15300.2 applies; and 2. Pursuant to Los Angeles Municipal Code (LAMC) Section 12.24 W.1 of Chapter 1 and Section 13B.2.2. of Chapter 1A, a Class 2 Conditional Use Permit to allow the sale and dispensing of beer and wine for on-site consumption in conjunction with the operation of a proposed restaurant in the C4-2 Zone.",
+    "online": true,
+    "online_link": "https://planning-lacity-org.zoom.us/j/85836863111",
+    "v": 3
+   },
+   "parcel": {
+    "type": "MultiPolygon",
+    "coordinates": [
+     [
+      [
+       [
+        -118.30923273982863,
+        34.06246099640269
+       ],
+       [
+        -118.30923345348235,
+        34.06264512969053
+       ],
+       [
+        -118.30972874450224,
+        34.06264539936702
+       ],
+       [
+        -118.30972799684335,
+        34.062461293645185
+       ],
+       [
+        -118.30972793289921,
+        34.062452940268635
+       ],
+       [
+        -118.31022309091962,
+        34.06245326321344
+       ],
+       [
+        -118.31022226024938,
+        34.06224706478994
+       ],
+       [
+        -118.30972710355115,
+        34.06224676932019
+       ],
+       [
+        -118.30972649964947,
+        34.062101490708955
+       ],
+       [
+        -118.30972627410544,
+        34.06204057089521
+       ],
+       [
+        -118.3097255105951,
+        34.061834344824355
+       ],
+       [
+        -118.30928001356493,
+        34.061834030083
+       ],
+       [
+        -118.30927206773445,
+        34.0618340503772
+       ],
+       [
+        -118.30926424433429,
+        34.061835439997196
+       ],
+       [
+        -118.30925677756376,
+        34.06183815734368
+       ],
+       [
+        -118.30924989094625,
+        34.06184212107085
+       ],
+       [
+        -118.30924379063778,
+        34.061847212521585
+       ],
+       [
+        -118.30923865925567,
+        34.06185327927948
+       ],
+       [
+        -118.30923465041164,
+        34.06186013973162
+       ],
+       [
+        -118.30923188411347,
+        34.06186758850523
+       ],
+       [
+        -118.30923044317235,
+        34.06187540261571
+       ],
+       [
+        -118.30923108490362,
+        34.06204008112713
+       ],
+       [
+        -118.3092313776438,
+        34.06210141295006
+       ],
+       [
+        -118.3092319137382,
+        34.062246444426435
+       ],
+       [
+        -118.30923270905228,
+        34.062452670419766
+       ],
+       [
+        -118.30923273982863,
+        34.06246099640269
+       ]
+      ]
+     ]
+    ]
+   },
+   "point": [
+    -118.309449,
+    34.06213
+   ],
+   "located_by": "parcel"
   },
   "DIR-2026-2916-CDP@2027-01-19": {
    "id": "DIR-2026-2916-CDP@2027-01-19",
@@ -1967,6 +2528,29 @@
     33.922508
    ],
    "located_by": "parcel"
+  },
+  "ZA-2026-2226-CUW@2027-01-19": {
+   "id": "ZA-2026-2226-CUW@2027-01-19",
+   "case": "ZA-2026-2226-CUW",
+   "date": "2027-01-19",
+   "body": "Zoning Administrator",
+   "type": "Zoning Administrator (ZA)",
+   "address": "No Project Address - APN 7428-012-802; POR LT 3, Tract 10079",
+   "council_district": "15",
+   "note": "Virtual Hearing",
+   "time_listed": null,
+   "notice_url": "https://planning.lacity.gov/dcpapi2/meetings/document/81944",
+   "agenda_url": "https://planning.lacity.gov/dcpapi2/meetings/document/81943",
+   "extra_docs_url": null,
+   "asks": [],
+   "cancelled": false,
+   "first_seen": "2026-12-29T20:54:59+00:00",
+   "notice": {
+    "time": "9:00 a.m.",
+    "online": true,
+    "online_link": "https://planning-lacity-org.zoom.us/j/81685189577",
+    "v": 3
+   }
   },
   "DIR-2026-2703-CDP@2027-01-19": {
    "id": "DIR-2026-2703-CDP@2027-01-19",

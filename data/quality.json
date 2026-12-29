@@ -1,10 +1,10 @@
 {
- "projects": 603,
- "mapped": 580,
+ "projects": 611,
+ "mapped": 587,
  "by_agency": {
-  "LA County Public Works": 285,
+  "LA County Public Works": 286,
   "Caltrans District 7": 200,
-  "LA City Planning": 60,
+  "LA City Planning": 67,
   "LA Metro": 47,
   "Metrolink": 10,
   "LA Metro + Caltrans District 7": 1
@@ -138,6 +138,12 @@
    "problem": "name: internal code in parentheses"
   },
   {
+   "id": "lahear-za-2026-2226",
+   "name": "Planning case at No Project Address - APN 7428-012-802",
+   "agency": "LA City Planning",
+   "problem": "name: 'Place - Location' format"
+  },
+  {
    "id": "metro-trafficreduction",
    "name": "Traffic Reduction Study",
    "agency": "LA Metro",
@@ -146,7 +152,7 @@
  ],
  "warning_counts": {
   "shape is approximate": 10,
-  "name: 'Place - Location' format": 5,
+  "name: 'Place - Location' format": 6,
   "name: internal code in parentheses": 2,
   "very short summary": 2,
   "listed for 30 places": 1,

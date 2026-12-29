@@ -1,9 +1,9 @@
 {
- "generated": "2026-12-28T23:30:52+00:00",
+ "generated": "2026-12-29T20:57:48+00:00",
  "counts": {
-  "new": 4,
+  "new": 14,
   "changed": 4,
-  "missing": 1,
+  "missing": 11,
   "back": 0
  },
  "sources_failing": {},
@@ -20,6 +20,14 @@
   },
   {
    "source": "lacounty-pw",
+   "id": "TDSM000373",
+   "kind": "new",
+   "fields": [],
+   "url": null,
+   "title": "West Whittier/Los Nietos - Glengarry Ave btw Whittier Bl and Mines Bl"
+  },
+  {
+   "source": "lacounty-pw",
    "id": "WWD2900055",
    "kind": "changed",
    "fields": [
@@ -29,63 +37,205 @@
    "title": "District 29 Creek Crossings Repairs"
   },
   {
-   "source": "metro-projects",
-   "id": "216",
+   "source": "lacounty-pw",
+   "id": "WWD2900065",
    "kind": "changed",
    "fields": [
-    "modified"
+    "costs"
    ],
-   "url": "https://www.metro.net/projects/westside/",
-   "title": "D Line Subway Extension"
+   "url": null,
+   "title": "Upper Encinal Tank Improvement"
   },
   {
    "source": "metro-projects",
-   "id": "1388",
+   "id": "131497",
    "kind": "changed",
    "fields": [
     "modified"
    ],
-   "url": "https://www.metro.net/projects/noho-pasadena-corridor/",
-   "title": "North Hollywood to Pasadena Bus Rapid Transit"
+   "url": "https://www.metro.net/projects/public-safety-advisory-committee-psac/",
+   "title": "Public Safety Advisory Committee (PSAC)"
   },
   {
    "source": "metro-events",
-   "id": "1998391026355",
+   "id": "1998388936103",
    "kind": "new",
    "fields": [],
-   "url": "https://www.eventbrite.com/e/ellas-coffee-bar-station-activation-tickets-1998391026355",
-   "title": "Ella's Coffee Bar - Station Activation"
+   "url": "https://www.eventbrite.com/e/crenshaw-coffee-station-activation-tickets-1998388936103",
+   "title": "Crenshaw Coffee - Station Activation"
   },
   {
    "source": "metro-events",
-   "id": "1998388884950",
+   "id": "1998388885953",
    "kind": "missing",
    "fields": [],
-   "url": "https://www.eventbrite.com/e/crenshaw-coffee-station-activation-tickets-1998388884950"
+   "url": "https://www.eventbrite.com/e/crenshaw-coffee-station-activation-tickets-1998388885953"
+  },
+  {
+   "source": "lacity-hearings",
+   "id": "ZA-2026-856-CU2@2027-01-28",
+   "kind": "new",
+   "fields": [],
+   "url": "https://planning.lacity.gov/dcpapi2/meetings/document/81941",
+   "title": null
+  },
+  {
+   "source": "lacity-hearings",
+   "id": "ZA-2026-15-CU2@2027-01-27",
+   "kind": "new",
+   "fields": [],
+   "url": "https://planning.lacity.gov/dcpapi2/meetings/document/81940",
+   "title": null
+  },
+  {
+   "source": "lacity-hearings",
+   "id": "ZA-2025-2164-CU1-DRB-SPPC-MSP@2027-01-21",
+   "kind": "new",
+   "fields": [],
+   "url": "https://planning.lacity.gov/dcpapi2/meetings/document/81942",
+   "title": null
+  },
+  {
+   "source": "lacity-hearings",
+   "id": "ZA-2026-1069-CUB@2027-01-21",
+   "kind": "new",
+   "fields": [],
+   "url": "https://planning.lacity.gov/dcpapi2/meetings/document/81942",
+   "title": null
+  },
+  {
+   "source": "lacity-hearings",
+   "id": "ZA-2026-2043-CUB@2027-01-21",
+   "kind": "new",
+   "fields": [],
+   "url": "https://planning.lacity.gov/dcpapi2/meetings/document/81942",
+   "title": null
+  },
+  {
+   "source": "lacity-hearings",
+   "id": "ZA-2026-3966-CUB@2027-01-21",
+   "kind": "new",
+   "fields": [],
+   "url": "https://planning.lacity.gov/dcpapi2/meetings/document/81942",
+   "title": null
+  },
+  {
+   "source": "lacity-hearings",
+   "id": "ZA-2026-2226-CUW@2027-01-19",
+   "kind": "new",
+   "fields": [],
+   "url": "https://planning.lacity.gov/dcpapi2/meetings/document/81943",
+   "title": null
   },
   {
    "source": "lacity-calendar",
-   "id": "ens_202176",
+   "id": "ens_202181",
    "kind": "new",
    "fields": [],
-   "url": "https://ens.lacity.org/ensnc/valleyvillagenc/ensncvalleyvillagenc2409202176_12292026.pdf",
-   "title": "Valley Village NC Special Board of Directors Meeting"
+   "url": "https://ens.lacity.org/ensnc/zapataking/ensnczapataking3371202181_12302026.pdf",
+   "title": "Zapata-King NC Special General Board Meeting"
   },
   {
    "source": "lacity-calendar",
-   "id": "ens_202175",
+   "id": "ens_202179",
    "kind": "new",
    "fields": [],
-   "url": "https://ens.lacity.org/ensnc/venice/ensncvenice3141202175_01042027.pdf",
-   "title": "Venice NC Ocean Front Walk Committee Meeting"
+   "url": "https://ens.lacity.org/ensnc/olympicpark/ensncolympicpark1023202179_01042027.pdf",
+   "title": "Olympic Park NC Regular Board Meeting"
   },
   {
    "source": "lacity-calendar",
-   "id": "ens_202178",
+   "id": "ens_202180",
    "kind": "new",
    "fields": [],
-   "url": "https://ens.lacity.org/ensnc/granadahillsnor/ensncgranadahillsnor812202178_01052027.pdf",
-   "title": "Granada Hills North NC General Board Meeting"
+   "url": "https://ens.lacity.org/ensnc/studiocitync/ensncstudiocitync824202180_01042027.pdf",
+   "title": "Studio City NC Outreach Committee Meeting"
+  },
+  {
+   "source": "lacity-calendar",
+   "id": "ens_202183",
+   "kind": "new",
+   "fields": [],
+   "url": "https://ens.lacity.org/ensnc/olympicpark/ensncolympicpark1023202183_01042027.pdf",
+   "title": "CORRECTED Olympic Park NC Regular Board Meeting"
+  },
+  {
+   "source": "lacity-calendar",
+   "id": "ens_202184",
+   "kind": "new",
+   "fields": [],
+   "url": "https://ens.lacity.org/ensnc/chatsworthnc/ensncchatsworthnc838202184_01182027.pdf",
+   "title": "CANCELLED Chatsworth NC Outreach Committee Meeting"
+  },
+  {
+   "source": "lacity-calendar",
+   "id": "ens_201996",
+   "kind": "missing",
+   "fields": [],
+   "url": "https://ens.lacity.org/ensnc/congressswest/ensnccongressswest784201996_12212026.pdf"
+  },
+  {
+   "source": "lacity-calendar",
+   "id": "ens_201802",
+   "kind": "missing",
+   "fields": [],
+   "url": "https://ens.lacity.org/ensnc/sanpedronc/ensncsanpedronc768201802_12212026.pdf"
+  },
+  {
+   "source": "lacity-calendar",
+   "id": "ens_201908",
+   "kind": "missing",
+   "fields": [],
+   "url": "https://ens.lacity.org/ensnc/chatsworthnc/ensncchatsworthnc838201908_12212026.pdf"
+  },
+  {
+   "source": "lacity-calendar",
+   "id": "ens_202076",
+   "kind": "missing",
+   "fields": [],
+   "url": "https://ens.lacity.org/ensnc/westhillsnc/ensncwesthillsnc770202076_12212026.pdf"
+  },
+  {
+   "source": "lacity-calendar",
+   "id": "ens_202081",
+   "kind": "missing",
+   "fields": [],
+   "url": "https://ens.lacity.org/ensnc/sunlandtujunga/ensncsunlandtujunga840202081_12212026.pdf"
+  },
+  {
+   "source": "lacity-calendar",
+   "id": "ens_202114",
+   "kind": "missing",
+   "fields": [],
+   "url": "https://ens.lacity.org/ensnc/easthollywood/ensnceasthollywood3137202114_12212026.pdf"
+  },
+  {
+   "source": "lacity-calendar",
+   "id": "ens_202123",
+   "kind": "missing",
+   "fields": [],
+   "url": "https://ens.lacity.org/ensnc/southrobertson/ensncsouthrobertson809202123_12212026.pdf"
+  },
+  {
+   "source": "lacity-calendar",
+   "id": "ens_202125",
+   "kind": "missing",
+   "fields": [],
+   "url": "https://ens.lacity.org/ensnc/highlandpark/ensnchighlandpark801202125_12212026.pdf"
+  },
+  {
+   "source": "lacity-calendar",
+   "id": "ens_202111",
+   "kind": "missing",
+   "fields": [],
+   "url": "https://ens.lacity.org/ensnc/westhillsnc/ensncwesthillsnc770202111_12212026.pdf"
+  },
+  {
+   "source": "lacity-calendar",
+   "id": "ens_202075",
+   "kind": "missing",
+   "fields": [],
+   "url": "https://ens.lacity.org/bpw/agendas/bpwagendas86202075_12212026.pdf"
   }
  ]
 }

@@ -1,136 +1,8 @@
 {
  "source": "https://api.lacity.org/city_calendar",
- "checked": "2026-12-28T23:30:49+00:00",
+ "checked": "2026-12-29T20:57:38+00:00",
  "notes": [],
  "meetings": {
-  "ens_201996": {
-   "id": "ens_201996",
-   "kind": "nc",
-   "title": "Empowerment Congress Southwest Area NDC General Board Meeting",
-   "start": "2026-12-21T18:00:00-0800",
-   "agenda_url": "https://ens.lacity.org/ensnc/congressswest/ensnccongressswest784201996_12212026.pdf",
-   "calendar_url": "https://calendar.lacity.org/node/513606",
-   "cancelled": false,
-   "council": "Empowerment Congress Southwest Area",
-   "body": "General Board",
-   "refs": {
-    "cases": [],
-    "addresses": [
-     "8475 S. Vermont Ave"
-    ],
-    "online": false,
-    "venue": "8475 S. Vermont Ave, Los Angeles, CA 90044",
-    "chars": 7362
-   },
-   "first_seen": "2026-12-24T23:05:33+00:00"
-  },
-  "ens_201802": {
-   "id": "ens_201802",
-   "kind": "nc",
-   "title": "CANCELLED Coastal San Pedro NC Board and Stakeholder Meeting",
-   "start": "2026-12-21T18:30:00-0800",
-   "agenda_url": "https://ens.lacity.org/ensnc/sanpedronc/ensncsanpedronc768201802_12212026.pdf",
-   "calendar_url": "https://calendar.lacity.org/node/512691",
-   "cancelled": true,
-   "council": "Coastal San Pedro",
-   "body": "Board and Stakeholder",
-   "first_seen": "2026-12-24T23:05:33+00:00"
-  },
-  "ens_201908": {
-   "id": "ens_201908",
-   "kind": "nc",
-   "title": "CANCELLED Chatsworth NC Outreach Committee Meeting",
-   "start": "2026-12-21T18:30:00-0800",
-   "agenda_url": "https://ens.lacity.org/ensnc/chatsworthnc/ensncchatsworthnc838201908_12212026.pdf",
-   "calendar_url": "https://calendar.lacity.org/node/513176",
-   "cancelled": true,
-   "council": "Chatsworth",
-   "body": "Outreach Committee",
-   "first_seen": "2026-12-24T23:05:33+00:00"
-  },
-  "ens_202076": {
-   "id": "ens_202076",
-   "kind": "nc",
-   "title": "West Hills NC Special Joint Board & Events Committee Meeting",
-   "start": "2026-12-21T18:30:00-0800",
-   "agenda_url": "https://ens.lacity.org/ensnc/westhillsnc/ensncwesthillsnc770202076_12212026.pdf",
-   "calendar_url": "https://calendar.lacity.org/node/513936",
-   "cancelled": false,
-   "council": "West Hills",
-   "body": "Special Joint Board & Events Committee",
-   "first_seen": "2026-12-24T23:05:33+00:00"
-  },
-  "ens_202081": {
-   "id": "ens_202081",
-   "kind": "nc",
-   "title": "Sunland-Tujunga NC Special Board Selections Committee Meeting",
-   "start": "2026-12-21T18:30:00-0800",
-   "agenda_url": "https://ens.lacity.org/ensnc/sunlandtujunga/ensncsunlandtujunga840202081_12212026.pdf",
-   "calendar_url": "https://calendar.lacity.org/node/513961",
-   "cancelled": false,
-   "council": "Sunland-Tujunga",
-   "body": "Special Board Selections Committee",
-   "first_seen": "2026-12-24T23:05:33+00:00"
-  },
-  "ens_202114": {
-   "id": "ens_202114",
-   "kind": "nc",
-   "title": "East Hollywood NC Governing Board Meeting",
-   "start": "2026-12-21T19:00:00-0800",
-   "agenda_url": "https://ens.lacity.org/ensnc/easthollywood/ensnceasthollywood3137202114_12212026.pdf",
-   "calendar_url": "https://calendar.lacity.org/node/514101",
-   "cancelled": false,
-   "council": "East Hollywood",
-   "body": "Governing Board",
-   "refs": {
-    "cases": [],
-    "addresses": [
-     "837 N Kingsley Drive",
-     "1160 N. Vermont Avenue",
-     "5111 W. Santa Monica Boulevard"
-    ],
-    "online": true,
-    "venue": null,
-    "chars": 12893
-   },
-   "first_seen": "2026-12-24T23:05:33+00:00"
-  },
-  "ens_202123": {
-   "id": "ens_202123",
-   "kind": "nc",
-   "title": "South Robertson NC Special Outreach Committee Meeting",
-   "start": "2026-12-21T19:00:00-0800",
-   "agenda_url": "https://ens.lacity.org/ensnc/southrobertson/ensncsouthrobertson809202123_12212026.pdf",
-   "calendar_url": "https://calendar.lacity.org/node/514151",
-   "cancelled": false,
-   "council": "South Robertson",
-   "body": "Special Outreach Committee",
-   "first_seen": "2026-12-24T23:05:33+00:00"
-  },
-  "ens_202125": {
-   "id": "ens_202125",
-   "kind": "nc",
-   "title": "Historic Highland Park NC Special Rules Committee Meeting",
-   "start": "2026-12-21T19:30:00-0800",
-   "agenda_url": "https://ens.lacity.org/ensnc/highlandpark/ensnchighlandpark801202125_12212026.pdf",
-   "calendar_url": "https://calendar.lacity.org/node/514176",
-   "cancelled": false,
-   "council": "Historic Highland Park",
-   "body": "Special Rules Committee",
-   "first_seen": "2026-12-24T23:05:33+00:00"
-  },
-  "ens_202111": {
-   "id": "ens_202111",
-   "kind": "nc",
-   "title": "West Hills NC Joint Board and Government Relations Committee Meeting",
-   "start": "2026-12-21T19:30:00-0800",
-   "agenda_url": "https://ens.lacity.org/ensnc/westhillsnc/ensncwesthillsnc770202111_12212026.pdf",
-   "calendar_url": "https://calendar.lacity.org/node/514096",
-   "cancelled": false,
-   "council": "West Hills",
-   "body": "Joint Board and Government Relations Committee",
-   "first_seen": "2026-12-24T23:05:33+00:00"
-  },
   "ens_202121": {
    "id": "ens_202121",
    "kind": "nc",
@@ -141,18 +13,6 @@
    "cancelled": false,
    "council": "Central Hollywood",
    "body": "Rules Committee",
-   "first_seen": "2026-12-24T23:05:33+00:00"
-  },
-  "ens_202085": {
-   "id": "ens_202085",
-   "kind": "nc",
-   "title": "CANCELLED West Hills NC Joint Board and Budget Committee Meeting",
-   "start": "2026-12-22T18:30:00-0800",
-   "agenda_url": "https://ens.lacity.org/ensnc/westhillsnc/ensncwesthillsnc770202085_12222026.pdf",
-   "calendar_url": "https://calendar.lacity.org/node/513976",
-   "cancelled": true,
-   "council": "West Hills",
-   "body": "Joint Board and Budget Committee",
    "first_seen": "2026-12-24T23:05:33+00:00"
   },
   "ens_202106": {
@@ -199,6 +59,18 @@
    "council": "Wilmington",
    "body": "General Board and Stakeholder",
    "first_seen": "2026-12-24T23:05:34+00:00"
+  },
+  "ens_202085": {
+   "id": "ens_202085",
+   "kind": "nc",
+   "title": "CANCELLED West Hills NC Joint Board and Budget Committee Meeting",
+   "start": "2026-12-22T18:30:00-0800",
+   "agenda_url": "https://ens.lacity.org/ensnc/westhillsnc/ensncwesthillsnc770202085_12222026.pdf",
+   "calendar_url": "https://calendar.lacity.org/node/513976",
+   "cancelled": true,
+   "council": "West Hills",
+   "body": "Joint Board and Budget Committee",
+   "first_seen": "2026-12-24T23:05:33+00:00"
   },
   "ens_202116": {
    "id": "ens_202116",
@@ -327,18 +199,6 @@
    "body": "Special Budget & Finance Committee",
    "first_seen": "2026-12-24T23:05:35+00:00"
   },
-  "ens_202118": {
-   "id": "ens_202118",
-   "kind": "nc",
-   "title": "Sherman Oaks NC Finance Committee Meeting",
-   "start": "2026-12-23T18:30:00-0800",
-   "agenda_url": "https://ens.lacity.org/ensnc/shermanoaksnc/ensncshermanoaksnc825202118_12232026.pdf",
-   "calendar_url": "https://calendar.lacity.org/node/514146",
-   "cancelled": false,
-   "council": "Sherman Oaks",
-   "body": "Finance Committee",
-   "first_seen": "2026-12-24T23:05:35+00:00"
-  },
   "ens_202138": {
    "id": "ens_202138",
    "kind": "nc",
@@ -357,6 +217,18 @@
     "chars": 6443
    },
    "first_seen": "2026-12-24T23:05:36+00:00"
+  },
+  "ens_202118": {
+   "id": "ens_202118",
+   "kind": "nc",
+   "title": "Sherman Oaks NC Finance Committee Meeting",
+   "start": "2026-12-23T18:30:00-0800",
+   "agenda_url": "https://ens.lacity.org/ensnc/shermanoaksnc/ensncshermanoaksnc825202118_12232026.pdf",
+   "calendar_url": "https://calendar.lacity.org/node/514146",
+   "cancelled": false,
+   "council": "Sherman Oaks",
+   "body": "Finance Committee",
+   "first_seen": "2026-12-24T23:05:35+00:00"
   },
   "ens_202134": {
    "id": "ens_202134",
@@ -427,18 +299,6 @@
    "body": "Homelessness Committee",
    "first_seen": "2026-12-24T23:05:36+00:00"
   },
-  "ens_202139": {
-   "id": "ens_202139",
-   "kind": "nc",
-   "title": "Eagle Rock NC Executive Committee Meeting",
-   "start": "2026-12-28T19:00:00-0800",
-   "agenda_url": "https://ens.lacity.org/ensnc/eaglerocknc/ensnceaglerocknc789202139_12282026.pdf",
-   "calendar_url": "https://calendar.lacity.org/node/514231",
-   "cancelled": false,
-   "council": "Eagle Rock",
-   "body": "Executive Committee",
-   "first_seen": "2026-12-24T23:05:36+00:00"
-  },
   "ens_202107": {
    "id": "ens_202107",
    "kind": "nc",
@@ -449,6 +309,18 @@
    "cancelled": true,
    "council": "Palms",
    "body": "Special Unhoused and Public Safety Committee",
+   "first_seen": "2026-12-24T23:05:36+00:00"
+  },
+  "ens_202139": {
+   "id": "ens_202139",
+   "kind": "nc",
+   "title": "Eagle Rock NC Executive Committee Meeting",
+   "start": "2026-12-28T19:00:00-0800",
+   "agenda_url": "https://ens.lacity.org/ensnc/eaglerocknc/ensnceaglerocknc789202139_12282026.pdf",
+   "calendar_url": "https://calendar.lacity.org/node/514231",
+   "cancelled": false,
+   "council": "Eagle Rock",
+   "body": "Executive Committee",
    "first_seen": "2026-12-24T23:05:36+00:00"
   },
   "ens_202174": {
@@ -487,6 +359,28 @@
    "body": "Special Board of Directors",
    "first_seen": "2026-12-28T23:30:45+00:00"
   },
+  "ens_202181": {
+   "id": "ens_202181",
+   "kind": "nc",
+   "title": "Zapata-King NC Special General Board Meeting",
+   "start": "2026-12-30T18:00:00-0800",
+   "agenda_url": "https://ens.lacity.org/ensnc/zapataking/ensnczapataking3371202181_12302026.pdf",
+   "calendar_url": "https://calendar.lacity.org/node/514441",
+   "cancelled": false,
+   "council": "Zapata-King",
+   "body": "Special General Board",
+   "refs": {
+    "cases": [],
+    "addresses": [
+     "4301 S. Central Ave",
+     "4607 S. Main Street"
+    ],
+    "online": true,
+    "venue": "4301 S. Central Ave Los Angeles CA 90011",
+    "chars": 8793
+   },
+   "first_seen": "2026-12-29T20:57:32+00:00"
+  },
   "ens_202175": {
    "id": "ens_202175",
    "kind": "nc",
@@ -498,6 +392,58 @@
    "council": "Venice",
    "body": "Ocean Front Walk Committee",
    "first_seen": "2026-12-28T23:30:45+00:00"
+  },
+  "ens_202179": {
+   "id": "ens_202179",
+   "kind": "nc",
+   "title": "Olympic Park NC Regular Board Meeting",
+   "start": "2027-01-04T19:00:00-0800",
+   "agenda_url": "https://ens.lacity.org/ensnc/olympicpark/ensncolympicpark1023202179_01042027.pdf",
+   "calendar_url": "https://calendar.lacity.org/node/514431",
+   "cancelled": false,
+   "council": "Olympic Park",
+   "body": "Regular Board",
+   "refs": {
+    "cases": [],
+    "addresses": [],
+    "online": true,
+    "venue": null,
+    "chars": 9121
+   },
+   "first_seen": "2026-12-29T20:57:33+00:00"
+  },
+  "ens_202180": {
+   "id": "ens_202180",
+   "kind": "nc",
+   "title": "Studio City NC Outreach Committee Meeting",
+   "start": "2027-01-04T19:00:00-0800",
+   "agenda_url": "https://ens.lacity.org/ensnc/studiocitync/ensncstudiocitync824202180_01042027.pdf",
+   "calendar_url": "https://calendar.lacity.org/node/514436",
+   "cancelled": false,
+   "council": "Studio City",
+   "body": "Outreach Committee",
+   "first_seen": "2026-12-29T20:57:33+00:00"
+  },
+  "ens_202183": {
+   "id": "ens_202183",
+   "kind": "nc",
+   "title": "CORRECTED Olympic Park NC Regular Board Meeting",
+   "start": "2027-01-04T19:00:00-0800",
+   "agenda_url": "https://ens.lacity.org/ensnc/olympicpark/ensncolympicpark1023202183_01042027.pdf",
+   "calendar_url": "https://calendar.lacity.org/node/514451",
+   "cancelled": false,
+   "council": "CORRECTED Olympic Park",
+   "body": "Regular Board",
+   "refs": {
+    "cases": [],
+    "addresses": [
+     "4861 Venice Blvd"
+    ],
+    "online": true,
+    "venue": "4861 Venice Blvd, Los Angeles CA 90019",
+    "chars": 9091
+   },
+   "first_seen": "2026-12-29T20:57:33+00:00"
   },
   "ens_202178": {
    "id": "ens_202178",
@@ -522,24 +468,17 @@
    },
    "first_seen": "2026-12-28T23:30:46+00:00"
   },
-  "ens_202075": {
-   "id": "ens_202075",
-   "kind": "board",
-   "title": "Board of Public Works Official Notice",
-   "start": "2026-12-21T10:00:00-0800",
-   "agenda_url": "https://ens.lacity.org/bpw/agendas/bpwagendas86202075_12212026.pdf",
-   "calendar_url": "https://calendar.lacity.org/node/513931",
-   "cancelled": false,
-   "council": null,
-   "body": "Board of Public Works Official Notice",
-   "refs": {
-    "cases": [],
-    "addresses": [],
-    "online": false,
-    "venue": null,
-    "chars": 213
-   },
-   "first_seen": "2026-12-24T23:05:41+00:00"
+  "ens_202184": {
+   "id": "ens_202184",
+   "kind": "nc",
+   "title": "CANCELLED Chatsworth NC Outreach Committee Meeting",
+   "start": "2027-01-18T18:30:00-0800",
+   "agenda_url": "https://ens.lacity.org/ensnc/chatsworthnc/ensncchatsworthnc838202184_01182027.pdf",
+   "calendar_url": "https://calendar.lacity.org/node/514456",
+   "cancelled": true,
+   "council": "Chatsworth",
+   "body": "Outreach Committee",
+   "first_seen": "2026-12-29T20:57:33+00:00"
   },
   "ens_202110": {
    "id": "ens_202110",
