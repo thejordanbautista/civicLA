@@ -74,7 +74,9 @@
    "freshness_signal": "status or any milestone date changes (tracked fields); EDITED_DATE on V_PIW_PROJECTS",
    "access": {
     "github_actions": "ok",
-    "browser": "ok"
+    "browser": "ok",
+    "review_task_shell": "blocked by the workspace proxy for dpw.gis.lacounty.gov (2026-12-23, 24)",
+    "review_task_webfetch": "blocked: multi-ID query URL too long; single-ID query needs a permission nobody answers in a scheduled run (2026-12-23)"
    },
    "fields": [
     {
@@ -193,9 +195,12 @@
    ],
    "known_gaps": [
     "2026-12-18: live search lists 346 projects; site shows 283. 66 missing: 43 facility (Project Management Construction), 22 Concept, 1 other.",
-    "3 site projects no longer listed live: RDC0015986, RDC0016479, FCC0001316."
+    "3 site projects no longer listed live: RDC0015986, RDC0016479, FCC0001316.",
+    "2026-12-23 review: 2026-12-22 job's 6 changed + 1 new checked against the catalog git diff only (source unreachable). Diffs are internally consistent (dates and milestones moved together). Worth a look: WWD2900055 start went from 2027-08-26 to empty; TDS0001831 projected finish moved from 2026-12-18 to 2027-01-29; WWD2900065 budget_total (7,680,719) is still below budget (7,694,719).",
+    "2026-12-24 review: 2026-12-23 job's 3 changed checked against the catalog git diff only (source unreachable). start dates flap: WWD2900055 start empty on 12-22, back to 2027-08-26 on 12-23; SWQ0000010 start 2027-10-01 -> empty. TSM0010252 start/end/milestones moved together (+2 to +4 days), consistent. Consider holding an empty start for a day before treating it as a change.",
+    "2026-12-29 review: 2026-12-28 23:30 job again lists SWQ0000010 and WWD2900055 'start' changed (4th time since 12-23), but lacounty-pw.json itself did not change in that commit (only 'checked'). The change detector is comparing against something other than the catalog (ledger?) and re-reports the same flap. Unconfirmed at the source (dpw.gis.lacounty.gov blocked from review run)."
    ],
-   "checked": "2026-12-18"
+   "checked": "2026-12-29"
   },
   {
    "id": "caltrans-shopp",
@@ -302,7 +307,9 @@
    "freshness_signal": "modified",
    "access": {
     "github_actions": "ok",
-    "browser": "ok"
+    "browser": "ok",
+    "review_task_shell": "blocked by the workspace proxy for www.metro.net (2026-12-24)",
+    "review_task_webfetch": "blocked: permission timeout in scheduled run (2026-12-24)"
    },
    "fields": [
     {
@@ -338,9 +345,12 @@
     "status"
    ],
    "known_gaps": [
-    "2026-12-18: 61 live, 48 on site. Real projects not on site: foothill-extension, eastside-access-improvements-1st-central-station. Others are programs/committees."
+    "2026-12-18: 61 live, 48 on site. Real projects not on site: foothill-extension, eastside-access-improvements-1st-central-station. Others are programs/committees.",
+    "2026-12-21: 4 'modified' changes (Broadway BPL, D Line, I-105 ExpressLanes, PSAC) unconfirmed; metro.net unreachable from the review run. PSAC is a committee, not a project.",
+    "2026-12-24: 2 'modified' changes (Olympic Bl BPL 2026-11-18 -> 12-23; PSAC 12-21 -> 12-22) consistent with the catalog diff; page content unconfirmed (metro.net unreachable). PSAC is a committee, not a project.",
+    "2026-12-29 review: 2026-12-28 job's 2 'modified' changes. D Line Subway Extension (216): modified 12-23 -> 12-28, page text only. North Hollywood to Pasadena BRT (1388): modified 12-18 -> 12-28 and 'Project Type' went Bus -> Rail. It is a bus rapid transit project, so 'Rail' is likely an error on metro.net; consider holding the type at Bus. Not confirmed at the source (metro.net blocked from review run)."
    ],
-   "checked": "2026-12-18"
+   "checked": "2026-12-29"
   },
   {
    "id": "metro-events",
@@ -360,7 +370,9 @@
    "freshness_signal": "new event id or changed start",
    "access": {
     "github_actions": "ok",
-    "browser": "ok"
+    "browser": "ok",
+    "review_task_webfetch": "blocked in scheduled runs (needs interactive approval; 2026-12-20)",
+    "review_task_shell": "blocked by the workspace proxy for www.metro.net and www.eventbrite.com (2026-12-21)"
    },
    "fields": [
     {
@@ -375,9 +387,14 @@
     "url"
    ],
    "known_gaps": [
-    "Mostly outreach events (sign-ups, tours); project meetings are usually on project pages or Metro news notices."
+    "Mostly outreach events (sign-ups, tours); project meetings are usually on project pages or Metro news notices.",
+    "2026-12-20/21: review runs could not confirm new/missing events (metro.net and eventbrite.com unreachable from the scheduled session). 3 of 4 'new' on 2026-12-20 were already past that day; 'missing' are likely ended events.",
+    "2026-12-21 job: status.json says 0 new/changed but changes.json lists 4 new + 4 missing; the status count ignores new/missing events.",
+    "2026-12-23 review: 2026-12-22 job's 1 new / 1 missing is a daily 'Crenshaw Coffee - Station Activation' (12/22 aged out, 12/23 added). Consistent; not confirmed at the source.",
+    "2026-12-24 review: 2026-12-23 job's 4 new / 4 missing are daily 'Ella's Coffee Bar' and 'Crenshaw Coffee' station activations rolling forward, plus 2 ended events (LIFE sign-up, Farm Habit market). Consistent; not confirmed at the source. Feed still holds a past event (Virtual Listening Session 2026-12-03).",
+    "2026-12-29 review: 1 new (Ella's Coffee Bar station activation) / 1 missing (Crenshaw Coffee 12/28, start 2026-12-28 07:00, ended) are the daily station activations rolling forward. Job is right per catalog diff."
    ],
-   "checked": "2026-12-18"
+   "checked": "2026-12-29"
   },
   {
    "id": "lacity-eir",
@@ -435,9 +452,14 @@
     "latest_date"
    ],
    "known_gaps": [
-    "Site shows 31 of ~296 catalogued cases. Hearing calendar and non-EIR cases not yet read."
+    "Site shows 31 of ~296 catalogued cases. Hearing calendar and non-EIR cases not yet read.",
+    "2026-12-21 job: status.json says 13 new/changed but changes.json has no lacity-eir entries; the diff isn't reaching changes.json.",
+    "2026-12-25 job: status.json says 'ok, 13 new/changed' but changes.json lists 0 changes (same mismatch as 12-22). Either the status count or the changes writer is wrong.",
+    "2026-12-26 review: status.json 'ok, 13 new/changed' while changes.json lists none; today's catalog diff for lacity-eir changes only the 'fetched' timestamps. The importer likely counts a refreshed fetched time as a change. Fix the count to ignore 'fetched'.",
+    "Same 13 'stage' changes go to review.json on every run (52 on 2026-12-27 = 13 x 4 runs) while the stored stage never changes. Likely the EIR list has two rows per case with different stages: the first logs a change, the second overwrites it. Fix: merge rows per case before picking the stage. Not yet confirmed against the API (review run can't reach it).",
+    "2026-12-28: status.json still reports 'ok, 13 new/changed' with 0 in changes.json; same repeating stage changes as 2026-12-27 (importer fix pending)."
    ],
-   "checked": "2026-12-18"
+   "checked": "2026-12-28"
   },
   {
    "id": "metrolink-score",
@@ -565,8 +587,11 @@
    },
    "freshness_signal": "new EventId / MatterId, or EventLastModifiedUtc / MatterLastModifiedUtc",
    "access": {
-    "github_actions": "403 for metro (2026-12-18 status.json), even with Accept: application/json; likely the runner's IP",
-    "browser": "ok, no key (tested 2026-12-17/18 for metro, octa, lacounty, lacdrp, sanbernardino)"
+    "github_actions": "403 for metro (2026-12-20 status.json), even with Accept: application/json; likely the runner's IP",
+    "browser": "ok, no key (tested 2026-12-17/18 for metro, octa, lacounty, lacdrp, sanbernardino)",
+    "review_task_shell": "blocked by the workspace proxy (re-tested 2026-12-29)",
+    "review_task_webfetch": "blocked: permission timeout in scheduled run (2026-12-29)",
+    "review_task_browser": "no browser tools in the scheduled session (2026-12-25 to 2026-12-29)"
    },
    "fields": [
     {
@@ -586,9 +611,12 @@
     "agenda_url"
    ],
    "known_gaps": [
-    "Runs from a browser (daily review task) until the job can reach it."
+    "Runs from a browser (daily review task) until the job can reach it.",
+    "2026-12-19/20/21/22/23/24: scheduled review runs had no browser tools; workspace proxy refuses webapi.legistar.com and WebFetch needs interactive approval, so legistar-<client>.json has never been written. Fix: allow webapi.legistar.com in claude.ai Settings > Capabilities, or make the scheduled task require the computer (built-in browser).",
+    "legistar-<client>.json not written by the review run since 2026-12-19: no browser in the scheduled session and the proxy blocks webapi.legistar.com.",
+    "2026-12-29: still no browser, proxy and WebFetch blocked; legistar-<client>.json not written (11th day)."
    ],
-   "checked": "2026-12-18"
+   "checked": "2026-12-29"
   },
   {
    "id": "ceqanet",
@@ -603,12 +631,14 @@
    ],
    "access": {
     "github_actions": "blocked (bot check)",
-    "browser": "blocked (Cloudflare 'Verify you are human'; a person's click did not clear it on 2026-12-17)"
+    "browser": "blocked (Cloudflare 'Verify you are human'; a person's click did not clear it on 2026-12-17)",
+    "review_task_shell": "blocked by the workspace proxy (re-tested 2026-12-28, Monday check)",
+    "review_task_webfetch": "blocked: permission timeout in scheduled run (2026-12-28)"
    },
    "known_gaps": [
     "Ask state.clearinghouse@lci.ca.gov for a feed or bulk export. Partial substitute: aqmd-ceqa-letters."
    ],
-   "checked": "2026-12-17"
+   "checked": "2026-12-28"
   },
   {
    "id": "aqmd-ceqa-letters",
@@ -819,7 +849,15 @@
     "asks",
     "parcel"
    ],
-   "freshness_signal": "new case@date row, or a changed notice link"
+   "freshness_signal": "new case@date row, or a changed notice link",
+   "checked": "2026-12-24",
+   "access": {
+    "github_actions": "ok",
+    "review_task_shell": "blocked by the workspace proxy for planning.lacity.gov (2026-12-24)"
+   },
+   "known_gaps": [
+    "2026-12-24 review: 32 case hearings (12 upcoming), 44 kept. Not confirmed at the source (unreachable from the review run). CPC and South Valley APC on 2026-12-24 are marked cancelled."
+   ]
   },
   {
    "id": "lacity-council",
@@ -855,7 +893,15 @@
     "items[].cases",
     "items[].addresses"
    ],
-   "freshness_signal": "new meeting id, or a new agenda templateId"
+   "freshness_signal": "new meeting id, or a new agenda templateId",
+   "checked": "2026-12-24",
+   "access": {
+    "github_actions": "ok",
+    "review_task_shell": "blocked by the workspace proxy for cityclerk.lacity.org (2026-12-24)"
+   },
+   "known_gaps": [
+    "2026-12-24 job: 0 meetings kept, 0 upcoming, yet status.json says 'ok'. Likely a silent failure or the holiday recess; check the importer."
+   ]
   },
   {
    "id": "legistar-site",
@@ -891,7 +937,16 @@
     "items[].file",
     "items[].title"
    ],
-   "note": "Uses the official Web API where the agency allows it without a token (LA County Planning, Culver City); falls back to the calendar page. Metro requires a token. Legistar answers 403 to the daily update (GitHub's servers) for all three; access needs to be requested from Granicus."
+   "note": "Uses the official Web API where the agency allows it without a token (LA County Planning, Culver City); falls back to the calendar page. Metro requires a token. Legistar answers 403 to the daily update (GitHub's servers) for all three; access needs to be requested from Granicus.",
+   "checked": "2026-12-25",
+   "access": {
+    "github_actions": "403 for metro, lacdrp and culver-city .legistar.com (2026-12-24 job log)",
+    "review_task_shell": "blocked by the workspace proxy (2026-12-24)"
+   },
+   "known_gaps": [
+    "2026-12-24 job: all 3 hosts returned 403, yet status.json says 'ok, 0 kept'. The status should report a failure. Same datacenter-IP block as the webapi.legistar.com importer.",
+    "2026-12-25 job: still 'ok, 0 kept' after the Web API fallback for lacdrp / culver-city landed on main; check the job log for whether the Web API path also got 403."
+   ]
   },
   {
    "id": "lacounty-bos",
@@ -924,7 +979,15 @@
     "items[].pw_ids",
     "items[].county_planning"
    ],
-   "freshness_signal": "new agenda link, or a new calendar file name"
+   "freshness_signal": "new agenda link, or a new calendar file name",
+   "checked": "2026-12-24",
+   "access": {
+    "github_actions": "ok",
+    "review_task_shell": "blocked by the workspace proxy for bos.lacounty.gov (2026-12-24)"
+   },
+   "known_gaps": [
+    "2026-12-24 job: 18 upcoming meetings, 1 agenda read, 52 items, 0 naming a Public Works project. Board meetings 2026-12-29 and 2027-01-05 are marked cancelled (holiday recess); not confirmed at the source."
+   ]
   },
   {
    "id": "caltrans-d7",
@@ -949,7 +1012,15 @@
     "comment_deadline",
     "routes"
    ],
-   "note": "Only releases announcing meetings, hearings or comment periods; closures are skipped."
+   "note": "Only releases announcing meetings, hearings or comment periods; closures are skipped.",
+   "checked": "2026-12-24",
+   "access": {
+    "github_actions": "ok",
+    "review_task_shell": "blocked by the workspace proxy for dot.ca.gov (2026-12-24)"
+   },
+   "known_gaps": [
+    "2026-12-24 job: 0 meeting releases in 120 days, 0 upcoming sessions, 0 open comment periods, yet status.json says 'ok'. Zero over 120 days is unlikely; check the importer."
+   ]
   },
   {
    "id": "lacity-calendar",
@@ -979,6 +1050,16 @@
     "council",
     "refs.cases",
     "refs.addresses"
+   ],
+   "checked": "2026-12-29",
+   "access": {
+    "github_actions": "ok",
+    "review_task_shell": "blocked by the workspace proxy for ens.lacity.org (2026-12-24)"
+   },
+   "known_gaps": [
+    "2026-12-24 review: the job's 21 'changed' items (all lacity-calendar, fields _all) are parser fixes, not source changes: refs held the error \"'str' object has no attribute 'finditer'\" until the retry fix (b17cd08) filled addresses and venues. Expect a one-time burst like this after importer fixes.",
+    "2026-12-26 review: the 2 'missing' items (ens_202074, ens_202089, Board of Public Works 12/18/2026) are past meetings that aged out of the calendar window, not removals. Checked against the catalog diff only (ens.lacity.org not reachable from the review run).",
+    "2026-12-29 review: 3 new NC meetings (Valley Village special board 12/29, Venice Ocean Front Walk committee 1/4, Granada Hills North board 1/5) are consistent with the catalog; agenda PDFs not opened (ens.lacity.org blocked from review run)."
    ]
   },
   {
