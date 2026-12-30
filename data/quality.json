@@ -1,22 +1,16 @@
 {
- "projects": 611,
- "mapped": 587,
+ "projects": 606,
+ "mapped": 583,
  "by_agency": {
   "LA County Public Works": 286,
   "Caltrans District 7": 200,
-  "LA City Planning": 67,
+  "LA City Planning": 62,
   "LA Metro": 47,
   "Metrolink": 10,
   "LA Metro + Caltrans District 7": 1
  },
  "errors": [],
  "warnings": [
-  {
-   "id": "lahear-za-2026-3606",
-   "name": "Alcohol sales permit at 3751 W 6th St",
-   "agency": "LA City Planning",
-   "problem": "shape is approximate"
-  },
   {
    "id": "metro-avl",
    "name": "Antelope Valley Line Improvements",
@@ -151,7 +145,7 @@
   }
  ],
  "warning_counts": {
-  "shape is approximate": 10,
+  "shape is approximate": 9,
   "name: 'Place - Location' format": 6,
   "name: internal code in parentheses": 2,
   "very short summary": 2,

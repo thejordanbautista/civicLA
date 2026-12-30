@@ -1,7 +1,7 @@
 {
- "checked": "2026-12-29T20:51:11+00:00",
+ "checked": "2026-12-30T23:24:44+00:00",
  "sources": {
-  "metro-projects": "ok, 1 new/changed",
+  "metro-projects": "ok, 4 new/changed",
   "lacounty-pw": "ok, 3 new/changed",
   "caltrans-shopp": "ok, 0 new/changed",
   "metrolink-score": "ok, 0 new/changed",
@@ -9,10 +9,10 @@
   "metro-gtfs": "ok, 0 new/changed",
   "metro-events": "ok, 0 new/changed",
   "lacity-eir": "ok, 13 new/changed",
-  "lacity-hearings": "ok, 48 kept",
+  "lacity-hearings": "ok, 41 kept",
   "lacity-council": "ok, 0 kept",
   "legistar-site": "ok, 0 kept",
-  "lacounty-bos": "ok, 31 kept",
+  "lacounty-bos": "ok, 30 kept",
   "caltrans-d7": "ok, 0 kept",
   "lacity-calendar": "ok, 34 kept",
   "metro-board": "ok, 39 kept",

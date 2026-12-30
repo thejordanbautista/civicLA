@@ -1,136 +1,8 @@
 {
  "source": "https://api.lacity.org/city_calendar",
- "checked": "2026-12-29T20:57:38+00:00",
+ "checked": "2026-12-30T23:30:02+00:00",
  "notes": [],
  "meetings": {
-  "ens_202121": {
-   "id": "ens_202121",
-   "kind": "nc",
-   "title": "Central Hollywood NC Rules Committee Meeting",
-   "start": "2026-12-22T18:00:00-0800",
-   "agenda_url": "https://ens.lacity.org/ensnc/centralhollywoo/ensnccentralhollywoo790202121_12222026.pdf",
-   "calendar_url": "https://calendar.lacity.org/node/514156",
-   "cancelled": false,
-   "council": "Central Hollywood",
-   "body": "Rules Committee",
-   "first_seen": "2026-12-24T23:05:33+00:00"
-  },
-  "ens_202106": {
-   "id": "ens_202106",
-   "kind": "nc",
-   "title": "Downtown LA NC Planning & Land Use Committee Meeting",
-   "start": "2026-12-22T18:30:00-0800",
-   "agenda_url": "https://ens.lacity.org/ensnc/downtownla/ensncdowntownla793202106_12222026.pdf",
-   "calendar_url": "https://calendar.lacity.org/node/514066",
-   "cancelled": false,
-   "council": "Downtown LA",
-   "body": "Planning & Land Use Committee",
-   "refs": {
-    "cases": [],
-    "addresses": [
-     "203 S Los Angeles St"
-    ],
-    "online": false,
-    "venue": "203 S Los Angeles St, Los Angeles, CA 90012",
-    "chars": 7737
-   },
-   "first_seen": "2026-12-24T23:05:34+00:00"
-  },
-  "ens_202120": {
-   "id": "ens_202120",
-   "kind": "nc",
-   "title": "Palms NC Green Committee Meeting",
-   "start": "2026-12-22T18:30:00-0800",
-   "agenda_url": "https://ens.lacity.org/ensnc/palmsnc/ensncpalmsnc2410202120_12222026.pdf",
-   "calendar_url": "https://calendar.lacity.org/node/514161",
-   "cancelled": false,
-   "council": "Palms",
-   "body": "Green Committee",
-   "first_seen": "2026-12-24T23:05:34+00:00"
-  },
-  "ens_202136": {
-   "id": "ens_202136",
-   "kind": "nc",
-   "title": "CANCELLED Wilmington NC General Board and Stakeholder Meeting",
-   "start": "2026-12-22T18:30:00-0800",
-   "agenda_url": "https://ens.lacity.org/ensnc/wilmingtonnc/ensncwilmingtonnc767202136_12222026.pdf",
-   "calendar_url": "https://calendar.lacity.org/node/514211",
-   "cancelled": true,
-   "council": "Wilmington",
-   "body": "General Board and Stakeholder",
-   "first_seen": "2026-12-24T23:05:34+00:00"
-  },
-  "ens_202085": {
-   "id": "ens_202085",
-   "kind": "nc",
-   "title": "CANCELLED West Hills NC Joint Board and Budget Committee Meeting",
-   "start": "2026-12-22T18:30:00-0800",
-   "agenda_url": "https://ens.lacity.org/ensnc/westhillsnc/ensncwesthillsnc770202085_12222026.pdf",
-   "calendar_url": "https://calendar.lacity.org/node/513976",
-   "cancelled": true,
-   "council": "West Hills",
-   "body": "Joint Board and Budget Committee",
-   "first_seen": "2026-12-24T23:05:33+00:00"
-  },
-  "ens_202116": {
-   "id": "ens_202116",
-   "kind": "nc",
-   "title": "CANCELLED Tarzana NC Board Meeting",
-   "start": "2026-12-22T19:00:00-0800",
-   "agenda_url": "https://ens.lacity.org/ensnc/tarzananc/ensnctarzananc830202116_12222026.pdf",
-   "calendar_url": "https://calendar.lacity.org/node/514111",
-   "cancelled": true,
-   "council": "Tarzana",
-   "body": "Board",
-   "first_seen": "2026-12-24T23:05:34+00:00"
-  },
-  "ens_202122": {
-   "id": "ens_202122",
-   "kind": "nc",
-   "title": "Central Hollywood NC Legislative Action Committee Meeting",
-   "start": "2026-12-22T19:00:00-0800",
-   "agenda_url": "https://ens.lacity.org/ensnc/centralhollywoo/ensnccentralhollywoo790202122_12222026.pdf",
-   "calendar_url": "https://calendar.lacity.org/node/514166",
-   "cancelled": false,
-   "council": "Central Hollywood",
-   "body": "Legislative Action Committee",
-   "first_seen": "2026-12-24T23:05:34+00:00"
-  },
-  "ens_202124": {
-   "id": "ens_202124",
-   "kind": "nc",
-   "title": "Foothill Trails District NC General Board Meeting",
-   "start": "2026-12-22T19:00:00-0800",
-   "agenda_url": "https://ens.lacity.org/ensnc/foothilltrails/ensncfoothilltrails836202124_12222026.pdf",
-   "calendar_url": "https://calendar.lacity.org/node/514171",
-   "cancelled": false,
-   "council": "Foothill Trails District",
-   "body": "General Board",
-   "refs": {
-    "cases": [
-     "CPC-2025-6478-NOPH"
-    ],
-    "addresses": [
-     "9747 Wheatland Ave"
-    ],
-    "online": true,
-    "venue": null,
-    "chars": 9650
-   },
-   "first_seen": "2026-12-24T23:05:34+00:00"
-  },
-  "ens_202146": {
-   "id": "ens_202146",
-   "kind": "nc",
-   "title": "CANCELLED South Robertson NC Transportation Committee Meeting",
-   "start": "2026-12-22T19:00:00-0800",
-   "agenda_url": "https://ens.lacity.org/ensnc/southrobertson/ensncsouthrobertson809202146_12222026.pdf",
-   "calendar_url": "https://calendar.lacity.org/node/514291",
-   "cancelled": true,
-   "council": "South Robertson",
-   "body": "Transportation Committee",
-   "first_seen": "2026-12-24T23:05:34+00:00"
-  },
   "ens_202140": {
    "id": "ens_202140",
    "kind": "nc",
@@ -175,18 +47,6 @@
    },
    "first_seen": "2026-12-24T23:05:35+00:00"
   },
-  "ens_202168": {
-   "id": "ens_202168",
-   "kind": "nc",
-   "title": "CANCELLED Downtown LA NC Special Budget & Finance Committee Meeting",
-   "start": "2026-12-23T18:00:00-0800",
-   "agenda_url": "https://ens.lacity.org/ensnc/downtownla/ensncdowntownla793202168_12232026.pdf",
-   "calendar_url": "https://calendar.lacity.org/node/514366",
-   "cancelled": true,
-   "council": "Downtown LA",
-   "body": "Special Budget & Finance Committee",
-   "first_seen": "2026-12-24T23:05:35+00:00"
-  },
   "ens_202137": {
    "id": "ens_202137",
    "kind": "nc",
@@ -195,6 +55,18 @@
    "agenda_url": "https://ens.lacity.org/ensnc/downtownla/ensncdowntownla793202137_12232026.pdf",
    "calendar_url": "https://calendar.lacity.org/node/514221",
    "cancelled": false,
+   "council": "Downtown LA",
+   "body": "Special Budget & Finance Committee",
+   "first_seen": "2026-12-24T23:05:35+00:00"
+  },
+  "ens_202168": {
+   "id": "ens_202168",
+   "kind": "nc",
+   "title": "CANCELLED Downtown LA NC Special Budget & Finance Committee Meeting",
+   "start": "2026-12-23T18:00:00-0800",
+   "agenda_url": "https://ens.lacity.org/ensnc/downtownla/ensncdowntownla793202168_12232026.pdf",
+   "calendar_url": "https://calendar.lacity.org/node/514366",
+   "cancelled": true,
    "council": "Downtown LA",
    "body": "Special Budget & Finance Committee",
    "first_seen": "2026-12-24T23:05:35+00:00"
@@ -359,6 +231,18 @@
    "body": "Special Board of Directors",
    "first_seen": "2026-12-28T23:30:45+00:00"
   },
+  "ens_202185": {
+   "id": "ens_202185",
+   "kind": "nc",
+   "title": "Historic Highland Park NC Special Executive Committee Meeting",
+   "start": "2026-12-30T17:30:00-0800",
+   "agenda_url": "https://ens.lacity.org/ensnc/highlandpark/ensnchighlandpark801202185_12302026.pdf",
+   "calendar_url": "https://calendar.lacity.org/node/514461",
+   "cancelled": false,
+   "council": "Historic Highland Park",
+   "body": "Special Executive Committee",
+   "first_seen": "2026-12-30T23:29:55+00:00"
+  },
   "ens_202181": {
    "id": "ens_202181",
    "kind": "nc",
@@ -381,6 +265,31 @@
    },
    "first_seen": "2026-12-29T20:57:32+00:00"
   },
+  "ens_202191": {
+   "id": "ens_202191",
+   "kind": "nc",
+   "title": "South Central NC Executive Board Meeting",
+   "start": "2027-01-02T10:00:00-0800",
+   "agenda_url": "https://ens.lacity.org/ensnc/southcentralnc/ensncsouthcentralnc3370202191_01022027.pdf",
+   "calendar_url": "https://calendar.lacity.org/node/514501",
+   "cancelled": false,
+   "council": "South Central",
+   "body": "Executive Board",
+   "refs": {
+    "cases": [],
+    "addresses": [
+     "822 E 20th St",
+     "2800 Stanford Ave",
+     "1319 E 41st St",
+     "2415 Trinity St",
+     "1921 Maple Ave"
+    ],
+    "online": true,
+    "venue": "1319 E 41st St, Los Angeles, CA 90011",
+    "chars": 7656
+   },
+   "first_seen": "2026-12-30T23:29:55+00:00"
+  },
   "ens_202175": {
    "id": "ens_202175",
    "kind": "nc",
@@ -392,6 +301,30 @@
    "council": "Venice",
    "body": "Ocean Front Walk Committee",
    "first_seen": "2026-12-28T23:30:45+00:00"
+  },
+  "ens_202194": {
+   "id": "ens_202194",
+   "kind": "nc",
+   "title": "Empowerment Congress Southwest Area NDC Special Executive Committee Meeting",
+   "start": "2027-01-04T18:30:00-0800",
+   "agenda_url": "https://ens.lacity.org/ensnc/congressswest/ensnccongressswest784202194_01042027.pdf",
+   "calendar_url": "https://calendar.lacity.org/node/514511",
+   "cancelled": false,
+   "council": "Empowerment Congress Southwest Area",
+   "body": "Special Executive Committee",
+   "first_seen": "2026-12-30T23:29:55+00:00"
+  },
+  "ens_202197": {
+   "id": "ens_202197",
+   "kind": "nc",
+   "title": "Northridge South NC Board of Directors and Executive Board Committee Agenda Preparation Meeting",
+   "start": "2027-01-04T18:30:00-0800",
+   "agenda_url": "https://ens.lacity.org/ensnc/northridgesouth/ensncnorthridgesouth3134202197_01042027.pdf",
+   "calendar_url": "https://calendar.lacity.org/node/514531",
+   "cancelled": false,
+   "council": "Northridge South",
+   "body": "Board of Directors and Executive Board Committee Agenda Preparation",
+   "first_seen": "2026-12-30T23:29:55+00:00"
   },
   "ens_202179": {
    "id": "ens_202179",
@@ -445,6 +378,18 @@
    },
    "first_seen": "2026-12-29T20:57:33+00:00"
   },
+  "ens_202193": {
+   "id": "ens_202193",
+   "kind": "nc",
+   "title": "South Robertson NC Public Safety Committee Meeting",
+   "start": "2027-01-04T19:00:00-0800",
+   "agenda_url": "https://ens.lacity.org/ensnc/southrobertson/ensncsouthrobertson809202193_01042027.pdf",
+   "calendar_url": "https://calendar.lacity.org/node/514516",
+   "cancelled": false,
+   "council": "South Robertson",
+   "body": "Public Safety Committee",
+   "first_seen": "2026-12-30T23:29:55+00:00"
+  },
   "ens_202178": {
    "id": "ens_202178",
    "kind": "nc",
@@ -468,6 +413,74 @@
    },
    "first_seen": "2026-12-28T23:30:46+00:00"
   },
+  "ens_202189": {
+   "id": "ens_202189",
+   "kind": "nc",
+   "title": "West Hills NC Special Joint Board and Events Committee Meeting",
+   "start": "2027-01-05T18:30:00-0800",
+   "agenda_url": "https://ens.lacity.org/ensnc/westhillsnc/ensncwesthillsnc770202189_01052027.pdf",
+   "calendar_url": "https://calendar.lacity.org/node/514481",
+   "cancelled": false,
+   "council": "West Hills",
+   "body": "Special Joint Board and Events Committee",
+   "first_seen": "2026-12-30T23:29:55+00:00"
+  },
+  "ens_202192": {
+   "id": "ens_202192",
+   "kind": "nc",
+   "title": "Eagle Rock NC Board Meeting",
+   "start": "2027-01-05T19:00:00-0800",
+   "agenda_url": "https://ens.lacity.org/ensnc/eaglerocknc/ensnceaglerocknc789202192_01052027.pdf",
+   "calendar_url": "https://calendar.lacity.org/node/514506",
+   "cancelled": false,
+   "council": "Eagle Rock",
+   "body": "Board",
+   "refs": {
+    "cases": [],
+    "addresses": [
+     "200 N. Spring Street",
+     "2035 Colorado Blvd"
+    ],
+    "online": false,
+    "venue": "200 N. Spring Street Los Angeles, CA 90012",
+    "chars": 5673
+   },
+   "first_seen": "2026-12-30T23:29:56+00:00"
+  },
+  "ens_202187": {
+   "id": "ens_202187",
+   "kind": "nc",
+   "title": "Studio City NC Special Government Affairs Committee Meeting",
+   "start": "2027-01-06T18:00:00-0800",
+   "agenda_url": "https://ens.lacity.org/ensnc/studiocitync/ensncstudiocitync824202187_01062027.pdf",
+   "calendar_url": "https://calendar.lacity.org/node/514471",
+   "cancelled": false,
+   "council": "Studio City",
+   "body": "Special Government Affairs Committee",
+   "first_seen": "2026-12-30T23:29:56+00:00"
+  },
+  "ens_202188": {
+   "id": "ens_202188",
+   "kind": "nc",
+   "title": "Studio City NC Transportation Committee Meeting",
+   "start": "2027-01-06T19:30:00-0800",
+   "agenda_url": "https://ens.lacity.org/ensnc/studiocitync/ensncstudiocitync824202188_01062027.pdf",
+   "calendar_url": "https://calendar.lacity.org/node/514476",
+   "cancelled": false,
+   "council": "Studio City",
+   "body": "Transportation Committee",
+   "refs": {
+    "cases": [],
+    "addresses": [
+     "4024 Radford Avenue",
+     "4200 Radford Avenue"
+    ],
+    "online": false,
+    "venue": "4024 Radford Avenue, Editorial 2, Room 6 Studio City, CA 91604",
+    "chars": 13311
+   },
+   "first_seen": "2026-12-30T23:29:56+00:00"
+  },
   "ens_202184": {
    "id": "ens_202184",
    "kind": "nc",
@@ -480,39 +493,48 @@
    "body": "Outreach Committee",
    "first_seen": "2026-12-29T20:57:33+00:00"
   },
-  "ens_202110": {
-   "id": "ens_202110",
+  "ens_202196": {
+   "id": "ens_202196",
    "kind": "board",
-   "title": "Board of Water and Power Commissioners Notice of Cancellation - 12-22-26",
-   "start": "2026-12-22T10:00:00-0800",
-   "agenda_url": "https://ens.lacity.org/dwp/agendas/dwpagendas202202110_12222026.pdf",
-   "calendar_url": "https://calendar.lacity.org/node/514086",
-   "cancelled": true,
-   "council": null,
-   "body": "Board of Water and Power Commissioners Notice of Cancellation",
-   "first_seen": "2026-12-24T23:05:41+00:00"
-  },
-  "ens_202115": {
-   "id": "ens_202115",
-   "kind": "board",
-   "title": "Board of Public Works Special Agenda",
-   "start": "2026-12-22T10:00:00-0800",
-   "agenda_url": "https://ens.lacity.org/bpw/agendas/bpwagendas86202115_12222026.pdf",
-   "calendar_url": "https://calendar.lacity.org/node/514106",
+   "title": "Board of Public Works Management Agenda",
+   "start": "2027-01-04T09:00:00-0800",
+   "agenda_url": "https://ens.lacity.org/bpw/agendas/bpwagendas86202196_01042027.pdf",
+   "calendar_url": "https://calendar.lacity.org/node/514521",
    "cancelled": false,
    "council": null,
-   "body": "Board of Public Works Special Agenda",
+   "body": "Board of Public Works Management Agenda",
    "refs": {
     "cases": [],
     "addresses": [
-     "3341 W 43 Place",
      "200 North Spring Street"
     ],
     "online": false,
-    "venue": "00 AM Vision Theatre 3341 W 43 Place Los Angeles, California 90008",
-    "chars": 4965
+    "venue": "200 North Spring Street Los Angeles, California 90012",
+    "chars": 2483
    },
-   "first_seen": "2026-12-24T23:05:42+00:00"
+   "first_seen": "2026-12-30T23:30:01+00:00"
+  },
+  "ens_202195": {
+   "id": "ens_202195",
+   "kind": "board",
+   "title": "Board of Public Works Agenda",
+   "start": "2027-01-04T10:00:00-0800",
+   "agenda_url": "https://ens.lacity.org/bpw/agendas/bpwagendas86202195_01042027.pdf",
+   "calendar_url": "https://calendar.lacity.org/node/514526",
+   "cancelled": false,
+   "council": null,
+   "body": "Board of Public Works Agenda",
+   "refs": {
+    "cases": [],
+    "addresses": [
+     "200 North Spring Street",
+     "669 Harris Place"
+    ],
+    "online": true,
+    "venue": "350 City Hall 200 North Spring Street Los Angeles, California 90012",
+    "chars": 92671
+   },
+   "first_seen": "2026-12-30T23:30:02+00:00"
   },
   "ens_202165": {
    "id": "ens_202165",

@@ -1,80 +1,7 @@
 {
  "source": "https://www.metro.net/wp-json/widget-for-eventbrite-api/v1/eb_events",
- "checked": "2026-12-29T20:51:41+00:00",
+ "checked": "2026-12-30T23:25:23+00:00",
  "events": {
-  "1998391025352": {
-   "id": "1998391025352",
-   "title": "Ella's Coffee Bar - Station Activation",
-   "url": "https://www.eventbrite.com/e/ellas-coffee-bar-station-activation-tickets-1998391025352",
-   "excerpt": "Ella’s Coffee Bar transforms the Wilshire/Fairfax Plaza by bringing fresh, handcrafted coffee with local flavor to our D Line riders.",
-   "start": "2026-12-29T08:00:00",
-   "end": "2026-12-29T15:00:00",
-   "first_seen": "2026-12-27T10:19:23+00:00",
-   "details": {
-    "online": false,
-    "venue": "El Monte Station",
-    "address": "3501 Santa Anita Avenue, El Monte, CA 91731, El Monte, CA",
-    "coords": [
-     -118.042278,
-     34.072023
-    ],
-    "description": "Ella’s Coffee Bar transforms the Wilshire/Fairfax Plaza by bringing fresh, handcrafted coffee with local flavor to our D Line riders.",
-    "start": "2026-12-29T08:00:00-08:00",
-    "end": "2026-12-29T15:00:00-08:00"
-   }
-  },
-  "2000526894795": {
-   "id": "2000526894795",
-   "title": "Farm Habit Farmers Market Fairfax - Station Activation",
-   "url": "https://www.eventbrite.com/e/farm-habit-farmers-market-fairfax-station-activation-tickets-2000526894795",
-   "excerpt": "The Farm Habit Farmers Market brings locally grown produce, artisan goods, and handcrafted products to the Fairfax Station every Tuesday",
-   "start": "2026-12-29T15:30:00",
-   "end": "2026-12-29T19:30:00",
-   "first_seen": "2026-12-27T10:19:23+00:00",
-   "details": {}
-  },
-  "1998388926073": {
-   "id": "1998388926073",
-   "title": "Crenshaw Coffee - Station Activation",
-   "url": "https://www.eventbrite.com/e/crenshaw-coffee-station-activation-tickets-1998388926073",
-   "excerpt": "Grab a cup of high-quality, craft coffee on the Wilshire/La Brea plaza that gives back to the community with Crenshaw Coffee.",
-   "start": "2026-12-30T07:00:00",
-   "end": "2026-12-30T11:00:00",
-   "first_seen": "2026-12-28T05:04:14+00:00",
-   "details": {
-    "online": false,
-    "venue": "Wilshire/La Brea D Line Station",
-    "address": "5301 Wilshire Boulevard, Los Angeles, CA 90036, Los Angeles, CA",
-    "coords": [
-     -118.345167,
-     34.062361
-    ],
-    "description": "Grab a cup of high-quality, craft coffee on the Wilshire/La Brea plaza that gives back to the community with Crenshaw Coffee.",
-    "start": "2026-12-30T07:00:00-08:00",
-    "end": "2026-12-30T11:00:00-08:00"
-   }
-  },
-  "1998391026355": {
-   "id": "1998391026355",
-   "title": "Ella's Coffee Bar - Station Activation",
-   "url": "https://www.eventbrite.com/e/ellas-coffee-bar-station-activation-tickets-1998391026355",
-   "excerpt": "Ella’s Coffee Bar transforms the Wilshire/Fairfax Plaza by bringing fresh, handcrafted coffee with local flavor to our D Line riders.",
-   "start": "2026-12-30T08:00:00",
-   "end": "2026-12-30T15:00:00",
-   "first_seen": "2026-12-28T23:26:06+00:00",
-   "details": {
-    "online": false,
-    "venue": "El Monte Station",
-    "address": "3501 Santa Anita Avenue, El Monte, CA 91731, El Monte, CA",
-    "coords": [
-     -118.042278,
-     34.072023
-    ],
-    "description": "Ella’s Coffee Bar transforms the Wilshire/Fairfax Plaza by bringing fresh, handcrafted coffee with local flavor to our D Line riders.",
-    "start": "2026-12-30T08:00:00-08:00",
-    "end": "2026-12-30T15:00:00-08:00"
-   }
-  },
   "1998388936103": {
    "id": "1998388936103",
    "title": "Crenshaw Coffee - Station Activation",
@@ -94,6 +21,84 @@
     "description": "Grab a cup of high-quality, craft coffee on the Wilshire/La Brea plaza that gives back to the community with Crenshaw Coffee.",
     "start": "2026-12-31T07:00:00-08:00",
     "end": "2026-12-31T11:00:00-08:00"
+   }
+  },
+  "1998391027358": {
+   "id": "1998391027358",
+   "title": "Ella's Coffee Bar - Station Activation",
+   "url": "https://www.eventbrite.com/e/ellas-coffee-bar-station-activation-tickets-1998391027358",
+   "excerpt": "Ella’s Coffee Bar transforms the Wilshire/Fairfax Plaza by bringing fresh, handcrafted coffee with local flavor to our D Line riders.",
+   "start": "2026-12-31T08:00:00",
+   "end": "2026-12-31T15:00:00",
+   "first_seen": "2026-12-30T23:25:23+00:00",
+   "details": {
+    "online": false,
+    "venue": "El Monte Station",
+    "address": "3501 Santa Anita Avenue, El Monte, CA 91731, El Monte, CA",
+    "coords": [
+     -118.042278,
+     34.072023
+    ],
+    "description": "Ella’s Coffee Bar transforms the Wilshire/Fairfax Plaza by bringing fresh, handcrafted coffee with local flavor to our D Line riders.",
+    "start": "2026-12-31T08:00:00-08:00",
+    "end": "2026-12-31T15:00:00-08:00"
+   }
+  },
+  "2006335341014": {
+   "id": "2006335341014",
+   "title": "South Bay Service Council Meeting",
+   "url": "https://www.eventbrite.com/e/south-bay-service-council-meeting-tickets-2006335341014",
+   "excerpt": "The South Bay Service Council usually meets on the first Monday of each month at 5:00 pm. You do not need a ticket to attend the meeting.",
+   "start": "2027-01-04T17:00:00",
+   "end": "2027-01-04T19:00:00",
+   "first_seen": "2026-12-30T23:25:23+00:00",
+   "details": {
+    "online": false,
+    "venue": "Residence Inn Conference Room",
+    "address": "2420 Marine Av, Redondo Beach, CA 90278, Redondo Beach, CA",
+    "coords": null,
+    "description": "The South Bay Service Council usually meets on the first Monday of each month at 5:00 pm. You do not need a ticket to attend the meeting.",
+    "start": "2027-01-04T17:00:00-08:00",
+    "end": "2027-01-04T19:00:00-08:00"
+   }
+  },
+  "1996828055467": {
+   "id": "1996828055467",
+   "title": "MetroConnect: How to Do Business with Metro Workshop 101",
+   "url": "https://www.eventbrite.com/e/metroconnect-how-to-do-business-with-metro-workshop-101-tickets-1996828055467",
+   "excerpt": "You’ve built your business with grit and passion. Now, it’s time to scale it with the region's largest transit network. Come grow with us!",
+   "start": "2027-01-05T10:00:00",
+   "end": "2027-01-05T12:00:00",
+   "first_seen": "2026-12-30T23:25:23+00:00",
+   "details": {
+    "online": true,
+    "venue": "Online",
+    "address": "",
+    "coords": null,
+    "description": "You’ve built your business with grit and passion. Now, it’s time to scale it with the region's largest transit network. Come grow with us!",
+    "start": "2027-01-05T10:00:00-08:00",
+    "end": "2027-01-05T12:00:00-08:00"
+   }
+  },
+  "2008164657549": {
+   "id": "2008164657549",
+   "title": "LIFE Program Sign-Up Event at Los Angeles General Center Clinic Pop-Up",
+   "url": "https://www.eventbrite.com/e/life-program-sign-up-event-at-los-angeles-general-center-clinic-pop-up-tickets-2008164657549",
+   "excerpt": "LIFE program participating as an exhibitor at Los Angeles General Center Clinic Pop-Up to enroll low-income riders into the LIFE program.",
+   "start": "2027-01-06T08:00:00",
+   "end": "2027-01-06T13:00:00",
+   "first_seen": "2026-12-30T23:25:23+00:00",
+   "details": {
+    "online": false,
+    "venue": "2010 Zonal Ave",
+    "address": "2010 Zonal Avenue, Los Angeles, CA 90033, Los Angeles, CA",
+    "coords": [
+     -118.20711,
+     34.060468
+    ],
+    "description": "LIFE program participating as an exhibitor at Los Angeles General Center Clinic Pop-Up to enroll low-income riders into the LIFE program.",
+    "start": "2027-01-06T08:00:00-08:00",
+    "end": "2027-01-06T13:00:00-08:00"
    }
   }
  }
