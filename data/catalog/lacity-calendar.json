@@ -1,119 +1,8 @@
 {
  "source": "https://api.lacity.org/city_calendar",
- "checked": "2026-12-30T23:30:02+00:00",
+ "checked": "2026-12-31T20:41:17+00:00",
  "notes": [],
  "meetings": {
-  "ens_202140": {
-   "id": "ens_202140",
-   "kind": "nc",
-   "title": "North Westwood NC Special Planning, Housing, and Business Committee Meeting",
-   "start": "2026-12-23T12:00:00-0800",
-   "agenda_url": "https://ens.lacity.org/ensnc/nthwestwoodnc/ensncnthwestwoodnc3565202140_12232026.pdf",
-   "calendar_url": "https://calendar.lacity.org/node/514236",
-   "cancelled": false,
-   "council": "North Westwood",
-   "body": "Special Planning, Housing, and Business Committee",
-   "refs": {
-    "cases": [],
-    "addresses": [
-     "200 N. Spring Street"
-    ],
-    "online": true,
-    "venue": "200 N. Spring Street Los Angeles, CA 90012",
-    "chars": 9570
-   },
-   "first_seen": "2026-12-24T23:05:35+00:00"
-  },
-  "ens_202141": {
-   "id": "ens_202141",
-   "kind": "nc",
-   "title": "Historic Highland Park NC Special Land Use Committee Meeting",
-   "start": "2026-12-23T17:30:00-0800",
-   "agenda_url": "https://ens.lacity.org/ensnc/highlandpark/ensnchighlandpark801202141_12232026.pdf",
-   "calendar_url": "https://calendar.lacity.org/node/514241",
-   "cancelled": false,
-   "council": "Historic Highland Park",
-   "body": "Special Land Use Committee",
-   "refs": {
-    "cases": [
-     "CPC-2026-4767-CA"
-    ],
-    "addresses": [
-     "5921 North Figueroa Street"
-    ],
-    "online": true,
-    "venue": null,
-    "chars": 9618
-   },
-   "first_seen": "2026-12-24T23:05:35+00:00"
-  },
-  "ens_202137": {
-   "id": "ens_202137",
-   "kind": "nc",
-   "title": "Downtown LA NC Special Budget & Finance Committee Meeting",
-   "start": "2026-12-23T18:00:00-0800",
-   "agenda_url": "https://ens.lacity.org/ensnc/downtownla/ensncdowntownla793202137_12232026.pdf",
-   "calendar_url": "https://calendar.lacity.org/node/514221",
-   "cancelled": false,
-   "council": "Downtown LA",
-   "body": "Special Budget & Finance Committee",
-   "first_seen": "2026-12-24T23:05:35+00:00"
-  },
-  "ens_202168": {
-   "id": "ens_202168",
-   "kind": "nc",
-   "title": "CANCELLED Downtown LA NC Special Budget & Finance Committee Meeting",
-   "start": "2026-12-23T18:00:00-0800",
-   "agenda_url": "https://ens.lacity.org/ensnc/downtownla/ensncdowntownla793202168_12232026.pdf",
-   "calendar_url": "https://calendar.lacity.org/node/514366",
-   "cancelled": true,
-   "council": "Downtown LA",
-   "body": "Special Budget & Finance Committee",
-   "first_seen": "2026-12-24T23:05:35+00:00"
-  },
-  "ens_202138": {
-   "id": "ens_202138",
-   "kind": "nc",
-   "title": "Elysian Valley Riverside NC Special Environment and Land Use Committee Meeting",
-   "start": "2026-12-23T18:30:00-0800",
-   "agenda_url": "https://ens.lacity.org/ensnc/elysianvalleyr/ensncelysianvalleyr807202138_12232026.pdf",
-   "calendar_url": "https://calendar.lacity.org/node/514226",
-   "cancelled": false,
-   "council": "Elysian Valley Riverside",
-   "body": "Special Environment and Land Use Committee",
-   "refs": {
-    "cases": [],
-    "addresses": [],
-    "online": true,
-    "venue": null,
-    "chars": 6443
-   },
-   "first_seen": "2026-12-24T23:05:36+00:00"
-  },
-  "ens_202118": {
-   "id": "ens_202118",
-   "kind": "nc",
-   "title": "Sherman Oaks NC Finance Committee Meeting",
-   "start": "2026-12-23T18:30:00-0800",
-   "agenda_url": "https://ens.lacity.org/ensnc/shermanoaksnc/ensncshermanoaksnc825202118_12232026.pdf",
-   "calendar_url": "https://calendar.lacity.org/node/514146",
-   "cancelled": false,
-   "council": "Sherman Oaks",
-   "body": "Finance Committee",
-   "first_seen": "2026-12-24T23:05:35+00:00"
-  },
-  "ens_202134": {
-   "id": "ens_202134",
-   "kind": "nc",
-   "title": "CANCELLED Valley Village NC Board of Directors Meeting",
-   "start": "2026-12-23T19:00:00-0800",
-   "agenda_url": "https://ens.lacity.org/ensnc/valleyvillagenc/ensncvalleyvillagenc2409202134_12232026.pdf",
-   "calendar_url": "https://calendar.lacity.org/node/514206",
-   "cancelled": true,
-   "council": "Valley Village",
-   "body": "Board of Directors",
-   "first_seen": "2026-12-24T23:05:36+00:00"
-  },
   "ens_202170": {
    "id": "ens_202170",
    "kind": "nc",
@@ -265,6 +154,18 @@
    },
    "first_seen": "2026-12-29T20:57:32+00:00"
   },
+  "ens_202202": {
+   "id": "ens_202202",
+   "kind": "nc",
+   "title": "North Westwood NC Special Community Health and Homelessness Committee Meeting",
+   "start": "2026-12-31T17:00:00-0800",
+   "agenda_url": "https://ens.lacity.org/ensnc/nthwestwoodnc/ensncnthwestwoodnc3565202202_12312026.pdf",
+   "calendar_url": "https://calendar.lacity.org/node/514556",
+   "cancelled": false,
+   "council": "North Westwood",
+   "body": "Special Community Health and Homelessness Committee",
+   "first_seen": "2026-12-31T20:41:09+00:00"
+  },
   "ens_202191": {
    "id": "ens_202191",
    "kind": "nc",
@@ -290,6 +191,30 @@
    },
    "first_seen": "2026-12-30T23:29:55+00:00"
   },
+  "ens_202225": {
+   "id": "ens_202225",
+   "kind": "nc",
+   "title": "Empowerment Congress West Area NDC Cannabis Committee Meeting",
+   "start": "2027-01-04T13:00:00-0800",
+   "agenda_url": "https://ens.lacity.org/ensnc/congresswest/ensnccongresswest786202225_01042027.pdf",
+   "calendar_url": "https://calendar.lacity.org/node/514666",
+   "cancelled": false,
+   "council": "Empowerment Congress West Area",
+   "body": "Cannabis Committee",
+   "first_seen": "2026-12-31T20:41:09+00:00"
+  },
+  "ens_202230": {
+   "id": "ens_202230",
+   "kind": "nc",
+   "title": "Van Nuys NC Special Joint Board and Outreach Committee Meeting",
+   "start": "2027-01-04T17:00:00-0800",
+   "agenda_url": "https://ens.lacity.org/ensnc/vannuysnc/ensncvannuysnc808202230_01042027.pdf",
+   "calendar_url": "https://calendar.lacity.org/node/514691",
+   "cancelled": false,
+   "council": "Van Nuys",
+   "body": "Special Joint Board and Outreach Committee",
+   "first_seen": "2026-12-31T20:41:09+00:00"
+  },
   "ens_202175": {
    "id": "ens_202175",
    "kind": "nc",
@@ -302,17 +227,17 @@
    "body": "Ocean Front Walk Committee",
    "first_seen": "2026-12-28T23:30:45+00:00"
   },
-  "ens_202194": {
-   "id": "ens_202194",
+  "ens_202207": {
+   "id": "ens_202207",
    "kind": "nc",
-   "title": "Empowerment Congress Southwest Area NDC Special Executive Committee Meeting",
+   "title": "Hollywood United NC Outreach Committee Meeting",
    "start": "2027-01-04T18:30:00-0800",
-   "agenda_url": "https://ens.lacity.org/ensnc/congressswest/ensnccongressswest784202194_01042027.pdf",
-   "calendar_url": "https://calendar.lacity.org/node/514511",
+   "agenda_url": "https://ens.lacity.org/ensnc/hollywoodunited/ensnchollywoodunited822202207_01042027.pdf",
+   "calendar_url": "https://calendar.lacity.org/node/514566",
    "cancelled": false,
-   "council": "Empowerment Congress Southwest Area",
-   "body": "Special Executive Committee",
-   "first_seen": "2026-12-30T23:29:55+00:00"
+   "council": "Hollywood United",
+   "body": "Outreach Committee",
+   "first_seen": "2026-12-31T20:41:09+00:00"
   },
   "ens_202197": {
    "id": "ens_202197",
@@ -324,6 +249,18 @@
    "cancelled": false,
    "council": "Northridge South",
    "body": "Board of Directors and Executive Board Committee Agenda Preparation",
+   "first_seen": "2026-12-30T23:29:55+00:00"
+  },
+  "ens_202194": {
+   "id": "ens_202194",
+   "kind": "nc",
+   "title": "Empowerment Congress Southwest Area NDC Special Executive Committee Meeting",
+   "start": "2027-01-04T18:30:00-0800",
+   "agenda_url": "https://ens.lacity.org/ensnc/congressswest/ensnccongressswest784202194_01042027.pdf",
+   "calendar_url": "https://calendar.lacity.org/node/514511",
+   "cancelled": false,
+   "council": "Empowerment Congress Southwest Area",
+   "body": "Special Executive Committee",
    "first_seen": "2026-12-30T23:29:55+00:00"
   },
   "ens_202179": {
@@ -390,6 +327,54 @@
    "body": "Public Safety Committee",
    "first_seen": "2026-12-30T23:29:55+00:00"
   },
+  "ens_202199": {
+   "id": "ens_202199",
+   "kind": "nc",
+   "title": "Encino NC Outreach Committee Meeting",
+   "start": "2027-01-04T19:00:00-0800",
+   "agenda_url": "https://ens.lacity.org/ensnc/encinocc/ensncencinocc818202199_12042027.pdf",
+   "calendar_url": "https://calendar.lacity.org/node/514541",
+   "cancelled": false,
+   "council": "Encino",
+   "body": "Outreach Committee",
+   "first_seen": "2026-12-31T20:41:09+00:00"
+  },
+  "ens_202208": {
+   "id": "ens_202208",
+   "kind": "nc",
+   "title": "Los Feliz NC Cultural Affairs Committee Meeting",
+   "start": "2027-01-04T19:30:00-0800",
+   "agenda_url": "https://ens.lacity.org/ensnc/griffithparknc/ensncgriffithparknc803202208_01042027.pdf",
+   "calendar_url": "https://calendar.lacity.org/node/514581",
+   "cancelled": false,
+   "council": "Los Feliz",
+   "body": "Cultural Affairs Committee",
+   "first_seen": "2026-12-31T20:41:09+00:00"
+  },
+  "ens_202231": {
+   "id": "ens_202231",
+   "kind": "nc",
+   "title": "Van Nuys NC Budget and Finance Committee Meeting",
+   "start": "2027-01-05T18:00:00-0800",
+   "agenda_url": "https://ens.lacity.org/ensnc/vannuysnc/ensncvannuysnc808202231_01052027.pdf",
+   "calendar_url": "https://calendar.lacity.org/node/514696",
+   "cancelled": false,
+   "council": "Van Nuys",
+   "body": "Budget and Finance Committee",
+   "first_seen": "2026-12-31T20:41:09+00:00"
+  },
+  "ens_202232": {
+   "id": "ens_202232",
+   "kind": "nc",
+   "title": "Van Nuys NC Executive Committee Meeting",
+   "start": "2027-01-05T18:15:00-0800",
+   "agenda_url": "https://ens.lacity.org/ensnc/vannuysnc/ensncvannuysnc808202232_01052027.pdf",
+   "calendar_url": "https://calendar.lacity.org/node/514701",
+   "cancelled": false,
+   "council": "Van Nuys",
+   "body": "Executive Committee",
+   "first_seen": "2026-12-31T20:41:09+00:00"
+  },
   "ens_202178": {
    "id": "ens_202178",
    "kind": "nc",
@@ -425,6 +410,41 @@
    "body": "Special Joint Board and Events Committee",
    "first_seen": "2026-12-30T23:29:55+00:00"
   },
+  "ens_202226": {
+   "id": "ens_202226",
+   "kind": "nc",
+   "title": "Empowerment Congress West Area NDC Executive Committee Meeting",
+   "start": "2027-01-05T18:30:00-0800",
+   "agenda_url": "https://ens.lacity.org/ensnc/congresswest/ensnccongresswest786202226_01052027.pdf",
+   "calendar_url": "https://calendar.lacity.org/node/514671",
+   "cancelled": false,
+   "council": "Empowerment Congress West Area",
+   "body": "Executive Committee",
+   "first_seen": "2026-12-31T20:41:09+00:00"
+  },
+  "ens_202228": {
+   "id": "ens_202228",
+   "kind": "nc",
+   "title": "Central San Pedro NC Joint Planning and Land Use and Port Committee Meeting",
+   "start": "2027-01-05T18:30:00-0800",
+   "agenda_url": "https://ens.lacity.org/ensnc/censanperdro/ensnccensanperdro851202228_01052027.pdf",
+   "calendar_url": "https://calendar.lacity.org/node/514676",
+   "cancelled": false,
+   "council": "Central San Pedro",
+   "body": "Joint Planning and Land Use and Port Committee",
+   "refs": {
+    "cases": [],
+    "addresses": [
+     "1840 S. Gaffey Street",
+     "643 S. Pacific Ave",
+     "1840 S Gaffey Street"
+    ],
+    "online": true,
+    "venue": "1840 S. Gaffey Street, Box 212, San Pedro, CA 90731",
+    "chars": 9736
+   },
+   "first_seen": "2026-12-31T20:41:10+00:00"
+  },
   "ens_202192": {
    "id": "ens_202192",
    "kind": "nc",
@@ -459,6 +479,76 @@
    "body": "Special Government Affairs Committee",
    "first_seen": "2026-12-30T23:29:56+00:00"
   },
+  "ens_202209": {
+   "id": "ens_202209",
+   "kind": "nc",
+   "title": "LA-32 NC General Board Meeting",
+   "start": "2027-01-06T18:00:00-0800",
+   "agenda_url": "https://ens.lacity.org/ensnc/lathirtytwonc/ensnclathirtytwonc800202209_01062027.pdf",
+   "calendar_url": "https://calendar.lacity.org/node/514616",
+   "cancelled": false,
+   "council": "LA-32",
+   "body": "General Board",
+   "refs": {
+    "cases": [],
+    "addresses": [
+     "4818 Klamath Place"
+    ],
+    "online": false,
+    "venue": "4818 Klamath Place Los Angeles, CA 90032",
+    "chars": 8284
+   },
+   "first_seen": "2026-12-31T20:41:10+00:00"
+  },
+  "ens_202229": {
+   "id": "ens_202229",
+   "kind": "nc",
+   "title": "Central San Pedro NC Bylaws and Standing Rules Committee Meeting",
+   "start": "2027-01-06T18:30:00-0800",
+   "agenda_url": "https://ens.lacity.org/ensnc/censanperdro/ensnccensanperdro851202229_01062027.pdf",
+   "calendar_url": "https://calendar.lacity.org/node/514681",
+   "cancelled": false,
+   "council": "Central San Pedro",
+   "body": "Bylaws and Standing Rules Committee",
+   "first_seen": "2026-12-31T20:41:10+00:00"
+  },
+  "ens_202200": {
+   "id": "ens_202200",
+   "kind": "nc",
+   "title": "South Robertson NC Special Elections Committee Meeting",
+   "start": "2027-01-06T19:00:00-0800",
+   "agenda_url": "https://ens.lacity.org/ensnc/southrobertson/ensncsouthrobertson809202200_01062027.pdf",
+   "calendar_url": "https://calendar.lacity.org/node/514546",
+   "cancelled": false,
+   "council": "South Robertson",
+   "body": "Special Elections Committee",
+   "first_seen": "2026-12-31T20:41:10+00:00"
+  },
+  "ens_202227": {
+   "id": "ens_202227",
+   "kind": "nc",
+   "title": "Silver Lake NC Governing Board Meeting",
+   "start": "2027-01-06T19:00:00-0800",
+   "agenda_url": "https://ens.lacity.org/ensnc/silverlakenc/ensncsilverlakenc833202227_01062027.pdf",
+   "calendar_url": "https://calendar.lacity.org/node/514686",
+   "cancelled": false,
+   "council": "Silver Lake",
+   "body": "Governing Board",
+   "refs": {
+    "cases": [],
+    "addresses": [
+     "200 N. Spring Street",
+     "1110 Bates Ave",
+     "1850 W Silver Lake Dr",
+     "650 Micheltorena St",
+     "3828 W Sunset Blvd"
+    ],
+    "online": false,
+    "venue": "200 N. Spring Street Los Angeles, CA 90012",
+    "chars": 22825
+   },
+   "first_seen": "2026-12-31T20:41:11+00:00"
+  },
   "ens_202188": {
    "id": "ens_202188",
    "kind": "nc",
@@ -480,6 +570,29 @@
     "chars": 13311
    },
    "first_seen": "2026-12-30T23:29:56+00:00"
+  },
+  "ens_202206": {
+   "id": "ens_202206",
+   "kind": "nc",
+   "title": "Hollywood United NC Planning and Land Use Management Committee Meeting",
+   "start": "2027-01-07T18:30:00-0800",
+   "agenda_url": "https://ens.lacity.org/ensnc/hollywoodunited/ensnchollywoodunited822202206_01072027.pdf",
+   "calendar_url": "https://calendar.lacity.org/node/514576",
+   "cancelled": false,
+   "council": "Hollywood United",
+   "body": "Planning and Land Use Management Committee",
+   "refs": {
+    "cases": [
+     "ZA-2016-2412-CUB-PA1"
+    ],
+    "addresses": [
+     "6233 Hollywood Boulevard"
+    ],
+    "online": true,
+    "venue": null,
+    "chars": 10260
+   },
+   "first_seen": "2026-12-31T20:41:12+00:00"
   },
   "ens_202184": {
    "id": "ens_202184",
@@ -535,6 +648,40 @@
     "chars": 92671
    },
    "first_seen": "2026-12-30T23:30:02+00:00"
+  },
+  "ens_202198": {
+   "id": "ens_202198",
+   "kind": "board",
+   "title": "Board of Public Works Agenda",
+   "start": "2027-01-06T10:00:00-0800",
+   "agenda_url": "https://ens.lacity.org/bpw/agendas/bpwagendas86202198_01062027.pdf",
+   "calendar_url": "https://calendar.lacity.org/node/514536",
+   "cancelled": false,
+   "council": null,
+   "body": "Board of Public Works Agenda",
+   "refs": {
+    "cases": [],
+    "addresses": [
+     "200 North Spring Street",
+     "669 Harris Place"
+    ],
+    "online": true,
+    "venue": "350 City Hall 200 North Spring Street Los Angeles, California 90012",
+    "chars": 51791
+   },
+   "first_seen": "2026-12-31T20:41:17+00:00"
+  },
+  "ens_202205": {
+   "id": "ens_202205",
+   "kind": "board",
+   "title": "Recreation and Parks: January 7, 2027 Meeting Agenda",
+   "start": "2027-01-07T09:30:00-0800",
+   "agenda_url": "https://ens.lacity.org/rap/agenda/rapagenda311202205_01072027.pdf",
+   "calendar_url": "https://calendar.lacity.org/node/514571",
+   "cancelled": false,
+   "council": null,
+   "body": "Recreation and Parks: January 7, 2027 Meeting Agenda",
+   "first_seen": "2026-12-31T20:41:17+00:00"
   },
   "ens_202165": {
    "id": "ens_202165",
