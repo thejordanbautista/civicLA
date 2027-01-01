@@ -200,9 +200,10 @@
     "2026-12-24 review: 2026-12-23 job's 3 changed checked against the catalog git diff only (source unreachable). start dates flap: WWD2900055 start empty on 12-22, back to 2027-08-26 on 12-23; SWQ0000010 start 2027-10-01 -> empty. TSM0010252 start/end/milestones moved together (+2 to +4 days), consistent. Consider holding an empty start for a day before treating it as a change.",
     "2026-12-29 review: 2026-12-28 23:30 job again lists SWQ0000010 and WWD2900055 'start' changed (4th time since 12-23), but lacounty-pw.json itself did not change in that commit (only 'checked'). The change detector is comparing against something other than the catalog (ledger?) and re-reports the same flap. Unconfirmed at the source (dpw.gis.lacounty.gov blocked from review run).",
     "2026-12-30 review: 2026-12-29 20:50 UTC job. Correction to the 12-29 note: the catalog does flap. History of start: SWQ0000010 None (12-28 05:25) -> 2027-10-01 (12-28 23:30) -> None (12-29); WWD2900055 2027-08-26 -> None -> 2027-08-26. The two always swap together, so the importer probably merges records from layers 3/4/5 (or duplicate rows) where one has an empty start and the last one read wins. Fix: prefer a non-empty value when merging. WWD2900065 budget_total 7,623,839 -> 7,627,839 (+4,000), still below budget 7,694,719. New TDSM000373 (Glengarry Ave speed cushions, Construction, budget $31K) is plausible. Not confirmed at the source (dpw.gis.lacounty.gov blocked from review run).",
-    "2026-12-31 review: 2026-12-30 job. SWQ0000010 start None -> 2027-10-01 and WWD2900055 start 2027-08-26 -> None: the same layer-merge flap, 5th swap. SWQ0000032 (Marina del Rey Back Basins) end 2026-12-31 -> 2027-03-01 with a milestones change: a plausible schedule extension on the day the old end date arrives. Not confirmed at the source."
+    "2026-12-31 review: 2026-12-30 job. SWQ0000010 start None -> 2027-10-01 and WWD2900055 start 2027-08-26 -> None: the same layer-merge flap, 5th swap. SWQ0000032 (Marina del Rey Back Basins) end 2026-12-31 -> 2027-03-01 with a milestones change: a plausible schedule extension on the day the old end date arrives. Not confirmed at the source.",
+    "2027-01-01 review: 2026-12-31 job's 2 'changed' (SWQ0000010 start 2027-10-01 -> empty, WWD2900055 start empty -> 2027-08-26) are the same layer-merge flap (6th swap), confirmed in the catalog diff. Not a source change; dpw.gis.lacounty.gov still blocked from the review run."
    ],
-   "checked": "2026-12-31"
+   "checked": "2027-01-01"
   },
   {
    "id": "caltrans-shopp",
@@ -397,9 +398,10 @@
     "2026-12-23 review: 2026-12-22 job's 1 new / 1 missing is a daily 'Crenshaw Coffee - Station Activation' (12/22 aged out, 12/23 added). Consistent; not confirmed at the source.",
     "2026-12-24 review: 2026-12-23 job's 4 new / 4 missing are daily 'Ella's Coffee Bar' and 'Crenshaw Coffee' station activations rolling forward, plus 2 ended events (LIFE sign-up, Farm Habit market). Consistent; not confirmed at the source. Feed still holds a past event (Virtual Listening Session 2026-12-03).",
     "2026-12-29 review: 1 new (Ella's Coffee Bar station activation) / 1 missing (Crenshaw Coffee 12/28, start 2026-12-28 07:00, ended) are the daily station activations rolling forward. Job is right per catalog diff.",
-    "2026-12-30 review: 1 new (Crenshaw Coffee station activation) / 1 missing (previous day's Crenshaw Coffee) are the daily activations rolling forward. Consistent with the catalog diff."
+    "2026-12-30 review: 1 new (Crenshaw Coffee station activation) / 1 missing (previous day's Crenshaw Coffee) are the daily activations rolling forward. Consistent with the catalog diff.",
+    "2027-01-01 review: 1 new (LIFE sign-up, Food Pantry El Monte) / 1 missing (Crenshaw Coffee station activation, past). Consistent; not confirmed at the source."
    ],
-   "checked": "2026-12-30"
+   "checked": "2027-01-01"
   },
   {
    "id": "lacity-eir",
@@ -594,8 +596,8 @@
    "access": {
     "github_actions": "403 for metro (2026-12-20 status.json), even with Accept: application/json; likely the runner's IP",
     "browser": "ok, no key (tested 2026-12-17/18 for metro, octa, lacounty, lacdrp, sanbernardino)",
-    "review_task_shell": "blocked by the workspace proxy (re-tested 2026-12-31)",
-    "review_task_webfetch": "blocked: permission timeout in scheduled run (2026-12-31, metro.net)",
+    "review_task_shell": "blocked by the workspace proxy (re-tested 2027-01-01)",
+    "review_task_webfetch": "timed out waiting for permission (2027-01-01)",
     "review_task_browser": "no browser tools in the scheduled session (2026-12-25 to 2026-12-31)"
    },
    "fields": [
@@ -621,9 +623,10 @@
     "legistar-<client>.json not written by the review run since 2026-12-19: no browser in the scheduled session and the proxy blocks webapi.legistar.com.",
     "2026-12-29: still no browser, proxy and WebFetch blocked; legistar-<client>.json not written (11th day).",
     "2026-12-30: still no browser, proxy and WebFetch blocked; legistar-<client>.json not written (12th day).",
-    "2026-12-31: still no browser, proxy and WebFetch blocked; legistar-<client>.json not written (13th day)."
+    "2026-12-31: still no browser, proxy and WebFetch blocked; legistar-<client>.json not written (13th day).",
+    "2027-01-01 review: still no browser tools in the scheduled session; proxy refuses webapi.legistar.com and WebFetch timed out (PROVENANCE_REQUIRED). legistar-<client>.json not written (14th day)."
    ],
-   "checked": "2026-12-31"
+   "checked": "2027-01-01"
   },
   {
    "id": "ceqanet",
@@ -857,14 +860,15 @@
     "parcel"
    ],
    "freshness_signal": "new case@date row, or a changed notice link",
-   "checked": "2026-12-30",
+   "checked": "2027-01-01",
    "access": {
     "github_actions": "ok",
     "review_task_shell": "blocked by the workspace proxy for planning.lacity.gov (re-tested 2026-12-30)"
    },
    "known_gaps": [
     "2026-12-24 review: 32 case hearings (12 upcoming), 44 kept. Not confirmed at the source (unreachable from the review run). CPC and South Valley APC on 2026-12-24 are marked cancelled.",
-    "2026-12-30 review: 7 new Zoning Administrator hearings 2027-01-19 to 01-28 (ZA-2026-856-CU2, ZA-2026-15-CU2, ZA-2025-2164-CU1-DRB-SPPC-MSP, ZA-2026-1069-CUB, ZA-2026-2043-CUB, ZA-2026-3966-CUB, ZA-2026-2226-CUW). changes.json gives them no title. Not confirmed at the source (planning.lacity.gov blocked)."
+    "2026-12-30 review: 7 new Zoning Administrator hearings 2027-01-19 to 01-28 (ZA-2026-856-CU2, ZA-2026-15-CU2, ZA-2025-2164-CU1-DRB-SPPC-MSP, ZA-2026-1069-CUB, ZA-2026-2043-CUB, ZA-2026-3966-CUB, ZA-2026-2226-CUW). changes.json gives them no title. Not confirmed at the source (planning.lacity.gov blocked).",
+    "2027-01-01 review: 7 'missing' are 2026-12-16 hearings aging out of the window (past), not removals. Not confirmed at the source (planning.lacity.gov blocked)."
    ]
   },
   {
@@ -1059,7 +1063,7 @@
     "refs.cases",
     "refs.addresses"
    ],
-   "checked": "2026-12-30",
+   "checked": "2027-01-01",
    "access": {
     "github_actions": "ok",
     "review_task_shell": "blocked by the workspace proxy for ens.lacity.org and api.lacity.org (re-tested 2026-12-30)"
@@ -1068,7 +1072,8 @@
     "2026-12-24 review: the job's 21 'changed' items (all lacity-calendar, fields _all) are parser fixes, not source changes: refs held the error \"'str' object has no attribute 'finditer'\" until the retry fix (b17cd08) filled addresses and venues. Expect a one-time burst like this after importer fixes.",
     "2026-12-26 review: the 2 'missing' items (ens_202074, ens_202089, Board of Public Works 12/18/2026) are past meetings that aged out of the calendar window, not removals. Checked against the catalog diff only (ens.lacity.org not reachable from the review run).",
     "2026-12-29 review: 3 new NC meetings (Valley Village special board 12/29, Venice Ocean Front Walk committee 1/4, Granada Hills North board 1/5) are consistent with the catalog; agenda PDFs not opened (ens.lacity.org blocked from review run).",
-    "2026-12-30 review: 5 new (Zapata-King special board 12/30, Olympic Park board 1/4 plus a CORRECTED copy, Studio City outreach 1/4, CANCELLED Chatsworth outreach 1/18) and 11 missing (all 12/21/2026 agendas, aged out). The CORRECTED Olympic Park agenda (ens_202183) duplicates ens_202179; the site may list the meeting twice. Cancelled meeting arrives as a 'new' item; check the site marks it cancelled."
+    "2026-12-30 review: 5 new (Zapata-King special board 12/30, Olympic Park board 1/4 plus a CORRECTED copy, Studio City outreach 1/4, CANCELLED Chatsworth outreach 1/18) and 11 missing (all 12/21/2026 agendas, aged out). The CORRECTED Olympic Park agenda (ens_202183) duplicates ens_202179; the site may list the meeting twice. Cancelled meeting arrives as a 'new' item; check the site marks it cancelled.",
+    "2027-01-01 review: 17 new NC/board meetings 2026-12-31 to 2027-01-07 and 7 missing past meetings; consistent with catalog. One 'new' (North Westwood NC, 12/31 5 PM) was posted the same day. Not confirmed at the source."
    ]
   },
   {
