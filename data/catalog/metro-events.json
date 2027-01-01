@@ -1,26 +1,26 @@
 {
  "source": "https://www.metro.net/wp-json/widget-for-eventbrite-api/v1/eb_events",
- "checked": "2026-12-31T20:36:41+00:00",
+ "checked": "2027-01-01T20:55:13+00:00",
  "events": {
-  "1998391027358": {
-   "id": "1998391027358",
-   "title": "Ella's Coffee Bar - Station Activation",
-   "url": "https://www.eventbrite.com/e/ellas-coffee-bar-station-activation-tickets-1998391027358",
-   "excerpt": "Ella’s Coffee Bar transforms the Wilshire/Fairfax Plaza by bringing fresh, handcrafted coffee with local flavor to our D Line riders.",
-   "start": "2026-12-31T08:00:00",
-   "end": "2026-12-31T15:00:00",
-   "first_seen": "2026-12-30T23:25:23+00:00",
+  "2008289624328": {
+   "id": "2008289624328",
+   "title": "LIFE Program Sign-Up Event at Building Lives LLC Pop-up",
+   "url": "https://www.eventbrite.com/e/life-program-sign-up-event-at-building-lives-llc-pop-up-tickets-2008289624328",
+   "excerpt": "LIFE program participating as an exhibitor at Building Lives LLC Pop-up to enroll low-income riders into the LIFE program.",
+   "start": "2027-01-04T09:00:00",
+   "end": "2027-01-04T12:00:00",
+   "first_seen": "2027-01-01T20:55:13+00:00",
    "details": {
     "online": false,
-    "venue": "El Monte Station",
-    "address": "3501 Santa Anita Avenue, El Monte, CA 91731, El Monte, CA",
+    "venue": "1040 Irolo St",
+    "address": "1040 Irolo Street, Los Angeles, CA 90006, Los Angeles, CA",
     "coords": [
-     -118.042278,
-     34.072023
+     -118.300955,
+     34.051893
     ],
-    "description": "Ella’s Coffee Bar transforms the Wilshire/Fairfax Plaza by bringing fresh, handcrafted coffee with local flavor to our D Line riders.",
-    "start": "2026-12-31T08:00:00-08:00",
-    "end": "2026-12-31T15:00:00-08:00"
+    "description": "LIFE program participating as an exhibitor at Building Lives LLC Pop-up to enroll low-income riders into the LIFE program.",
+    "start": "2027-01-04T09:00:00-08:00",
+    "end": "2027-01-04T12:00:00-08:00"
    }
   },
   "2006335341014": {

@@ -1,20 +1,8 @@
 {
  "source": "https://api.lacity.org/city_calendar",
- "checked": "2026-12-31T20:41:17+00:00",
+ "checked": "2027-01-01T20:59:11+00:00",
  "notes": [],
  "meetings": {
-  "ens_202170": {
-   "id": "ens_202170",
-   "kind": "nc",
-   "title": "North Westwood NC Special Community Health & Homelessness Committee Meeting",
-   "start": "2026-12-24T16:30:00-0800",
-   "agenda_url": "https://ens.lacity.org/ensnc/nthwestwoodnc/ensncnthwestwoodnc3565202170_12242026.pdf",
-   "calendar_url": "https://calendar.lacity.org/node/514376",
-   "cancelled": false,
-   "council": "North Westwood",
-   "body": "Special Community Health & Homelessness Committee",
-   "first_seen": "2026-12-24T23:05:36+00:00"
-  },
   "ens_202171": {
    "id": "ens_202171",
    "kind": "nc",
@@ -191,6 +179,18 @@
    },
    "first_seen": "2026-12-30T23:29:55+00:00"
   },
+  "ens_202233": {
+   "id": "ens_202233",
+   "kind": "nc",
+   "title": "Northridge East NC Special Joint Board and Executive Committee Meeting",
+   "start": "2027-01-03T15:30:00-0800",
+   "agenda_url": "https://ens.lacity.org/ensnc/northridgeastnc/ensncnorthridgeastnc2413202233_01032027.pdf",
+   "calendar_url": "https://calendar.lacity.org/node/514706",
+   "cancelled": false,
+   "council": "Northridge East",
+   "body": "Special Joint Board and Executive Committee",
+   "first_seen": "2027-01-01T20:59:08+00:00"
+  },
   "ens_202225": {
    "id": "ens_202225",
    "kind": "nc",
@@ -227,18 +227,6 @@
    "body": "Ocean Front Walk Committee",
    "first_seen": "2026-12-28T23:30:45+00:00"
   },
-  "ens_202207": {
-   "id": "ens_202207",
-   "kind": "nc",
-   "title": "Hollywood United NC Outreach Committee Meeting",
-   "start": "2027-01-04T18:30:00-0800",
-   "agenda_url": "https://ens.lacity.org/ensnc/hollywoodunited/ensnchollywoodunited822202207_01042027.pdf",
-   "calendar_url": "https://calendar.lacity.org/node/514566",
-   "cancelled": false,
-   "council": "Hollywood United",
-   "body": "Outreach Committee",
-   "first_seen": "2026-12-31T20:41:09+00:00"
-  },
   "ens_202197": {
    "id": "ens_202197",
    "kind": "nc",
@@ -263,24 +251,17 @@
    "body": "Special Executive Committee",
    "first_seen": "2026-12-30T23:29:55+00:00"
   },
-  "ens_202179": {
-   "id": "ens_202179",
+  "ens_202207": {
+   "id": "ens_202207",
    "kind": "nc",
-   "title": "Olympic Park NC Regular Board Meeting",
-   "start": "2027-01-04T19:00:00-0800",
-   "agenda_url": "https://ens.lacity.org/ensnc/olympicpark/ensncolympicpark1023202179_01042027.pdf",
-   "calendar_url": "https://calendar.lacity.org/node/514431",
+   "title": "Hollywood United NC Outreach Committee Meeting",
+   "start": "2027-01-04T18:30:00-0800",
+   "agenda_url": "https://ens.lacity.org/ensnc/hollywoodunited/ensnchollywoodunited822202207_01042027.pdf",
+   "calendar_url": "https://calendar.lacity.org/node/514566",
    "cancelled": false,
-   "council": "Olympic Park",
-   "body": "Regular Board",
-   "refs": {
-    "cases": [],
-    "addresses": [],
-    "online": true,
-    "venue": null,
-    "chars": 9121
-   },
-   "first_seen": "2026-12-29T20:57:33+00:00"
+   "council": "Hollywood United",
+   "body": "Outreach Committee",
+   "first_seen": "2026-12-31T20:41:09+00:00"
   },
   "ens_202180": {
    "id": "ens_202180",
@@ -339,6 +320,25 @@
    "body": "Outreach Committee",
    "first_seen": "2026-12-31T20:41:09+00:00"
   },
+  "ens_202179": {
+   "id": "ens_202179",
+   "kind": "nc",
+   "title": "Olympic Park NC Regular Board Meeting",
+   "start": "2027-01-04T19:00:00-0800",
+   "agenda_url": "https://ens.lacity.org/ensnc/olympicpark/ensncolympicpark1023202179_01042027.pdf",
+   "calendar_url": "https://calendar.lacity.org/node/514431",
+   "cancelled": false,
+   "council": "Olympic Park",
+   "body": "Regular Board",
+   "refs": {
+    "cases": [],
+    "addresses": [],
+    "online": true,
+    "venue": null,
+    "chars": 9121
+   },
+   "first_seen": "2026-12-29T20:57:33+00:00"
+  },
   "ens_202208": {
    "id": "ens_202208",
    "kind": "nc",
@@ -374,29 +374,6 @@
    "council": "Van Nuys",
    "body": "Executive Committee",
    "first_seen": "2026-12-31T20:41:09+00:00"
-  },
-  "ens_202178": {
-   "id": "ens_202178",
-   "kind": "nc",
-   "title": "Granada Hills North NC General Board Meeting",
-   "start": "2027-01-05T18:30:00-0800",
-   "agenda_url": "https://ens.lacity.org/ensnc/granadahillsnor/ensncgranadahillsnor812202178_01052027.pdf",
-   "calendar_url": "https://calendar.lacity.org/node/514421",
-   "cancelled": false,
-   "council": "Granada Hills North",
-   "body": "General Board",
-   "refs": {
-    "cases": [],
-    "addresses": [
-     "16911 SF Mission Blvd",
-     "11767 Shoshone Avenue",
-     "17200 Van Gogh St"
-    ],
-    "online": false,
-    "venue": "16911 SF Mission Blvd PMB 137 Granada Hills, CA 91344",
-    "chars": 8063
-   },
-   "first_seen": "2026-12-28T23:30:46+00:00"
   },
   "ens_202189": {
    "id": "ens_202189",
@@ -445,6 +422,29 @@
    },
    "first_seen": "2026-12-31T20:41:10+00:00"
   },
+  "ens_202178": {
+   "id": "ens_202178",
+   "kind": "nc",
+   "title": "Granada Hills North NC General Board Meeting",
+   "start": "2027-01-05T18:30:00-0800",
+   "agenda_url": "https://ens.lacity.org/ensnc/granadahillsnor/ensncgranadahillsnor812202178_01052027.pdf",
+   "calendar_url": "https://calendar.lacity.org/node/514421",
+   "cancelled": false,
+   "council": "Granada Hills North",
+   "body": "General Board",
+   "refs": {
+    "cases": [],
+    "addresses": [
+     "16911 SF Mission Blvd",
+     "11767 Shoshone Avenue",
+     "17200 Van Gogh St"
+    ],
+    "online": false,
+    "venue": "16911 SF Mission Blvd PMB 137 Granada Hills, CA 91344",
+    "chars": 8063
+   },
+   "first_seen": "2026-12-28T23:30:46+00:00"
+  },
   "ens_202192": {
    "id": "ens_202192",
    "kind": "nc",
@@ -467,18 +467,6 @@
    },
    "first_seen": "2026-12-30T23:29:56+00:00"
   },
-  "ens_202187": {
-   "id": "ens_202187",
-   "kind": "nc",
-   "title": "Studio City NC Special Government Affairs Committee Meeting",
-   "start": "2027-01-06T18:00:00-0800",
-   "agenda_url": "https://ens.lacity.org/ensnc/studiocitync/ensncstudiocitync824202187_01062027.pdf",
-   "calendar_url": "https://calendar.lacity.org/node/514471",
-   "cancelled": false,
-   "council": "Studio City",
-   "body": "Special Government Affairs Committee",
-   "first_seen": "2026-12-30T23:29:56+00:00"
-  },
   "ens_202209": {
    "id": "ens_202209",
    "kind": "nc",
@@ -499,6 +487,18 @@
     "chars": 8284
    },
    "first_seen": "2026-12-31T20:41:10+00:00"
+  },
+  "ens_202187": {
+   "id": "ens_202187",
+   "kind": "nc",
+   "title": "Studio City NC Special Government Affairs Committee Meeting",
+   "start": "2027-01-06T18:00:00-0800",
+   "agenda_url": "https://ens.lacity.org/ensnc/studiocitync/ensncstudiocitync824202187_01062027.pdf",
+   "calendar_url": "https://calendar.lacity.org/node/514471",
+   "cancelled": false,
+   "council": "Studio City",
+   "body": "Special Government Affairs Committee",
+   "first_seen": "2026-12-30T23:29:56+00:00"
   },
   "ens_202229": {
    "id": "ens_202229",
@@ -694,6 +694,18 @@
    "council": null,
    "body": "Board of Airport Commissioners Regular Meeting",
    "first_seen": "2026-12-24T23:05:42+00:00"
+  },
+  "ens_202235": {
+   "id": "ens_202235",
+   "kind": "board",
+   "title": "Recreation and Parks: January 7, 2027 Facility Repair & Maintenance Agenda",
+   "start": "2027-01-07T10:30:00-0800",
+   "agenda_url": "https://ens.lacity.org/rap/frtf_agendas/rapfrtf_agendas3242202235_01072026.pdf",
+   "calendar_url": "https://calendar.lacity.org/node/514716",
+   "cancelled": false,
+   "council": null,
+   "body": "Recreation and Parks: January 7, 2027 Facility Repair & Maintenance Agenda",
+   "first_seen": "2027-01-01T20:59:11+00:00"
   }
  }
 }

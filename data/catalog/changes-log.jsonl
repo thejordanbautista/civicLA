@@ -654,3 +654,15 @@
 {"at": "2026-12-31T20:41:20+00:00", "source": "lacity-calendar", "id": "ens_202138", "kind": "missing", "fields": [], "url": "https://ens.lacity.org/ensnc/elysianvalleyr/ensncelysianvalleyr807202138_12232026.pdf"}
 {"at": "2026-12-31T20:41:20+00:00", "source": "lacity-calendar", "id": "ens_202118", "kind": "missing", "fields": [], "url": "https://ens.lacity.org/ensnc/shermanoaksnc/ensncshermanoaksnc825202118_12232026.pdf"}
 {"at": "2026-12-31T20:41:20+00:00", "source": "lacity-calendar", "id": "ens_202134", "kind": "missing", "fields": [], "url": "https://ens.lacity.org/ensnc/valleyvillagenc/ensncvalleyvillagenc2409202134_12232026.pdf"}
+{"at": "2027-01-01T20:59:19+00:00", "source": "lacounty-pw", "id": "SWQ0000010", "kind": "changed", "fields": ["start"], "url": null, "title": "Bassett High School Stormwater Capture"}
+{"at": "2027-01-01T20:59:19+00:00", "source": "lacounty-pw", "id": "WWD2900055", "kind": "changed", "fields": ["start"], "url": null, "title": "District 29 Creek Crossings Repairs"}
+{"at": "2027-01-01T20:59:19+00:00", "source": "lacounty-pw", "id": "WWD2900065", "kind": "changed", "fields": ["costs"], "url": null, "title": "Upper Encinal Tank Improvement"}
+{"at": "2027-01-01T20:59:19+00:00", "source": "metro-events", "id": "2008289624328", "kind": "new", "fields": [], "url": "https://www.eventbrite.com/e/life-program-sign-up-event-at-building-lives-llc-pop-up-tickets-2008289624328", "title": "LIFE Program Sign-Up Event at Building Lives LLC Pop-up"}
+{"at": "2027-01-01T20:59:19+00:00", "source": "metro-events", "id": "1998391027358", "kind": "missing", "fields": [], "url": "https://www.eventbrite.com/e/ellas-coffee-bar-station-activation-tickets-1998391027358"}
+{"at": "2027-01-01T20:59:19+00:00", "source": "lacity-hearings", "id": "DIR-2026-3952-ADJ@2026-12-21", "kind": "missing", "fields": [], "url": null}
+{"at": "2027-01-01T20:59:19+00:00", "source": "lacity-hearings", "id": "DIR-2026-4680-CDP-SPPC-MEL@2026-12-21", "kind": "missing", "fields": [], "url": null}
+{"at": "2027-01-01T20:59:19+00:00", "source": "lacity-hearings", "id": "DIR-2021-1460-RV-PA2@2026-12-17", "kind": "missing", "fields": [], "url": "https://planning.lacity.gov/dcpapi2/meetings/document/81622"}
+{"at": "2027-01-01T20:59:19+00:00", "source": "lacounty-bos", "id": "2027-07-20", "kind": "new", "fields": [], "url": null, "title": null}
+{"at": "2027-01-01T20:59:19+00:00", "source": "lacity-calendar", "id": "ens_202233", "kind": "new", "fields": [], "url": "https://ens.lacity.org/ensnc/northridgeastnc/ensncnorthridgeastnc2413202233_01032027.pdf", "title": "Northridge East NC Special Joint Board and Executive Committee Meeting"}
+{"at": "2027-01-01T20:59:19+00:00", "source": "lacity-calendar", "id": "ens_202235", "kind": "new", "fields": [], "url": "https://ens.lacity.org/rap/frtf_agendas/rapfrtf_agendas3242202235_01072026.pdf", "title": "Recreation and Parks: January 7, 2027 Facility Repair & Maintenance Agenda"}
+{"at": "2027-01-01T20:59:19+00:00", "source": "lacity-calendar", "id": "ens_202170", "kind": "missing", "fields": [], "url": "https://ens.lacity.org/ensnc/nthwestwoodnc/ensncnthwestwoodnc3565202170_12242026.pdf"}
